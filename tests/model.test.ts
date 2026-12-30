@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { canon, cleanProgress, EMPTY, filterCourses, freeId, lessonsOf, moved, parseQuiz, parseWeight, readOld, readPackage, stats, studied, weightText, type Course, readDraft } from "../src/model.ts";
+import { activity, callouts, canon, cleanProgress, EMPTY, filterCourses, finished, freeId, lessonsOf, moved, parseQuiz, parseWeight, readOld, readPackage, stats, studied, weightText, type Course, readDraft } from "../src/model.ts";
 
 const root = new URL("../courses/", import.meta.url);
 const tree: { id: string; title: string; children: { id: string; title: string; courses: string[] }[] }[] = JSON.parse(readFileSync(new URL("library.json", root), "utf8"));
@@ -98,4 +98,29 @@ test("an outline draft keeps lesson text written since", () => {
   assert.equal(d.title, "Changed");
   assert.deepEqual(d.mods[0].lessons, [{ id: "l", title: "New name", file: "lessons/l.md" }, { id: "x", title: "Added" }]);
   assert.equal(readDraft(null, saved), null);
+});
+
+test("recent activity comes from real progress, newest first", () => {
+  const c = courses[0], [a, b, d] = lessonsOf(c), rows = activity(courses, { [c.id]: { done: { [a.id]: 10, [b.id]: 30, gone: 99 }, at: d.id, last: 40 }, removed: { done: { x: 1 } } }, 9);
+  assert.deepEqual(rows.map(r => [r.lesson.id, r.done, r.at]), [[d.id, false, 40], [b.id, true, 30], [a.id, true, 10]]);
+  // Finishing a lesson isn't listed a second time as opening it
+  assert.equal(activity(courses, { [c.id]: { done: { [a.id]: 10 }, at: a.id, last: 12 } }, 9).length, 1);
+  assert.equal(activity(courses, { [c.id]: { done: { [a.id]: 1, [b.id]: 2 } } }, 1).length, 1);
+  assert.deepEqual(activity(courses, {}, 9), []);
+});
+
+test("finished lists whole courses and modules, never empty ones", () => {
+  const c = courses[0], m = c.modules[0], done = Object.fromEntries(m.lessons.map((l, i) => [l.id, i + 1]));
+  assert.deepEqual(finished(courses, { [c.id]: { done } }).map(f => [f.course.id, f.module?.id, f.at]), [[c.id, m.id, m.lessons.length]]);
+  const all = finished([c], { [c.id]: { done: Object.fromEntries(lessonsOf(c).map(l => [l.id, 5])) } });
+  assert.deepEqual([all.length, all[0].module], [1, undefined]); // the course stands for its modules
+  assert.deepEqual(finished([{ ...c, modules: [{ id: "e", title: "E", lessons: [] }] }], { [c.id]: { done: {} } }), []);
+});
+
+test("a quote that names its kind becomes a callout, others stay quotes", () => {
+  const quote = (value: string) => ({ type: "blockquote", children: [{ type: "paragraph", children: [{ type: "text", value }] }] } as any);
+  const tree = { children: [quote("[!TIP] Try it"), quote("[!WARNING]\nCareful"), quote("[!OTHER] x"), quote("A rule"), { type: "blockquote", children: [] }] as any[] };
+  callouts()(tree);
+  assert.deepEqual(tree.children.map(q => q.data?.hProperties.className), [["callout", "tip"], ["callout", "warning"], undefined, undefined, undefined]);
+  assert.deepEqual(tree.children.slice(0, 3).map(q => q.children[0].children[0].value), ["Try it", "Careful", "[!OTHER] x"]);
 });

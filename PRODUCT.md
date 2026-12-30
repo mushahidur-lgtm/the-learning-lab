@@ -35,8 +35,9 @@ Every course is an independent, portable package that can bring its own interact
 
 ## Brand Commitments
 - Name: The Learning Lab.
-- Binding visual direction from the owner: Swiss International Typographic Style, with the OpenStudy Swiss theme as primary reference and LearnPack as the reading reference.
-- Binding palette: #FFFFFF, #171717, #E53935, #707070, #D6D6D6, #F5F5F5.
+- Binding visual direction from the owner, 29 December 2026: Premium Learning Platform. Minimalist, professional, calm and focused, with an identity of its own. It replaces the earlier Swiss style.
+- Binding palette: #FAFAF7, #FFFFFF, #252A2B, #66716E, #245C48, #DCE9DF, #F0F1ED, #E4E7E2, #D9B96E. Gold only for finished courses. No gradients.
+- Inter for the interface, JetBrains Mono for code.
 
 ## Evidence on Hand
 - CCAO-F content: `../index.html`.
@@ -51,4 +52,4 @@ Every course is an independent, portable package that can bring its own interact
 5. Never present unverified exam facts as official.
 
 ## Accessibility & Inclusion
-WCAG AA contrast, full keyboard use, visible focus and respect for reduced motion. Tested at 1440, 1024, 768 and 375 px.
+WCAG AA contrast, full keyboard use, visible focus and respect for reduced motion. Tested at 1440, 1280, 1024, 768, 390 and 360 px.

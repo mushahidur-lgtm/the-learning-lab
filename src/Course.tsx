@@ -1,15 +1,16 @@
-import { isValidElement, lazy, useEffect, useRef, useState, type ReactElement, type CSSProperties } from "react";
+import { isValidElement, lazy, useEffect, useRef, useState, type ReactElement } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
-import { canon, EMPTY, hasNotes, lessonsOf, moduleDone, slugify, stats, weightText, type Course, type CourseProgress, type Manifest } from "./model.ts";
+import { savedTheme, withTheme } from "./theme.ts";
+import { callouts, canon, EMPTY, hasNotes, lessonsOf, moduleDone, slugify, stats, studied, weightText, type Course, type CourseProgress, type Manifest } from "./model.ts";
 import { db } from "./db.ts";
 import { afterSave, unseen, type Lessons } from "./sync.ts";
 import { getFile, getProgress, mergedPractice, putFile, resetProgress, save, setMark, setNote, setProgress, useData } from "./store.ts";
 import { Field, submit, useAction } from "./forms.tsx";
 import { UdemyForLesson, UdemySection } from "./Udemy.tsx";
 import { Quiz } from "./Quiz.tsx";
-import { Drawer, Icon, jump, useDrawer, useMedia, WeightChart } from "./ui.tsx";
+import { Drawer, Icon, jump, PageHead, Tick, useDrawer, useMedia, WeightChart } from "./ui.tsx";
 import { Notice, useTitle } from "./App.tsx";
 
 const EditCourse = lazy(() => import("./Manage.tsx").then(m => ({ default: m.EditCourse })));
@@ -42,54 +43,59 @@ export function CourseWorkspace() {
 
 function Overview({ course, p }: { course: Course; p: CourseProgress }) {
   useTitle(course.code);
-  const s = stats(course, p), order = lessonsOf(course), notes = hasNotes(course);
+  const s = stats(course, p), order = lessonsOf(course), notes = hasNotes(course), aims = course.objectives || course.prerequisites || course.source;
   return (
-    <div className="page">
-      <h1 className="poster" style={{ "--n": Math.max(6, course.code.length) } as CSSProperties}>{course.code}</h1>
-      <div className="intro">
-        <p className="lede"><b>{course.title}.</b> {course.description}</p>
+    <div className="page overview">
+      <PageHead title={course.title}>{course.description}</PageHead>
+      <p className="facts"><b className="chip">{course.code}</b><span>{course.subcategory}</span>{s.total > 0 && <span>{s.total} {s.total === 1 ? "lesson" : "lessons"} in {course.modules.length} {course.modules.length === 1 ? "module" : "modules"}</span>}<Link to={`/c/${course.id}/edit`}>Edit course</Link></p>
+      <section className="now panel" aria-labelledby="progress">
+        <h2 id="progress">{!s.next && s.total > 0 && <span className="medal"><Icon name="award" /></span>}{s.next && s.started ? "Up next" : s.next ? "Start here" : s.total ? "Course finished" : "No lessons yet"}</h2>
+        {s.next && <p className="upnext">{s.next.title}</p>}
+        {s.total > 0 && <><div className="meter" aria-hidden="true"><b style={{ width: `${s.ratio * 100}%` }} /></div><p className="soft">{s.next ? `${s.done} of ${s.total} lessons done` : `All ${s.total} lessons done`}{p.last && `. Last studied ${studied(p.last)}`}</p></>}
         <div className="act">
           {!notes && !s.started && course.source?.url && <a className="btn" href={course.source.url} target="_blank" rel="noreferrer">Open the official guide</a>}
           {s.next && <Link className={notes || s.started ? "btn" : "btn two"} to={`/c/${course.id}/l/${s.next.id}`}>{s.started ? "Resume" : "Start"} lesson {order.indexOf(s.next) + 1}<span className="sr">: {s.next.title}</span></Link>}
           {!s.next && s.total > 0 && (course.entry
             ? <Link className="btn" to={`/c/${course.id}/practice`}>Go to {(course.entryLabel ?? "practice").toLowerCase()}</Link>
             : <Link className="btn" to={`/c/${course.id}/l/${order[0].id}`}>Review from lesson 1</Link>)}
-          <p className="soft">{!s.next && s.total > 0 ? `All ${s.total} lessons done.` : !s.total ? "" : notes ? s.next?.title : "Outline only. There are no lesson notes yet."} <Link to={`/c/${course.id}/edit`}>Edit course</Link></p>
+          {!s.total && <Link className="btn" to={`/c/${course.id}/edit`}>Add modules and lessons</Link>}
         </div>
+        {s.total > 0 && !notes && <p className="soft">Outline only. There are no lesson notes yet.</p>}
+      </section>
+      <div className="body-main">
+        {course.modules.length > 0 && <section><header className="group"><h2>{course.modules.some(m => m.weight) ? "What the exam covers" : "Modules"}</h2></header><WeightChart course={course} progress={p} /></section>}
+        {course.modules.map(m => {
+          const d = moduleDone(m, p), whole = d > 0 && d === m.lessons.length;
+          return <section key={m.id}>
+            <header className="group" id={m.id} tabIndex={-1}><h2>{m.title}</h2><span className="soft">{m.weight && `${weightText(m.weight)} of the exam, `}{whole ? <><Icon name="check" />all {d} done</> : `${d} of ${m.lessons.length} done`}</span></header>
+            {m.lessons.length > 0 && <ol className="lessons panel">
+              {m.lessons.map(l => {
+                const next = s.started && l === s.next;
+                return <li key={l.id}><Link className={next ? "next-up" : undefined} to={`/c/${course.id}/l/${l.id}`}><Tick on={!!p.done[l.id]} now={next} /><span className="n">{order.indexOf(l) + 1}</span><b>{l.title}</b>
+                  <span className={next ? "here" : "soft"}>{p.done[l.id] ? "Done" : next ? "Up next" : ""}</span></Link></li>;
+              })}
+            </ol>}
+          </section>;
+        })}
+        <UdemySection course={course} />
       </div>
-      {course.modules.length === 0
-        ? <p className="lede">This course has no lessons yet. <Link to={`/c/${course.id}/edit`}>Add modules and lessons</Link></p>
-        : <WeightChart course={course} progress={p} />}
-      {(course.objectives || course.prerequisites) && <div className="aims">
+      {aims && <div className="aims">
         {course.objectives && <section><h2>What you will learn</h2><ul>{course.objectives.map(x => <li key={x}>{x}</li>)}</ul></section>}
         {course.prerequisites && <section><h2>Before you start</h2><ul>{course.prerequisites.map(x => <li key={x}>{x}</li>)}</ul></section>}
+        {course.source && <section><h2>Outline source</h2><p className="soft">{course.source.url ? <a href={course.source.url} target="_blank" rel="noreferrer">{course.source.label}</a> : course.source.label}, checked {new Date(course.source.checked + "T00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}.</p></section>}
       </div>}
-      {course.modules.map(m => (
-        <section key={m.id}>
-          <header className="group" id={m.id} tabIndex={-1}><h2>{m.title}</h2><span className="soft">{m.weight && `${weightText(m.weight)} of the exam, `}{moduleDone(m, p)} of {m.lessons.length} done</span></header>
-          <ol className="lessons">
-            {m.lessons.map(l => {
-              const next = s.started && l === s.next;
-              return <li key={l.id}><Link to={`/c/${course.id}/l/${l.id}`}><span className="n">{order.indexOf(l) + 1}</span><b>{l.title}</b>
-                <span className={next ? "red" : "soft"}>{p.done[l.id] ? <><Icon name="check" />Done</> : next ? "Up next" : ""}</span></Link></li>;
-            })}
-          </ol>
-        </section>
-      ))}
-      <UdemySection course={course} />
-      {course.source && <p className="source soft">Outline: {course.source.url ? <a href={course.source.url} target="_blank" rel="noreferrer">{course.source.label}</a> : course.source.label}, checked {new Date(course.source.checked + "T00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}.</p>}
     </div>
   );
 }
 
 const Outline = ({ course, p, current, inDrawer }: { course: Course; p: CourseProgress; current: string; inDrawer?: boolean }) => (
   <nav className="outline" aria-label="Course contents">
-    <p className="ocode">{course.code}</p>
+    <p className="ocode">{course.title}<span className="soft">{stats(course, p).done} of {stats(course, p).total} done</span></p>
     {course.modules.map(m => (
       <details key={m.id} open={m.lessons.some(l => l.id === current) || undefined}>
         <summary><Icon name="right" /><span>{m.title}</span><span className="count">{moduleDone(m, p)}/{m.lessons.length}</span></summary>
         <ul>{m.lessons.map(l => (
-          <li key={l.id}><NavLink to={`/c/${course.id}/l/${l.id}`} replace={inDrawer}><i className={p.done[l.id] ? "box on" : "box"} />{l.title}{p.done[l.id] && <span className="sr">, done</span>}</NavLink></li>
+          <li key={l.id}><NavLink to={`/c/${course.id}/l/${l.id}`} replace={inDrawer}><Tick on={!!p.done[l.id]} now={l.id === current} /><span>{l.title}</span>{p.done[l.id] && <span className="sr">, done</span>}</NavLink></li>
         ))}</ul>
       </details>
     ))}
@@ -101,7 +107,11 @@ const slug = (s: string) => "h-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 function Prose({ text, course, dir = "" }: { text: string; course: Course; dir?: string }) {
   return (
     <div className="prose">
-      <Markdown remarkPlugins={[remarkGfm]} components={{
+      <Markdown remarkPlugins={[remarkGfm, callouts]} components={{
+        blockquote: ({ children, className }) => {
+          const kind = (["tip", "warning", "example", "important"] as const).find(k => className?.split(" ").includes(k));
+          return kind ? <div className={className} role="note"><p className="kind"><Icon name={kind} />{kind[0].toUpperCase() + kind.slice(1)}</p>{children}</div> : <blockquote>{children}</blockquote>;
+        },
         h2: ({ children }) => <h2 id={slug(String(children))} tabIndex={-1}>{children}</h2>,
         a: ({ href, children }) => /^https?:/.test(href ?? "") ? <a href={href} target="_blank" rel="noreferrer">{children}</a> : <a href={href}>{children}</a>,
         img: ({ src, alt }) => typeof src !== "string" ? null : /^https?:/.test(src) ? <img src={src} alt={alt ?? ""} loading="lazy" /> : <PackageImage course={course} path={new URL(src, `http://x/${dir}`).pathname.slice(1)} alt={alt ?? ""} />,
@@ -109,7 +119,7 @@ function Prose({ text, course, dir = "" }: { text: string; course: Course; dir?:
           const code = isValidElement(children) ? (children as ReactElement<{ className?: string; children?: unknown }>).props : undefined;
           return code?.className === "language-quiz" ? <Quiz text={String(code.children)} /> : <pre tabIndex={0}>{children}</pre>;
         },
-        table: ({ children }) => <div className="scroll"><table>{children}</table></div>,
+        table: ({ children }) => <div className="scroll" role="region" aria-label="Table" tabIndex={0}><table>{children}</table></div>,
         thead: ({ children, node }) => node?.children.some(r => r.type === "element" && r.children.some(c => c.type === "element" && c.children.length)) ? <thead>{children}</thead> : null,
       }}>{text}</Markdown>
     </div>
@@ -155,10 +165,10 @@ function Guide({ course }: { course: Course }) {
   useTitle(`${course.code} study guide`);
   const t = useText(course, "README.md"), [editing, edit] = useState(false);
   return (
-    <div className="page read"><article><h1 className="ltitle">{course.code} study guide</h1>
+    <div className="reader"><div className="page read"><article><h1 className="ltitle">{course.code} study guide</h1>
       {editing ? <EditText course={course} path="README.md" text={t.text ?? ""} onDone={() => { edit(false); t.retry(); }} />
         : t.missing ? <p className="prose">There is no study guide yet. <button className="btn two" onClick={() => edit(true)}>Write one</button></p>
-        : t.text === undefined ? <LoadState {...t} /> : <><Prose text={t.text} course={course} /><p className="drill"><button className="btn two" onClick={() => edit(true)}>Edit text</button></p></>}</article><Toc text={t.text} /></div>
+        : t.text === undefined ? <LoadState {...t} /> : <><Prose text={t.text} course={course} /><p className="drill"><button className="btn two" onClick={() => edit(true)}>Edit text</button></p></>}</article><Toc text={t.text} /></div></div>
   );
 }
 
@@ -172,7 +182,7 @@ function EditText({ course, path, text, onDone, after }: { course: Course; path:
   return (
     <form className="form wide" onSubmit={submit(async () => { if (await act.run(async () => { await putFile(course.uuid, path, new Blob([v])); await after?.(); })) close(); })}>
       {draft !== null && draft !== text && <p role="status">This is your unsaved draft. Cancel brings back the saved text.</p>}
-      <Field label="Text, in Markdown" value={v} onChange={type} area={18} hint="## makes a heading, > a highlighted rule. A code block marked quiz makes a quiz: a question, lines starting - [x] or - [ ], then > and the reason." />
+      <Field label="Text, in Markdown" value={v} onChange={type} area={18} hint="## makes a heading, > a highlighted rule, > [!TIP], [!WARNING], [!EXAMPLE] or [!IMPORTANT] a labelled note. A code block marked quiz makes a quiz: a question, lines starting - [x] or - [ ], then > and the reason." />
       {act.error}
       <div className="buttons"><button className="btn" disabled={act.busy}>Save text</button><button type="button" className="btn two" onClick={close}>Cancel</button></div>
     </form>
@@ -214,12 +224,12 @@ function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
   return (
     <div className="study">
       {!small && <Outline key={mod.id} course={course} p={p} current={lesson.id} />}
-      <div className="page read">
+      <div className="reader"><div className="page read">
         <article>
           <h1 className="ltitle">{lesson.title}</h1>
           <p className="meta soft">{mod.title}, lesson {i + 1} of {all.length}</p>
           <p className="actions"><button className="bare" aria-pressed={marked} onClick={() => setMark(course.id, lesson.id, !marked)}><Icon name={marked ? "marked" : "mark"} />{marked ? "Bookmarked" : "Bookmark"}</button>
-            {writing !== lesson.id && (!lesson.file || t.text !== undefined) && <button className="bare" onClick={() => write(lesson.id)}>{lesson.file ? "Edit text" : "Write this lesson"}</button>}</p>
+            {writing !== lesson.id && (!lesson.file || t.text !== undefined) && <button className="bare" onClick={() => write(lesson.id)}><Icon name="edit" />{lesson.file ? "Edit text" : "Write this lesson"}</button>}</p>
           {finished && <p className="finished" role="status"><Icon name="check" />{finished}</p>}
           {writing === lesson.id ? <EditText key={lesson.id} course={course} path={file} text={t.text ?? ""} after={lesson.file ? undefined : addFile} onDone={() => { write(""); t.retry(); }} />
             : lesson.file ? (t.text === undefined ? <LoadState {...t} /> : <Prose text={t.text} course={course} dir={file.replace(/[^/]*$/, "")} />) : (
@@ -234,16 +244,16 @@ function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
           <section className="extra"><h2><label htmlFor={noteBox}>My note</label></h2>
             <textarea id={noteBox} rows={4} maxLength={100000} value={note} onChange={e => setNote(course.id, lesson.id, e.target.value)} placeholder="Write what you want to remember" aria-describedby="note-help" />
             <p id="note-help" className="soft">Saves as you type. All notes are in <Link to="/notes">My Notes</Link>.</p></section>
-          {done && <p className="isdone"><Icon name="check" />Done <button className="btn two" onClick={() => { mark(false); main.current?.focus(); }}>Mark as not done</button></p>}
+          {done && <p className="isdone"><Tick on /><span>Done <span className="soft">{studied(p.done[lesson.id])}</span></span> <button className="btn two" onClick={() => { mark(false); main.current?.focus(); }}>Mark as not done</button></p>}
           <footer className="pn">
-            {prev ? <Link className="prev" to={to(prev.id)}>Previous<span className="soft">{prev.title}</span></Link> : <span />}
-            {small && <button className="contents" aria-haspopup="dialog" onClick={showContents}>Contents</button>}
+            {prev ? <Link className="prev" to={to(prev.id)}><span className="way"><Icon name="left" />Previous</span><span className="soft">{prev.title}</span></Link> : <span />}
+            {small && <button className="contents" aria-haspopup="dialog" onClick={showContents}><Icon name="list" />Contents</button>}
             {!done && next && <Link className="next" to={to(next.id)}>{small ? "Skip" : "Skip for now"}</Link>}
             <button ref={main} className="btn" aria-label={small ? forwardLabel : undefined} onClick={forward}>{small ? (done ? (next ? "Next" : "Overview") : "Done") : forwardLabel}</button>
           </footer>
         </article>
         <Toc text={t.text} />
-      </div>
+      </div></div>
       {small && <Drawer open={contents} onClose={closeContents} label="Course contents" side="bottom">
         <Outline course={course} p={p} current={lesson.id} inDrawer /></Drawer>}
     </div>
@@ -274,7 +284,7 @@ function Interactive({ course }: { course: Course }) {
   useEffect(() => {
     if (!entry) return;
     let url = "", live = true;
-    getFile(uuid, entry).then(b => { if (live) setSrc(url = URL.createObjectURL(new Blob([b], { type: "text/html" }))); }, () => live && setState("slow"));
+    getFile(uuid, entry).then(b => b.text()).then(html => { if (live) setSrc(url = URL.createObjectURL(new Blob([withTheme(html, savedTheme())], { type: "text/html" }))); }, () => live && setState("slow"));
     return () => { live = false; URL.revokeObjectURL(url); };
   }, [uuid, entry, tries]);
   useEffect(() => {

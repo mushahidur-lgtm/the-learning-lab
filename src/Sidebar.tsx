@@ -3,11 +3,12 @@ import { NavLink } from "react-router";
 import type { Category, Course } from "./model.ts";
 import { Icon } from "./ui.tsx";
 
-const GLOBAL = [["/", "Dashboard"], ["/library", "Course Library"], ["/paths", "Learning Paths"], ["/notes", "My Notes"], ["/bookmarks", "Bookmarks"], ["/settings", "Settings"]];
+const GLOBAL = [["/", "Dashboard", "home"], ["/library", "Course Library", "library"], ["/paths", "Learning Paths", "path"], ["/notes", "My Notes", "note"], ["/bookmarks", "Bookmarks", "mark"], ["/settings", "Settings", "settings"]] as const;
+export const Brand = () => <><svg className="logo" viewBox="0 0 26 10" aria-hidden="true"><path d="M0 0h12v10H0z" /><path d="M14 0h7v10h-7zM23 0h3v10h-3z" opacity=".4" /></svg><span>The Learning Lab</span></>;
 const KEY = "learning-lab-closed";
 const readClosed = (): string[] => { try { const v = JSON.parse(localStorage.getItem(KEY) ?? "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
 
-export function Sidebar({ tree, courses, inDrawer }: { tree: Category[]; courses: Course[]; inDrawer?: boolean }) {
+export function Sidebar({ tree, courses, inDrawer, rail }: { tree: Category[]; courses: Course[]; inDrawer?: boolean; rail?: boolean }) {
   const [closed, setClosed] = useState(readClosed);
   const toggle = (id: string) => {
     const next = closed.includes(id) ? closed.filter(x => x !== id) : [...closed, id];
@@ -27,12 +28,12 @@ export function Sidebar({ tree, courses, inDrawer }: { tree: Category[]; courses
   };
   return (
     <>
-      <p className="brand">The Learning Lab</p>
+      {!rail && <p className="brand"><Brand /></p>}
       <nav aria-label="Main">
-        <ul>{GLOBAL.map(([to, label]) => <li key={to}><NavLink to={to} end={to === "/"} replace={inDrawer}>{label}</NavLink></li>)}</ul>
+        <ul>{GLOBAL.map(([to, label, icon]) => <li key={to}><NavLink to={to} end={to === "/"} replace={inDrawer} title={rail ? label : undefined}><Icon name={icon} /><span className={rail ? "sr" : undefined}>{label}</span></NavLink></li>)}</ul>
       </nav>
-      <nav aria-label="Library tree">
-        <div className="treehead"><h2 className="label">Library</h2><NavLink to="/organise" replace={inDrawer}>Edit<span className="sr"> library</span></NavLink></div>
+      {!rail && <nav aria-label="Library tree">
+        <div className="treehead"><h2>Library</h2><NavLink to="/organise" replace={inDrawer}>Edit<span className="sr"> library</span></NavLink></div>
         <ul className="tree">
           {tree.map(cat => branch(cat.id, cat.title, 1, cat.children.map(sub =>
             branch(sub.id, sub.title, 2, sub.courses.map(id => {
@@ -40,7 +41,7 @@ export function Sidebar({ tree, courses, inDrawer }: { tree: Category[]; courses
               return c && <li key={id}><NavLink className="d3" to={`/c/${id}`} title={c.title} replace={inDrawer}>{c.code}</NavLink></li>;
             }), sub.courses.length))))}
         </ul>
-      </nav>
+      </nav>}
     </>
   );
 }

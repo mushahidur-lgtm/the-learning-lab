@@ -144,3 +144,32 @@ export function readDraft(text: string | null, saved: Outline): Outline | null {
   const mods = d.mods.map(m => ({ ...m, lessons: m.lessons.map(l => (files.get(l.id) ? { ...l, file: files.get(l.id) } : l)) }));
   return { ...saved, ...d, mods };
 }
+
+export type Activity = { course: Course; lesson: Lesson; done: boolean; at: number };
+/** Lessons finished, and the lesson last opened in each course, newest first. */
+export function activity(cs: Course[], progress: Record<string, CourseProgress>, limit: number): Activity[] {
+  return cs.flatMap(course => {
+    const p = progress[course.id] ?? EMPTY, all = lessonsOf(course), here = all.find(l => l.id === p.at);
+    const rows = all.filter(l => p.done[l.id]).map((lesson): Activity => ({ course, lesson, done: true, at: p.done[lesson.id] }));
+    if (here && p.last && !p.done[here.id]) rows.push({ course, lesson: here, done: false, at: p.last });
+    return rows;
+  }).sort((a, b) => b.at - a.at).slice(0, limit);
+}
+export type Finished = { course: Course; module?: Module; at: number };
+/** Courses finished, and finished modules of the others, newest first. */
+export function finished(cs: Course[], progress: Record<string, CourseProgress>): Finished[] {
+  return cs.flatMap((course): Finished[] => {
+    const { done } = progress[course.id] ?? EMPTY, when = (ls: Lesson[]) => Math.max(...ls.map(l => done[l.id]));
+    const whole = (ls: Lesson[]) => ls.length > 0 && ls.every(l => done[l.id]), all = lessonsOf(course);
+    return whole(all) ? [{ course, at: when(all) }] : course.modules.filter(m => whole(m.lessons)).map(module => ({ course, module, at: when(module.lessons) }));
+  }).sort((a, b) => b.at - a.at);
+}
+/** Markdown plugin: a quote starting with [!TIP], [!WARNING], [!EXAMPLE] or [!IMPORTANT] becomes a callout of that kind. */
+export const callouts = () => (tree: { children: any[] }) => {
+  for (const q of tree.children) {
+    const text = q.type === "blockquote" ? q.children[0]?.children?.[0] : undefined, m = text?.type === "text" && text.value.match(/^\[!(TIP|WARNING|EXAMPLE|IMPORTANT)\]\s*/);
+    if (!m) continue;
+    text.value = text.value.slice(m[0].length);
+    q.data = { hProperties: { className: ["callout", m[1].toLowerCase()] } };
+  }
+};

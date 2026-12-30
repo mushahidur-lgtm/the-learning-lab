@@ -1,0 +1,59 @@
+/* Every colour, size and speed in the app. Explained in docs/design/DESIGN-TOKENS.md */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --paper: light-dark(#fafaf7, #171b1a);
+  --surface: light-dark(#ffffff, #1f2423);
+  --wash: light-dark(#f0f1ed, #272d2b);
+  --sage: light-dark(#dce9df, #2a3b33);
+
+  /* Text. --grey is for paper and surface, --grey-strong for wash and sage */
+  --ink: light-dark(#252a2b, #e9ece8);
+  --grey: light-dark(#66716e, #a3ada8);
+  --grey-strong: light-dark(#55605d, #b9c3be);
+
+  /* Lines. --rule only divides; anything that can be operated has a --control edge (3:1) */
+  --rule: light-dark(#e4e7e2, #343b38);
+  --control: light-dark(#84908b, #7a8681);
+  --track: light-dark(#dfe3dd, #3a423f);
+
+  /* Meaning */
+  --green: light-dark(#245c48, #8fc7ae);
+  --green-hover: light-dark(#1b4837, #a9d6c1);
+  --on-green: light-dark(#ffffff, #12211b);
+  --gold: #d9b96e;
+  --on-gold: #252a2b;
+  --danger: light-dark(#a13a2c, #f0a092);
+  --danger-wash: light-dark(#f8ece9, #3a2623);
+
+  /* Type */
+  --ui: "Inter Variable", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
+  --t-title: 600 32px/1.2 var(--ui);
+  --t-section: 600 20px/1.3 var(--ui);
+  --t-card: 600 17px/1.35 var(--ui);
+  --t-body: 400 15px/1.5 var(--ui);
+  --t-reading: 400 16px/1.7 var(--ui);
+  --t-small: 400 14px/1.45 var(--ui);
+  --t-meta: 500 12px/1.4 var(--ui);
+
+  /* Space, in steps of 4 */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px; --s10: 40px; --s14: 56px;
+  --margin: 48px;
+  --side: 240px;
+  --bar: 56px;
+  --hit: 44px;
+
+  /* Shape and motion */
+  --r-card: 10px;
+  --r: 8px;
+  --r-small: 5px;
+  --lift: 0 1px 2px rgb(37 42 43 / .05);
+  --float: 0 12px 32px rgb(37 42 43 / .16);
+  --quick: 150ms cubic-bezier(.2, .7, .3, 1);
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="auto"] { color-scheme: light dark; }
+@media (max-width: 1100px) { :root { --margin: 32px; } }
+@media (max-width: 640px) { :root { --margin: 16px; --t-title: 600 28px/1.2 var(--ui); } }

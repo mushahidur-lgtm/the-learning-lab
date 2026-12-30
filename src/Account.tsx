@@ -4,13 +4,15 @@ import { cleanProgress, lessonsOf, readOld } from "./model.ts";
 import { deleteForever, exportAll, flush, getProgress, hasUnsaved, holdPractice, putBack, setProgress, useData, useStore } from "./store.ts";
 import { Confirm, useAction } from "./forms.tsx";
 import { useTitle } from "./App.tsx";
+import { PageHead } from "./ui.tsx";
+import { pickTheme, savedTheme, THEMES, type Theme } from "./theme.ts";
 
 const OLD = "learning-lab-progress";
 export function Settings() {
   useTitle("Settings");
   const { user } = useStore(), { removed, courses } = useData(), act = useAction(), out = useAction(), bin = useAction(), pack = useAction(), [said, say] = useState("");
   const [here] = useState(() => { try { return Object.keys(cleanProgress(JSON.parse(localStorage.getItem(OLD) ?? "{}"))).length > 0; } catch { return false; } });
-  const [stuck, setStuck] = useState(false);
+  const [stuck, setStuck] = useState(false), [theme, setTheme] = useState(savedTheme);
 
   const bring = (v: unknown) => {
     let n = 0; const names: string[] = [];
@@ -35,7 +37,9 @@ export function Settings() {
   });
   return (
     <div className="page">
-      <h1>Settings</h1>
+      <PageHead title="Settings" />
+      <section><header className="group"><h2>Appearance</h2></header>
+        <fieldset className="choices"><legend className="sr">Appearance</legend>{(Object.keys(THEMES) as Theme[]).map(t => <label key={t}><input type="radio" name="theme" checked={theme === t} onChange={() => { setTheme(t); pickTheme(t); }} />{THEMES[t]}</label>)}</fieldset></section>
       <section><header className="group"><h2>Account</h2></header>
         <p>Signed in as {user?.email}.</p>
         {stuck && <p className="error" role="alert">Some changes haven't been saved online yet. They stay in this browser and are sent when you sign in here again.</p>}
@@ -58,7 +62,7 @@ export function Settings() {
       <section><header className="group"><h2>Removed</h2></header>
         {removed.length === 0 && <p className="soft">Nothing here. Categories and courses you remove can be put back from this list.</p>}
         {bin.error}
-        <ul className="lines">{removed.map(r => <li key={r.id} className="line"><b>{r.name}</b><span className="acts">
+        <ul className={removed.length ? "lines panel" : "lines"}>{removed.map(r => <li key={r.id} className="line"><b>{r.name}</b><span className="acts">
           <button className="btn two" disabled={bin.busy} aria-label={`Put back ${r.name}`} onClick={() => bin.run(() => putBack(r))}>Put back</button>
           <Confirm label="Delete for good" sure={r.table === "courses" ? `Delete ${r.name} with its files, notes and progress?` : `Delete ${r.name} and every course in it, with their files, notes and progress?`} disabled={bin.busy} onYes={() => bin.run(() => deleteForever(r))} /></span></li>)}</ul></section>
     </div>

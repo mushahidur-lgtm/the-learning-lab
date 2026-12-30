@@ -1,6 +1,6 @@
 # UX decisions
 
-Sources: ui-ux-pro-max searches, frontend-design, Impeccable, and the two references.
+Sources: ui-ux-pro-max searches, frontend-design, Impeccable, and the owner's brief.
 
 | Decision | Reason |
 |---|---|
@@ -11,7 +11,10 @@ Sources: ui-ux-pro-max searches, frontend-design, Impeccable, and the two refere
 | Undo for moves, named confirmation for permanent deletion | Routine "Are you sure?" prompts get clicked through |
 | Buttons instead of dragging | They work with keyboard and touch, and the lists are short |
 | Every view has its own address | Back works, and any lesson can be reopened |
-| Dark theme follows the device | The first study page did, and it was approved with the proposal. Values are in DESIGN-TOKENS.md |
+| Light by default; dark, or matching the device, in Settings | The brief fixes a light palette. The dark theme was approved earlier, so it stays as a choice, kept in this browser |
+| The app tells a course's own page which theme to use | The frame only sees the device's setting, so a dark device showed a dark page inside a light app |
+| No name in the dashboard greeting | The account has only an email address, and a name guessed from it could be wrong |
+| Finished modules get a tick, finished courses a gold medal | Gold is kept for the rarer achievement |
 | Resume opens the lesson last opened, then what follows it | People continue where they stopped, not at the first gap |
 | Search, group and sort live in the address; an open drawer is a history entry | Back returns to the same view, and closes a drawer before leaving a page |
 | Courses without notes say "Outline only" and lead with the official guide | "Start" promised lessons that don't exist |
@@ -19,8 +22,10 @@ Sources: ui-ux-pro-max searches, frontend-design, Impeccable, and the two refere
 | One account, no sign-up page | Only the owner uses it |
 
 ## Rejected suggestions
-- ui-ux-pro-max suggested claymorphism, Baloo 2 and a purple palette, then a Fira Code dashboard. Both conflict with the Swiss brief.
-- frontend-design and Impeccable both warn that hairline layouts, uppercase labels and Inter as a display face are common AI defaults. The brief asks for them, so they stay, but limited: uppercase only for group labels, no decorative numbering, no monospaced labels.
+- ui-ux-pro-max suggested claymorphism, Baloo 2 and a purple palette, then a Fira Code dashboard. Both conflict with the owner's palette.
+- Impeccable warns that Inter is overused. The brief names it, so it stays.
+- Its other warnings are followed: no uppercase labels, no stripe down one side of a box, no cards inside cards, no monospaced labels, no gradients.
+- Syntax colouring and copy buttons for code: the brief asks to keep them if they exist. They never did, so they weren't added.
 
 ## Technical consequences
 - **Interactive courses** run in a sandboxed frame without access to the shell or its sign-in. They save progress by sending messages to the shell, so a package cannot read notes or other courses.
@@ -53,7 +58,7 @@ The page is downloaded from private storage and opened from a local copy, so fil
 - `courses/` holds the original packages. They are imported through the app and aren't part of the built site.
 
 ## What a lesson can hold
-Videos, external resources, exercises and code go in the lesson's Markdown. Videos and resources are links that open in a new tab; nothing is embedded. Quizzes are code blocks marked `quiz`.
+Videos, external resources, exercises and code go in the lesson's Markdown. Videos and resources are links that open in a new tab; nothing is embedded. Quizzes are code blocks marked `quiz`. A quote is a highlighted rule; one that starts with `[!TIP]`, `[!WARNING]`, `[!EXAMPLE]` or `[!IMPORTANT]` is a labelled note of that kind.
 
 ## Web host
 GitHub Pages, built and published by `.github/workflows/pages.yml` on every push to `main`. The site sits under the repository's name, so the build sets `BASE_PATH`. `404.html` is a copy of the page, so a link to a lesson opens.

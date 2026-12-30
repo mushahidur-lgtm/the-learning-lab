@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
 import { Link, Route, Routes, useLocation } from "react-router";
 import { dismiss, load, useStore } from "./store.ts";
-import { Drawer, Icon, useDrawer, useMedia } from "./ui.tsx";
-import { Sidebar } from "./Sidebar.tsx";
+import { Drawer, Icon, PageHead, useDrawer, useMedia } from "./ui.tsx";
+import { Brand, Sidebar } from "./Sidebar.tsx";
 import { Library } from "./Library.tsx";
 import { SignIn } from "./SignIn.tsx";
 
@@ -22,7 +22,7 @@ export function App() {
   const { user, data, loadFailed, waiting, volatile, rejected, undo } = useStore(), [undoing, setUndoing] = useState(""), was = useRef(user);
   const [menu, showMenu, closeMenu] = useDrawer("menu");
   const [picked, setPicked] = useState(savedSide);
-  const small = useMedia("(max-width:900px)"), medium = useMedia("(max-width:1200px)");
+  const small = useMedia("(max-width:900px)"), medium = useMedia("(max-width:1500px)");
   const { pathname } = useLocation();
   const main = useRef<HTMLElement>(null), shown = useRef(pathname);
 
@@ -47,7 +47,7 @@ export function App() {
       {small ? (
         <header className="topbar">
           <button className="bare" aria-haspopup="dialog" onClick={showMenu}><Icon name="menu" />Menu</button>
-          <Link to="/library" className="brand">The Learning Lab</Link>
+          <Link to="/" className="brand"><Brand /></Link>
           <Drawer open={menu} onClose={closeMenu} label="Menu">{data && <Sidebar {...data} inDrawer />}</Drawer>
         </header>
       ) : (
@@ -55,7 +55,7 @@ export function App() {
           <button className="bare fold" aria-expanded={open} aria-label={open ? "Collapse sidebar" : "Open sidebar"} title={open ? "Collapse sidebar" : "Open sidebar"} onClick={fold}>
             <Icon name={open ? "collapse" : "expand"} />
           </button>
-          {open && data && <Sidebar {...data} />}
+          {data && <Sidebar {...data} rail={!open} />}
         </aside>
       )}
       <main id="main" ref={main} tabIndex={-1}>
@@ -86,7 +86,7 @@ export function useTitle(t: string) {
 }
 export function Notice({ title, children }: { title: string; children: React.ReactNode }) {
   useTitle(title);
-  return <div className="page"><h1>{title}</h1><p className="lede">{children}</p></div>;
+  return <div className="page"><PageHead title={title}>{children}</PageHead></div>;
 }
 const PageFailed = () =>
   <Notice title="This page did not load">Check your connection, then try again. <button className="btn" onClick={() => location.reload()}>Try again</button></Notice>;

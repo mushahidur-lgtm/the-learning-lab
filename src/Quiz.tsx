@@ -12,7 +12,7 @@ function Ask({ q }: { q: Question }) {
     <div role="group" aria-label={q.text}>
       <p><b>{q.text}</b></p>
       {q.options.map((o, i) => <button key={i} type="button" className={pick !== undefined && o.right ? "opt right" : i === pick ? "opt picked" : "opt"} aria-pressed={i === pick} onClick={() => setPick(i)}>
-        <span>{o.text}</span>{pick !== undefined && (o.right ? <Icon name="check" /> : i === pick && <Icon name="close" />)}</button>)}
+        <span>{o.text}</span>{pick !== undefined && (o.right ? <span className="verdict"><Icon name="check" />Correct</span> : i === pick && <span className="verdict"><Icon name="close" />Your answer</span>)}</button>)}
       <p role="status">{pick !== undefined && <><b>{right ? "Right." : "Not quite."}</b> {q.why}</>}</p>
     </div>
   );

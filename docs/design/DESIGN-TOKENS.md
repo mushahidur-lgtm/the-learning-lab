@@ -1,41 +1,48 @@
 # Design tokens
 
+All values live in `src/tokens.css`. Components use the names, never raw colours.
+
 ## Colour
 | Token | Light | Dark (derived) | Use |
 |---|---|---|---|
-| paper | #FFFFFF | #171717 | Page |
-| wash | #F5F5F5 | #212121 | Course outline, hover |
-| ink | #171717 | #FFFFFF | Text, main rules, primary button |
-| grey | #707070 | #A3A3A3 | Secondary text, control borders |
-| rule | #D6D6D6 | #3A3A3A | Light dividers, unfilled bars |
-| red | #E53935 | #E53935 | Marks, bars and large type only |
-| red-text | #C62828 | #FF6B66 | Red text below 24 px |
+| paper | #FAFAF7 | #171B1A | Page |
+| surface | #FFFFFF | #1F2423 | Panels, fields |
+| wash | #F0F1ED | #272D2B | Hover, code, group headers |
+| sage | #DCE9DF | #2A3B33 | Current item, key rules, tips, right answers |
+| ink | #252A2B | #E9ECE8 | Text |
+| grey | #66716E | #A3ADA8 | Secondary text on paper and surface |
+| grey-strong | #55605D | #B9C3BE | Secondary text on wash and sage |
+| rule | #E4E7E2 | #343B38 | Dividers and panel edges |
+| control | #84908B | #7A8681 | Edges of anything you can operate |
+| track | #DFE3DD | #3A423F | Unfilled part of a bar |
+| green | #245C48 | #8FC7AE | Main action, progress, where you are |
+| gold | #D9B96E | same | Finished courses, as a fill behind a dark icon |
+| danger | #A13A2C | #F0A092 | Errors, warnings, wrong answers |
 
-**Why there is a second red:** #E53935 on white is 4.23:1. WCAG AA needs 4.5:1 for normal text. #C62828 is 5.62:1. The brand red stays wherever AA allows it.
+The brief's nine colours are used as given. Four were added because it has no colour for them:
+- **grey-strong:** #66716E is 4.46:1 on #F0F1ED, just under the 4.5:1 AA needs.
+- **control:** #E4E7E2 is about 1.25:1 on white. A field's edge needs 3:1; this is 3.31.
+- **danger:** 6.65:1 on white. Always comes with an icon or words.
+- **track:** the unfilled part of a bar.
 
-Contrast on white: ink 17.93, grey 4.95. #D6D6D6 is 1.45, so it never outlines a control; inputs use grey.
-
-Right and wrong answers use no extra hue. Correct is solid ink with a tick and the word "Correct". Wrong is a red outline with a cross and the words "Your answer".
+Contrast: ink on paper 13.90, grey on paper 4.84, green on paper 7.44, green on sage 6.21, white on green 7.78, dark icon on gold 7.69.
 
 ## Type
-Inter Tight for headings and interface. Inter, its wider-spaced sibling, for lesson text, because Inter Tight is too tight for long reading. Both are self-hosted. The system monospace is used for code only.
+Inter for everything, JetBrains Mono for code. Both are self-hosted.
 
-| Role | Size / line height | Weight | Tracking |
-|---|---|---|---|
-| Course code | Up to 148 / 1.0; a long code shrinks to fit, 32 at least | 700 | -0.035em |
-| Page title | 60 / 1.0, phone 44 | 700 | -0.035em |
-| Lesson title | 50 / 1.05, phone 36 | 700 | -0.035em |
-| Row code | 27 / 1.1 | 700 | -0.03em |
-| Subheading | 22 / 1.2 | 700 | -0.015em |
-| Lesson text | 17 / 1.65 | 400 | 0 |
-| Interface | 15 / 1.4 | 500 | 0 |
-| Section label | 12 / 1.3, uppercase | 600 | 0.06em |
+| Role | Size / line height | Weight |
+|---|---|---|
+| Page title | 32 / 1.2, phone 28 | 600 |
+| Section | 20 / 1.3 | 600 |
+| Card or lesson title in a list | 16 to 17 / 1.35 | 600 |
+| Lesson text | 16 / 1.7 | 400 |
+| Interface | 15 / 1.5 | 400 to 550 |
+| Supporting | 13 to 14 / 1.45 | 400 |
 
-Uppercase labels are for sidebar group names and table headings only.
+Form fields use 16 px, so phones don't zoom in on them.
 
 ## Space, shape, motion
-- Spacing: 4, 8, 12, 16, 24, 32, 48, 72 px.
-- Grid: 12 columns, 24 px gutters, 56 px page margin (16 px on phones).
-- Rules: 1 px rule (rows), 1 px ink (regions), 4 px ink (groups).
-- Radius 0. No shadows, no gradients as decoration.
+- Spacing in steps of 4. Page margin 48 px, 32 below 1100 px, 16 below 640 px.
+- Radius: 10 px panels, 8 px buttons and fields, 5 px chips. Nothing pill-shaped.
+- One barely visible shadow on panels, one larger for drawers. No gradients.
 - Motion: 150 ms for state changes, none on page load, off under reduced motion.

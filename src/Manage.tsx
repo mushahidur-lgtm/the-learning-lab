@@ -5,7 +5,7 @@ import { freeId, lastPosition, moved, parseWeight, readDraft, weightText, type C
 import { remove, save, useData, type Table } from "./store.ts";
 import { findPackages, importPackages, type Found } from "./packages.ts";
 import { Field, Order, Pick, submit, SubcategoryOptions, useAction } from "./forms.tsx";
-import { Icon } from "./ui.tsx";
+import { Icon, PageHead } from "./ui.tsx";
 import { Notice, useTitle } from "./App.tsx";
 
 export function Organise() {
@@ -18,8 +18,7 @@ export function Organise() {
 
   return (
     <div className="page">
-      <h1>Organise library</h1>
-      <p className="lede">Rename, move, sort and remove. Removed things can be put back in <Link to="/settings">Settings</Link>.</p>
+      <PageHead title="Organise library">Rename, move, sort and remove. Removed things can be put back in <Link to="/settings">Settings</Link>.</PageHead>
       {act.error}
       {tree.map((cat, i) => (
         <section key={cat.id}>
@@ -30,7 +29,7 @@ export function Organise() {
           {cat.children.map((sub, j) => {
             const list = courses.filter(c => c.categoryId === sub.id).map(c => ({ ...c, slug: c.id, id: c.uuid }));
             return (
-              <div key={sub.id} className="sub">
+              <div key={sub.id} className="sub panel">
                 <div className="line"><h3>{sub.title}</h3>
                   <span className="acts"><Order name={sub.title} first={!j} last={j === cat.children.length - 1} busy={act.busy} onMove={move("categories", cat.children, j)} />
                     <EditToggle id={sub.id} name={sub.title} open={open} setOpen={setOpen} /></span></div>
@@ -84,8 +83,8 @@ export function AddCourse() {
   const [code, setCode] = useState(""), [title, setTitle] = useState(""), [about, setAbout] = useState("");
   return (
     <div className="page">
-      <h1>Add a course</h1>
-      {subs.length === 0 ? <p className="lede">A course needs a subcategory to go in. <Link to="/organise">Add a category and subcategory</Link></p> : <>
+      <PageHead title="Add a course">{subs.length === 0 ? <>A course needs a subcategory to go in. <Link to="/organise">Add a category and subcategory</Link></> : "Start one by hand, or import packages below."}</PageHead>
+      {subs.length > 0 && <>
         <form className="form" onSubmit={submit(() => {
           const slug = freeId(code, slugs);
           return act.run(async () => {
@@ -93,7 +92,7 @@ export function AddCourse() {
             go(`/c/${slug}/edit`);
           });
         })}>
-          <Field label="Short code" value={code} onChange={setCode} required maxLength={40} hint={courses.some(c => c.code.toLowerCase() === code.trim().toLowerCase()) ? "You already have a course with this code." : "Shown large, for example AZ-900"} />
+          <Field label="Short code" value={code} onChange={setCode} required maxLength={40} hint={courses.some(c => c.code.toLowerCase() === code.trim().toLowerCase()) ? "You already have a course with this code." : "For example AZ-900"} />
           <Field label="Title" value={title} onChange={setTitle} required maxLength={200} />
           <Field label="Description (optional)" value={about} onChange={setAbout} area={2} />
           <Pick label="Category" value={where} onChange={setGroup}><SubcategoryOptions tree={tree} /></Pick>
@@ -162,8 +161,8 @@ function CourseForm({ course }: { course: Course }) {
   });
   return (
     <div className="page">
-      <h1>Edit {course.code}</h1>
-      {draft && <p className="lede" role="status">These are your unsaved changes. Cancel brings back the saved course.</p>}
+      <PageHead title={`Edit ${course.code}`}>{course.title}</PageHead>
+      {draft && <p className="notice" role="status">These are your unsaved changes. Cancel brings back the saved course.</p>}
       <form className="form" onSubmit={submit(send)}>
         <Field label="Short code" value={code} onChange={setCode} required maxLength={40} />
         <Field label="Title" value={title} onChange={setTitle} required maxLength={200} />
@@ -174,7 +173,7 @@ function CourseForm({ course }: { course: Course }) {
         <h2 className="group">Modules and lessons</h2>
         {mods.length === 0 && <p className="soft">No modules yet.</p>}
         {mods.map((m, i) => (
-          <fieldset key={m.id}>
+          <fieldset key={m.id} className="panel">
             <legend className="sr">Module {i + 1}: {m.title}</legend>
             <div className="mod"><Field label={`Module ${i + 1}`} value={m.title} onChange={title => edit(i, { title })} required maxLength={200} />
               <Field label="Exam weight, %" value={m.weight} onChange={weight => edit(i, { weight })} error={parseWeight(m.weight) === null ? "Use 20 or 15-20" : undefined} />
