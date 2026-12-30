@@ -16,7 +16,7 @@ a { color: inherit; text-decoration-color: var(--control); text-decoration-thick
 a:hover { text-decoration-color: currentColor; }
 button, input, select, textarea { font: inherit; color: inherit; caret-color: var(--green); }
 button { cursor: pointer; }
-code { font-family: var(--mono); font-size: .9em; }
+code { font-family: var(--mono); font-size: .9em; font-variant-ligatures: none; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: var(--r-small); }
 [tabindex="-1"]:focus { outline: none; }
 

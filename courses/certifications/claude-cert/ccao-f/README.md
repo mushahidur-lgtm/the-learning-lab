@@ -21,3 +21,10 @@ Materials that list seven domains, or a separate Troubleshooting domain, follow 
 ## About this material
 
 Independent study aid, not from Anthropic. The domains, weights and skill names match the [official exam guide 1.1 (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf), checked 29 December 2026. All questions are original practice, not real exam items.
+
+## On Udemy
+
+- [CCAO-F full course](https://www.udemy.com/course/claude-certified-associate-ccao-f-training/), Vladimir Raykov
+- [CCAO-F practice exams](https://www.udemy.com/course/practice-exams-claude-certified-associate-foundations-ccao-f/), Abhishek Singh and Stephane Maarek
+
+Chosen on 30 December 2026. More detail is in the Udemy Picks course.

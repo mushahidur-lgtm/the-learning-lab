@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { db } from "./db.ts";
-import { lastPosition, lessonsOf, type Course } from "./model.ts";
+import { lastPosition, lessonsOf, udemyChoices, udemyCourseUrl, type Course, type Lesson, type Module } from "./model.ts";
 import { save, useData, type Udemy, type UdemyLink } from "./store.ts";
 import { Confirm, Field, Pick, submit, useAction } from "./forms.tsx";
 
@@ -87,8 +87,50 @@ function LinkForm({ u, course, onDone }: { u: Udemy; course: Course; onDone: () 
   );
 }
 
-/** Links for one lesson, or for the module it is in. */
-export function UdemyForLesson({ course, targets }: { course: Course; targets: string[] }) {
-  const links = useData().udemy.filter(u => u.course === course.id).flatMap(u => u.links.filter(l => l.target_id && targets.includes(l.target_id)));
-  return links.length === 0 ? null : <aside className="extra"><h2>On Udemy</h2><ul className="lines">{links.map(l => <li key={l.id}><a href={l.url} target="_blank" rel="noreferrer">{l.title}</a>{l.done_at && <span className="soft">, done</span>}</li>)}</ul></aside>;
+/** Udemy courses beside one lesson: its own, and those linked to the whole module. */
+export function UdemyForLesson({ course, mod, lesson }: { course: Course; mod: Module; lesson: Lesson }) {
+  const act = useAction(), [adding, setAdding] = useState(false);
+  const links = useData().udemy.filter(u => u.course === course.id).flatMap(u => u.links).filter(l => l.target_id === lesson.id || l.target_id === mod.id);
+  return (
+    <section className="extra">
+      <header className="buttons"><h2>On Udemy</h2>{!adding && <button className="bare" onClick={() => setAdding(true)}>Add Udemy course</button>}</header>
+      {links.length > 0 && <ul className="lines">{links.map(l => (
+        <li key={l.id} className="line"><span><a href={l.url} target="_blank" rel="noreferrer">{l.title}</a>{l.target_id === mod.id && <span className="soft"> for all of {mod.title}</span>}</span>
+          <span className="acts"><Done on={!!l.done_at} name={l.title} onChange={on => act.run(() => save(() => db.from("udemy_links").update({ done_at: on ? new Date().toISOString() : null }).eq("id", l.id), "udemy_links"))} />
+            {l.target_id === lesson.id && <button className="bare" aria-label={`Remove ${l.title} from this lesson`} onClick={() => act.run(() => save(() => db.from("udemy_links").delete().eq("id", l.id), "udemy_links"))}>Remove</button>}</span></li>
+      ))}</ul>}
+      {act.error}
+      {adding && <AddToLesson course={course} lesson={lesson} onDone={() => setAdding(false)} />}
+    </section>
+  );
+}
+
+function AddToLesson({ course, lesson, onDone }: { course: Course; lesson: Lesson; onDone: () => void }) {
+  const { udemy } = useData(), mine = udemy.filter(u => u.course === course.id), saved = udemyChoices(udemy, course.id, lesson.id);
+  const act = useAction(), [pick, setPick] = useState(saved[0] ? udemyCourseUrl(saved[0].url) : ""), [url, setUrl] = useState(""), [title, setTitle] = useState(""), [who, setWho] = useState(""), [tried, setTried] = useState(false);
+  const old = saved.find(u => udemyCourseUrl(u.url) === pick); // by address, so the choice holds once this course has its own copy
+  return (
+    <form className="form" noValidate onSubmit={submit(async () => {
+      setTried(true);
+      if (!old && (!https(url) || !title.trim())) return;
+      const { url: link, title: name, instructor, thumbnail } = old ?? { url: url.trim(), title: title.trim(), instructor: who.trim(), thumbnail: null };
+      const home = udemyCourseUrl(link);
+      if (await act.run(async () => {
+        // Already saved in this course, perhaps by a first try that stopped half way: link it, don't add it twice
+        const here = mine.find(u => udemyCourseUrl(u.url) === home);
+        if (here?.links.some(l => l.target_id === lesson.id && l.url === link)) throw new Error("That is already on this lesson.");
+        const id = here?.id ?? (await save(() => db.from("udemy_courses").insert({ course_id: course.uuid, url: home, title: name, instructor, thumbnail, position: lastPosition(mine) }).select("id").single(), "udemy_courses"))!.id;
+        await save(() => db.from("udemy_links").insert({ udemy_id: id, target_id: lesson.id, url: link, title: name, position: lastPosition(here?.links ?? []) }), "udemy_links");
+      })) onDone();
+    })}>
+      {saved.length > 0 && <Pick label="Udemy course" value={old ? pick : ""} onChange={setPick}>{saved.map(u => <option key={u.id} value={udemyCourseUrl(u.url)}>{u.title}</option>)}<option value="">A new one</option></Pick>}
+      {!old && <>
+        <Field label="Udemy address" type="url" value={url} onChange={setUrl} required hint="A course, or one lecture in it" error={tried && !https(url) ? "Paste the full address, starting with https://" : undefined} />
+        <Field label="Course title" value={title} onChange={setTitle} required maxLength={300} error={tried && !title.trim() ? "Enter the title" : undefined} />
+        <Field label="Instructor (optional)" value={who} onChange={setWho} maxLength={300} />
+      </>}
+      {act.error}
+      <div className="buttons"><button className="btn" disabled={act.busy}>Add to lesson</button><button type="button" className="btn two" onClick={onDone}>Cancel</button></div>
+    </form>
+  );
 }

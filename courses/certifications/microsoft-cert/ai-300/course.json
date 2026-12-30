@@ -9,7 +9,7 @@
     "label": "Microsoft study guide for AI-300",
     "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-300",
     "official": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-30"
   },
   "modules": [
     {
@@ -22,15 +22,18 @@
       "lessons": [
         {
           "id": "create-and-manage-resources-in-a-machine-learning-workspace",
-          "title": "Create and manage resources in a Machine Learning workspace"
+          "title": "Create and manage resources in a Machine Learning workspace",
+          "file": "lessons/create-and-manage-resources-in-a-machine-learning-workspace.md"
         },
         {
           "id": "create-and-manage-assets-in-a-machine-learning-workspace",
-          "title": "Create and manage assets in a Machine Learning workspace"
+          "title": "Create and manage assets in a Machine Learning workspace",
+          "file": "lessons/create-and-manage-assets-in-a-machine-learning-workspace.md"
         },
         {
           "id": "implement-iac-for-machine-learning",
-          "title": "Implement IaC for Machine Learning"
+          "title": "Implement IaC for Machine Learning",
+          "file": "lessons/implement-iac-for-machine-learning.md"
         }
       ]
     },
@@ -44,19 +47,23 @@
       "lessons": [
         {
           "id": "orchestrate-model-training",
-          "title": "Orchestrate model training"
+          "title": "Orchestrate model training",
+          "file": "lessons/orchestrate-model-training.md"
         },
         {
           "id": "implement-model-registration-and-versioning",
-          "title": "Implement model registration and versioning"
+          "title": "Implement model registration and versioning",
+          "file": "lessons/implement-model-registration-and-versioning.md"
         },
         {
           "id": "deploy-machine-learning-models-for-production-environments",
-          "title": "Deploy machine learning models for production environments"
+          "title": "Deploy machine learning models for production environments",
+          "file": "lessons/deploy-machine-learning-models-for-production-environments.md"
         },
         {
           "id": "monitor-and-maintain-machine-learning-models-in-production",
-          "title": "Monitor and maintain machine learning models in production"
+          "title": "Monitor and maintain machine learning models in production",
+          "file": "lessons/monitor-and-maintain-machine-learning-models-in-production.md"
         }
       ]
     },
@@ -70,15 +77,18 @@
       "lessons": [
         {
           "id": "implement-foundry-environments-and-platform-configuration",
-          "title": "Implement Foundry environments and platform configuration"
+          "title": "Implement Foundry environments and platform configuration",
+          "file": "lessons/implement-foundry-environments-and-platform-configuration.md"
         },
         {
           "id": "deploy-and-manage-foundation-models-for-production-workloads",
-          "title": "Deploy and manage foundation models for production workloads"
+          "title": "Deploy and manage foundation models for production workloads",
+          "file": "lessons/deploy-and-manage-foundation-models-for-production-workloads.md"
         },
         {
           "id": "implement-prompt-versioning-and-management-with-source-control",
-          "title": "Implement prompt versioning and management with source control"
+          "title": "Implement prompt versioning and management with source control",
+          "file": "lessons/implement-prompt-versioning-and-management-with-source-control.md"
         }
       ]
     },
@@ -92,11 +102,13 @@
       "lessons": [
         {
           "id": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents",
-          "title": "Configure evaluation and validation for generative AI applications and agents"
+          "title": "Configure evaluation and validation for generative AI applications and agents",
+          "file": "lessons/configure-evaluation-and-validation-for-generative-ai-applications-and-agents.md"
         },
         {
           "id": "implement-observability-for-generative-ai-applications-and-agents",
-          "title": "Implement observability for generative AI applications and agents"
+          "title": "Implement observability for generative AI applications and agents",
+          "file": "lessons/implement-observability-for-generative-ai-applications-and-agents.md"
         }
       ]
     },
@@ -110,11 +122,13 @@
       "lessons": [
         {
           "id": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy",
-          "title": "Optimize retrieval-augmented generation (RAG) performance and accuracy"
+          "title": "Optimize retrieval-augmented generation (RAG) performance and accuracy",
+          "file": "lessons/optimize-retrieval-augmented-generation-rag-performance-and-accuracy.md"
         },
         {
           "id": "implement-advanced-fine-tuning-and-model-customization",
-          "title": "Implement advanced fine-tuning and model customization"
+          "title": "Implement advanced fine-tuning and model customization",
+          "file": "lessons/implement-advanced-fine-tuning-and-model-customization.md"
         }
       ]
     }

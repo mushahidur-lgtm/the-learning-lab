@@ -9,7 +9,7 @@
     "label": "Microsoft study guide for AI-901",
     "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901",
     "official": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-30"
   },
   "modules": [
     {
@@ -22,15 +22,18 @@
       "lessons": [
         {
           "id": "describe-principles-of-responsible-ai",
-          "title": "Describe principles of responsible AI"
+          "title": "Describe principles of responsible AI",
+          "file": "lessons/describe-principles-of-responsible-ai.md"
         },
         {
           "id": "identify-ai-model-components-and-configurations",
-          "title": "Identify AI model components and configurations"
+          "title": "Identify AI model components and configurations",
+          "file": "lessons/identify-ai-model-components-and-configurations.md"
         },
         {
           "id": "identify-ai-workloads",
-          "title": "Identify AI workloads"
+          "title": "Identify AI workloads",
+          "file": "lessons/identify-ai-workloads.md"
         }
       ]
     },
@@ -44,19 +47,23 @@
       "lessons": [
         {
           "id": "implement-generative-ai-apps-and-agents-by-using-foundry",
-          "title": "Implement generative AI apps and agents by using Foundry"
+          "title": "Implement generative AI apps and agents by using Foundry",
+          "file": "lessons/implement-generative-ai-apps-and-agents-by-using-foundry.md"
         },
         {
           "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
-          "title": "Implement AI solutions for text and speech by using Foundry"
+          "title": "Implement AI solutions for text and speech by using Foundry",
+          "file": "lessons/implement-ai-solutions-for-text-and-speech-by-using-foundry.md"
         },
         {
           "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
-          "title": "Implement AI solutions with computer vision and image-generation capabilities by using Foundry"
+          "title": "Implement AI solutions with computer vision and image-generation capabilities by using Foundry",
+          "file": "lessons/implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry.md"
         },
         {
           "id": "implement-ai-solutions-for-information-extraction-by-using-foundry",
-          "title": "Implement AI solutions for information extraction by using Foundry"
+          "title": "Implement AI solutions for information extraction by using Foundry",
+          "file": "lessons/implement-ai-solutions-for-information-extraction-by-using-foundry.md"
         }
       ]
     }

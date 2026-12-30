@@ -240,7 +240,7 @@ function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
             </div>
           )}
           {course.type === "interactive" && course.entry && <p className="drill"><Link className="btn two" to={`/c/${course.id}/practice?lesson=${lesson.id}`}>Practise this lesson</Link></p>}
-          <UdemyForLesson course={course} targets={[lesson.id, mod.id]} />
+          <UdemyForLesson key={lesson.id} course={course} mod={mod} lesson={lesson} />
           <section className="extra"><h2><label htmlFor={noteBox}>My note</label></h2>
             <textarea id={noteBox} rows={4} maxLength={100000} value={note} onChange={e => setNote(course.id, lesson.id, e.target.value)} placeholder="Write what you want to remember" aria-describedby="note-help" />
             <p id="note-help" className="soft">Saves as you type. All notes are in <Link to="/notes">My Notes</Link>.</p></section>

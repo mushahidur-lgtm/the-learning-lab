@@ -9,7 +9,7 @@
     "label": "CCDV-F exam guide 1.1",
     "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "official": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-30"
   },
   "modules": [
     {
@@ -22,15 +22,18 @@
       "lessons": [
         {
           "id": "architecture-and-runtime-selection",
-          "title": "Architecture and Runtime Selection"
+          "title": "Architecture and Runtime Selection",
+          "file": "lessons/architecture-and-runtime-selection.md"
         },
         {
           "id": "agent-sdk-construction-and-hooks",
-          "title": "Agent SDK Construction and Hooks"
+          "title": "Agent SDK Construction and Hooks",
+          "file": "lessons/agent-sdk-construction-and-hooks.md"
         },
         {
           "id": "agent-pattern-diagnosis",
-          "title": "Agent Pattern Diagnosis"
+          "title": "Agent Pattern Diagnosis",
+          "file": "lessons/agent-pattern-diagnosis.md"
         }
       ]
     },
@@ -44,19 +47,23 @@
       "lessons": [
         {
           "id": "messages-api-mechanics",
-          "title": "Messages API Mechanics"
+          "title": "Messages API Mechanics",
+          "file": "lessons/messages-api-mechanics.md"
         },
         {
           "id": "application-boundary-and-surface-behavior",
-          "title": "Application Boundary and Surface Behavior"
+          "title": "Application Boundary and Surface Behavior",
+          "file": "lessons/application-boundary-and-surface-behavior.md"
         },
         {
           "id": "configuration-and-sdlc-integration",
-          "title": "Configuration and SDLC Integration"
+          "title": "Configuration and SDLC Integration",
+          "file": "lessons/configuration-and-sdlc-integration.md"
         },
         {
           "id": "integration-resilience",
-          "title": "Integration Resilience"
+          "title": "Integration Resilience",
+          "file": "lessons/integration-resilience.md"
         }
       ]
     },
@@ -70,11 +77,13 @@
       "lessons": [
         {
           "id": "claude-code-operation",
-          "title": "Claude Code Operation"
+          "title": "Claude Code Operation",
+          "file": "lessons/claude-code-operation.md"
         },
         {
           "id": "claude-code-customization-and-extension",
-          "title": "Claude Code Customization and Extension"
+          "title": "Claude Code Customization and Extension",
+          "file": "lessons/claude-code-customization-and-extension.md"
         }
       ]
     },
@@ -88,11 +97,13 @@
       "lessons": [
         {
           "id": "evaluation-design",
-          "title": "Evaluation Design"
+          "title": "Evaluation Design",
+          "file": "lessons/evaluation-design.md"
         },
         {
           "id": "failure-mode-diagnosis",
-          "title": "Failure-Mode Diagnosis"
+          "title": "Failure-Mode Diagnosis",
+          "file": "lessons/failure-mode-diagnosis.md"
         }
       ]
     },
@@ -106,15 +117,18 @@
       "lessons": [
         {
           "id": "generation-mechanics-and-model-options",
-          "title": "Generation Mechanics and Model Options"
+          "title": "Generation Mechanics and Model Options",
+          "file": "lessons/generation-mechanics-and-model-options.md"
         },
         {
           "id": "model-tier-selection-and-release-planning",
-          "title": "Model Tier Selection and Release Planning"
+          "title": "Model Tier Selection and Release Planning",
+          "file": "lessons/model-tier-selection-and-release-planning.md"
         },
         {
           "id": "cost-diagnosis-and-optimization",
-          "title": "Cost Diagnosis and Optimization"
+          "title": "Cost Diagnosis and Optimization",
+          "file": "lessons/cost-diagnosis-and-optimization.md"
         }
       ]
     },
@@ -128,19 +142,23 @@
       "lessons": [
         {
           "id": "context-management-for-long-running-sessions",
-          "title": "Context Management for Long-Running Sessions"
+          "title": "Context Management for Long-Running Sessions",
+          "file": "lessons/context-management-for-long-running-sessions.md"
         },
         {
           "id": "prompt-revision",
-          "title": "Prompt Revision"
+          "title": "Prompt Revision",
+          "file": "lessons/prompt-revision.md"
         },
         {
           "id": "structured-output-and-defensive-parsing",
-          "title": "Structured Output and Defensive Parsing"
+          "title": "Structured Output and Defensive Parsing",
+          "file": "lessons/structured-output-and-defensive-parsing.md"
         },
         {
           "id": "grounding-and-source-citation",
-          "title": "Grounding and Source Citation"
+          "title": "Grounding and Source Citation",
+          "file": "lessons/grounding-and-source-citation.md"
         }
       ]
     },
@@ -154,15 +172,18 @@
       "lessons": [
         {
           "id": "prompt-injection-and-jailbreak-defense",
-          "title": "Prompt Injection and Jailbreak Defense"
+          "title": "Prompt Injection and Jailbreak Defense",
+          "file": "lessons/prompt-injection-and-jailbreak-defense.md"
         },
         {
           "id": "deterministic-guardrails-and-least-privilege",
-          "title": "Deterministic Guardrails and Least Privilege"
+          "title": "Deterministic Guardrails and Least Privilege",
+          "file": "lessons/deterministic-guardrails-and-least-privilege.md"
         },
         {
           "id": "api-key-and-credential-handling",
-          "title": "API Key and Credential Handling"
+          "title": "API Key and Credential Handling",
+          "file": "lessons/api-key-and-credential-handling.md"
         }
       ]
     },
@@ -176,15 +197,18 @@
       "lessons": [
         {
           "id": "tool-design-and-response-shaping",
-          "title": "Tool Design and Response Shaping"
+          "title": "Tool Design and Response Shaping",
+          "file": "lessons/tool-design-and-response-shaping.md"
         },
         {
           "id": "mcp-server-development-and-integration",
-          "title": "MCP Server Development and Integration"
+          "title": "MCP Server Development and Integration",
+          "file": "lessons/mcp-server-development-and-integration.md"
         },
         {
           "id": "capability-mechanism-selection",
-          "title": "Capability Mechanism Selection"
+          "title": "Capability Mechanism Selection",
+          "file": "lessons/capability-mechanism-selection.md"
         }
       ]
     }

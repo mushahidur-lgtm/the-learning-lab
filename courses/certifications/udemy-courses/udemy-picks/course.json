@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "udemy-picks",
+  "code": "UDEMY",
+  "title": "Udemy Picks",
+  "description": "The most relevant Udemy courses and practice exams for each certification.",
+  "type": "standard",
+  "source": {
+    "label": "Udemy",
+    "url": "https://www.udemy.com/",
+    "official": false,
+    "checked": "2026-12-30"
+  },
+  "modules": [
+    {
+      "id": "udemy-ccao-f",
+      "title": "CCAO-F",
+      "lessons": [
+        {
+          "id": "ccao-f-course",
+          "title": "CCAO-F full course",
+          "file": "lessons/ccao-f-course.md"
+        },
+        {
+          "id": "ccao-f-tests",
+          "title": "CCAO-F practice exams",
+          "file": "lessons/ccao-f-tests.md"
+        }
+      ]
+    },
+    {
+      "id": "udemy-ccdv-f",
+      "title": "CCDV-F",
+      "lessons": [
+        {
+          "id": "ccdv-f-course",
+          "title": "CCDV-F full course",
+          "file": "lessons/ccdv-f-course.md"
+        },
+        {
+          "id": "ccdv-f-prep",
+          "title": "CCDV-F exam prep",
+          "file": "lessons/ccdv-f-prep.md"
+        },
+        {
+          "id": "ccdv-f-tests",
+          "title": "CCDV-F practice exams",
+          "file": "lessons/ccdv-f-tests.md"
+        }
+      ]
+    },
+    {
+      "id": "udemy-ccar-f",
+      "title": "CCAR-F",
+      "lessons": [
+        {
+          "id": "ccar-f-course",
+          "title": "CCAR-F full course",
+          "file": "lessons/ccar-f-course.md"
+        },
+        {
+          "id": "ccar-f-prep",
+          "title": "CCAR-F exam prep",
+          "file": "lessons/ccar-f-prep.md"
+        },
+        {
+          "id": "ccar-f-tests",
+          "title": "CCAR-F practice exams",
+          "file": "lessons/ccar-f-tests.md"
+        }
+      ]
+    },
+    {
+      "id": "udemy-ccdv-p",
+      "title": "CCDV-P",
+      "lessons": [
+        {
+          "id": "ccdv-p-course",
+          "title": "CCDV-P full course",
+          "file": "lessons/ccdv-p-course.md"
+        },
+        {
+          "id": "ccdv-p-tests",
+          "title": "CCDV-P practice exams",
+          "file": "lessons/ccdv-p-tests.md"
+        }
+      ]
+    },
+    {
+      "id": "udemy-ccar-p",
+      "title": "CCAR-P",
+      "lessons": [
+        {
+          "id": "ccar-p-course",
+          "title": "CCAR-P full course",
+          "file": "lessons/ccar-p-course.md"
+        },
+        {
+          "id": "ccar-p-tests",
+          "title": "CCAR-P practice exams",
+          "file": "lessons/ccar-p-tests.md"
+        }
+      ]
+    },
+    {
+      "id": "udemy-ai-901",
+      "title": "AI-901",
+      "lessons": [
+        {
+          "id": "ai-901-course",
+          "title": "AI-901 full course",
+          "file": "lessons/ai-901-course.md"
+        },
+        {
+          "id": "ai-901-tests",
+          "title": "AI-901 practice exams",
+          "file": "lessons/ai-901-tests.md"
+        }
+      ]
+    },
+    {
+      "id": "udemy-ai-103",
+      "title": "AI-103",
+      "lessons": [
+        {
+          "id": "ai-103-course",
+          "title": "AI-103 full course",
+          "file": "lessons/ai-103-course.md"
+        },
+        {
+          "id": "ai-103-deep",
+          "title": "AI-103 in depth",
+          "file": "lessons/ai-103-deep.md"
+        },
+        {
+          "id": "ai-103-tests",
+          "title": "AI-103 practice exams",
+          "file": "lessons/ai-103-tests.md"
+        }
+      ]
+    },
+    {
+      "id": "udemy-ai-200",
+      "title": "AI-200",
+      "lessons": [
+        {
+          "id": "ai-200-course",
+          "title": "AI-200 full course",
+          "file": "lessons/ai-200-course.md"
+        },
+        {
+          "id": "ai-200-tests",
+          "title": "AI-200 practice exams",
+          "file": "lessons/ai-200-tests.md"
+        }
+      ]
+    },
+    {
+      "id": "udemy-ai-300",
+      "title": "AI-300",
+      "lessons": [
+        {
+          "id": "ai-300-course",
+          "title": "AI-300 full course",
+          "file": "lessons/ai-300-course.md"
+        },
+        {
+          "id": "ai-300-tests",
+          "title": "AI-300 practice exams",
+          "file": "lessons/ai-300-tests.md"
+        }
+      ]
+    },
+    {
+      "id": "udemy-ab-100",
+      "title": "AB-100",
+      "lessons": [
+        {
+          "id": "ab-100-course",
+          "title": "AB-100 full course",
+          "file": "lessons/ab-100-course.md"
+        },
+        {
+          "id": "ab-100-tests",
+          "title": "AB-100 practice exams",
+          "file": "lessons/ab-100-tests.md"
+        }
+      ]
+    }
+  ]
+}

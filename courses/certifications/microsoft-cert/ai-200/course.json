@@ -9,7 +9,7 @@
     "label": "Microsoft study guide for AI-200",
     "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200",
     "official": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-30"
   },
   "modules": [
     {
@@ -22,11 +22,13 @@
       "lessons": [
         {
           "id": "implement-container-application-hosting",
-          "title": "Implement container application hosting"
+          "title": "Implement container application hosting",
+          "file": "lessons/implement-container-application-hosting.md"
         },
         {
           "id": "implement-container-orchestrated-solutions",
-          "title": "Implement container-orchestrated solutions"
+          "title": "Implement container-orchestrated solutions",
+          "file": "lessons/implement-container-orchestrated-solutions.md"
         }
       ]
     },
@@ -40,15 +42,18 @@
       "lessons": [
         {
           "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
-          "title": "Develop AI solutions by using Azure Cosmos DB for NoSQL"
+          "title": "Develop AI solutions by using Azure Cosmos DB for NoSQL",
+          "file": "lessons/develop-ai-solutions-by-using-azure-cosmos-db-for-nosql.md"
         },
         {
           "id": "develop-ai-solutions-by-using-azure-database-for-postgresql",
-          "title": "Develop AI solutions by using Azure Database for PostgreSQL"
+          "title": "Develop AI solutions by using Azure Database for PostgreSQL",
+          "file": "lessons/develop-ai-solutions-by-using-azure-database-for-postgresql.md"
         },
         {
           "id": "integrate-azure-managed-redis-in-ai-solutions",
-          "title": "Integrate Azure Managed Redis in AI solutions"
+          "title": "Integrate Azure Managed Redis in AI solutions",
+          "file": "lessons/integrate-azure-managed-redis-in-ai-solutions.md"
         }
       ]
     },
@@ -62,11 +67,13 @@
       "lessons": [
         {
           "id": "develop-event-and-message-based-ai-solutions",
-          "title": "Develop event- and message-based AI solutions"
+          "title": "Develop event- and message-based AI solutions",
+          "file": "lessons/develop-event-and-message-based-ai-solutions.md"
         },
         {
           "id": "develop-and-implement-azure-functions",
-          "title": "Develop and implement Azure Functions"
+          "title": "Develop and implement Azure Functions",
+          "file": "lessons/develop-and-implement-azure-functions.md"
         }
       ]
     },
@@ -80,11 +87,13 @@
       "lessons": [
         {
           "id": "implement-secure-azure-solutions",
-          "title": "Implement secure Azure solutions"
+          "title": "Implement secure Azure solutions",
+          "file": "lessons/implement-secure-azure-solutions.md"
         },
         {
           "id": "monitor-and-troubleshoot-azure-solutions",
-          "title": "Monitor and troubleshoot Azure solutions"
+          "title": "Monitor and troubleshoot Azure solutions",
+          "file": "lessons/monitor-and-troubleshoot-azure-solutions.md"
         }
       ]
     }

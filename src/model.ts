@@ -82,6 +82,21 @@ export function moved(list: { position: number }[], i: number, by: -1 | 1) {
 }
 export const lastPosition = (list: { position: number }[]) => Math.max(0, ...list.map(x => x.position)) + 1;
 
+/** The front page of the Udemy course an address belongs to. Any other address comes back as it is. */
+export function udemyCourseUrl(s: string) {
+  const m = s.trim().match(/^https:\/\/(?:[\w-]+\.)*udemy\.com\/course\/[^/?#\s]+/i);
+  return m ? m[0] + "/" : s.trim();
+}
+type Linked = { course: string; url: string; links: { target_id: string | null }[] };
+/** Saved Udemy courses that can still be added to a lesson, each once: this course's own first, then those saved in other courses. */
+export function udemyChoices<T extends Linked>(all: T[], course: string, lesson: string) {
+  const seen = new Set<string>();
+  return [...all.filter(u => u.course === course), ...all.filter(u => u.course !== course)].filter(u => {
+    const k = udemyCourseUrl(u.url);
+    return !seen.has(k) && (seen.add(k), u.course !== course || !u.links.some(l => l.target_id === lesson));
+  });
+}
+
 const SAFE = /^(?!.*(^|\/)\.\.?(\/|$))[\w][\w ./-]*$/;
 /** Reads a package's course.json. Throws a message the owner can act on. */
 export function readPackage(raw: unknown, files: Set<string>) {

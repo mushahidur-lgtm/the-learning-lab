@@ -9,7 +9,7 @@
     "label": "CCAR-F exam guide 1.2",
     "url": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf",
     "official": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-30"
   },
   "modules": [
     {
@@ -22,31 +22,38 @@
       "lessons": [
         {
           "id": "agentic-loops-for-autonomous-tasks",
-          "title": "Agentic loops for autonomous tasks"
+          "title": "Agentic loops for autonomous tasks",
+          "file": "lessons/agentic-loops-for-autonomous-tasks.md"
         },
         {
           "id": "coordinator-and-subagent-patterns",
-          "title": "Coordinator and subagent patterns"
+          "title": "Coordinator and subagent patterns",
+          "file": "lessons/coordinator-and-subagent-patterns.md"
         },
         {
           "id": "subagent-invocation-context-passing-and-spawning",
-          "title": "Subagent invocation, context passing, and spawning"
+          "title": "Subagent invocation, context passing, and spawning",
+          "file": "lessons/subagent-invocation-context-passing-and-spawning.md"
         },
         {
           "id": "multi-step-workflows-with-enforcement-and-handoff",
-          "title": "Multi-step workflows with enforcement and handoff"
+          "title": "Multi-step workflows with enforcement and handoff",
+          "file": "lessons/multi-step-workflows-with-enforcement-and-handoff.md"
         },
         {
           "id": "agent-sdk-hooks-for-interception-and-normalization",
-          "title": "Agent SDK hooks for interception and normalization"
+          "title": "Agent SDK hooks for interception and normalization",
+          "file": "lessons/agent-sdk-hooks-for-interception-and-normalization.md"
         },
         {
           "id": "task-decomposition-for-complex-workflows",
-          "title": "Task decomposition for complex workflows"
+          "title": "Task decomposition for complex workflows",
+          "file": "lessons/task-decomposition-for-complex-workflows.md"
         },
         {
           "id": "session-state-resumption-and-forking",
-          "title": "Session state, resumption, and forking"
+          "title": "Session state, resumption, and forking",
+          "file": "lessons/session-state-resumption-and-forking.md"
         }
       ]
     },
@@ -60,23 +67,28 @@
       "lessons": [
         {
           "id": "tool-descriptions-and-boundaries",
-          "title": "Tool descriptions and boundaries"
+          "title": "Tool descriptions and boundaries",
+          "file": "lessons/tool-descriptions-and-boundaries.md"
         },
         {
           "id": "structured-error-responses-for-mcp-tools",
-          "title": "Structured error responses for MCP tools"
+          "title": "Structured error responses for MCP tools",
+          "file": "lessons/structured-error-responses-for-mcp-tools.md"
         },
         {
           "id": "tool-distribution-and-tool-choice",
-          "title": "Tool distribution and tool choice"
+          "title": "Tool distribution and tool choice",
+          "file": "lessons/tool-distribution-and-tool-choice.md"
         },
         {
           "id": "mcp-servers-in-claude-code-and-agents",
-          "title": "MCP servers in Claude Code and agents"
+          "title": "MCP servers in Claude Code and agents",
+          "file": "lessons/mcp-servers-in-claude-code-and-agents.md"
         },
         {
           "id": "built-in-tools",
-          "title": "Built-in tools"
+          "title": "Built-in tools",
+          "file": "lessons/built-in-tools.md"
         }
       ]
     },
@@ -90,27 +102,33 @@
       "lessons": [
         {
           "id": "claude-md-hierarchy-scoping-and-modules",
-          "title": "CLAUDE.md hierarchy, scoping, and modules"
+          "title": "CLAUDE.md hierarchy, scoping, and modules",
+          "file": "lessons/claude-md-hierarchy-scoping-and-modules.md"
         },
         {
           "id": "custom-slash-commands-and-skills",
-          "title": "Custom slash commands and skills"
+          "title": "Custom slash commands and skills",
+          "file": "lessons/custom-slash-commands-and-skills.md"
         },
         {
           "id": "path-specific-rules",
-          "title": "Path-specific rules"
+          "title": "Path-specific rules",
+          "file": "lessons/path-specific-rules.md"
         },
         {
           "id": "plan-mode-or-direct-execution",
-          "title": "Plan mode or direct execution"
+          "title": "Plan mode or direct execution",
+          "file": "lessons/plan-mode-or-direct-execution.md"
         },
         {
           "id": "iterative-refinement",
-          "title": "Iterative refinement"
+          "title": "Iterative refinement",
+          "file": "lessons/iterative-refinement.md"
         },
         {
           "id": "claude-code-in-ci-cd-pipelines",
-          "title": "Claude Code in CI/CD pipelines"
+          "title": "Claude Code in CI/CD pipelines",
+          "file": "lessons/claude-code-in-ci-cd-pipelines.md"
         }
       ]
     },
@@ -124,27 +142,33 @@
       "lessons": [
         {
           "id": "explicit-criteria-for-precision",
-          "title": "Explicit criteria for precision"
+          "title": "Explicit criteria for precision",
+          "file": "lessons/explicit-criteria-for-precision.md"
         },
         {
           "id": "few-shot-prompting",
-          "title": "Few-shot prompting"
+          "title": "Few-shot prompting",
+          "file": "lessons/few-shot-prompting.md"
         },
         {
           "id": "structured-output-with-tool-use-and-json-schemas",
-          "title": "Structured output with tool use and JSON schemas"
+          "title": "Structured output with tool use and JSON schemas",
+          "file": "lessons/structured-output-with-tool-use-and-json-schemas.md"
         },
         {
           "id": "validation-retry-and-feedback-loops",
-          "title": "Validation, retry, and feedback loops"
+          "title": "Validation, retry, and feedback loops",
+          "file": "lessons/validation-retry-and-feedback-loops.md"
         },
         {
           "id": "batch-processing",
-          "title": "Batch processing"
+          "title": "Batch processing",
+          "file": "lessons/batch-processing.md"
         },
         {
           "id": "multi-instance-and-multi-pass-review",
-          "title": "Multi-instance and multi-pass review"
+          "title": "Multi-instance and multi-pass review",
+          "file": "lessons/multi-instance-and-multi-pass-review.md"
         }
       ]
     },
@@ -158,27 +182,33 @@
       "lessons": [
         {
           "id": "preserving-information-in-long-conversations",
-          "title": "Preserving information in long conversations"
+          "title": "Preserving information in long conversations",
+          "file": "lessons/preserving-information-in-long-conversations.md"
         },
         {
           "id": "escalation-and-ambiguity-resolution",
-          "title": "Escalation and ambiguity resolution"
+          "title": "Escalation and ambiguity resolution",
+          "file": "lessons/escalation-and-ambiguity-resolution.md"
         },
         {
           "id": "error-propagation-across-agents",
-          "title": "Error propagation across agents"
+          "title": "Error propagation across agents",
+          "file": "lessons/error-propagation-across-agents.md"
         },
         {
           "id": "context-in-large-codebases",
-          "title": "Context in large codebases"
+          "title": "Context in large codebases",
+          "file": "lessons/context-in-large-codebases.md"
         },
         {
           "id": "human-review-and-confidence-calibration",
-          "title": "Human review and confidence calibration"
+          "title": "Human review and confidence calibration",
+          "file": "lessons/human-review-and-confidence-calibration.md"
         },
         {
           "id": "provenance-and-uncertainty",
-          "title": "Provenance and uncertainty"
+          "title": "Provenance and uncertainty",
+          "file": "lessons/provenance-and-uncertainty.md"
         }
       ]
     }

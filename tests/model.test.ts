@@ -15,13 +15,14 @@ const courses: Course[] = dirs.map(({ dir, c, s }, position) => {
   return { ...p, ...manifest, id: slug, uuid: slug, category: c.title, subcategory: s.title, categoryId: s.id, position };
 });
 
-test("the library holds exactly the ten requested certifications", () => {
-  assert.deepEqual(courses.map(c => c.code), ["CCAO-F", "CCDV-F", "CCAR-F", "CCDV-P", "CCAR-P", "AI-901", "AI-103", "AI-200", "AI-300", "AB-100"]);
+test("the library holds the ten requested certifications and the Udemy picks", () => {
+  assert.deepEqual(courses.map(c => c.code), ["CCAO-F", "CCDV-F", "CCAR-F", "CCDV-P", "CCAR-P", "AI-901", "AI-103", "AI-200", "AI-300", "AB-100", "UDEMY"]);
 });
 
 test("every package is complete", () => {
   for (const { dir } of dirs) assert.ok(filesIn(dir).has("README.md"), dir);
-  for (const c of courses) {
+  for (const c of courses) assert.ok(lessonsOf(c).every(l => l.file), `${c.code} has a lesson without text`);
+  for (const c of courses.filter(c => c.code !== "UDEMY")) {
     const lo = c.modules.reduce((s, m) => s + m.weight![0], 0), hi = c.modules.reduce((s, m) => s + m.weight![1], 0);
     assert.ok(lo <= 100 && hi >= 100, `${c.code} weights ${lo}-${hi}`);
   }
@@ -33,7 +34,7 @@ test("progress picks the next lesson and status", () => {
   const s = stats(c, { done: { [ls[0].id]: 1, gone: 1 }, last: 1 });
   assert.deepEqual([s.done, s.next, s.status], [1, ls[1], "In progress"]);
   assert.equal(stats(c, { done: Object.fromEntries(ls.map(l => [l.id, 1])) }).status, "Completed");
-  assert.equal(stats(courses[1], EMPTY).status, "Outline only");
+  assert.equal(stats({ ...c, modules: [{ id: "m", title: "M", lessons: [{ id: "l", title: "L" }] }] }, EMPTY).status, "Outline only");
 });
 
 test("resume goes where the reader was, then onwards, then back to skipped lessons", () => {

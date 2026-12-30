@@ -9,7 +9,7 @@
     "label": "Microsoft study guide for AB-100",
     "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-100",
     "official": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-30"
   },
   "modules": [
     {
@@ -22,15 +22,18 @@
       "lessons": [
         {
           "id": "analyze-requirements-for-ai-powered-business-solutions",
-          "title": "Analyze requirements for AI-powered business solutions"
+          "title": "Analyze requirements for AI-powered business solutions",
+          "file": "lessons/analyze-requirements-for-ai-powered-business-solutions.md"
         },
         {
           "id": "design-overall-ai-strategy-for-business-solutions",
-          "title": "Design overall AI strategy for business solutions"
+          "title": "Design overall AI strategy for business solutions",
+          "file": "lessons/design-overall-ai-strategy-for-business-solutions.md"
         },
         {
           "id": "evaluate-the-costs-and-benefits-of-an-ai-powered-business-solution",
-          "title": "Evaluate the costs and benefits of an AI-powered business solution"
+          "title": "Evaluate the costs and benefits of an AI-powered business solution",
+          "file": "lessons/evaluate-the-costs-and-benefits-of-an-ai-powered-business-solution.md"
         }
       ]
     },
@@ -44,15 +47,18 @@
       "lessons": [
         {
           "id": "design-ai-and-agents-for-business-solutions",
-          "title": "Design AI and agents for business solutions"
+          "title": "Design AI and agents for business solutions",
+          "file": "lessons/design-ai-and-agents-for-business-solutions.md"
         },
         {
           "id": "design-extensibility-of-ai-solutions",
-          "title": "Design extensibility of AI solutions"
+          "title": "Design extensibility of AI solutions",
+          "file": "lessons/design-extensibility-of-ai-solutions.md"
         },
         {
           "id": "orchestrate-configuration-for-prebuilt-agents-and-apps",
-          "title": "Orchestrate configuration for prebuilt agents and apps"
+          "title": "Orchestrate configuration for prebuilt agents and apps",
+          "file": "lessons/orchestrate-configuration-for-prebuilt-agents-and-apps.md"
         }
       ]
     },
@@ -66,19 +72,23 @@
       "lessons": [
         {
           "id": "analyze-monitor-and-tune-ai-powered-business-solutions",
-          "title": "Analyze, monitor, and tune AI-powered business solutions"
+          "title": "Analyze, monitor, and tune AI-powered business solutions",
+          "file": "lessons/analyze-monitor-and-tune-ai-powered-business-solutions.md"
         },
         {
           "id": "manage-the-testing-of-ai-powered-business-solutions",
-          "title": "Manage the testing of AI-powered business solutions"
+          "title": "Manage the testing of AI-powered business solutions",
+          "file": "lessons/manage-the-testing-of-ai-powered-business-solutions.md"
         },
         {
           "id": "design-the-alm-process-for-ai-powered-business-solutions",
-          "title": "Design the ALM process for AI-powered business solutions"
+          "title": "Design the ALM process for AI-powered business solutions",
+          "file": "lessons/design-the-alm-process-for-ai-powered-business-solutions.md"
         },
         {
           "id": "design-responsible-ai-security-governance-risk-management-and-compliance",
-          "title": "Design responsible AI, security, governance, risk management, and compliance"
+          "title": "Design responsible AI, security, governance, risk management, and compliance",
+          "file": "lessons/design-responsible-ai-security-governance-risk-management-and-compliance.md"
         }
       ]
     }

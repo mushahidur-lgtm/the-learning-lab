@@ -9,7 +9,7 @@
     "label": "CCDV-P exam guide 1.0",
     "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf",
     "official": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-30"
   },
   "modules": [
     {
@@ -22,19 +22,23 @@
       "lessons": [
         {
           "id": "multi-agent-orchestration",
-          "title": "Multi-Agent Orchestration"
+          "title": "Multi-Agent Orchestration",
+          "file": "lessons/multi-agent-orchestration.md"
         },
         {
           "id": "durable-execution-and-state-management",
-          "title": "Durable Execution and State Management"
+          "title": "Durable Execution and State Management",
+          "file": "lessons/durable-execution-and-state-management.md"
         },
         {
           "id": "architecture-selection-at-scale",
-          "title": "Architecture Selection at Scale"
+          "title": "Architecture Selection at Scale",
+          "file": "lessons/architecture-selection-at-scale.md"
         },
         {
           "id": "context-and-memory-architecture",
-          "title": "Context and Memory Architecture"
+          "title": "Context and Memory Architecture",
+          "file": "lessons/context-and-memory-architecture.md"
         }
       ]
     },
@@ -48,19 +52,23 @@
       "lessons": [
         {
           "id": "reliability-engineering-for-claude-services",
-          "title": "Reliability Engineering for Claude Services"
+          "title": "Reliability Engineering for Claude Services",
+          "file": "lessons/reliability-engineering-for-claude-services.md"
         },
         {
           "id": "scale-and-throughput-management",
-          "title": "Scale and Throughput Management"
+          "title": "Scale and Throughput Management",
+          "file": "lessons/scale-and-throughput-management.md"
         },
         {
           "id": "production-mcp-and-change-management",
-          "title": "Production MCP and Change Management"
+          "title": "Production MCP and Change Management",
+          "file": "lessons/production-mcp-and-change-management.md"
         },
         {
           "id": "retrieval-and-knowledge-grounding-at-scale",
-          "title": "Retrieval and Knowledge Grounding at Scale"
+          "title": "Retrieval and Knowledge Grounding at Scale",
+          "file": "lessons/retrieval-and-knowledge-grounding-at-scale.md"
         }
       ]
     },
@@ -74,15 +82,18 @@
       "lessons": [
         {
           "id": "telemetry-and-instrumentation",
-          "title": "Telemetry and Instrumentation"
+          "title": "Telemetry and Instrumentation",
+          "file": "lessons/telemetry-and-instrumentation.md"
         },
         {
           "id": "production-monitoring-and-alerting",
-          "title": "Production Monitoring and Alerting"
+          "title": "Production Monitoring and Alerting",
+          "file": "lessons/production-monitoring-and-alerting.md"
         },
         {
           "id": "trace-analysis-at-scale",
-          "title": "Trace Analysis at Scale"
+          "title": "Trace Analysis at Scale",
+          "file": "lessons/trace-analysis-at-scale.md"
         }
       ]
     },
@@ -96,11 +107,13 @@
       "lessons": [
         {
           "id": "complex-failure-diagnosis",
-          "title": "Complex Failure Diagnosis"
+          "title": "Complex Failure Diagnosis",
+          "file": "lessons/complex-failure-diagnosis.md"
         },
         {
           "id": "incident-response-and-learning-loops",
-          "title": "Incident Response and Learning Loops"
+          "title": "Incident Response and Learning Loops",
+          "file": "lessons/incident-response-and-learning-loops.md"
         }
       ]
     },
@@ -114,15 +127,18 @@
       "lessons": [
         {
           "id": "evaluation-system-design",
-          "title": "Evaluation System Design"
+          "title": "Evaluation System Design",
+          "file": "lessons/evaluation-system-design.md"
         },
         {
           "id": "llm-as-judge-engineering",
-          "title": "LLM-as-Judge Engineering"
+          "title": "LLM-as-Judge Engineering",
+          "file": "lessons/llm-as-judge-engineering.md"
         },
         {
           "id": "online-quality-measurement",
-          "title": "Online Quality Measurement"
+          "title": "Online Quality Measurement",
+          "file": "lessons/online-quality-measurement.md"
         }
       ]
     },
@@ -136,11 +152,13 @@
       "lessons": [
         {
           "id": "cost-architecture-at-scale",
-          "title": "Cost Architecture at Scale"
+          "title": "Cost Architecture at Scale",
+          "file": "lessons/cost-architecture-at-scale.md"
         },
         {
           "id": "latency-engineering",
-          "title": "Latency Engineering"
+          "title": "Latency Engineering",
+          "file": "lessons/latency-engineering.md"
         }
       ]
     },
@@ -154,15 +172,18 @@
       "lessons": [
         {
           "id": "runtime-guardrail-systems",
-          "title": "Runtime Guardrail Systems"
+          "title": "Runtime Guardrail Systems",
+          "file": "lessons/runtime-guardrail-systems.md"
         },
         {
           "id": "threat-defense-and-adversarial-testing-for-agentic-systems",
-          "title": "Threat Defense and Adversarial Testing for Agentic Systems"
+          "title": "Threat Defense and Adversarial Testing for Agentic Systems",
+          "file": "lessons/threat-defense-and-adversarial-testing-for-agentic-systems.md"
         },
         {
           "id": "identity-secrets-and-audit-at-scale",
-          "title": "Identity, Secrets, and Audit at Scale"
+          "title": "Identity, Secrets, and Audit at Scale",
+          "file": "lessons/identity-secrets-and-audit-at-scale.md"
         }
       ]
     },
@@ -176,19 +197,23 @@
       "lessons": [
         {
           "id": "parallel-agent-orchestration-for-engineering-work",
-          "title": "Parallel Agent Orchestration for Engineering Work"
+          "title": "Parallel Agent Orchestration for Engineering Work",
+          "file": "lessons/parallel-agent-orchestration-for-engineering-work.md"
         },
         {
           "id": "verification-and-ai-code-review-operations",
-          "title": "Verification and AI Code Review Operations"
+          "title": "Verification and AI Code Review Operations",
+          "file": "lessons/verification-and-ai-code-review-operations.md"
         },
         {
           "id": "unattended-and-event-driven-agent-operations",
-          "title": "Unattended and Event-Driven Agent Operations"
+          "title": "Unattended and Event-Driven Agent Operations",
+          "file": "lessons/unattended-and-event-driven-agent-operations.md"
         },
         {
           "id": "organization-wide-coding-agent-configuration",
-          "title": "Organization-Wide Coding Agent Configuration"
+          "title": "Organization-Wide Coding Agent Configuration",
+          "file": "lessons/organization-wide-coding-agent-configuration.md"
         }
       ]
     }

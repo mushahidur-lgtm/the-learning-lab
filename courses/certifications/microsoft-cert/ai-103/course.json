@@ -9,7 +9,7 @@
     "label": "Microsoft study guide for AI-103",
     "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",
     "official": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-30"
   },
   "modules": [
     {
@@ -22,19 +22,23 @@
       "lessons": [
         {
           "id": "choose-the-appropriate-foundry-services-for-generative-ai-and-agents",
-          "title": "Choose the appropriate Foundry services for generative AI and agents"
+          "title": "Choose the appropriate Foundry services for generative AI and agents",
+          "file": "lessons/choose-the-appropriate-foundry-services-for-generative-ai-and-agents.md"
         },
         {
           "id": "set-up-ai-solutions-in-foundry",
-          "title": "Set up AI solutions in Foundry"
+          "title": "Set up AI solutions in Foundry",
+          "file": "lessons/set-up-ai-solutions-in-foundry.md"
         },
         {
           "id": "manage-monitor-and-secure-ai-systems",
-          "title": "Manage, monitor, and secure AI systems"
+          "title": "Manage, monitor, and secure AI systems",
+          "file": "lessons/manage-monitor-and-secure-ai-systems.md"
         },
         {
           "id": "implement-responsible-ai-across-generative-ai-and-agentic-systems",
-          "title": "Implement responsible AI across generative AI and agentic systems"
+          "title": "Implement responsible AI across generative AI and agentic systems",
+          "file": "lessons/implement-responsible-ai-across-generative-ai-and-agentic-systems.md"
         }
       ]
     },
@@ -48,15 +52,18 @@
       "lessons": [
         {
           "id": "build-generative-applications-by-using-foundry",
-          "title": "Build generative applications by using Foundry"
+          "title": "Build generative applications by using Foundry",
+          "file": "lessons/build-generative-applications-by-using-foundry.md"
         },
         {
           "id": "build-agents-by-using-foundry",
-          "title": "Build agents by using Foundry"
+          "title": "Build agents by using Foundry",
+          "file": "lessons/build-agents-by-using-foundry.md"
         },
         {
           "id": "optimize-and-operationalize-generative-ai-systems",
-          "title": "Optimize and operationalize generative AI systems"
+          "title": "Optimize and operationalize generative AI systems",
+          "file": "lessons/optimize-and-operationalize-generative-ai-systems.md"
         }
       ]
     },
@@ -70,15 +77,18 @@
       "lessons": [
         {
           "id": "design-and-implement-image-and-video-generation-solutions",
-          "title": "Design and implement image- and video-generation solutions"
+          "title": "Design and implement image- and video-generation solutions",
+          "file": "lessons/design-and-implement-image-and-video-generation-solutions.md"
         },
         {
           "id": "design-and-implement-multimodal-understanding-workflows",
-          "title": "Design and implement multimodal understanding workflows"
+          "title": "Design and implement multimodal understanding workflows",
+          "file": "lessons/design-and-implement-multimodal-understanding-workflows.md"
         },
         {
           "id": "implement-responsible-ai-for-multimodal-content",
-          "title": "Implement responsible AI for multimodal content"
+          "title": "Implement responsible AI for multimodal content",
+          "file": "lessons/implement-responsible-ai-for-multimodal-content.md"
         }
       ]
     },
@@ -92,11 +102,13 @@
       "lessons": [
         {
           "id": "apply-language-model-text-analysis",
-          "title": "Apply language model text analysis"
+          "title": "Apply language model text analysis",
+          "file": "lessons/apply-language-model-text-analysis.md"
         },
         {
           "id": "implement-speech-solutions",
-          "title": "Implement speech solutions"
+          "title": "Implement speech solutions",
+          "file": "lessons/implement-speech-solutions.md"
         }
       ]
     },
@@ -110,11 +122,13 @@
       "lessons": [
         {
           "id": "build-retrieval-and-grounding-pipelines",
-          "title": "Build retrieval and grounding pipelines"
+          "title": "Build retrieval and grounding pipelines",
+          "file": "lessons/build-retrieval-and-grounding-pipelines.md"
         },
         {
           "id": "extract-content-from-documents",
-          "title": "Extract content from documents"
+          "title": "Extract content from documents",
+          "file": "lessons/extract-content-from-documents.md"
         }
       ]
     }

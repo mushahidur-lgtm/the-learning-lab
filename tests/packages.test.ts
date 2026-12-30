@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { test } from "node:test";
 
@@ -17,7 +18,7 @@ const storage = { from: () => ({ upload: async (path: string) => { uploads.push(
 Object.assign(globalThis, { fakeDb: { from, storage, auth: { onAuthStateChange: (f: any) => f("SIGNED_IN", { user: { id: "owner" } }) } }, document: { addEventListener() {} }, addEventListener() {} });
 registerHooks({ resolve: (name, context, next) => name === "./db.ts" ? { url: "data:text/javascript,export const db = globalThis.fakeDb", shortCircuit: true } : next(name, context) });
 Object.defineProperty(globalThis, "localStorage", { value: {} });
-const { importPackages } = await import("../src/packages.ts"), { reload } = await import("../src/store.ts");
+const { findPackages, importPackages } = await import("../src/packages.ts"), { reload } = await import("../src/store.ts");
 
 const cat = (id: string, title: string, parent_id: string | null, gone = false) => ({ id, title, parent_id, position: 1, deleted_at: gone ? "2026-12-01" : null });
 const saved = (category_id: string) => ({ id: "c1", slug: "sql", code: "OLD", category_id, position: 7, deleted_at: null });
@@ -51,4 +52,17 @@ test("without library.json, a course in a removed category goes to the chosen on
 test("importing again leaves a visible course where the owner put it", async () => {
   const { c } = await run([cat("t", "Data", null), cat("mine", "Mine", "t"), cat("live", "Databases", "t")], saved("mine"), pack(place), "live");
   assert.deepEqual([c.category_id, c.position, c.code], ["mine", 7, "SQL"]);
+});
+
+test("the courses folder imports whole, over a course that is already there", async () => {
+  const root = new URL("../courses/", import.meta.url);
+  const entries = (readdirSync(root, { recursive: true }) as string[]).map(f => f.replaceAll("\\", "/")).filter(f => /\.\w+$/.test(f)).map(path => ({ path: "courses/" + path, blob: new Blob([readFileSync(new URL(path, root))]) }));
+  const { found, problems } = await findPackages(entries);
+  assert.deepEqual(problems, []);
+  tables = { categories: [cat("t", "Certifications", null), cat("s", "Microsoft Cert", "t")], courses: [{ ...saved("s"), slug: "ai-901" }] }; uploads = [];
+  await reload();
+  await importPackages(found, undefined, () => {});
+  const at = (slug: string) => { const c = tables.courses.find(c => c.slug === slug); return [c.id === "c1", tables.categories.find(x => x.id === c.category_id).title]; };
+  assert.deepEqual([tables.courses.length, at("ai-901"), at("ai-103")[1], at("udemy-picks")[1]], [11, [true, "Microsoft Cert"], "Microsoft Cert", "Udemy Courses"]);
+  assert.ok(uploads.includes("owner/c1/lessons/identify-ai-workloads.md"));
 });

@@ -9,7 +9,7 @@
     "label": "CCAR-P exam guide 1.1",
     "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
     "official": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-30"
   },
   "modules": [
     {
@@ -22,27 +22,33 @@
       "lessons": [
         {
           "id": "task-delegation-between-claude-and-humans",
-          "title": "Task Delegation Between Claude and Humans"
+          "title": "Task Delegation Between Claude and Humans",
+          "file": "lessons/task-delegation-between-claude-and-humans.md"
         },
         {
           "id": "end-to-end-architecture-evaluation",
-          "title": "End-to-End Architecture Evaluation"
+          "title": "End-to-End Architecture Evaluation",
+          "file": "lessons/end-to-end-architecture-evaluation.md"
         },
         {
           "id": "architectural-pattern-selection",
-          "title": "Architectural Pattern Selection"
+          "title": "Architectural Pattern Selection",
+          "file": "lessons/architectural-pattern-selection.md"
         },
         {
           "id": "orchestrator-and-subagent-decomposition",
-          "title": "Orchestrator and Subagent Decomposition"
+          "title": "Orchestrator and Subagent Decomposition",
+          "file": "lessons/orchestrator-and-subagent-decomposition.md"
         },
         {
           "id": "value-based-architectural-decisions",
-          "title": "Value-Based Architectural Decisions"
+          "title": "Value-Based Architectural Decisions",
+          "file": "lessons/value-based-architectural-decisions.md"
         },
         {
           "id": "deployment-surface-and-agent-runtime-selection",
-          "title": "Deployment Surface and Agent Runtime Selection"
+          "title": "Deployment Surface and Agent Runtime Selection",
+          "file": "lessons/deployment-surface-and-agent-runtime-selection.md"
         }
       ]
     },
@@ -56,27 +62,33 @@
       "lessons": [
         {
           "id": "model-tier-selection",
-          "title": "Model Tier Selection"
+          "title": "Model Tier Selection",
+          "file": "lessons/model-tier-selection.md"
         },
         {
           "id": "system-prompt-diagnosis-and-revision",
-          "title": "System Prompt Diagnosis and Revision"
+          "title": "System Prompt Diagnosis and Revision",
+          "file": "lessons/system-prompt-diagnosis-and-revision.md"
         },
         {
           "id": "prompting-technique-selection",
-          "title": "Prompting Technique Selection"
+          "title": "Prompting Technique Selection",
+          "file": "lessons/prompting-technique-selection.md"
         },
         {
           "id": "context-composition-and-token-economics",
-          "title": "Context Composition and Token Economics"
+          "title": "Context Composition and Token Economics",
+          "file": "lessons/context-composition-and-token-economics.md"
         },
         {
           "id": "cache-breakpoints-and-reusable-packaging",
-          "title": "Cache Breakpoints and Reusable Packaging"
+          "title": "Cache Breakpoints and Reusable Packaging",
+          "file": "lessons/cache-breakpoints-and-reusable-packaging.md"
         },
         {
           "id": "reasoning-effort-and-context-lifecycle",
-          "title": "Reasoning Effort and Context Lifecycle"
+          "title": "Reasoning Effort and Context Lifecycle",
+          "file": "lessons/reasoning-effort-and-context-lifecycle.md"
         }
       ]
     },
@@ -90,35 +102,43 @@
       "lessons": [
         {
           "id": "least-privilege-tool-configuration",
-          "title": "Least-Privilege Tool Configuration"
+          "title": "Least-Privilege Tool Configuration",
+          "file": "lessons/least-privilege-tool-configuration.md"
         },
         {
           "id": "authentication-and-authorization-posture",
-          "title": "Authentication and Authorization Posture"
+          "title": "Authentication and Authorization Posture",
+          "file": "lessons/authentication-and-authorization-posture.md"
         },
         {
           "id": "relieving-the-binding-performance-constraint",
-          "title": "Relieving the Binding Performance Constraint"
+          "title": "Relieving the Binding Performance Constraint",
+          "file": "lessons/relieving-the-binding-performance-constraint.md"
         },
         {
           "id": "instrumentation-and-monitoring-gaps",
-          "title": "Instrumentation and Monitoring Gaps"
+          "title": "Instrumentation and Monitoring Gaps",
+          "file": "lessons/instrumentation-and-monitoring-gaps.md"
         },
         {
           "id": "retrieval-architecture-selection",
-          "title": "Retrieval Architecture Selection"
+          "title": "Retrieval Architecture Selection",
+          "file": "lessons/retrieval-architecture-selection.md"
         },
         {
           "id": "connection-mechanism-selection",
-          "title": "Connection Mechanism Selection"
+          "title": "Connection Mechanism Selection",
+          "file": "lessons/connection-mechanism-selection.md"
         },
         {
           "id": "progressive-discovery-vs-monolithic-context-loading",
-          "title": "Progressive Discovery vs. Monolithic Context Loading"
+          "title": "Progressive Discovery vs. Monolithic Context Loading",
+          "file": "lessons/progressive-discovery-vs-monolithic-context-loading.md"
         },
         {
           "id": "production-reliability-controls",
-          "title": "Production Reliability Controls"
+          "title": "Production Reliability Controls",
+          "file": "lessons/production-reliability-controls.md"
         }
       ]
     },
@@ -132,31 +152,38 @@
       "lessons": [
         {
           "id": "evaluation-coverage-gaps",
-          "title": "Evaluation Coverage Gaps"
+          "title": "Evaluation Coverage Gaps",
+          "file": "lessons/evaluation-coverage-gaps.md"
         },
         {
           "id": "deriving-evaluations-from-business-processes",
-          "title": "Deriving Evaluations from Business Processes"
+          "title": "Deriving Evaluations from Business Processes",
+          "file": "lessons/deriving-evaluations-from-business-processes.md"
         },
         {
           "id": "llm-as-judge-design-and-bias",
-          "title": "LLM-as-Judge Design and Bias"
+          "title": "LLM-as-Judge Design and Bias",
+          "file": "lessons/llm-as-judge-design-and-bias.md"
         },
         {
           "id": "experimental-design-for-configuration-comparison",
-          "title": "Experimental Design for Configuration Comparison"
+          "title": "Experimental Design for Configuration Comparison",
+          "file": "lessons/experimental-design-for-configuration-comparison.md"
         },
         {
           "id": "root-cause-isolation-from-logs-and-traces",
-          "title": "Root-Cause Isolation from Logs and Traces"
+          "title": "Root-Cause Isolation from Logs and Traces",
+          "file": "lessons/root-cause-isolation-from-logs-and-traces.md"
         },
         {
           "id": "cost-and-latency-optimization",
-          "title": "Cost and Latency Optimization"
+          "title": "Cost and Latency Optimization",
+          "file": "lessons/cost-and-latency-optimization.md"
         },
         {
           "id": "model-version-migration",
-          "title": "Model Version Migration"
+          "title": "Model Version Migration",
+          "file": "lessons/model-version-migration.md"
         }
       ]
     },
@@ -170,27 +197,33 @@
       "lessons": [
         {
           "id": "guardrail-placement",
-          "title": "Guardrail Placement"
+          "title": "Guardrail Placement",
+          "file": "lessons/guardrail-placement.md"
         },
         {
           "id": "prompt-injection-surface-and-controls",
-          "title": "Prompt Injection Surface and Controls"
+          "title": "Prompt Injection Surface and Controls",
+          "file": "lessons/prompt-injection-surface-and-controls.md"
         },
         {
           "id": "risk-assessment-and-ranking",
-          "title": "Risk Assessment and Ranking"
+          "title": "Risk Assessment and Ranking",
+          "file": "lessons/risk-assessment-and-ranking.md"
         },
         {
           "id": "human-in-the-loop-checkpoints",
-          "title": "Human-in-the-Loop Checkpoints"
+          "title": "Human-in-the-Loop Checkpoints",
+          "file": "lessons/human-in-the-loop-checkpoints.md"
         },
         {
           "id": "architectural-controls-for-compliance-obligations",
-          "title": "Architectural Controls for Compliance Obligations"
+          "title": "Architectural Controls for Compliance Obligations",
+          "file": "lessons/architectural-controls-for-compliance-obligations.md"
         },
         {
           "id": "bias-source-identification-and-mitigation",
-          "title": "Bias Source Identification and Mitigation"
+          "title": "Bias Source Identification and Mitigation",
+          "file": "lessons/bias-source-identification-and-mitigation.md"
         }
       ]
     },
@@ -204,15 +237,18 @@
       "lessons": [
         {
           "id": "unsupportable-commitments-in-requirements-and-slas",
-          "title": "Unsupportable Commitments in Requirements and SLAs"
+          "title": "Unsupportable Commitments in Requirements and SLAs",
+          "file": "lessons/unsupportable-commitments-in-requirements-and-slas.md"
         },
         {
           "id": "architecture-decision-records",
-          "title": "Architecture Decision Records"
+          "title": "Architecture Decision Records",
+          "file": "lessons/architecture-decision-records.md"
         },
         {
           "id": "operational-handoff-completeness",
-          "title": "Operational Handoff Completeness"
+          "title": "Operational Handoff Completeness",
+          "file": "lessons/operational-handoff-completeness.md"
         }
       ]
     },
@@ -226,15 +262,18 @@
       "lessons": [
         {
           "id": "packaging-and-distributing-claude-code-workflows",
-          "title": "Packaging and Distributing Claude Code Workflows"
+          "title": "Packaging and Distributing Claude Code Workflows",
+          "file": "lessons/packaging-and-distributing-claude-code-workflows.md"
         },
         {
           "id": "agent-sdk-and-claude-code-configuration",
-          "title": "Agent SDK and Claude Code Configuration"
+          "title": "Agent SDK and Claude Code Configuration",
+          "file": "lessons/agent-sdk-and-claude-code-configuration.md"
         },
         {
           "id": "accountability-for-ai-generated-code",
-          "title": "Accountability for AI-Generated Code"
+          "title": "Accountability for AI-Generated Code",
+          "file": "lessons/accountability-for-ai-generated-code.md"
         }
       ]
     }
