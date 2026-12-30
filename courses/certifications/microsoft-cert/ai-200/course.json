@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "id": "ai-200",
+  "code": "AI-200",
+  "title": "Developing AI Cloud Solutions on Azure",
+  "description": "Containers, data services, messaging and secure operations for AI workloads.",
+  "type": "standard",
+  "source": {
+    "label": "Microsoft study guide for AI-200",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200",
+    "official": true,
+    "checked": "2026-12-29"
+  },
+  "modules": [
+    {
+      "id": "d1",
+      "title": "Develop containerized solutions on Azure",
+      "weight": [
+        20,
+        25
+      ],
+      "lessons": [
+        {
+          "id": "implement-container-application-hosting",
+          "title": "Implement container application hosting"
+        },
+        {
+          "id": "implement-container-orchestrated-solutions",
+          "title": "Implement container-orchestrated solutions"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Develop AI solutions by using Azure data management services",
+      "weight": [
+        25,
+        30
+      ],
+      "lessons": [
+        {
+          "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+          "title": "Develop AI solutions by using Azure Cosmos DB for NoSQL"
+        },
+        {
+          "id": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+          "title": "Develop AI solutions by using Azure Database for PostgreSQL"
+        },
+        {
+          "id": "integrate-azure-managed-redis-in-ai-solutions",
+          "title": "Integrate Azure Managed Redis in AI solutions"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Connect to and consume Azure services",
+      "weight": [
+        20,
+        25
+      ],
+      "lessons": [
+        {
+          "id": "develop-event-and-message-based-ai-solutions",
+          "title": "Develop event- and message-based AI solutions"
+        },
+        {
+          "id": "develop-and-implement-azure-functions",
+          "title": "Develop and implement Azure Functions"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Secure, monitor, and troubleshoot Azure solutions",
+      "weight": [
+        20,
+        25
+      ],
+      "lessons": [
+        {
+          "id": "implement-secure-azure-solutions",
+          "title": "Implement secure Azure solutions"
+        },
+        {
+          "id": "monitor-and-troubleshoot-azure-solutions",
+          "title": "Monitor and troubleshoot Azure solutions"
+        }
+      ]
+    }
+  ]
+}

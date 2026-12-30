@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "id": "ccdv-p",
+  "code": "CCDV-P",
+  "title": "Claude Certified Developer, Professional",
+  "description": "Running Claude applications, agents and workflows in production at scale.",
+  "type": "standard",
+  "source": {
+    "label": "CCDV-P exam guide 1.0",
+    "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf",
+    "official": true,
+    "checked": "2026-12-29"
+  },
+  "modules": [
+    {
+      "id": "d1",
+      "title": "Advanced Agent Architecture and Orchestration",
+      "weight": [
+        17,
+        17
+      ],
+      "lessons": [
+        {
+          "id": "multi-agent-orchestration",
+          "title": "Multi-Agent Orchestration"
+        },
+        {
+          "id": "durable-execution-and-state-management",
+          "title": "Durable Execution and State Management"
+        },
+        {
+          "id": "architecture-selection-at-scale",
+          "title": "Architecture Selection at Scale"
+        },
+        {
+          "id": "context-and-memory-architecture",
+          "title": "Context and Memory Architecture"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Production Integration, Reliability, and Knowledge Grounding",
+      "weight": [
+        20,
+        20
+      ],
+      "lessons": [
+        {
+          "id": "reliability-engineering-for-claude-services",
+          "title": "Reliability Engineering for Claude Services"
+        },
+        {
+          "id": "scale-and-throughput-management",
+          "title": "Scale and Throughput Management"
+        },
+        {
+          "id": "production-mcp-and-change-management",
+          "title": "Production MCP and Change Management"
+        },
+        {
+          "id": "retrieval-and-knowledge-grounding-at-scale",
+          "title": "Retrieval and Knowledge Grounding at Scale"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Observability and Production Monitoring",
+      "weight": [
+        12,
+        12
+      ],
+      "lessons": [
+        {
+          "id": "telemetry-and-instrumentation",
+          "title": "Telemetry and Instrumentation"
+        },
+        {
+          "id": "production-monitoring-and-alerting",
+          "title": "Production Monitoring and Alerting"
+        },
+        {
+          "id": "trace-analysis-at-scale",
+          "title": "Trace Analysis at Scale"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Advanced Debugging and Incident Response",
+      "weight": [
+        10,
+        10
+      ],
+      "lessons": [
+        {
+          "id": "complex-failure-diagnosis",
+          "title": "Complex Failure Diagnosis"
+        },
+        {
+          "id": "incident-response-and-learning-loops",
+          "title": "Incident Response and Learning Loops"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "title": "Evaluation Engineering and Quality Assurance",
+      "weight": [
+        12,
+        12
+      ],
+      "lessons": [
+        {
+          "id": "evaluation-system-design",
+          "title": "Evaluation System Design"
+        },
+        {
+          "id": "llm-as-judge-engineering",
+          "title": "LLM-as-Judge Engineering"
+        },
+        {
+          "id": "online-quality-measurement",
+          "title": "Online Quality Measurement"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "title": "Cost and Latency Optimization at Scale",
+      "weight": [
+        8,
+        8
+      ],
+      "lessons": [
+        {
+          "id": "cost-architecture-at-scale",
+          "title": "Cost Architecture at Scale"
+        },
+        {
+          "id": "latency-engineering",
+          "title": "Latency Engineering"
+        }
+      ]
+    },
+    {
+      "id": "d7",
+      "title": "Runtime Guardrails and Production Security",
+      "weight": [
+        11,
+        11
+      ],
+      "lessons": [
+        {
+          "id": "runtime-guardrail-systems",
+          "title": "Runtime Guardrail Systems"
+        },
+        {
+          "id": "threat-defense-and-adversarial-testing-for-agentic-systems",
+          "title": "Threat Defense and Adversarial Testing for Agentic Systems"
+        },
+        {
+          "id": "identity-secrets-and-audit-at-scale",
+          "title": "Identity, Secrets, and Audit at Scale"
+        }
+      ]
+    },
+    {
+      "id": "d8",
+      "title": "Agent Fleet Operations for Software Delivery",
+      "weight": [
+        10,
+        10
+      ],
+      "lessons": [
+        {
+          "id": "parallel-agent-orchestration-for-engineering-work",
+          "title": "Parallel Agent Orchestration for Engineering Work"
+        },
+        {
+          "id": "verification-and-ai-code-review-operations",
+          "title": "Verification and AI Code Review Operations"
+        },
+        {
+          "id": "unattended-and-event-driven-agent-operations",
+          "title": "Unattended and Event-Driven Agent Operations"
+        },
+        {
+          "id": "organization-wide-coding-agent-configuration",
+          "title": "Organization-Wide Coding Agent Configuration"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+import { isValidElement, lazy, useEffect, useRef, useState, type ReactElement, type CSSProperties } from "react";
+import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
+import { canon, EMPTY, hasNotes, lessonsOf, moduleDone, slugify, stats, weightText, type Course, type CourseProgress, type Manifest } from "./model.ts";
+import { db } from "./db.ts";
+import { getFile, getProgress, mergedPractice, putFile, resetProgress, save, setMark, setNote, setProgress, useData } from "./store.ts";
+import { Field, submit, useAction } from "./forms.tsx";
+import { UdemyForLesson, UdemySection } from "./Udemy.tsx";
+import { Quiz } from "./Quiz.tsx";
+import { Drawer, Icon, jump, useDrawer, useMedia, WeightChart } from "./ui.tsx";
+import { Notice, useTitle } from "./App.tsx";
+
+const EditCourse = lazy(() => import("./Manage.tsx").then(m => ({ default: m.EditCourse })));
+
+export function CourseWorkspace() {
+  const { id, "*": rest = "" } = useParams(), { courses, progress } = useData(), inLesson = rest.startsWith("l/");
+  const course = courses.find(c => c.id === id);
+  if (!course) return <Notice title="Course not found">It may have been removed. <Link to="/library">Open the library</Link></Notice>;
+  const p = progress[course.id] ?? EMPTY, base = `/c/${course.id}`;
+  return (
+    <>
+      <header className="cbar">
+        <nav className="crumbs" aria-label="Breadcrumb"><ol><li><Link to="/library">{course.category}</Link></li><li><Link to={`/library?${new URLSearchParams({ group: course.categoryId })}`}>{course.subcategory}</Link></li><li>{inLesson ? <Link to={base}>{course.code}</Link> : course.code}</li></ol></nav>
+        <nav className="tabs" aria-label={course.code}>
+          <NavLink to={base} end className={({ isActive }) => (isActive || inLesson ? "active" : "")}>Overview</NavLink><NavLink to={`${base}/guide`}>Study guide</NavLink>
+          {course.type === "interactive" && course.entry && <NavLink to={`${base}/practice`}>{course.entryLabel ?? "Interactive"}</NavLink>}
+        </nav>
+      </header>
+      <Routes key={course.id}>
+        <Route index element={<Overview course={course} p={p} />} />
+        <Route path="guide" element={<Guide course={course} />} />
+        <Route path="l/:lessonId" element={<LessonPage course={course} p={p} />} />
+        <Route path="edit" element={<EditCourse />} />
+        <Route path="practice" element={<Interactive course={course} />} />
+        <Route path="*" element={<Notice title="Page not found">This course has no page at that address. <Link to={base}>Open {course.code}</Link></Notice>} />
+      </Routes>
+    </>
+  );
+}
+
+function Overview({ course, p }: { course: Course; p: CourseProgress }) {
+  useTitle(course.code);
+  const s = stats(course, p), order = lessonsOf(course), notes = hasNotes(course);
+  return (
+    <div className="page">
+      <h1 className="poster" style={{ "--n": Math.max(6, course.code.length) } as CSSProperties}>{course.code}</h1>
+      <div className="intro">
+        <p className="lede"><b>{course.title}.</b> {course.description}</p>
+        <div className="act">
+          {!notes && !s.started && course.source?.url && <a className="btn" href={course.source.url} target="_blank" rel="noreferrer">Open the official guide</a>}
+          {s.next && <Link className={notes || s.started ? "btn" : "btn two"} to={`/c/${course.id}/l/${s.next.id}`}>{s.started ? "Resume" : "Start"} lesson {order.indexOf(s.next) + 1}<span className="sr">: {s.next.title}</span></Link>}
+          {!s.next && s.total > 0 && (course.entry
+            ? <Link className="btn" to={`/c/${course.id}/practice`}>Go to {(course.entryLabel ?? "practice").toLowerCase()}</Link>
+            : <Link className="btn" to={`/c/${course.id}/l/${order[0].id}`}>Review from lesson 1</Link>)}
+          <p className="soft">{!s.next && s.total > 0 ? `All ${s.total} lessons done.` : !s.total ? "" : notes ? s.next?.title : "Outline only. There are no lesson notes yet."} <Link to={`/c/${course.id}/edit`}>Edit course</Link></p>
+        </div>
+      </div>
+      {course.modules.length === 0
+        ? <p className="lede">This course has no lessons yet. <Link to={`/c/${course.id}/edit`}>Add modules and lessons</Link></p>
+        : <WeightChart course={course} progress={p} />}
+      {(course.objectives || course.prerequisites) && <div className="aims">
+        {course.objectives && <section><h2>What you will learn</h2><ul>{course.objectives.map(x => <li key={x}>{x}</li>)}</ul></section>}
+        {course.prerequisites && <section><h2>Before you start</h2><ul>{course.prerequisites.map(x => <li key={x}>{x}</li>)}</ul></section>}
+      </div>}
+      {course.modules.map(m => (
+        <section key={m.id}>
+          <header className="group" id={m.id} tabIndex={-1}><h2>{m.title}</h2><span className="soft">{m.weight && `${weightText(m.weight)} of the exam, `}{moduleDone(m, p)} of {m.lessons.length} done</span></header>
+          <ol className="lessons">
+            {m.lessons.map(l => {
+              const next = s.started && l === s.next;
+              return <li key={l.id}><Link to={`/c/${course.id}/l/${l.id}`}><span className="n">{order.indexOf(l) + 1}</span><b>{l.title}</b>
+                <span className={next ? "red" : "soft"}>{p.done[l.id] ? <><Icon name="check" />Done</> : next ? "Up next" : ""}</span></Link></li>;
+            })}
+          </ol>
+        </section>
+      ))}
+      <UdemySection course={course} />
+      {course.source && <p className="source soft">Outline: {course.source.url ? <a href={course.source.url} target="_blank" rel="noreferrer">{course.source.label}</a> : course.source.label}, checked {new Date(course.source.checked + "T00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}.</p>}
+    </div>
+  );
+}
+
+const Outline = ({ course, p, current, inDrawer }: { course: Course; p: CourseProgress; current: string; inDrawer?: boolean }) => (
+  <nav className="outline" aria-label="Course contents">
+    <p className="ocode">{course.code}</p>
+    {course.modules.map(m => (
+      <details key={m.id} open={m.lessons.some(l => l.id === current) || undefined}>
+        <summary><Icon name="right" /><span>{m.title}</span><span className="count">{moduleDone(m, p)}/{m.lessons.length}</span></summary>
+        <ul>{m.lessons.map(l => (
+          <li key={l.id}><NavLink to={`/c/${course.id}/l/${l.id}`} replace={inDrawer}><i className={p.done[l.id] ? "box on" : "box"} />{l.title}{p.done[l.id] && <span className="sr">, done</span>}</NavLink></li>
+        ))}</ul>
+      </details>
+    ))}
+  </nav>
+);
+
+const slug = (s: string) => "h-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+function Prose({ text, course, dir = "" }: { text: string; course: Course; dir?: string }) {
+  return (
+    <div className="prose">
+      <Markdown remarkPlugins={[remarkGfm]} components={{
+        h2: ({ children }) => <h2 id={slug(String(children))} tabIndex={-1}>{children}</h2>,
+        a: ({ href, children }) => /^https?:/.test(href ?? "") ? <a href={href} target="_blank" rel="noreferrer">{children}</a> : <a href={href}>{children}</a>,
+        img: ({ src, alt }) => typeof src !== "string" ? null : /^https?:/.test(src) ? <img src={src} alt={alt ?? ""} loading="lazy" /> : <PackageImage course={course} path={new URL(src, `http://x/${dir}`).pathname.slice(1)} alt={alt ?? ""} />,
+        pre: ({ children }) => {
+          const code = isValidElement(children) ? (children as ReactElement<{ className?: string; children?: unknown }>).props : undefined;
+          return code?.className === "language-quiz" ? <Quiz text={String(code.children)} /> : <pre tabIndex={0}>{children}</pre>;
+        },
+        table: ({ children }) => <div className="scroll"><table>{children}</table></div>,
+        thead: ({ children, node }) => node?.children.some(r => r.type === "element" && r.children.some(c => c.type === "element" && c.children.length)) ? <thead>{children}</thead> : null,
+      }}>{text}</Markdown>
+    </div>
+  );
+}
+
+function PackageImage({ course, path, alt }: { course: Course; path: string; alt: string }) {
+  const [src, set] = useState("");
+  useEffect(() => {
+    let url = "", live = true;
+    getFile(course.uuid, decodeURIComponent(path)).then(b => { if (live) set(url = URL.createObjectURL(b)); }, () => {});
+    return () => { live = false; URL.revokeObjectURL(url); };
+  }, [course.uuid, path]);
+  return src ? <img src={src} alt={alt} /> : <span className="soft">{alt}</span>;
+}
+
+type Text = { key?: string; text?: string; failed?: boolean; missing?: boolean };
+function useText(course: Course | undefined, path: string | undefined) {
+  const uuid = course?.uuid, url = path && `${uuid}/${path}`;
+  const [s, set] = useState<Text>({});
+  const [tries, setTries] = useState(0);
+  useEffect(() => {
+    if (!uuid || !path) return;
+    let live = true;
+    getFile(uuid, path).then(b => b.text()).then(text => live && set({ key: url, text }),
+      e => live && set({ key: url, failed: true, missing: ["404", "NoSuchKey"].includes(e?.statusCode) }));
+    return () => { live = false; };
+  }, [uuid, path, url, tries]);
+  return { ...(s.key === url ? s : {}) as Text, retry: () => { set({}); setTries(n => n + 1); } };
+}
+const LoadState = ({ failed, retry }: { failed?: boolean; retry: () => void }) =>
+  failed ? <p role="alert">This text did not load. <button className="btn two" onClick={retry}>Try again</button></p> : <p className="soft loading" role="status">Loading</p>;
+
+const Toc = ({ text }: { text?: string }) => {
+  const heads = [...(text ?? "").matchAll(/^## (.+)$/gm)].map(m => m[1].trim());
+  return heads.length < 2 ? null : (
+    <nav className="toc" aria-label="On this page"><h2>On this page</h2><ul>{heads.map(h =>
+      <li key={h}><a href={`#${slug(h)}`} onClick={e => { e.preventDefault(); jump(slug(h)); }}>{h}</a></li>)}</ul></nav>
+  );
+};
+
+function Guide({ course }: { course: Course }) {
+  useTitle(`${course.code} study guide`);
+  const t = useText(course, "README.md"), [editing, edit] = useState(false);
+  return (
+    <div className="page read"><article><h1 className="ltitle">{course.code} study guide</h1>
+      {editing ? <EditText course={course} path="README.md" text={t.text ?? ""} onDone={() => { edit(false); t.retry(); }} />
+        : t.missing ? <p className="prose">There is no study guide yet. <button className="btn two" onClick={() => edit(true)}>Write one</button></p>
+        : t.text === undefined ? <LoadState {...t} /> : <><Prose text={t.text} course={course} /><p className="drill"><button className="btn two" onClick={() => edit(true)}>Edit text</button></p></>}</article><Toc text={t.text} /></div>
+  );
+}
+
+/** Writes Markdown back into the course's files. The draft survives leaving the page. */
+function EditText({ course, path, text, onDone, after }: { course: Course; path: string; text: string; onDone: () => void; after?: () => Promise<unknown> }) {
+  const key = `learning-lab-draft:${course.uuid}:${path}`, act = useAction();
+  const [draft] = useState(() => { try { return localStorage.getItem(key); } catch { return null; } });
+  const [v, setV] = useState(draft ?? text);
+  const type = (s: string) => { setV(s); try { localStorage.setItem(key, s); } catch { /* no draft kept */ } };
+  const close = () => { try { localStorage.removeItem(key); } catch { /* none kept */ } onDone(); };
+  return (
+    <form className="form wide" onSubmit={submit(async () => { if (await act.run(async () => { await putFile(course.uuid, path, new Blob([v])); await after?.(); })) close(); })}>
+      {draft !== null && draft !== text && <p role="status">This is your unsaved draft. Cancel brings back the saved text.</p>}
+      <Field label="Text, in Markdown" value={v} onChange={type} area={18} hint="## makes a heading, > a highlighted rule. A code block marked quiz makes a quiz: a question, lines starting - [x] or - [ ], then > and the reason." />
+      {act.error}
+      <div className="buttons"><button className="btn" disabled={act.busy}>Save text</button><button type="button" className="btn two" onClick={close}>Cancel</button></div>
+    </form>
+  );
+}
+
+function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
+  const { lessonId = "" } = useParams(), go = useNavigate();
+  const small = useMedia("(max-width:900px)"), [contents, showContents, closeContents] = useDrawer("contents");
+  const finished = (useLocation().state as { finished?: string } | null)?.finished, main = useRef<HTMLButtonElement>(null);
+  const all = lessonsOf(course), i = all.findIndex(l => l.id === lessonId), lesson = all[i];
+  const mod = course.modules.find(m => m.lessons.includes(lesson));
+  const t = useText(course, lesson?.file), { notes, marks } = useData(), [writing, write] = useState(""), noteBox = `note-${lessonId}`;
+  useTitle(lesson ? `${lesson.title}, ${course.code}` : "Lesson not found");
+  const here = lesson?.file && lesson.id; // opening an empty outline lesson isn't studying
+  useEffect(() => { if (here) setProgress(course.id, x => ({ ...x, at: here })); }, [course.id, here]);
+  if (!lesson || !mod) return <Notice title="Lesson not found">It may have been renamed. <Link to={`/c/${course.id}`}>Open {course.code}</Link></Notice>;
+
+  const prev = all[i - 1], next = all[i + 1], done = !!p.done[lesson.id], to = (id: string) => `/c/${course.id}/l/${id}`;
+  const mark = (on: boolean) => setProgress(course.id, x => {
+    const d = { ...x.done };
+    if (on) d[lesson.id] = Date.now(); else delete d[lesson.id];
+    return { ...x, done: d };
+  });
+  const last = !done && moduleDone(mod, p) === mod.lessons.length - 1;
+  const forward = () => {
+    if (!done) mark(true);
+    go(next ? to(next.id) : `/c/${course.id}`, { state: last ? { finished: `${mod.title} complete${mod.weight ? `, ${weightText(mod.weight)} of the exam` : ""}.` } : null });
+  };
+  const note = notes.find(n => n.course === course.id && n.lesson === lesson.id)?.body ?? "", marked = marks.some(m => m.course === course.id && m.lesson === lesson.id);
+  const file = lesson.file ?? `lessons/${slugify(lesson.id) || i}.md`;
+  const addFile = () => save(() => {
+    const { modules, entry, entryLabel, objectives, prerequisites, source } = course;
+    const manifest: Manifest = { entry, entryLabel, objectives, prerequisites, source, modules: modules.map(m => ({ ...m, lessons: m.lessons.map(l => (l.id === lesson.id ? { ...l, file } : l)) })) };
+    return db.from("courses").update({ manifest }).eq("id", course.uuid);
+  }, "courses");
+  const forwardLabel = done ? (next ? "Next lesson" : "Back to overview") : next ? "Mark done and continue" : "Mark done and finish";
+
+  return (
+    <div className="study">
+      {!small && <Outline key={mod.id} course={course} p={p} current={lesson.id} />}
+      <div className="page read">
+        <article>
+          <h1 className="ltitle">{lesson.title}</h1>
+          <p className="meta soft">{mod.title}, lesson {i + 1} of {all.length}</p>
+          <p className="actions"><button className="bare" aria-pressed={marked} onClick={() => setMark(course.id, lesson.id, !marked)}><Icon name={marked ? "marked" : "mark"} />{marked ? "Bookmarked" : "Bookmark"}</button>
+            {writing !== lesson.id && (!lesson.file || t.text !== undefined) && <button className="bare" onClick={() => write(lesson.id)}>{lesson.file ? "Edit text" : "Write this lesson"}</button>}</p>
+          {finished && <p className="finished" role="status"><Icon name="check" />{finished}</p>}
+          {writing === lesson.id ? <EditText key={lesson.id} course={course} path={file} text={t.text ?? ""} after={lesson.file ? undefined : addFile} onDone={() => { write(""); t.retry(); }} />
+            : lesson.file ? (t.text === undefined ? <LoadState {...t} /> : <Prose text={t.text} course={course} dir={file.replace(/[^/]*$/, "")} />) : (
+            <div className="prose">
+              <p>This lesson has no text yet.{course.source?.official && " It is a skill named in the official exam outline."}</p>
+              {course.source?.url && <p><a href={course.source.url} target="_blank" rel="noreferrer">Read it in the {course.source.label}</a></p>}
+              <p>If you study it somewhere else, you can still mark it done here.</p>
+            </div>
+          )}
+          {course.type === "interactive" && course.entry && <p className="drill"><Link className="btn two" to={`/c/${course.id}/practice?lesson=${lesson.id}`}>Practise this lesson</Link></p>}
+          <UdemyForLesson course={course} targets={[lesson.id, mod.id]} />
+          <section className="extra"><h2><label htmlFor={noteBox}>My note</label></h2>
+            <textarea id={noteBox} rows={4} maxLength={100000} value={note} onChange={e => setNote(course.id, lesson.id, e.target.value)} placeholder="Write what you want to remember" aria-describedby="note-help" />
+            <p id="note-help" className="soft">Saves as you type. All notes are in <Link to="/notes">My Notes</Link>.</p></section>
+          {done && <p className="isdone"><Icon name="check" />Done <button className="btn two" onClick={() => { mark(false); main.current?.focus(); }}>Mark as not done</button></p>}
+          <footer className="pn">
+            {prev ? <Link className="prev" to={to(prev.id)}>Previous<span className="soft">{prev.title}</span></Link> : <span />}
+            {small && <button className="contents" aria-haspopup="dialog" onClick={showContents}>Contents</button>}
+            {!done && next && <Link className="next" to={to(next.id)}>{small ? "Skip" : "Skip for now"}</Link>}
+            <button ref={main} className="btn" aria-label={small ? forwardLabel : undefined} onClick={forward}>{small ? (done ? (next ? "Next" : "Overview") : "Done") : forwardLabel}</button>
+          </footer>
+        </article>
+        <Toc text={t.text} />
+      </div>
+      {small && <Drawer open={contents} onClose={closeContents} label="Course contents" side="bottom">
+        <Outline course={course} p={p} current={lesson.id} inDrawer /></Drawer>}
+    </div>
+  );
+}
+
+/**
+ * Runs a package's own page in a sandbox with no access to the shell, its storage or sign-in.
+ * The page asks for its saved state and posts it back; "read" in that state is the list of finished lessons.
+ * When results also came from another device, the page gets a second course:load marked merge, combines both and saves.
+ * It can also ask to open a lesson or to clear the course. Messages are listed in docs/design/UX-DECISIONS.md.
+ */
+function Interactive({ course }: { course: Course }) {
+  useTitle(`${course.code} ${course.entryLabel ?? "interactive"}`);
+  const frame = useRef<HTMLIFrameElement>(null), go = useNavigate(), [params, setParams] = useSearchParams();
+  const [state, setState] = useState<"loading" | "slow" | "ready">("loading"), [tries, setTries] = useState(0);
+  const lesson = useRef(params.get("lesson")), { progress, held } = useData(), entry = course.entry, uuid = course.uuid, [src, setSrc] = useState("");
+  /** What the page is known to have, so its own saves aren't sent back to it */
+  const has = useRef(""), merging = useRef(false), saved = progress[course.id]?.state, other = held[course.id];
+  // Storage serves HTML as plain text, so the page is loaded from a local copy.
+  // shortcut: files the page links to beside itself won't load, inline them or serve packages from their own address
+  useEffect(() => {
+    if (!entry) return;
+    let url = "", live = true;
+    getFile(uuid, entry).then(b => { if (live) setSrc(url = URL.createObjectURL(new Blob([b], { type: "text/html" }))); }, () => live && setState("slow"));
+    return () => { live = false; URL.revokeObjectURL(url); };
+  }, [uuid, entry, tries]);
+  useEffect(() => {
+    if (state !== "ready" || saved === undefined || (other === undefined && canon(saved) === has.current)) return;
+    has.current = canon(saved); merging.current = true;
+    frame.current?.contentWindow?.postMessage({ type: "course:load", merge: true, data: saved }, "*");
+  }, [state, saved, other]);
+  useEffect(() => {
+    if (state !== "loading") return;
+    const t = setTimeout(() => setState("slow"), 5000);
+    return () => clearTimeout(t);
+  }, [state]);
+  const heldNow = useRef(other);
+  heldNow.current = other;
+  useEffect(() => {
+    const ids = new Set(lessonsOf(course).map(l => l.id));
+    const onMessage = (e: MessageEvent) => {
+      if (!frame.current || e.source !== frame.current.contentWindow) return;
+      const p = getProgress(course.id), saved = (p.state ?? {}) as { P?: object; X?: object };
+      if (e.data?.type === "course:ready") {
+        const held = heldNow.current;
+        has.current = canon(p.state);
+        frame.current.contentWindow!.postMessage({ type: "course:load", data: { P: { ...saved.P, read: p.done }, X: saved.X }, lesson: lesson.current, at: p.at }, "*");
+        if (held !== undefined) { merging.current = true; frame.current.contentWindow!.postMessage({ type: "course:load", merge: true, data: held }, "*"); }
+        setState("ready");
+        // Used once, so a reload returns to the set in progress instead of starting another
+        if (lesson.current) { lesson.current = null; setParams({}, { replace: true }); }
+      }
+      if (e.data?.type === "course:open" && ids.has(e.data.lesson)) go(`/c/${course.id}/l/${e.data.lesson}`);
+      if (e.data?.type === "course:reset") { has.current = canon(e.data.data); resetProgress(course.id, e.data.data); }
+      if (e.data?.type === "course:save" && e.data.data && typeof e.data.data === "object") {
+        const read: unknown = e.data.data.P?.read;
+        const done = Object.fromEntries(Object.entries(read && typeof read === "object" ? read : {}).filter(([k, v]) => ids.has(k) && typeof v === "number")) as Record<string, number>;
+        has.current = canon(e.data.data);
+        if (merging.current) { merging.current = false; mergedPractice(course.id); }
+        setProgress(course.id, x => ({ ...x, done, state: e.data.data }));
+      }
+    };
+    addEventListener("message", onMessage);
+    return () => removeEventListener("message", onMessage);
+  }, [course, go, setParams]);
+  if (!course.entry) return <Notice title="No practice here">This course doesn't have an interactive page.</Notice>;
+  return <>
+    {state !== "ready" && <p className="wait" role="status">{state === "loading" ? "Loading" : <>This page hasn't loaded yet. <button className="btn two" onClick={() => { setSrc(""); setState("loading"); setTries(n => n + 1); }}>Try again</button></>}</p>}
+    {src && <iframe key={src} ref={frame} className="frame" title={`${course.code} ${course.entryLabel ?? "interactive page"}`} src={src} sandbox="allow-scripts" />}
+  </>;
+}

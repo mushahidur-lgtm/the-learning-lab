@@ -1,0 +1,54 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+React, TypeScript and Vite, with Supabase for sign-in and Postgres. Chosen by the owner. GitHub Pages hosts the site. Creating any paid resource needs the owner's approval first.
+
+## Users
+One person: the owner, studying for professional AI certifications on a computer, tablet and phone. There is one account, with no public sign-up, roles or sharing.
+
+## Product Purpose
+The Learning Lab is a private, expandable library of courses. It keeps study guides, lessons, practice, notes and progress together. It succeeds when the owner can open it, resume the right lesson at once, and add a new category or course without touching application code.
+
+## Positioning
+Every course is an independent, portable package that can bring its own interactive `index.html`, while the library around it stays the same.
+
+## Operating Context
+- Study sessions move between reading a lesson, practising, taking notes and following links to outside sources such as Udemy.
+- The existing CCAO-F study page (21 skills, 60 questions, 4 sorting drills, 2 mock exam lengths) becomes the first interactive course.
+
+## Capabilities and Constraints
+- Global navigation: Dashboard, Course Library, Learning Paths, My Notes, Bookmarks, Settings.
+- Category, subcategory and course hierarchy is stored in the database. Each level can be added, renamed, edited, sorted, moved and deleted.
+- Two course types: standard (Markdown lessons in the shared shell) and interactive (own HTML, CSS and JavaScript, rendered in isolation).
+- Initial library, and nothing else:
+  - Certifications / Claude Cert: CCAO-F, CCDV-F, CCAR-F, CCDV-P, CCAR-P
+  - Certifications / Microsoft Cert: AI-901, AI-103, AI-200, AI-300, AB-100
+- No demonstration courses.
+- Udemy: store the course link, title, instructor, thumbnail, related lessons and personal completion. Never scrape protected content or bypass access controls. Open on Udemy when embedding isn't authorised.
+- Existing CCAO-F questions, scoring and saved progress must be preserved.
+
+## Brand Commitments
+- Name: The Learning Lab.
+- Binding visual direction from the owner: Swiss International Typographic Style, with the OpenStudy Swiss theme as primary reference and LearnPack as the reading reference.
+- Binding palette: #FFFFFF, #171717, #E53935, #707070, #D6D6D6, #F5F5F5.
+
+## Evidence on Hand
+- CCAO-F content: `../index.html`.
+- Outlines for the other nine courses come from public official exam pages, each with its source link and the date it was checked. Where no public outline exists, the course stays an empty shell and says so.
+- There are no testimonials, usage figures or course thumbnails. Do not invent any.
+
+## Product Principles
+1. Resuming study comes before reporting on it.
+2. Structure is the owner's to change, without code.
+3. A course package works on its own.
+4. Show a number only when it helps decide what to do next.
+5. Never present unverified exam facts as official.
+
+## Accessibility & Inclusion
+WCAG AA contrast, full keyboard use, visible focus and respect for reduced motion. Tested at 1440, 1024, 768 and 375 px.

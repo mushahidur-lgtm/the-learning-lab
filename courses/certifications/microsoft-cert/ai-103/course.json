@@ -1,0 +1,122 @@
+{
+  "format": 1,
+  "id": "ai-103",
+  "code": "AI-103",
+  "title": "Developing AI Apps and Agents on Azure",
+  "description": "Building generative, agentic, vision, text and extraction solutions.",
+  "type": "standard",
+  "source": {
+    "label": "Microsoft study guide for AI-103",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",
+    "official": true,
+    "checked": "2026-12-29"
+  },
+  "modules": [
+    {
+      "id": "d1",
+      "title": "Plan and manage an Azure AI solution",
+      "weight": [
+        25,
+        30
+      ],
+      "lessons": [
+        {
+          "id": "choose-the-appropriate-foundry-services-for-generative-ai-and-agents",
+          "title": "Choose the appropriate Foundry services for generative AI and agents"
+        },
+        {
+          "id": "set-up-ai-solutions-in-foundry",
+          "title": "Set up AI solutions in Foundry"
+        },
+        {
+          "id": "manage-monitor-and-secure-ai-systems",
+          "title": "Manage, monitor, and secure AI systems"
+        },
+        {
+          "id": "implement-responsible-ai-across-generative-ai-and-agentic-systems",
+          "title": "Implement responsible AI across generative AI and agentic systems"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Implement generative AI and agentic solutions",
+      "weight": [
+        30,
+        35
+      ],
+      "lessons": [
+        {
+          "id": "build-generative-applications-by-using-foundry",
+          "title": "Build generative applications by using Foundry"
+        },
+        {
+          "id": "build-agents-by-using-foundry",
+          "title": "Build agents by using Foundry"
+        },
+        {
+          "id": "optimize-and-operationalize-generative-ai-systems",
+          "title": "Optimize and operationalize generative AI systems"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Implement computer vision solutions",
+      "weight": [
+        10,
+        15
+      ],
+      "lessons": [
+        {
+          "id": "design-and-implement-image-and-video-generation-solutions",
+          "title": "Design and implement image- and video-generation solutions"
+        },
+        {
+          "id": "design-and-implement-multimodal-understanding-workflows",
+          "title": "Design and implement multimodal understanding workflows"
+        },
+        {
+          "id": "implement-responsible-ai-for-multimodal-content",
+          "title": "Implement responsible AI for multimodal content"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Implement text analysis solutions",
+      "weight": [
+        10,
+        15
+      ],
+      "lessons": [
+        {
+          "id": "apply-language-model-text-analysis",
+          "title": "Apply language model text analysis"
+        },
+        {
+          "id": "implement-speech-solutions",
+          "title": "Implement speech solutions"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "title": "Implement information extraction solutions",
+      "weight": [
+        10,
+        15
+      ],
+      "lessons": [
+        {
+          "id": "build-retrieval-and-grounding-pipelines",
+          "title": "Build retrieval and grounding pipelines"
+        },
+        {
+          "id": "extract-content-from-documents",
+          "title": "Extract content from documents"
+        }
+      ]
+    }
+  ]
+}

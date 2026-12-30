@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Learning Lab wireframes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@500;600;700&display=swap">
+<style>
+:root{--paper:#fff;--ink:#171717;--red:#e53935;--red-text:#c62828;--grey:#707070;--rule:#d6d6d6;--wash:#f5f5f5;--ui:"Inter Tight","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#bdbdbd;color:var(--ink);font:16px/1.4 var(--ui);padding:40px}
+body>h1{font-size:28px}body>p{max-width:75ch;margin:8px 0 0}body>h2{font-size:18px;margin:48px 0 12px}
+.frame{background:var(--paper);width:1440px;height:900px;overflow:hidden;display:grid;grid-template-columns:272px 1fr;zoom:.6}
+.phones{display:flex;gap:32px;flex-wrap:wrap}.phone{background:var(--paper);width:375px;height:812px;overflow:hidden;position:relative}
+.lab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.soft{color:var(--grey)}a{color:inherit;text-decoration:none}
+/* sidebar */
+.side{border-right:1px solid var(--ink);padding:28px 20px;font-size:15px}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.01em;display:flex;gap:10px;align-items:center;margin-bottom:28px}.brand::before{content:"";width:22px;height:10px;background:var(--red)}
+.side a{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rule);font-weight:500}
+.side a[aria-current]{font-weight:700;box-shadow:-20px 0 0 var(--paper),-24px 0 0 var(--red);color:var(--red-text)}
+.side .lab{display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);padding:28px 0 8px}
+.side .t1{font-weight:600}.side .t2{padding-left:16px}.side .t3{padding-left:32px;font-weight:500}
+.chev{display:inline-block;width:16px;color:var(--grey)}
+/* main */
+.main{padding:32px 56px;overflow:hidden}.top{display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:12px;font-size:14px}
+.h{font-weight:700;letter-spacing:-.035em;line-height:1}
+.tools{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin:28px 0 8px}
+.field{border-bottom:1.5px solid var(--grey);padding:8px 0;color:var(--grey);font-size:15px}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:12px 18px;font-weight:600;font-size:15px}.btn.two{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.grp{display:flex;justify-content:space-between;align-items:baseline;border-top:4px solid var(--ink);padding:10px 0 12px;margin-top:22px}
+.crs{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;border-top:1px solid var(--rule);padding:12px 0;align-items:center;font-size:15px}
+.crs .code{grid-column:span 2;font-weight:700;font-size:27px;letter-spacing:-.03em}.crs .ttl{grid-column:span 4;font-weight:600}.crs .wr{grid-column:span 3}.crs .st{grid-column:span 2}.crs .dt{text-align:right}
+/* the weight rule */
+.wrule{display:flex;gap:3px;height:12px}.wrule i{background:linear-gradient(90deg,var(--ink) var(--d,0%),var(--rule) 0)}.wrule i.now{box-shadow:0 5px 0 -1px var(--paper),0 8px 0 -1px var(--red)}
+.big.wrule{height:auto;gap:4px;margin:30px 0 26px}.big.wrule>div{border-top:14px solid var(--rule);border-image:linear-gradient(90deg,var(--ink) var(--d,0%),var(--rule) 0) 1;padding-top:12px;font-size:14px;line-height:1.3}
+.big b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}.big .now b{color:var(--red)}
+.less{display:grid;grid-template-columns:48px 1fr 160px 90px;border-top:1px solid var(--rule);padding:12px 0;align-items:baseline}
+/* reader */
+.reader{display:grid;grid-template-columns:272px minmax(0,1fr);height:100%}.out{background:var(--wash);padding:28px 20px;font-size:14px;border-right:1px solid var(--rule)}
+.out p{padding:7px 0 7px 26px;position:relative}.out p::before{content:"";position:absolute;left:2px;top:12px;width:10px;height:10px;border:1.5px solid var(--grey)}.out .done::before{background:var(--ink);border-color:var(--ink)}.out .cur{font-weight:700;color:var(--red-text)}.out .cur::before{border-color:var(--red);background:linear-gradient(90deg,var(--red) 50%,transparent 0)}
+.out h4{font-size:14px;margin:18px 0 4px;border-top:1px solid var(--ink);padding-top:10px;display:flex;justify-content:space-between}
+.art{padding:32px 56px;display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:40px}.prose{font:17px/1.65 Inter,Arial,sans-serif}.prose .h{font-family:var(--ui)}.prose p{margin:16px 0}.prose h3{font:700 22px/1.2 var(--ui);letter-spacing:-.015em;margin:28px 0 0}
+.rule{border-left:4px solid var(--red);padding:2px 0 2px 20px;font:600 21px/1.4 var(--ui);letter-spacing:-.01em}
+.marg{font-size:14px;border-top:1px solid var(--ink);padding-top:10px;align-self:start}.marg p{padding:8px 0;border-bottom:1px solid var(--rule)}
+.pn{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:14px;margin-top:26px;font-weight:600}
+/* phone */
+.pbar{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 16px;border-bottom:1px solid var(--ink);font-weight:600;font-size:15px}.pbody{padding:24px 16px}
+.pc{border-top:1px solid var(--rule);padding:14px 0}.pc .r{display:flex;justify-content:space-between;align-items:baseline}
+.pfoot{position:absolute;inset:auto 0 0 0;display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--ink);background:var(--paper);font-weight:600;font-size:15px}.pfoot span{padding:17px 8px;text-align:center}.pfoot span+span{border-left:1px solid var(--rule)}
+</style></head><body>
+<h1>The Learning Lab: wireframes for approval</h1>
+<p>Layout, hierarchy and type at true proportions. Progress and dates are sample data. Course names, lessons and CCAO-F weights come from your study page. Microsoft weights use the midpoint of each published range.</p>
+<h2>1. Course library, 1440 px</h2><div class="frame" id="f1"></div>
+<h2>2. Course overview, 1440 px</h2><div class="frame" id="f2"></div>
+<h2>3. Lesson, 1440 px</h2><div class="frame" id="f3"></div>
+<h2>4. Phone, 375 px: library, menu, lesson</h2><div class="phones" id="ph"></div>
+<script>
+const wr=(ws,done=[],now=-1)=>ws?`<div class="wrule">${ws.map((w,i)=>`<i class="${i===now?"now":""}" style="flex:${w};--d:${done[i]||0}%"></i>`).join("")}</div>`:`<span class="soft">Outline not verified</span>`;
+const A=[["CCAO-F","Claude Certified Associate, Foundations",[15,20,15,18,15,17],[100,60],1,"In progress","Today"],["CCDV-F","Claude Certified Developer, Foundations"],["CCAR-F","Claude Certified Architect, Foundations"],["CCDV-P","Claude Certified Developer, Professional"],["CCAR-P","Claude Certified Architect, Professional"]];
+const M=[["AI-901","Azure AI Fundamentals",[42.5,57.5]],["AI-103","Developing AI Apps and Agents on Azure",[27.5,32.5,12.5,12.5,12.5]],["AI-200","Developing AI Cloud Solutions on Azure",[22.5,27.5,22.5,22.5]],["AI-300","Operationalizing ML and Generative AI",[17.5,27.5,22.5,12.5,12.5]],["AB-100","Agentic AI Business Solutions Architect",[37.5,32.5,22.5]]];
+const row=c=>`<div class="crs"><span class="code">${c[0]}</span><span class="ttl">${c[1]}</span><span class="wr">${wr(c[2],c[3],c[4])}</span><span class="st ${c[5]?"":"soft"}">${c[5]||"Not started"}</span><span class="dt soft">${c[6]||"Never"}</span></div>`;
+const side=(cur)=>`<aside class="side"><div class="brand">The Learning Lab</div>${["Dashboard","Course Library","Learning Paths","My Notes","Bookmarks","Settings"].map(x=>`<a ${x===cur?"aria-current":""}>${x}</a>`).join("")}<div class="lab"><span>Library</span><span>Edit</span></div><a class="t1"><span><span class="chev">−</span>Certifications</span></a><a class="t2"><span><span class="chev">−</span>Claude Cert</span><span class="soft">5</span></a>${A.map(c=>`<a class="t3" ${c[0]===cur?"aria-current":""}>${c[0]}</a>`).join("")}<a class="t2"><span><span class="chev">+</span>Microsoft Cert</span><span class="soft">5</span></a></aside>`;
+f1.innerHTML=side("Course Library")+`<div class="main"><div class="top"><b>Course Library</b><span class="soft">10 courses</span></div><div class="tools"><h2 class="h" style="grid-column:span 5;font-size:60px">Library</h2><div class="field" style="grid-column:span 3">Search courses</div><div class="field" style="grid-column:span 2">All categories</div><div style="grid-column:span 2;text-align:right"><span class="btn">Add course</span></div></div><div class="grp"><b>Claude Cert</b><span class="soft" style="font-size:14px">Certifications</span></div>${A.map(row).join("")}<div class="grp"><b>Microsoft Cert</b><span class="soft" style="font-size:14px">Certifications</span></div>${M.map(row).join("")}</div>`;
+const D=[["Task definition and prompting",15,100],["Output evaluation and quality control",20,60],["Capability, model and context selection",15],["Workflow design and integration",18],["Configuration and knowledge management",15],["Responsible use and governance",17]];
+f2.innerHTML=side("CCAO-F")+`<div class="main"><div class="top"><span class="soft">Certifications / Claude Cert</span><span>Overview &nbsp; Lessons &nbsp; Practice &nbsp; Notes</span></div><h2 class="h" style="font-size:148px;margin:30px 0 14px -8px">CCAO-F</h2><div style="display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:end"><p style="font-size:20px;max-width:46ch">Claude Certified Associate, Foundations. Tests judgement: what should you do next, and why.</p><div style="text-align:right"><span class="btn">Resume lesson 6: Review depth</span></div></div><div class="big wrule">${D.map((d,i)=>`<div class="${i===1?"now":""}" style="flex:${d[1]};--d:${d[2]||0}%"><b>${d[1]}%</b>${d[0]}</div>`).join("")}</div><div class="grp"><b>Output evaluation and quality control</b><span class="soft" style="font-size:14px">2 of 4 lessons done</span></div>${[["4","Output evaluation and fitness for purpose","Done","2/3"],["5","Hallucination detection and verification","Done","3/3"],["6","Review depth and escalation","Resume","0/3"],["7","Output adaptation and format selection","Not started","0/3"]].map((l,i)=>`<div class="less"><b>${l[0]}</b><span style="font-weight:600">${l[1]}</span><span ${i===2?'style="color:var(--red-text);font-weight:700"':'class="soft"'}>${l[2]}</span><span class="soft" style="text-align:right">${l[3]} quiz</span></div>`).join("")}</div>`;
+const les=`<h2 class="h" style="font-size:SZ;margin:MG">Review depth and escalation</h2><p>Match review effort to the cost of being wrong and to where the output is going. An internal brainstorm gets a skim. Legal, financial, medical or client-facing material needs a qualified person's sign-off.</p><h3>How to decide</h3><p class="rule">Two questions: who is hurt if this is wrong, and can it be taken back?</p><h3>Common trap</h3><p>One review level for everything: exhausting for low stakes, dangerous for high.</p>`;
+f3.innerHTML=side("CCAO-F")+`<div class="reader"><div class="out"><b style="font-size:20px;letter-spacing:-.02em">CCAO-F</b><h4>Task definition <span class="soft">3/3</span></h4><p class="done">Prompt construction</p><p class="done">Task decomposition</p><p class="done">Prompt diagnosis</p><h4>Output evaluation <span class="soft">2/4</span></h4><p class="done">Fitness for purpose</p><p class="done">Hallucination detection</p><p class="cur">Review depth</p><p>Output adaptation</p><h4>Capability selection <span class="soft">0/3</span></h4><p>Capability selection</p><p>Model and effort</p><p>Context and memory</p></div><div class="art"><div class="prose"><p class="soft" style="font:500 15px var(--ui);margin:0">Output evaluation, lesson 6 of 21</p>${les.replace("SZ","50px").replace("MG","10px 0 22px -2px")}<div class="pn"><span>Previous<br><span class="soft">Hallucination detection</span></span><span class="btn">Mark done and continue</span></div></div><div class="marg"><b>On this page</b><p>How to decide</p><p>Common trap</p><p>Try it in Claude</p><p>Quiz, 3 questions</p><b style="display:block;margin-top:22px">Your notes</b><p class="soft">Write a note on this lesson</p><b style="display:block;margin-top:22px">Bookmark</b></div></div></div>`;
+ph.innerHTML=`<div class="phone"><div class="pbar"><span>Menu</span><span>Search</span></div><div class="pbody"><h2 class="h" style="font-size:44px;margin-bottom:20px">Library</h2><div class="grp" style="margin-top:0"><b>Claude Cert</b></div>${A.map(c=>`<div class="pc"><div class="r"><b style="font-size:24px;letter-spacing:-.03em">${c[0]}</b><span class="soft" style="font-size:14px">${c[5]||"Not started"}</span></div><p style="font-size:15px;margin:2px 0 10px">${c[1]}</p>${wr(c[2],c[3],c[4])}</div>`).join("")}</div></div>
+<div class="phone"><div class="pbar"><span>Close</span></div><div style="height:760px">${side("CCAO-F").replace('class="side"','class="side" style="border:0"')}</div></div>
+<div class="phone"><div class="pbar"><span>Menu</span><b>CCAO-F</b><span>Notes</span></div><div class="pbody prose" style="font-size:17px"><p class="soft" style="font:500 15px var(--ui);margin:0">Output evaluation, lesson 6 of 21</p>${les.replace("SZ","36px").replace("MG","8px 0 16px")}</div><div class="pfoot"><span>Previous</span><span>Contents</span><span style="background:var(--ink);color:#fff">Done, next</span></div></div>`;
+</script></body></html>

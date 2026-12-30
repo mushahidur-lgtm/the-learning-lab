@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "id": "ccar-p",
+  "code": "CCAR-P",
+  "title": "Claude Certified Architect, Professional",
+  "description": "Designing, governing and evaluating enterprise Claude solutions.",
+  "type": "standard",
+  "source": {
+    "label": "CCAR-P exam guide 1.1",
+    "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf",
+    "official": true,
+    "checked": "2026-12-29"
+  },
+  "modules": [
+    {
+      "id": "d1",
+      "title": "Solution Design and Architecture",
+      "weight": [
+        18,
+        18
+      ],
+      "lessons": [
+        {
+          "id": "task-delegation-between-claude-and-humans",
+          "title": "Task Delegation Between Claude and Humans"
+        },
+        {
+          "id": "end-to-end-architecture-evaluation",
+          "title": "End-to-End Architecture Evaluation"
+        },
+        {
+          "id": "architectural-pattern-selection",
+          "title": "Architectural Pattern Selection"
+        },
+        {
+          "id": "orchestrator-and-subagent-decomposition",
+          "title": "Orchestrator and Subagent Decomposition"
+        },
+        {
+          "id": "value-based-architectural-decisions",
+          "title": "Value-Based Architectural Decisions"
+        },
+        {
+          "id": "deployment-surface-and-agent-runtime-selection",
+          "title": "Deployment Surface and Agent Runtime Selection"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Claude Models, Prompting, and Context Engineering",
+      "weight": [
+        13,
+        13
+      ],
+      "lessons": [
+        {
+          "id": "model-tier-selection",
+          "title": "Model Tier Selection"
+        },
+        {
+          "id": "system-prompt-diagnosis-and-revision",
+          "title": "System Prompt Diagnosis and Revision"
+        },
+        {
+          "id": "prompting-technique-selection",
+          "title": "Prompting Technique Selection"
+        },
+        {
+          "id": "context-composition-and-token-economics",
+          "title": "Context Composition and Token Economics"
+        },
+        {
+          "id": "cache-breakpoints-and-reusable-packaging",
+          "title": "Cache Breakpoints and Reusable Packaging"
+        },
+        {
+          "id": "reasoning-effort-and-context-lifecycle",
+          "title": "Reasoning Effort and Context Lifecycle"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Integration",
+      "weight": [
+        21,
+        21
+      ],
+      "lessons": [
+        {
+          "id": "least-privilege-tool-configuration",
+          "title": "Least-Privilege Tool Configuration"
+        },
+        {
+          "id": "authentication-and-authorization-posture",
+          "title": "Authentication and Authorization Posture"
+        },
+        {
+          "id": "relieving-the-binding-performance-constraint",
+          "title": "Relieving the Binding Performance Constraint"
+        },
+        {
+          "id": "instrumentation-and-monitoring-gaps",
+          "title": "Instrumentation and Monitoring Gaps"
+        },
+        {
+          "id": "retrieval-architecture-selection",
+          "title": "Retrieval Architecture Selection"
+        },
+        {
+          "id": "connection-mechanism-selection",
+          "title": "Connection Mechanism Selection"
+        },
+        {
+          "id": "progressive-discovery-vs-monolithic-context-loading",
+          "title": "Progressive Discovery vs. Monolithic Context Loading"
+        },
+        {
+          "id": "production-reliability-controls",
+          "title": "Production Reliability Controls"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Evaluation, Testing, and Optimization",
+      "weight": [
+        17,
+        17
+      ],
+      "lessons": [
+        {
+          "id": "evaluation-coverage-gaps",
+          "title": "Evaluation Coverage Gaps"
+        },
+        {
+          "id": "deriving-evaluations-from-business-processes",
+          "title": "Deriving Evaluations from Business Processes"
+        },
+        {
+          "id": "llm-as-judge-design-and-bias",
+          "title": "LLM-as-Judge Design and Bias"
+        },
+        {
+          "id": "experimental-design-for-configuration-comparison",
+          "title": "Experimental Design for Configuration Comparison"
+        },
+        {
+          "id": "root-cause-isolation-from-logs-and-traces",
+          "title": "Root-Cause Isolation from Logs and Traces"
+        },
+        {
+          "id": "cost-and-latency-optimization",
+          "title": "Cost and Latency Optimization"
+        },
+        {
+          "id": "model-version-migration",
+          "title": "Model Version Migration"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "title": "Governance, Safety, and Risk Management",
+      "weight": [
+        16,
+        16
+      ],
+      "lessons": [
+        {
+          "id": "guardrail-placement",
+          "title": "Guardrail Placement"
+        },
+        {
+          "id": "prompt-injection-surface-and-controls",
+          "title": "Prompt Injection Surface and Controls"
+        },
+        {
+          "id": "risk-assessment-and-ranking",
+          "title": "Risk Assessment and Ranking"
+        },
+        {
+          "id": "human-in-the-loop-checkpoints",
+          "title": "Human-in-the-Loop Checkpoints"
+        },
+        {
+          "id": "architectural-controls-for-compliance-obligations",
+          "title": "Architectural Controls for Compliance Obligations"
+        },
+        {
+          "id": "bias-source-identification-and-mitigation",
+          "title": "Bias Source Identification and Mitigation"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "title": "Stakeholder Communication and Lifecycle Management",
+      "weight": [
+        7,
+        7
+      ],
+      "lessons": [
+        {
+          "id": "unsupportable-commitments-in-requirements-and-slas",
+          "title": "Unsupportable Commitments in Requirements and SLAs"
+        },
+        {
+          "id": "architecture-decision-records",
+          "title": "Architecture Decision Records"
+        },
+        {
+          "id": "operational-handoff-completeness",
+          "title": "Operational Handoff Completeness"
+        }
+      ]
+    },
+    {
+      "id": "d7",
+      "title": "Developer Productivity and Operational Enablement",
+      "weight": [
+        8,
+        8
+      ],
+      "lessons": [
+        {
+          "id": "packaging-and-distributing-claude-code-workflows",
+          "title": "Packaging and Distributing Claude Code Workflows"
+        },
+        {
+          "id": "agent-sdk-and-claude-code-configuration",
+          "title": "Agent SDK and Claude Code Configuration"
+        },
+        {
+          "id": "accountability-for-ai-generated-code",
+          "title": "Accountability for AI-Generated Code"
+        }
+      ]
+    }
+  ]
+}

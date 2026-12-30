@@ -1,0 +1,122 @@
+{
+  "format": 1,
+  "id": "ai-300",
+  "code": "AI-300",
+  "title": "Operationalizing Machine Learning and Generative AI Solutions",
+  "description": "Running machine learning and generative AI in production.",
+  "type": "standard",
+  "source": {
+    "label": "Microsoft study guide for AI-300",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-300",
+    "official": true,
+    "checked": "2026-12-29"
+  },
+  "modules": [
+    {
+      "id": "d1",
+      "title": "Design and implement an MLOps infrastructure",
+      "weight": [
+        15,
+        20
+      ],
+      "lessons": [
+        {
+          "id": "create-and-manage-resources-in-a-machine-learning-workspace",
+          "title": "Create and manage resources in a Machine Learning workspace"
+        },
+        {
+          "id": "create-and-manage-assets-in-a-machine-learning-workspace",
+          "title": "Create and manage assets in a Machine Learning workspace"
+        },
+        {
+          "id": "implement-iac-for-machine-learning",
+          "title": "Implement IaC for Machine Learning"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Implement machine learning model lifecycle and operations",
+      "weight": [
+        25,
+        30
+      ],
+      "lessons": [
+        {
+          "id": "orchestrate-model-training",
+          "title": "Orchestrate model training"
+        },
+        {
+          "id": "implement-model-registration-and-versioning",
+          "title": "Implement model registration and versioning"
+        },
+        {
+          "id": "deploy-machine-learning-models-for-production-environments",
+          "title": "Deploy machine learning models for production environments"
+        },
+        {
+          "id": "monitor-and-maintain-machine-learning-models-in-production",
+          "title": "Monitor and maintain machine learning models in production"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Design and implement a GenAIOps infrastructure",
+      "weight": [
+        20,
+        25
+      ],
+      "lessons": [
+        {
+          "id": "implement-foundry-environments-and-platform-configuration",
+          "title": "Implement Foundry environments and platform configuration"
+        },
+        {
+          "id": "deploy-and-manage-foundation-models-for-production-workloads",
+          "title": "Deploy and manage foundation models for production workloads"
+        },
+        {
+          "id": "implement-prompt-versioning-and-management-with-source-control",
+          "title": "Implement prompt versioning and management with source control"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Implement generative AI quality assurance and observability",
+      "weight": [
+        10,
+        15
+      ],
+      "lessons": [
+        {
+          "id": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents",
+          "title": "Configure evaluation and validation for generative AI applications and agents"
+        },
+        {
+          "id": "implement-observability-for-generative-ai-applications-and-agents",
+          "title": "Implement observability for generative AI applications and agents"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "title": "Optimize generative AI systems and model performance",
+      "weight": [
+        10,
+        15
+      ],
+      "lessons": [
+        {
+          "id": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy",
+          "title": "Optimize retrieval-augmented generation (RAG) performance and accuracy"
+        },
+        {
+          "id": "implement-advanced-fine-tuning-and-model-customization",
+          "title": "Implement advanced fine-tuning and model customization"
+        }
+      ]
+    }
+  ]
+}

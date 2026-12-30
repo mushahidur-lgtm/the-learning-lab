@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "ai-901",
+  "code": "AI-901",
+  "title": "Azure AI Fundamentals",
+  "description": "AI concepts, and building with Microsoft Foundry at a foundation level.",
+  "type": "standard",
+  "source": {
+    "label": "Microsoft study guide for AI-901",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901",
+    "official": true,
+    "checked": "2026-12-29"
+  },
+  "modules": [
+    {
+      "id": "d1",
+      "title": "Identify AI concepts and capabilities",
+      "weight": [
+        40,
+        45
+      ],
+      "lessons": [
+        {
+          "id": "describe-principles-of-responsible-ai",
+          "title": "Describe principles of responsible AI"
+        },
+        {
+          "id": "identify-ai-model-components-and-configurations",
+          "title": "Identify AI model components and configurations"
+        },
+        {
+          "id": "identify-ai-workloads",
+          "title": "Identify AI workloads"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Implement AI solutions by using Microsoft Foundry",
+      "weight": [
+        55,
+        60
+      ],
+      "lessons": [
+        {
+          "id": "implement-generative-ai-apps-and-agents-by-using-foundry",
+          "title": "Implement generative AI apps and agents by using Foundry"
+        },
+        {
+          "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
+          "title": "Implement AI solutions for text and speech by using Foundry"
+        },
+        {
+          "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
+          "title": "Implement AI solutions with computer vision and image-generation capabilities by using Foundry"
+        },
+        {
+          "id": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+          "title": "Implement AI solutions for information extraction by using Foundry"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { test } from "node:test";
+import { canon, cleanProgress, EMPTY, filterCourses, freeId, lessonsOf, moved, parseQuiz, parseWeight, readOld, readPackage, stats, studied, weightText, type Course, readDraft } from "../src/model.ts";
+
+const root = new URL("../courses/", import.meta.url);
+const tree: { id: string; title: string; children: { id: string; title: string; courses: string[] }[] }[] = JSON.parse(readFileSync(new URL("library.json", root), "utf8"));
+const dirs = tree.flatMap(c => c.children.flatMap(s => s.courses.map(id => ({ dir: `${c.id}/${s.id}/${id}/`, c, s }))));
+const raw = (dir: string) => JSON.parse(readFileSync(new URL(dir + "course.json", root), "utf8"));
+const filesIn = (dir: string) => new Set(readdirSync(new URL(dir, root), { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => relative(fileURLToPath(new URL(dir, root)), join(f.parentPath, f.name)).replaceAll("\\", "/")));
+const courses: Course[] = dirs.map(({ dir, c, s }, position) => {
+  const { slug, manifest, ...p } = readPackage(raw(dir), filesIn(dir));
+  return { ...p, ...manifest, id: slug, uuid: slug, category: c.title, subcategory: s.title, categoryId: s.id, position };
+});
+
+test("the library holds exactly the ten requested certifications", () => {
+  assert.deepEqual(courses.map(c => c.code), ["CCAO-F", "CCDV-F", "CCAR-F", "CCDV-P", "CCAR-P", "AI-901", "AI-103", "AI-200", "AI-300", "AB-100"]);
+});
+
+test("every package is complete", () => {
+  for (const { dir } of dirs) assert.ok(filesIn(dir).has("README.md"), dir);
+  for (const c of courses) {
+    const lo = c.modules.reduce((s, m) => s + m.weight![0], 0), hi = c.modules.reduce((s, m) => s + m.weight![1], 0);
+    assert.ok(lo <= 100 && hi >= 100, `${c.code} weights ${lo}-${hi}`);
+  }
+});
+
+test("progress picks the next lesson and status", () => {
+  const c = courses[0], ls = lessonsOf(c);
+  assert.equal(stats(c, EMPTY).status, "Not started");
+  const s = stats(c, { done: { [ls[0].id]: 1, gone: 1 }, last: 1 });
+  assert.deepEqual([s.done, s.next, s.status], [1, ls[1], "In progress"]);
+  assert.equal(stats(c, { done: Object.fromEntries(ls.map(l => [l.id, 1])) }).status, "Completed");
+  assert.equal(stats(courses[1], EMPTY).status, "Outline only");
+});
+
+test("resume goes where the reader was, then onwards, then back to skipped lessons", () => {
+  const c = courses[0], ls = lessonsOf(c), done = (...ids: string[]) => Object.fromEntries(ids.map(i => [i, 1]));
+  assert.equal(stats(c, { done: {}, at: "s6" }).next?.id, "s6");
+  assert.equal(stats(c, { done: done("s10"), at: "s10" }).next?.id, "s11");
+  assert.equal(stats(c, { done: done("s21"), at: "s21" }).next?.id, ls[0].id);
+  assert.equal(stats(c, { done: {}, at: "removed" }).next?.id, ls[0].id);
+});
+
+test("damaged saved progress is dropped, the rest is kept", () => {
+  assert.deepEqual(cleanProgress({ a: {}, b: null, c: { done: { s1: 1 } }, d: { done: [] } }), { c: { done: { s1: 1 } } });
+  for (const v of [null, 3, "x", []]) assert.deepEqual(cleanProgress(v), {});
+});
+
+test("search, filter and sort", () => {
+  assert.deepEqual(filterCourses(courses, {}, "architect found", "", "library").map(c => c.code), ["CCAR-F"]);
+  for (const q of ["ccaof", "CCAO-F", "ccao f"]) assert.equal(filterCourses(courses, {}, q, "", "library")[0]?.code, "CCAO-F", q);
+  assert.equal(filterCourses(courses, {}, "", "microsoft-cert", "library").length, 5);
+  assert.equal(filterCourses(courses, { "ai-200": { done: {}, last: 5 } }, "", "", "recent")[0].code, "AI-200");
+});
+
+test("labels", () => {
+  assert.equal(weightText([20, 20]), "20%");
+  assert.equal(weightText([40, 45]), "40–45%");
+  assert.equal(studied(new Date(2026, 0, 1, 23).getTime(), new Date(2026, 0, 2, 1)), "yesterday");
+});
+
+test("a package that would break the library is refused with a reason", () => {
+  const ok = { id: "x", code: "X", title: "X", modules: [{ id: "m", title: "M", lessons: [{ id: "a", title: "A", file: "lessons/a.md" }] }] }, files = new Set(["lessons/a.md", "../secret.md"]);
+  assert.equal(readPackage(ok, files).manifest.modules[0].lessons[0].file, "lessons/a.md");
+  const lesson = (l: object) => ({ ...ok, modules: [{ id: "m", title: "M", lessons: [l] }] });
+  assert.throws(() => readPackage([], files), /isn't a course/);
+  assert.throws(() => readPackage({ ...ok, title: " " }, files), /"title"/);
+  assert.throws(() => readPackage(lesson({ id: "m", title: "A" }), files), /twice/);
+  assert.throws(() => readPackage(lesson({ id: "a", title: "A", file: "b.md" }), files), /no such file/);
+  assert.throws(() => readPackage(lesson({ id: "a", title: "A", file: "../secret.md" }), files), /no such file/);
+  assert.throws(() => readPackage({ ...ok, type: "interactive" }, files), /no such file/);
+  assert.equal(readPackage({ ...ok, source: { label: "s", url: "javascript:alert(1)" } }, files).manifest.source?.url, undefined);
+});
+
+test("small helpers", () => {
+  assert.deepEqual(["20", " 15-20% ", "", "abc", "30-20", "0", "101"].map(parseWeight), [[20, 20], [15, 20], undefined, null, null, null, null]);
+  assert.equal(freeId("AZ-900: Intro!", ["az-900-intro"]), "az-900-intro-2");
+  assert.equal(freeId("数学", []), "item");
+  const l = [{ position: 1 }, { position: 2 }, { position: 3 }];
+  assert.deepEqual([moved(l, 2, -1), moved(l, 1, -1), moved(l, 0, 1), moved(l, 0, -1)], [1.5, 0, 2.5, undefined]);
+  assert.equal(canon({ b: [{ d: 1, c: 2 }], a: 1 }), canon({ a: 1, b: [{ c: 2, d: 1 }] }));
+  assert.deepEqual(parseQuiz("Why?\n- [x] A\n- [ ] B\n> Because.\n\nno options here"), [{ text: "Why?", options: [{ text: "A", right: true }, { text: "B", right: false }], why: "Because." }]);
+});
+
+test("old saves are read in both forms", () => {
+  assert.deepEqual(readOld({ P: { read: { s1: 5, s2: 0 } }, X: {} })["ccao-f"].done, { s1: 5 });
+  assert.deepEqual(readOld({ "ccao-f": { done: { s1: 5 } }, bad: 1 }), { "ccao-f": { done: { s1: 5 } } });
+  assert.deepEqual(readOld("nonsense"), {});
+});
+
+test("an outline draft keeps lesson text written since", () => {
+  const saved = { code: "A", title: "T", about: "", where: "c", goals: "", before: "", mods: [{ id: "m", title: "M", weight: "", lessons: [{ id: "l", title: "L", file: "lessons/l.md" }] }] };
+  const old = JSON.stringify({ ...saved, title: "Changed", mods: [{ id: "m", title: "M", weight: "", lessons: [{ id: "l", title: "New name" }, { id: "x", title: "Added" }] }] });
+  const d = readDraft(old, saved)!;
+  assert.equal(d.title, "Changed");
+  assert.deepEqual(d.mods[0].lessons, [{ id: "l", title: "New name", file: "lessons/l.md" }, { id: "x", title: "Added" }]);
+  assert.equal(readDraft(null, saved), null);
+});

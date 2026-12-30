@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "id": "ccao-f",
+  "code": "CCAO-F",
+  "title": "Claude Certified Associate, Foundations",
+  "description": "Tests judgement: what should you do next, and why.",
+  "type": "interactive",
+  "entry": "index.html",
+  "entryLabel": "Practice",
+  "source": {
+    "label": "CCAO-F exam guide 1.1",
+    "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "official": true,
+    "checked": "2026-12-29"
+  },
+  "modules": [
+    {
+      "id": "d1",
+      "title": "Task definition and prompting",
+      "weight": [
+        15,
+        15
+      ],
+      "lessons": [
+        {
+          "id": "s1",
+          "title": "Prompt construction",
+          "file": "lessons/s1.md"
+        },
+        {
+          "id": "s2",
+          "title": "Task decomposition and sequencing",
+          "file": "lessons/s2.md"
+        },
+        {
+          "id": "s3",
+          "title": "Prompt diagnosis and iteration",
+          "file": "lessons/s3.md"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Output evaluation and quality control",
+      "weight": [
+        20,
+        20
+      ],
+      "lessons": [
+        {
+          "id": "s4",
+          "title": "Output evaluation and fitness for purpose",
+          "file": "lessons/s4.md"
+        },
+        {
+          "id": "s5",
+          "title": "Hallucination detection and verification",
+          "file": "lessons/s5.md"
+        },
+        {
+          "id": "s6",
+          "title": "Review depth and escalation",
+          "file": "lessons/s6.md"
+        },
+        {
+          "id": "s7",
+          "title": "Output adaptation and format selection",
+          "file": "lessons/s7.md"
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Capability, model and context selection",
+      "weight": [
+        15,
+        15
+      ],
+      "lessons": [
+        {
+          "id": "s8",
+          "title": "Capability selection",
+          "file": "lessons/s8.md"
+        },
+        {
+          "id": "s9",
+          "title": "Model and effort selection",
+          "file": "lessons/s9.md"
+        },
+        {
+          "id": "s10",
+          "title": "Context and memory management",
+          "file": "lessons/s10.md"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Workflow design and integration",
+      "weight": [
+        18,
+        18
+      ],
+      "lessons": [
+        {
+          "id": "s11",
+          "title": "End-to-end deliverable workflows",
+          "file": "lessons/s11.md"
+        },
+        {
+          "id": "s12",
+          "title": "Delegation and workflow redesign",
+          "file": "lessons/s12.md"
+        },
+        {
+          "id": "s13",
+          "title": "Repeatable workflow design",
+          "file": "lessons/s13.md"
+        },
+        {
+          "id": "s14",
+          "title": "Capability communication",
+          "file": "lessons/s14.md"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "title": "Configuration and knowledge management",
+      "weight": [
+        15,
+        15
+      ],
+      "lessons": [
+        {
+          "id": "s15",
+          "title": "Project configuration",
+          "file": "lessons/s15.md"
+        },
+        {
+          "id": "s16",
+          "title": "Connector and knowledge management",
+          "file": "lessons/s16.md"
+        },
+        {
+          "id": "s17",
+          "title": "Persistent-instruction design",
+          "file": "lessons/s17.md"
+        },
+        {
+          "id": "s18",
+          "title": "Configuration lifecycle and degradation",
+          "file": "lessons/s18.md"
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "title": "Responsible use, data protection and governance",
+      "weight": [
+        17,
+        17
+      ],
+      "lessons": [
+        {
+          "id": "s19",
+          "title": "Use-case appropriateness",
+          "file": "lessons/s19.md"
+        },
+        {
+          "id": "s20",
+          "title": "Data protection in practice",
+          "file": "lessons/s20.md"
+        },
+        {
+          "id": "s21",
+          "title": "Policy, ethics and diligence",
+          "file": "lessons/s21.md"
+        }
+      ]
+    }
+  ]
+}

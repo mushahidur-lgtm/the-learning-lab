@@ -1,0 +1,30 @@
+[
+  {
+    "id": "certifications",
+    "title": "Certifications",
+    "children": [
+      {
+        "id": "claude-cert",
+        "title": "Claude Cert",
+        "courses": [
+          "ccao-f",
+          "ccdv-f",
+          "ccar-f",
+          "ccdv-p",
+          "ccar-p"
+        ]
+      },
+      {
+        "id": "microsoft-cert",
+        "title": "Microsoft Cert",
+        "courses": [
+          "ai-901",
+          "ai-103",
+          "ai-200",
+          "ai-300",
+          "ab-100"
+        ]
+      }
+    ]
+  }
+]
