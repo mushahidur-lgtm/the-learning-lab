@@ -37,9 +37,9 @@ Only CCAO-F has lesson text. The other nine have the official outline, with no s
 
 ## How an interactive course saves
 
-The page runs in a sandboxed frame with no access to the app, its storage or the sign-in. It posts `course:ready` and `course:save`; the app replies with `course:load`, which can name a `lesson` to practise and says where the reader is (`at`), so both suggest the same next lesson. It can also post `course:open` with a lesson to read in the app, and `course:reset` to clear the course. `P.read` in that data is the list of finished lessons, so lessons and practice always agree. Opened by itself, the page saves in the browser as before.
+The page runs in a sandboxed frame with no access to the app, its storage or the sign-in. It posts `course:ready` and `course:save`; the app replies with `course:load`, which can name a `lesson` to practise and says where the reader is (`at`), so both suggest the same next lesson. It can also post `course:open` with a lesson to read in the app, and `course:reset` to clear the course. `P.read` in that data is the list of finished lessons, so lessons and practice always agree. The page can only add to it: a lesson missing from a save stays finished, because the page may be older than what another device saved. Only Mark as not done on the lesson, or `course:reset`, takes one away. Opened by itself, the page saves in the browser as before.
 
-When results also came from another device, the page gets a second `course:load` marked `merge`. It combines both and saves the result.
+When results also came from another device, the page gets a second `course:load` marked `merge`. It combines both and saves the result. Lessons finished elsewhere while the page is open are sent the same way.
 
 The page is downloaded from private storage and opened from a local copy, so files beside it won't load. An interactive page has to hold everything it needs, and mustn't change its own address to switch sections, because some browsers block that.
 

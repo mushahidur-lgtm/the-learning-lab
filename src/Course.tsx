@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { canon, EMPTY, hasNotes, lessonsOf, moduleDone, slugify, stats, weightText, type Course, type CourseProgress, type Manifest } from "./model.ts";
 import { db } from "./db.ts";
+import { afterSave, unseen, type Lessons } from "./sync.ts";
 import { getFile, getProgress, mergedPractice, putFile, resetProgress, save, setMark, setNote, setProgress, useData } from "./store.ts";
 import { Field, submit, useAction } from "./forms.tsx";
 import { UdemyForLesson, UdemySection } from "./Udemy.tsx";
@@ -249,9 +250,14 @@ function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
   );
 }
 
+type Saved = { P?: object; X?: object };
+/** Practice results with the app's own list of finished lessons, which is always the right one. */
+const withLessons = (s: Saved | undefined, read: Lessons) => ({ P: { ...s?.P, read }, X: s?.X });
+
 /**
  * Runs a package's own page in a sandbox with no access to the shell, its storage or sign-in.
  * The page asks for its saved state and posts it back; "read" in that state is the list of finished lessons.
+ * Its saves can only add finished lessons. Lessons finished elsewhere while it is open are sent to it.
  * When results also came from another device, the page gets a second course:load marked merge, combines both and saves.
  * It can also ask to open a lesson or to clear the course. Messages are listed in docs/design/UX-DECISIONS.md.
  */
@@ -261,7 +267,8 @@ function Interactive({ course }: { course: Course }) {
   const [state, setState] = useState<"loading" | "slow" | "ready">("loading"), [tries, setTries] = useState(0);
   const lesson = useRef(params.get("lesson")), { progress, held } = useData(), entry = course.entry, uuid = course.uuid, [src, setSrc] = useState("");
   /** What the page is known to have, so its own saves aren't sent back to it */
-  const has = useRef(""), merging = useRef(false), saved = progress[course.id]?.state, other = held[course.id];
+  const has = useRef(""), merging = useRef(false), saved = progress[course.id]?.state as Saved | undefined, done = progress[course.id]?.done, other = held[course.id];
+  const known = useRef<Lessons>({});
   // Storage serves HTML as plain text, so the page is loaded from a local copy.
   // shortcut: files the page links to beside itself won't load, inline them or serve packages from their own address
   useEffect(() => {
@@ -271,10 +278,13 @@ function Interactive({ course }: { course: Course }) {
     return () => { live = false; URL.revokeObjectURL(url); };
   }, [uuid, entry, tries]);
   useEffect(() => {
-    if (state !== "ready" || saved === undefined || (other === undefined && canon(saved) === has.current)) return;
-    has.current = canon(saved); merging.current = true;
-    frame.current?.contentWindow?.postMessage({ type: "course:load", merge: true, data: saved }, "*");
-  }, [state, saved, other]);
+    if (state !== "ready") return;
+    const results = saved !== undefined && (other !== undefined || canon(saved) !== has.current), lessons = done ?? {};
+    if (!results && !Object.keys(unseen(lessons, known.current)).length) return;
+    if (results) { has.current = canon(saved); merging.current = true; }
+    known.current = { ...known.current, ...lessons };
+    frame.current?.contentWindow?.postMessage({ type: "course:load", merge: true, data: withLessons(results ? saved : undefined, lessons) }, "*");
+  }, [state, saved, done, other]);
   useEffect(() => {
     if (state !== "loading") return;
     const t = setTimeout(() => setState("slow"), 5000);
@@ -286,12 +296,12 @@ function Interactive({ course }: { course: Course }) {
     const ids = new Set(lessonsOf(course).map(l => l.id));
     const onMessage = (e: MessageEvent) => {
       if (!frame.current || e.source !== frame.current.contentWindow) return;
-      const p = getProgress(course.id), saved = (p.state ?? {}) as { P?: object; X?: object };
+      const p = getProgress(course.id), saved = p.state as Saved | undefined;
       if (e.data?.type === "course:ready") {
-        const held = heldNow.current;
-        has.current = canon(p.state);
-        frame.current.contentWindow!.postMessage({ type: "course:load", data: { P: { ...saved.P, read: p.done }, X: saved.X }, lesson: lesson.current, at: p.at }, "*");
-        if (held !== undefined) { merging.current = true; frame.current.contentWindow!.postMessage({ type: "course:load", merge: true, data: held }, "*"); }
+        const held = heldNow.current as Saved | undefined;
+        has.current = canon(p.state); known.current = p.done;
+        frame.current.contentWindow!.postMessage({ type: "course:load", data: withLessons(saved, p.done), lesson: lesson.current, at: p.at }, "*");
+        if (held !== undefined) { merging.current = true; frame.current.contentWindow!.postMessage({ type: "course:load", merge: true, data: withLessons(held, p.done) }, "*"); }
         setState("ready");
         // Used once, so a reload returns to the set in progress instead of starting another
         if (lesson.current) { lesson.current = null; setParams({}, { replace: true }); }
@@ -300,7 +310,8 @@ function Interactive({ course }: { course: Course }) {
       if (e.data?.type === "course:reset") { has.current = canon(e.data.data); resetProgress(course.id, e.data.data); }
       if (e.data?.type === "course:save" && e.data.data && typeof e.data.data === "object") {
         const read: unknown = e.data.data.P?.read;
-        const done = Object.fromEntries(Object.entries(read && typeof read === "object" ? read : {}).filter(([k, v]) => ids.has(k) && typeof v === "number")) as Record<string, number>;
+        const done = afterSave(p.done, read, known.current, ids);
+        known.current = { ...known.current, ...(read as Lessons | undefined) };
         has.current = canon(e.data.data);
         if (merging.current) { merging.current = false; mergedPractice(course.id); }
         setProgress(course.id, x => ({ ...x, done, state: e.data.data }));

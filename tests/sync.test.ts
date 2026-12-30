@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { apply, opKey, rebase, type Op } from "../src/sync.ts";
+import { afterSave, apply, opKey, rebase, unseen, type Op } from "../src/sync.ts";
 
 const day = (n: number) => `2026-12-0${n}T00:00:00.000Z`;
 
@@ -21,4 +21,25 @@ test("two devices: the newest resume point wins and practice from both is kept",
   const { state: _, ...lessonOnly } = mine;
   assert.equal(rebase(lessonOnly, saved).held, undefined);
   assert.equal(rebase(mine, null).next.revision, 0);
+});
+
+const ids = new Set(["s1", "s2", "s3"]);
+
+test("a stale practice page keeps lessons finished on another device", () => {
+  assert.deepEqual(afterSave({ s1: 1, s2: 2 }, { s1: 1 }, { s1: 1 }, ids), { s1: 1, s2: 2 });
+  assert.deepEqual(afterSave({ s1: 1 }, undefined, {}, ids), { s1: 1 });
+});
+
+test("a practice page adds what it finished, and nothing that isn't a lesson", () => {
+  assert.deepEqual(afterSave({ s1: 1 }, { s1: 1, s3: 3, gone: 4, s2: "x" }, { s1: 1 }, ids), { s1: 1, s3: 3 });
+});
+
+test("a stale practice page doesn't bring back a lesson marked not done elsewhere", () => {
+  assert.deepEqual(afterSave({}, { s1: 1 }, { s1: 1 }, ids), {});
+  assert.deepEqual(afterSave({}, { s1: 9 }, { s1: 1 }, ids), { s1: 9 }); // finished again since
+});
+
+test("an open practice page is sent only the lessons it doesn't have", () => {
+  assert.deepEqual(unseen({ s1: 1, s2: 2 }, { s1: 1 }), { s2: 2 });
+  assert.deepEqual(unseen({ s1: 1 }, { s1: 1, s2: 2 }), {});
 });

@@ -28,3 +28,17 @@ export function rebase(mine: StateRow, saved: StateRow | null): { next: StateRow
   if (mine.state === undefined) return { next };
   return saved.state == null ? { next: { ...next, state: mine.state } } : { next, held: mine.state };
 }
+
+export type Lessons = Record<string, number>;
+/**
+ * Finished lessons after an interactive page saves. `read` is the page's own list, `known` what it was already given or had saved.
+ * The page may be out of date, so its list only adds: a missing lesson stays, and one marked not done elsewhere doesn't come back.
+ */
+export function afterSave(done: Lessons, read: unknown, known: Lessons, ids: Set<string>): Lessons {
+  const valid = Object.fromEntries(Object.entries(read && typeof read === "object" ? read : {}).filter(([k, v]) => ids.has(k) && typeof v === "number" && v > 0));
+  return { ...unseen(valid, known), ...done };
+}
+/** Lessons the page hasn't been given yet. */
+export function unseen(done: Lessons, known: Lessons): Lessons {
+  return Object.fromEntries(Object.entries(done).filter(([k, v]) => known[k] !== v));
+}
