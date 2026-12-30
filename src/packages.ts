@@ -30,7 +30,7 @@ export async function findPackages(entries: Entry[]): Promise<{ found: Found[]; 
   return { found: found.sort((a, b) => order(a) - order(b)), problems };
 }
 
-/** Adds new courses and updates existing ones. Progress, notes and place in the library never change. */
+/** Adds new courses and updates existing ones. Progress and notes never change, and a course only moves if its category was removed. */
 export async function importPackages(list: Found[], fallback: string | undefined, step: (done: string) => void) {
   const read = async (t: "categories" | "courses") => { const { data, error } = await db.from(t).select("*"); if (error) throw new Error("The library could not be read. Check your connection, then try again."); return data as any[]; };
   const [cats, courses] = await Promise.all([read("categories"), read("courses")]);
@@ -42,17 +42,24 @@ export async function importPackages(list: Found[], fallback: string | undefined
     cats.push({ ...row, deleted_at: null });
     return row.id;
   };
+  const live = (id: string): boolean => { const c = cats.find(c => c.id === id); return !!c && !c.deleted_at && (!c.parent_id || live(c.parent_id)); };
   try {
     for (const p of list) {
       const old = courses.find(c => c.slug === p.slug), id: string = old?.id ?? crypto.randomUUID();
+      let place: { category_id: string; position: number } | undefined;
+      if (!old || !live(old.category_id)) {
+        const category_id = p.place ? await category(p.place.subcategory, await category(p.place.category, null)) : fallback;
+        if (!category_id) throw new Error(`Choose a category for ${p.code}.`);
+        place = { category_id, position: lastPosition(courses.filter(c => c.category_id === category_id)) };
+      }
       // Files go first, so the library never lists a lesson whose text is missing
       for (let i = 0; i < p.files.length; i += 6) await Promise.all(p.files.slice(i, i + 6).map(f => putFile(id, f.path, f.blob)));
       const row = { code: p.code, title: p.title, description: p.description, type: p.type, manifest: p.manifest };
-      if (old) await save(() => db.from("courses").update({ ...row, deleted_at: null }).eq("id", id), "courses");
-      else {
-        const category_id = p.place ? await category(p.place.subcategory, await category(p.place.category, null)) : fallback;
-        if (!category_id) throw new Error(`Choose a category for ${p.code}.`);
-        const added = { ...row, id, category_id, slug: freeId(p.slug, courses.map(c => c.slug)), position: lastPosition(courses.filter(c => c.category_id === category_id)) };
+      if (old) {
+        await save(() => db.from("courses").update({ ...row, ...place, deleted_at: null }).eq("id", id), "courses");
+        Object.assign(old, place);
+      } else {
+        const added = { ...row, ...place!, id, slug: freeId(p.slug, courses.map(c => c.slug)) };
         await save(() => db.from("courses").insert(added), "courses");
         courses.push({ ...added, deleted_at: null });
       }
