@@ -23,8 +23,8 @@ Notes:
 
 ## Step 2. Small fixes
 
-- [ ] a) "On this page" and the headings take their ids from the same plain text. Repeated headings work, and `##` inside code is ignored.
-- [ ] b) A course counts as started only when a lesson is finished or a practice answer is saved. The last lesson opened is still remembered.
+- [x] a) "On this page" and the headings take their ids from the same plain text. Repeated headings work, and `##` inside code is ignored.
+- [x] b) A course counts as started only when a lesson is finished or a practice answer is saved. The last lesson opened is still remembered.
 
 Notes:
 - No course in the repository has a formatted heading today, so a) concerns text written in the app.

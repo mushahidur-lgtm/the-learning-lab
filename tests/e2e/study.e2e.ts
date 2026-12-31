@@ -65,6 +65,27 @@ test("a first study guide and a first lesson text are saved and shown, and a gui
   await s.d.pg.query("delete from public.courses where id = $1", [id]); // the tests after this one count the courses
 });
 
+test("On this page leads to every heading, also with formatting, the same name twice, or ## in code", async () => {
+  await s.addCourse({ id: "heads", code: "HEADS", title: "Heads", description: "", type: "standard", modules: [{ id: "m", title: "M", lessons: [{ id: "one", title: "One", file: "one.md" }] }] }, {
+    "one.md": new TextEncoder().encode(["## Use `npm run` with **care**", "a", "## Example", "b", "```sh", "## not a heading", "```", "## Example", "c", "## Example 2", "d", "## Übung [link](https://example.test)", "e"].join("\n\n")) });
+  const p = await s.device({ viewport: { width: 1400, height: 500 } }); await p.goto("/c/heads/l/one"); const toc = p.getByRole("navigation", { name: "On this page" }), links = toc.getByRole("link"); await toc.waitFor();
+  const names = ["Use npm run with care", "Example", "Example", "Example 2", "Übung link"]; assert.deepEqual(await links.allTextContents(), names);
+  const heads = p.locator(".prose h2"), ids = await heads.evaluateAll(e => e.map(x => x.id)); assert.equal(new Set(ids).size, 5);
+  for (let i = 0; i < 5; i++) { await links.nth(i).click(); assert.equal(await heads.nth(i).evaluate(e => e === document.activeElement), true, names[i]); }
+  await s.d.pg.query("delete from public.courses where slug = 'heads'");
+});
+
+test("a course that was only opened isn't in progress, and the dashboard leads with one really started", async () => {
+  const c = await other.device(); await other.addCourse({ id: "done1", code: "REAL", title: "Real", description: "", type: "standard", modules: [{ id: "m", title: "M", lessons: [{ id: "a", title: "First", file: "a.md" }, { id: "b", title: "Second", file: "a.md" }] }] }, { "a.md": new TextEncoder().encode("Text") });
+  await other.addCourse({ id: "look", code: "LOOK", title: "Look", description: "", type: "standard", modules: [{ id: "m", title: "M", lessons: [{ id: "a", title: "First look", file: "a.md" }, { id: "b", title: "Second look", file: "a.md" }] }] }, { "a.md": new TextEncoder().encode("Text") });
+  await c.goto("/c/done1/l/a"); await c.getByRole("button", { name: /^Mark done/ }).click(); await until(async () => (await other.rows("lesson_progress")).length === 1, "the lesson is done");
+  await c.goto("/c/look/l/b"); await until(async () => (await other.rows("course_state")).some(r => r.course_id === other.uuids.look), "the opening is remembered");
+  await c.goto("/"); await c.getByRole("link", { name: "Resume lesson 2 of REAL" }).waitFor(); assert.equal(await c.getByRole("heading", { name: "Also in progress" }).count(), 0); await c.getByText("Opened today, LOOK").waitFor();
+  await c.goto("/library"); const row = c.locator("a.row", { hasText: "LOOK" }); await row.getByText("Not started").waitFor(); assert.equal(await row.getByText("Last studied").count(), 0);
+  await row.click(); await c.getByRole("heading", { name: "Start here" }).waitFor(); await c.getByRole("link", { name: /^Start lesson 2\s*: Second look/ }).waitFor(); assert.equal(await c.getByText("Last studied").count(), 0);
+  await other.d.pg.exec("delete from public.courses; delete from storage.objects"); other.d.files.clear(); // a later test needs this library empty
+});
+
 test("a learning path is made, filled, reordered and followed", async () => {
   const p = await s.device(); await p.goto("/paths"); await p.getByLabel("Path name").fill("My plan"); await p.getByRole("button", { name: "Add path" }).click(); await p.getByRole("heading", { name: "My plan" }).waitFor();
   for (const n of [1, 2]) { await p.getByRole("button", { name: "Add to path" }).click(); await until(async () => (await s.rows("path_courses")).length === n, `${n} in the path`); }

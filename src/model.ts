@@ -1,3 +1,5 @@
+import { practised } from "./practice.ts";
+
 export type Lesson = { id: string; title: string; file?: string };
 export type Module = { id: string; title: string; weight?: [number, number]; lessons: Lesson[] };
 /** The part of a course package's course.json that the library doesn't hold itself. */
@@ -17,7 +19,7 @@ export type Course = Manifest & {
   folder?: string; version?: number; imported?: number;
 };
 export type Category = { id: string; title: string; position: number; children: { id: string; title: string; position: number; courses: string[] }[] };
-/** `at` is the lesson opened last, `last` the time of the last study action. */
+/** `at` is the lesson opened last, `last` the time a lesson was last opened or finished, or practice saved. */
 export type CourseProgress = { done: Record<string, number>; at?: string; last?: number; state?: unknown };
 
 export const EMPTY: CourseProgress = { done: {} };
@@ -47,7 +49,7 @@ export function stats(c: Course, p: CourseProgress) {
   // Resume where the reader was: that lesson if unfinished, then what follows it, then anything skipped
   const from = Math.max(0, all.findIndex(l => l.id === p.at));
   const next = [...all.slice(from), ...all.slice(0, from)].find(l => !p.done[l.id]);
-  const started = done > 0 || p.last !== undefined;
+  const started = done > 0 || practised(p.state); // opening a lesson isn't enough
   const status = all.length > 0 && done === all.length ? "Completed" : started ? "In progress" : hasNotes(c) ? "Not started" : all.length ? "Outline only" : "Empty";
   return { total: all.length, done, next, started, status, ratio: all.length ? done / all.length : 0 };
 }
@@ -63,7 +65,7 @@ export function filterCourses(cs: Course[], progress: Record<string, CourseProgr
     return (!categoryId || c.categoryId === categoryId) && words.every(w => hay.includes(w));
   });
   const p = (c: Course) => progress[c.id] ?? EMPTY;
-  if (sort === "recent") out.sort((a, b) => (p(b).last ?? 0) - (p(a).last ?? 0));
+  if (sort === "recent") out.sort((a, b) => +stats(b, p(b)).started - +stats(a, p(a)).started || (p(b).last ?? 0) - (p(a).last ?? 0)); // those only opened come after
   if (sort === "progress") out.sort((a, b) => stats(b, p(b)).ratio - stats(a, p(a)).ratio);
   return out;
 }

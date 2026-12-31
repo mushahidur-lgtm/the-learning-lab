@@ -37,6 +37,20 @@ test("progress picks the next lesson and status", () => {
   assert.equal(stats({ ...c, modules: [{ id: "m", title: "M", lessons: [{ id: "l", title: "L" }] }] }, EMPTY).status, "Outline only");
 });
 
+test("a course counts as started after a finished lesson or a practice answer, not after a look", () => {
+  const c = courses[0], l = lessonsOf(c)[5].id, on = (p: object) => stats(c, { done: {}, at: l, last: 5, ...p }), q = { "s1-1": [1, 0, 1, 5] };
+  for (const state of [undefined, { P: { q: {}, read: {}, drill: {}, mocks: [], date: "2027-02-01", dt: 5, reset: 0 }, X: {} }, { P: { read: { s1: 5 } } }, { X: { pr: { ids: ["s1-1"], ans: {}, i: 0 }, dr: { id: "layer", i: 0, r: 0, p: null } } }, "damaged"])
+    assert.deepEqual([on({ state }).started, on({ state }).status, on({ state }).next?.id], [false, "Not started", l], String(JSON.stringify(state))); // and the lesson opened last is still next
+  for (const state of [{ P: { q } }, { P: { drill: { layer: [3, 5] } } }, { P: { mocks: [{ t: 5, n: 20, r: 9 }] } }, { X: { mk: { ids: ["s1-1"], ans: { "s1-1": 2 }, i: 0 } } }, { X: { dr: { id: "layer", i: 1, r: 1, p: null } } }, { X: { dr: { id: "layer", i: 0, r: 0, p: 2 } } }])
+    assert.deepEqual([on({ state }).started, on({ state }).status], [true, "In progress"], JSON.stringify(state));
+  assert.equal(on({ done: { [l]: 5 } }).started, true);
+});
+
+test("sorted by last studied, a course that was only opened comes after the ones really started", () => {
+  const [a, b, c] = courses, one = lessonsOf(b)[0].id;
+  assert.deepEqual(filterCourses([a, c, b], { [a.id]: { done: {}, last: 9 }, [b.id]: { done: { [one]: 5 }, last: 5 } }, "", "", "recent").map(x => x.id), [b.id, a.id, c.id]);
+});
+
 test("resume goes where the reader was, then onwards, then back to skipped lessons", () => {
   const c = courses[0], ls = lessonsOf(c), done = (...ids: string[]) => Object.fromEntries(ids.map(i => [i, 1]));
   assert.equal(stats(c, { done: {}, at: "s6" }).next?.id, "s6");

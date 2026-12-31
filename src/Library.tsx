@@ -11,7 +11,7 @@ const Import = lazy(() => import("./ImportPreview.tsx").then(m => ({ default: m.
 /** Status in words, with a mark for a finished course. */
 export function Status({ course, p }: { course: Course; p: CourseProgress }) {
   const s = stats(course, p);
-  return <span className={s.started ? "status" : "status soft"}>{s.status === "Completed" && <span className="medal"><Icon name="award" /></span>}<span>{s.status}{s.done > 0 && `, ${s.done} of ${s.total}`}{p.last && <span className="soft when">Last studied {studied(p.last)}</span>}</span></span>;
+  return <span className={s.started ? "status" : "status soft"}>{s.status === "Completed" && <span className="medal"><Icon name="award" /></span>}<span>{s.status}{s.done > 0 && `, ${s.done} of ${s.total}`}{s.started && p.last && <span className="soft when">Last studied {studied(p.last)}</span>}</span></span>;
 }
 
 export const CourseRow = ({ course: c, p, note }: { course: Course; p: CourseProgress; note?: string }) => (

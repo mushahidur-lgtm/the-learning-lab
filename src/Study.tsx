@@ -12,7 +12,7 @@ import { Today } from "./Revision.tsx";
 export function Dashboard() {
   useTitle("Dashboard");
   const { courses, progress, paths, tree } = useData();
-  const active = courses.filter(c => progress[c.id]?.last && stats(c, progress[c.id]).next).sort((a, b) => progress[b.id].last! - progress[a.id].last!);
+  const active = courses.filter(c => { const s = stats(c, progress[c.id] ?? EMPTY); return s.started && s.next; }).sort((a, b) => (progress[b.id].last ?? 0) - (progress[a.id].last ?? 0));
   const [now, ...others] = active, p = now && progress[now.id], s = now && stats(now, p), lesson = s?.next && lessonsOf(now).indexOf(s.next) + 1;
   // A path's next step: its first course that isn't finished
   const upcoming = paths.flatMap(x => { const c = x.courses.map(y => courses.find(c => c.id === y.id)!).find(c => stats(c, progress[c.id] ?? EMPTY).status !== "Completed"); return c && !active.includes(c) ? [{ x, c }] : []; });
@@ -26,7 +26,7 @@ export function Dashboard() {
       </PageHead>
 
       {now && s.next && <section aria-labelledby="continue">
-        <header className="group"><h2 id="continue">Continue learning</h2><span className="soft">Last studied {studied(p.last!)}</span></header>
+        <header className="group"><h2 id="continue">Continue learning</h2>{p.last && <span className="soft">Last studied {studied(p.last)}</span>}</header>
         <div className="panel resume">
           <div className="intro">
             <div><h3>{s.next.title}</h3><p className="soft"><Link to={`/c/${now.id}`}>{now.code}</Link>, {now.title}</p></div>

@@ -1,9 +1,9 @@
-import { isValidElement, lazy, useEffect, useRef, useState, type ReactElement } from "react";
+import { isValidElement, lazy, useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { savedTheme, withTheme } from "./theme.ts";
-import { callouts, canon, EMPTY, hasNotes, lessonsOf, longDay, moduleDone, slugify, manifestFields, stats, studied, weightText, type Course, type CourseProgress, type Manifest } from "./model.ts";
+import { headingsOf, plugins } from "./headings.ts";
+import { canon, EMPTY, hasNotes, lessonsOf, longDay, moduleDone, slugify, manifestFields, stats, studied, weightText, type Course, type CourseProgress, type Manifest } from "./model.ts";
 import { db } from "./db.ts";
 import { afterSave, bothNotes, unseen, type Lessons } from "./sync.ts";
 import { emptied, framed, readMessage, type Practice } from "./practice.ts";
@@ -54,7 +54,7 @@ function Overview({ course, p }: { course: Course; p: CourseProgress }) {
       <section className="now panel" aria-labelledby="progress">
         <h2 id="progress">{!s.next && s.total > 0 && <span className="medal"><Icon name="award" /></span>}{s.next && s.started ? "Up next" : s.next ? "Start here" : s.total ? "Course finished" : "No lessons yet"}</h2>
         {s.next && <p className="upnext">{s.next.title}</p>}
-        {s.total > 0 && <><div className="meter" aria-hidden="true"><b style={{ width: `${s.ratio * 100}%` }} /></div><p className="soft">{s.next ? `${s.done} of ${s.total} lessons done` : `All ${s.total} lessons done`}{p.last && `. Last studied ${studied(p.last)}`}</p></>}
+        {s.total > 0 && <><div className="meter" aria-hidden="true"><b style={{ width: `${s.ratio * 100}%` }} /></div><p className="soft">{s.next ? `${s.done} of ${s.total} lessons done` : `All ${s.total} lessons done`}{s.started && p.last && `. Last studied ${studied(p.last)}`}</p></>}
         <div className="act">
           {!notes && !s.started && course.source?.url && <a className="btn" href={course.source.url} target="_blank" rel="noreferrer">Open the official guide</a>}
           {s.next && <Link className={notes || s.started ? "btn" : "btn two"} to={`/c/${course.id}/l/${s.next.id}`}>{s.started ? "Resume" : "Start"} lesson {order.indexOf(s.next) + 1}<span className="sr">: {s.next.title}</span></Link>}
@@ -106,17 +106,15 @@ const Outline = ({ course, p, current, inDrawer }: { course: Course; p: CoursePr
   </nav>
 );
 
-const slug = (s: string) => "h-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-
 function Prose({ text, course, dir = "" }: { text: string; course: Course; dir?: string }) {
   return (
     <div className="prose">
-      <Markdown remarkPlugins={[remarkGfm, callouts]} components={{
+      <Markdown remarkPlugins={plugins()} components={{
         blockquote: ({ children, className }) => {
           const kind = (["tip", "warning", "example", "important"] as const).find(k => className?.split(" ").includes(k));
           return kind ? <div className={className} role="note"><p className="kind"><Icon name={kind} />{kind[0].toUpperCase() + kind.slice(1)}</p>{children}</div> : <blockquote>{children}</blockquote>;
         },
-        h2: ({ children }) => <h2 id={slug(String(children))} tabIndex={-1}>{children}</h2>,
+        h2: ({ children, id }) => <h2 id={id} tabIndex={-1}>{children}</h2>,
         a: ({ href, children }) => /^https?:/.test(href ?? "") ? <a href={href} target="_blank" rel="noreferrer">{children}</a> : <a href={href}>{children}</a>,
         img: ({ src, alt }) => typeof src !== "string" ? null : /^https?:/.test(src) ? <img src={src} alt={alt ?? ""} loading="lazy" /> : <PackageImage course={course} path={new URL(src, `http://x/${dir}`).pathname.slice(1)} alt={alt ?? ""} />,
         pre: ({ children }) => {
@@ -158,10 +156,10 @@ const LoadState = ({ failed, retry }: { failed?: boolean; retry: () => void }) =
   failed ? <p role="alert">This text did not load. <button className="btn two" onClick={retry}>Try again</button></p> : <p className="soft loading" role="status">Loading</p>;
 
 const Toc = ({ text }: { text?: string }) => {
-  const heads = [...(text ?? "").matchAll(/^## (.+)$/gm)].map(m => m[1].trim());
+  const heads = useMemo(() => headingsOf(text ?? ""), [text]);
   return heads.length < 2 ? null : (
     <nav className="toc" aria-label="On this page"><h2>On this page</h2><ul>{heads.map(h =>
-      <li key={h}><a href={`#${slug(h)}`} onClick={e => { e.preventDefault(); jump(slug(h)); }}>{h}</a></li>)}</ul></nav>
+      <li key={h.id}><a href={`#${h.id}`} onClick={e => { e.preventDefault(); jump(h.id); }}>{h.text}</a></li>)}</ul></nav>
   );
 };
 

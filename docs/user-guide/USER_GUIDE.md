@@ -90,7 +90,7 @@ Choose **Forgot your password?**, enter your email and choose **Email me a link*
 
 | Part | What it shows |
 |---|---|
-| **Continue learning** | The course you studied last, its next lesson, and a bar for each exam area. CCAO-F also has a **Practice** button |
+| **Continue learning** | The course you studied last, once you have finished a lesson or answered a practice question in it, its next lesson, and a bar for each exam area. CCAO-F also has a **Practice** button |
 | **Today** | Your own list for the day. Type what you want to get done and choose **Add**. What you don't tick stays on the list |
 | **Also in progress** | Up to four other courses you have started |
 | **Next in your paths** | The first unfinished course of each path that you haven't started |
