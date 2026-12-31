@@ -20,7 +20,7 @@ test("two-step sign-in turned on elsewhere: waiting changes are kept, not refuse
   await turnOn();
   store.setNote("x", "l", "   "); store.setNote("x", "m", "new");
   await store.flush();
-  assert.equal(store.peek().step, "code"); assert.equal(store.peek().rejected, undefined); assert.ok(store.hasUnsaved());
+  assert.equal(store.peek().step, "code"); assert.equal(store.peek().refused?.length, 0); assert.ok(store.hasUnsaved());
   assert.deepEqual((await rows("notes")).map(n => n.body), ["old"]);
   await signIn({ id: owner, aal: "aal2" }); await store.flush(); await store.flush();
   assert.deepEqual((await rows("notes")).map(n => n.body), ["new"]);

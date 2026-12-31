@@ -31,6 +31,30 @@ test("notes and bookmarks have no screens, and the ones saved before stay in the
   assert.equal(await kept(), before);
 });
 
+test("a note the database refuses is shown with its reason, survives a reload, and can be copied and discarded", async () => {
+  const p = await s.device({ permissions: ["clipboard-read", "clipboard-write"] }), text = "Long words. ".repeat(9000), said = p.getByText("longer than the 100,000 characters");
+  await p.goto("/"); await p.getByRole("link", { name: "Tutor" }).waitFor();
+  const row = { course_id: A, lesson_id: "s3", body: text, updated_at: new Date().toISOString() }; // left in the queue by the version that had notes
+  await p.evaluate(([k, v]) => localStorage.setItem(k, v), [`learning-lab-out:${s.user.id}:notes:${A}:s3`, JSON.stringify({ t: "notes", row, seen: [] })]); await p.reload();
+  await said.waitFor(); await p.getByText("Your note on Prompt diagnosis and iteration, CCAO-F").waitFor(); await p.reload(); await said.waitFor(); assert.equal((await s.rows("notes")).some(n => n.lesson_id === "s3"), false);
+  await p.getByRole("button", { name: "Copy" }).click(); await p.getByText("Copied.").waitFor(); assert.equal(await p.evaluate(() => navigator.clipboard.readText()), text);
+  await p.getByRole("button", { name: "Discard" }).click(); await p.getByRole("button", { name: "Keep" }).click(); assert.equal(await said.count(), 1);
+  await p.getByRole("button", { name: "Discard" }).click(); await p.getByRole("group", { name: /Discard/ }).getByRole("button", { name: "Discard" }).click(); await said.waitFor({ state: "detached" }); await p.reload(); await p.getByRole("link", { name: "Tutor" }).waitFor(); await p.waitForTimeout(500); assert.equal(await said.count(), 0);
+});
+
+test("lesson text changed on another device: nothing is overwritten, and either text or both can be kept", async () => {
+  const path = `${s.user.id}/${A}/lessons/s5.md`, stored = () => new TextDecoder().decode(s.d.files.get(path) as Uint8Array), elsewhere = (t: string) => s.d.storage.upload(s.me, path, new TextEncoder().encode(t));
+  const p = await s.device(), start = async (t: string) => { await p.getByRole("button", { name: "Edit text" }).click(); await p.getByLabel(/^Text, in/).fill(t); }, save = p.getByRole("button", { name: "Save text" }), other = p.getByLabel("The other version"), told = p.getByText("changed somewhere else since you started");
+  await p.goto("/c/ccao-f/l/s5"); await start("Mine one"); await elsewhere("Phone one"); await p.reload(); // the draft knows what it started from
+  await p.getByRole("button", { name: "Edit text" }).click(); await p.getByText("unsaved draft").waitFor(); assert.equal(stored(), "Phone one"); await save.click(); await told.waitFor(); // the reload read the phone's text, and it still counts as a clash
+  assert.equal(await other.inputValue(), "Phone one"); assert.equal(stored(), "Phone one");
+  await p.getByRole("button", { name: "Combine them" }).click(); const both = await p.getByLabel(/^Text, in/).inputValue(); assert.match(both, /^Phone one[^]+Mine one$/); await p.getByLabel(/^Text, in/).fill("One text"); await save.click(); await p.locator(".prose p", { hasText: "One text" }).waitFor(); assert.equal(stored(), "One text");
+  await start("Mine two"); await elsewhere("Phone two"); await save.click(); await told.waitFor(); await elsewhere("Phone three"); await p.getByRole("button", { name: "Keep my version" }).click(); await until(async () => await other.inputValue() === "Phone three", "it is compared again"); assert.equal(stored(), "Phone three");
+  await p.getByRole("button", { name: "Keep my version" }).click(); await p.locator(".prose p", { hasText: "Mine two" }).waitFor(); assert.equal(stored(), "Mine two");
+  await start("Mine three"); await elsewhere("Phone four"); await save.click(); await told.waitFor(); await p.getByRole("button", { name: "Keep the other version" }).click(); await p.getByRole("button", { name: "Drop mine" }).click(); await p.locator(".prose p", { hasText: "Phone four" }).waitFor(); assert.equal(stored(), "Phone four");
+  assert.deepEqual(await p.evaluate(() => Object.keys(localStorage).filter(k => k.includes("draft"))), []);
+});
+
 test("a learning path is made, filled, reordered and followed", async () => {
   const p = await s.device(); await p.goto("/paths"); await p.getByLabel("Path name").fill("My plan"); await p.getByRole("button", { name: "Add path" }).click(); await p.getByRole("heading", { name: "My plan" }).waitFor();
   for (const n of [1, 2]) { await p.getByRole("button", { name: "Add to path" }).click(); await until(async () => (await s.rows("path_courses")).length === n, `${n} in the path`); }

@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import type { User } from "@supabase/supabase-js";
 import { db } from "./db.ts";
-import { EMPTY, lessonsOf, TYPES, type Category, type Course, type CourseProgress } from "./model.ts";
+import { canon, EMPTY, lessonsOf, TYPES, type Category, type Course, type CourseProgress } from "./model.ts";
 import { apply, bothNotes, opKey, rebase, type Op, type Rows, type StateRow } from "./sync.ts";
 import { isTime } from "./practice.ts";
 import { session } from "./revise.ts";
@@ -31,10 +31,12 @@ export type Data = {
   /** Whether the database has the study tables, versions and restore */ upgraded: boolean;
   objectives: Objective[]; sessions: Session[]; reviews: Review[]; versions: Version[];
 };
+/** A change the database refused for good. Its text stays in this browser until the owner discards it. `loose`: only this page has it. */
+export type Refused = { id: string; why: string; what?: string; text?: string; loose?: boolean };
 export type State = {
   user?: User | null; data?: Data; loadFailed?: boolean;
-  /** Changes are kept here but haven't reached the database */
-  waiting?: boolean; /** ...and this browser can't keep them either */ volatile?: boolean; rejected?: boolean;
+  /** Changes are kept here but haven't reached the database: all of them, or some that failed while others went through */
+  waiting?: "offline" | "some"; /** ...and this browser can't keep them either */ volatile?: boolean; refused?: Refused[];
   /** What the sign-in still needs: a code from the authenticator app, or a new password after a recovery link */
   step?: "code" | "password";
   undo?: { text: string; run: () => Promise<void> };
@@ -48,7 +50,7 @@ const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f
 export const peek = () => state;
 export const useStore = () => useSyncExternalStore(subscribe, () => state);
 export const useData = () => useStore().data!;
-export const dismiss = (k: "undo" | "rejected") => set({ [k]: undefined });
+export const dismissUndo = () => set({ undo: undefined });
 export const offerUndo = (text: string, run: () => Promise<void>) => set({ undo: { text, run } });
 
 /* Reading */
@@ -150,25 +152,58 @@ function restore() {
   } catch { /* storage blocked */ }
 }
 
+const REFUSED = () => `learning-lab-refused:${state.user?.id}:`;
+/** Takes a refused change out of the queue and keeps its text. The reason is for the owner. */
+function refuse(k: string, o: Op, code: string) {
+  const text = o.t === "notes" && !o.del ? String(o.row.body) : undefined;
+  const why = code === "23503" ? "its course was deleted somewhere else" : text && [...text].length > 100_000 ? "it is longer than the 100,000 characters a note can have"
+    : code === "22P05" || code === "22021" ? "it has a character the database can't store" : `the database doesn't accept it (code ${code})`;
+  const lesson = "lesson_id" in o.row ? o.row.lesson_id : undefined, course = state.data?.courses.find(c => c.uuid === o.row.course_id), title = course && lessonsOf(course).find(l => l.id === lesson)?.title;
+  // The same id in every tab, so a change that two tabs held is kept once
+  const r: Refused = { id: o.t === "notes" && !o.del ? `${k}:${o.row.updated_at}` : k, why, ...(text !== undefined && { text, what: [title, course?.code].filter(Boolean).join(", ") }) };
+  drop(k); // first, because a full browser then has room again
+  if (text !== undefined) try { localStorage.setItem(REFUSED() + r.id, JSON.stringify(r)); } catch { r.loose = true; }
+  set({ refused: [...(state.refused ?? []).filter(x => x.id !== r.id), r] });
+  rebuild();
+}
+function refusedBefore(): Refused[] {
+  const out: Refused[] = [];
+  try {
+    for (const k of Object.keys(localStorage)) if (k.startsWith(REFUSED())) try { out.push(JSON.parse(localStorage.getItem(k)!)); } catch { /* damaged: nothing to show */ }
+  } catch { /* storage blocked */ }
+  return out;
+}
+export function discard(...ids: string[]) {
+  for (const id of ids) try { localStorage.removeItem(REFUSED() + id); } catch { /* blocked: nothing was kept */ }
+  set({ refused: state.refused?.filter(r => !ids.includes(r.id)) });
+}
+
 let timer = 0, busy: Promise<void> | undefined;
 const later = (ms: number) => { clearTimeout(timer); timer = window.setTimeout(flush, ms); };
 /** Held results wait for the course's page, and study records for their tables. Neither may keep other changes back. */
 const sendable = (o: Op) => o.t !== "held" && (o.t !== "study_sessions" && o.t !== "reviews" || !!server?.[o.t]);
+/** When a change last failed on its own. It waits its turn, without holding up the others. */
+const failed = new WeakMap<Op, number>(), RETRY = 15000, resting = (o: Op) => Date.now() - (failed.get(o) ?? 0) < RETRY - 1000;
 export function flush(): Promise<void> {
   return busy ??= (async () => {
     clearTimeout(timer);
     for (const [k, o] of [...ops]) {
-      if (!state.user || state.step || !server || !sendable(o)) continue;
+      if (!state.user || state.step || !server || !sendable(o) || resting(o) || ops.get(k) !== o) continue; // a newer change to the same thing goes in the next round
       try { await send(k, o); }
       catch (e: any) {
         if (e?.code === "42501" && await lockedOut().catch(() => false)) { set({ step: "code" }); return; }
-        // A database code means it was refused for good, for example because the course is gone. Anything else can be tried again.
+        if (ops.get(k) !== o) continue; // a newer change took its place, and is judged by itself
+        // These codes mean it was refused for good, for example because the course is gone. Anything else can be tried again.
         // 42501 is "not allowed", which an expired sign-in also gives, so that change is kept
-        if (/^(22|23|42(?!501))/.test(e?.code ?? "")) { drop(k); set({ rejected: true }); rebuild(); }
-        else { set({ waiting: true }); later(15000); return; }
+        if (/^(22|23|42(?!501))/.test(e?.code ?? "")) refuse(k, o, e.code);
+        else if (e?.code) failed.set(o, Date.now());
+        // No code: the database never answered. It may still be this change alone, so the others go first next time
+        else { ops.delete(k); ops.set(k, o); set({ waiting: "offline" }); later(RETRY); return; }
       }
     }
-    if (server && !state.step && [...ops.values()].some(sendable)) later(300); else if (state.waiting) set({ waiting: false });
+    const left = server && !state.step ? [...ops.values()].filter(sendable) : [], rest = left.some(resting);
+    if (left.length) later(rest && left.every(resting) ? RETRY : 300);
+    if (state.waiting !== (rest ? "some" : undefined)) set({ waiting: rest ? "some" : undefined });
   })().finally(() => { busy = undefined; });
 }
 async function send(k: string, o: Op) {
@@ -228,7 +263,7 @@ async function sendNote(k: string, o: NoteOp, done: () => void) {
   }
   rebuild();
 }
-function change(list: Op[]) { list.forEach(keep); rebuild(); if (!state.waiting) later(400); }
+function change(list: Op[]) { list.forEach(keep); rebuild(); if (state.waiting !== "offline") later(400); }
 
 const uuidOf = (slug: string) => server?.courses.find(c => c.slug === slug)?.id as string | undefined;
 /** Counts this moment as studying the course. */
@@ -327,6 +362,23 @@ export function getFile(uuid: string, path: string) {
   }
   return f;
 }
+/**
+ * Saves a text over the one it was started from. When something else is stored by now, nothing is saved and that text comes back.
+ * `base` is undefined when there was no text yet, and null when nobody knows what it was.
+ * shortcut: a save from elsewhere between the check and the upload is still overwritten, because the file store can't do both at once. Needs file versions in the database.
+ */
+export async function saveText(uuid: string, path: string, text: string, base: string | undefined | null): Promise<{ other: string | undefined } | undefined> {
+  const unread = new Error("Not saved, because the stored text could not be read first. Check your connection, then try again. Your text is still here.");
+  const { data: row, error } = await db.from("courses").select("*").eq("id", uuid).maybeSingle();
+  if (error || !row) throw unread;
+  // Another device may have imported the course again, and then its files are somewhere else
+  if (canon(row) !== canon(server?.courses.find(c => c.id === uuid))) await reload().catch(() => { throw unread; });
+  files.delete(at(uuid, inFolder(folderOf(uuid), path)));
+  const other = await getFile(uuid, path).then(b => b.text(), e => { if (isMissing(e)) return undefined; throw unread; });
+  if (other !== (base ?? undefined) && other !== text) return { other };
+  await putFile(uuid, path, new Blob([text]));
+}
+export const isMissing = (e: any) => ["404", "NoSuchKey"].includes(e?.statusCode);
 /** Writes to the course's current files, or to another folder of it. */
 export async function putFile(uuid: string, path: string, body: Blob, folder = folderOf(uuid)) {
   const k = at(uuid, inFolder(folder, path));
@@ -415,7 +467,7 @@ db.auth.onAuthStateChange((event, session) => {
   server = undefined; files.clear();
   state = { user };
   restore();
-  set({});
+  set({ refused: refusedBefore() });
   if (user) setTimeout(proceed); // the client is locked while this callback runs
 });
 addEventListener("online", () => { flush(); });

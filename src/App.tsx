@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
 import { Link, Route, Routes, useLocation } from "react-router";
-import { dismiss, proceed, useStore } from "./store.ts";
+import { dismissUndo, proceed, useStore } from "./store.ts";
+import { RefusedChanges } from "./Refused.tsx";
 import { Drawer, Icon, PageHead, useDrawer, useMedia } from "./ui.tsx";
 import { Brand, Sidebar } from "./Sidebar.tsx";
 import { Library } from "./Library.tsx";
@@ -22,7 +23,7 @@ const SIDE = "learning-lab-sidebar";
 const savedSide = () => { try { const v = localStorage.getItem(SIDE); return v === null ? undefined : v === "open"; } catch { return undefined; } };
 
 export function App() {
-  const { user, data, loadFailed, waiting, volatile, rejected, undo, step } = useStore(), [undoing, setUndoing] = useState(""), was = useRef(user);
+  const { user, data, loadFailed, waiting, volatile, refused, undo, step } = useStore(), [undoing, setUndoing] = useState(""), was = useRef(user);
   const [menu, showMenu, closeMenu] = useDrawer("menu");
   const [picked, setPicked] = useState(savedSide);
   const small = useMedia("(max-width:900px)"), medium = useMedia("(max-width:1500px)");
@@ -44,7 +45,7 @@ export function App() {
   if (user === undefined) return <p className="wait soft" role="status">Loading</p>;
   if (user === null) return <SignIn />;
   if (step) return <NextStep />;
-  const takeBack = async () => { setUndoing("busy"); try { await undo!.run(); dismiss("undo"); setUndoing(""); } catch (e: any) { setUndoing(e.message); } };
+  const takeBack = async () => { setUndoing("busy"); try { await undo!.run(); dismissUndo(); setUndoing(""); } catch (e: any) { setUndoing(e.message); } };
   return (
     <div className={`shell ${small ? "small" : open ? "wide" : "rail"}`}>
       <a className="skip" href="#main" onClick={e => { e.preventDefault(); main.current?.focus(); }}>Skip to content</a>
@@ -63,9 +64,9 @@ export function App() {
         </aside>
       )}
       <main id="main" ref={main} tabIndex={-1}>
-        {waiting && <p className="alert" role="alert">{volatile ? "Your latest changes aren't saved, and this browser can't keep them. Leave this page open until the connection is back." : "Your latest changes aren't saved online yet. They're kept in this browser and will be sent when the connection is back."}</p>}
-        {rejected && <p className="alert" role="alert">One change couldn't be saved, because its course was changed or deleted somewhere else. <button className="btn two" onClick={() => dismiss("rejected")}>Close</button></p>}
-        {undo && <p className="alert" role="status">{undo.text} <button className="btn two" disabled={undoing === "busy"} onClick={takeBack}>Undo</button> <button className="bare" onClick={() => { dismiss("undo"); setUndoing(""); }}>Close</button>{undoing && undoing !== "busy" && <span className="error"> {undoing}</span>}</p>}
+        {waiting && <p className="alert" role="alert">{waiting === "some" ? `Some changes aren't saved online yet. ${volatile ? "This browser can't keep them, so leave this page open. The app" : "They're kept in this browser, and the app"} keeps trying. Everything else is saved.` : volatile ? "Your latest changes aren't saved, and this browser can't keep them. Leave this page open until the connection is back." : "Your latest changes aren't saved online yet. They're kept in this browser and will be sent when the connection is back."}</p>}
+        {refused && <RefusedChanges list={refused} />}
+        {undo && <p className="alert" role="status">{undo.text} <button className="btn two" disabled={undoing === "busy"} onClick={takeBack}>Undo</button> <button className="bare" onClick={() => { dismissUndo(); setUndoing(""); }}>Close</button>{undoing && undoing !== "busy" && <span className="error"> {undoing}</span>}</p>}
         {loadFailed ? <Notice title="The library did not load">Check your connection, then try again. If you haven't used the app for a week, Supabase may have paused the project: open its dashboard and restore it. <button className="btn" onClick={proceed}>Try again</button></Notice>
           : !data ? <p className="page soft" role="status">Loading the library</p>
           : <Suspense fallback={<p className="page soft" role="status">Loading</p>}><Routes>

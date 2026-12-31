@@ -35,7 +35,7 @@ export function rebase(mine: StateRow, saved: StateRow | null): { next: StateRow
 
 /** One note from two that were written apart. Nothing is lost, and a text that is already in the other isn't repeated. */
 export function bothNotes(saved: string, mine: string) {
-  // shortcut: over 100,000 letters together the database refuses it, and the app says the change wasn't saved. Split the note if that ever happens.
+  // shortcut: over 100,000 letters together the database refuses it, and the app keeps the text until the owner copies or discards it.
   return mine.includes(saved) ? mine : saved.includes(mine) ? saved : `${saved}\n\n--- Also written on another device ---\n\n${mine}`;
 }
 

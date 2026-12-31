@@ -8,9 +8,9 @@ After each step: `npm run typecheck`, `npm test`, `npm run build`. After steps t
 
 ## Step 1. Stop losing data
 
-- [ ] a) Keep the text of a refused change in this browser, across reloads, until it is copied or discarded. Give the real reason.
-- [ ] b) One failing change no longer holds back the others. It is tried again later.
-- [ ] c) Before saving lesson text or a study guide, compare with the stored file. If it changed, show both versions and let the owner choose.
+- [x] a) Keep the text of a refused change in this browser, across reloads, until it is copied or discarded. Give the real reason.
+- [x] b) One failing change no longer holds back the others. It is tried again later.
+- [x] c) Before saving lesson text or a study guide, compare with the stored file. If it changed, show both versions and let the owner choose.
 
 Notes:
 - The note box was taken out on 31 December 2026, so only notes still waiting in a browser can be refused. They still deserve this. The message goes in the app's alert area.

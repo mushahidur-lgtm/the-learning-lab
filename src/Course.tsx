@@ -5,11 +5,11 @@ import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams, useS
 import { savedTheme, withTheme } from "./theme.ts";
 import { callouts, canon, EMPTY, hasNotes, lessonsOf, longDay, moduleDone, slugify, manifestFields, stats, studied, weightText, type Course, type CourseProgress, type Manifest } from "./model.ts";
 import { db } from "./db.ts";
-import { afterSave, unseen, type Lessons } from "./sync.ts";
+import { afterSave, bothNotes, unseen, type Lessons } from "./sync.ts";
 import { emptied, framed, readMessage, type Practice } from "./practice.ts";
 import interFile from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
-import { getFile, getProgress, mergedPractice, offerUndo, putFile, resetProgress, save, setProgress, useData } from "./store.ts";
-import { Field, submit, useAction } from "./forms.tsx";
+import { getFile, getProgress, isMissing, mergedPractice, offerUndo, peek, resetProgress, save, saveText, setProgress, useData } from "./store.ts";
+import { Confirm, Field, submit, useAction } from "./forms.tsx";
 import { UdemyForLesson, UdemySection } from "./Udemy.tsx";
 import { Rate, useDue } from "./Revision.tsx";
 import { Quiz } from "./Quiz.tsx";
@@ -149,7 +149,7 @@ function useText(course: Course | undefined, path: string | undefined) {
     if (!uuid || !path) return;
     let live = true;
     getFile(uuid, path).then(b => b.text()).then(text => live && set({ key: url, text }),
-      e => live && set({ key: url, failed: true, missing: ["404", "NoSuchKey"].includes(e?.statusCode) }));
+      e => live && set({ key: url, failed: true, missing: isMissing(e) }));
     return () => { live = false; };
   }, [uuid, path, url, tries]);
   return { ...(s.key === url ? s : {}) as Text, retry: () => { set({}); setTries(n => n + 1); } };
@@ -170,25 +170,43 @@ function Guide({ course }: { course: Course }) {
   const t = useText(course, "README.md"), [editing, edit] = useState(false);
   return (
     <div className="reader"><div className="page read"><article><h1 className="ltitle">{course.code} study guide</h1>
-      {editing ? <EditText course={course} path="README.md" text={t.text ?? ""} onDone={() => { edit(false); t.retry(); }} />
+      {editing ? <EditText course={course} path="README.md" text={t.text} onDone={() => { edit(false); t.retry(); }} />
         : t.missing ? <p className="prose">There is no study guide yet. <button className="btn two" onClick={() => edit(true)}>Write one</button></p>
         : t.text === undefined ? <LoadState {...t} /> : <><Prose text={t.text} course={course} /><p className="drill"><button className="btn two" onClick={() => edit(true)}>Edit text</button></p></>}</article><Toc text={t.text} /></div></div>
   );
 }
 
 /** Writes Markdown back into the course's files. The draft survives leaving the page. */
-function EditText({ course, path, text, onDone, after }: { course: Course; path: string; text: string; onDone: () => void; after?: () => Promise<unknown> }) {
-  const key = `learning-lab-draft:${course.uuid}:${path}`, act = useAction();
+function EditText({ course, path, text, onDone, after }: { course: Course; path: string; text?: string; onDone: () => void; after?: () => Promise<unknown> }) {
+  const key = `learning-lab-draft:${course.uuid}:${path}`, act = useAction(), box = useRef<HTMLDivElement>(null), told = useRef<HTMLParagraphElement>(null);
   const [draft] = useState(() => { try { return localStorage.getItem(key); } catch { return null; } });
-  const [v, setV] = useState(draft ?? text);
-  const type = (s: string) => { setV(s); try { localStorage.setItem(key, s); } catch { /* no draft kept */ } };
-  const close = () => { try { localStorage.removeItem(key); } catch { /* none kept */ } onDone(); };
+  /** The text this edit started from: none yet, or null when a kept draft doesn't say */
+  const [base, setBase] = useState<string | undefined | null>(() => { if (draft === null) return text; try { const [b] = JSON.parse(localStorage.getItem(key + ":start")!); return b ?? undefined; } catch { return null; } });
+  const [v, setV] = useState(draft ?? text ?? ""), [clash, setClash] = useState<{ other: string | undefined }>(), [both, setBoth] = useState(false);
+  const keep = (s: string, from: typeof base) => { try { if (from !== null) localStorage.setItem(key + ":start", JSON.stringify([from])); localStorage.setItem(key, s); } catch { /* no draft kept */ } };
+  const type = (s: string) => { setV(s); keep(s, base); };
+  const close = () => { try { localStorage.removeItem(key); localStorage.removeItem(key + ":start"); } catch { /* none kept */ } onDone(); };
+  const send = (over: typeof base) => act.run(async () => {
+    const found = await saveText(course.uuid, path, v, over);
+    setClash(found); setBoth(false);
+    if (found) return;
+    setBase(v); keep(v, v); // stored now, so if the next step fails, trying again isn't a clash
+    await after?.(); close();
+  });
+  useEffect(() => { if (clash) told.current?.focus(); }, [clash]); // it is above the button that was pressed
+  const combine = () => { const s = bothNotes(clash!.other!, v); setBase(clash!.other); setV(s); keep(s, clash!.other); setClash(undefined); setBoth(true); box.current?.querySelector("textarea")?.focus(); };
   return (
-    <form className="form wide" onSubmit={submit(async () => { if (await act.run(async () => { await putFile(course.uuid, path, new Blob([v])); await after?.(); })) close(); })}>
-      {draft !== null && draft !== text && <p role="status">This is your unsaved draft. Cancel brings back the saved text.</p>}
-      <Field label="Text, in Markdown" value={v} onChange={type} area={18} hint="## makes a heading, > a highlighted rule, > [!TIP], [!WARNING], [!EXAMPLE] or [!IMPORTANT] a labelled note. A code block marked quiz makes a quiz: a question, lines starting - [x] or - [ ], then > and the reason." />
+    <form className="form wide" onSubmit={submit(() => send(clash ? clash.other : base))}>
+      {draft !== null && draft !== text && !clash && !both && <p role="status">This is your unsaved draft. Cancel brings back the saved text.</p>}
+      {both && <p role="status">Both texts are in the box. Change them into the text you want, then save it.</p>}
+      {clash && <><p ref={told} tabIndex={-1} className="notice" role="alert">{clash.other === undefined ? "This text was taken away somewhere else since you started. Nothing is saved yet." : "This text was changed somewhere else since you started. Nothing is saved yet. Both versions are below."}</p>
+        {clash.other !== undefined && <Field label="The other version" value={clash.other} onChange={() => {}} area={12} readOnly />}</>}
+      <div className="field" ref={box}><Field label={clash ? "Your version, in Markdown" : "Text, in Markdown"} value={v} onChange={type} area={clash ? 12 : 18} readOnly={act.busy} hint="## makes a heading, > a highlighted rule, > [!TIP], [!WARNING], [!EXAMPLE] or [!IMPORTANT] a labelled note. A code block marked quiz makes a quiz: a question, lines starting - [x] or - [ ], then > and the reason." />
+</div>
       {act.error}
-      <div className="buttons"><button className="btn" disabled={act.busy}>Save text</button><button type="button" className="btn two" onClick={close}>Cancel</button></div>
+      {clash ? <div className="buttons"><button className="btn" disabled={act.busy}>Keep my version</button>{clash.other !== undefined && <button type="button" className="btn two" disabled={act.busy} onClick={combine}>Combine them</button>}
+          <Confirm label={clash.other === undefined ? "Drop my version" : "Keep the other version"} yes="Drop mine" sure="Drop what you wrote here?" disabled={act.busy} onYes={close} /></div>
+        : <div className="buttons"><button className="btn" disabled={act.busy}>Save text</button><button type="button" className="btn two" disabled={act.busy} onClick={close}>Cancel</button></div>}
     </form>
   );
 }
@@ -218,7 +236,8 @@ function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
   };
   const file = lesson.file ?? `lessons/${slugify(lesson.id) || i}.md`;
   const addFile = () => save(() => {
-    const manifest: Manifest = { ...manifestFields(course), modules: course.modules.map(m => ({ ...m, lessons: m.lessons.map(l => (l.id === lesson.id ? { ...l, file } : l)) })) };
+    const now = peek().data!.courses.find(c => c.uuid === course.uuid) ?? course; // read again while the text was compared
+    const manifest: Manifest = { ...manifestFields(now), modules: now.modules.map(m => ({ ...m, lessons: m.lessons.map(l => (l.id === lesson.id ? { ...l, file } : l)) })) };
     return db.from("courses").update({ manifest }).eq("id", course.uuid);
   }, "courses");
   const forwardLabel = done ? (next ? "Next lesson" : "Back to overview") : next ? "Mark done and continue" : "Mark done and finish";
@@ -232,7 +251,7 @@ function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
           <p className="meta soft">{mod.title}, lesson {i + 1} of {all.length}</p>
           <p className="actions">{writing !== lesson.id && (!lesson.file || t.text !== undefined) && <button className="bare" onClick={() => write(lesson.id)}><Icon name="edit" />{lesson.file ? "Edit text" : "Write this lesson"}</button>}</p>
           {finished && <p className="finished" role="status"><Icon name="check" />{finished}</p>}
-          {writing === lesson.id ? <EditText key={lesson.id} course={course} path={file} text={t.text ?? ""} after={lesson.file ? undefined : addFile} onDone={() => { write(""); t.retry(); }} />
+          {writing === lesson.id ? <EditText key={"edit-" + lesson.id} course={course} path={file} text={t.text} after={lesson.file ? undefined : addFile} onDone={() => { write(""); t.retry(); }} />
             : lesson.file ? (t.text === undefined ? <LoadState {...t} /> : <Prose text={t.text} course={course} dir={file.replace(/[^/]*$/, "")} />) : (
             <div className="prose">
               <p>This lesson has no text yet.{course.source?.official && " It is a skill named in the official exam outline."}</p>

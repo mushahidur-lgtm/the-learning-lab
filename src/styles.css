@@ -66,6 +66,8 @@ main > .alert { padding-inline: var(--margin); border-bottom: 1px solid var(--ru
 main > .alert[role="status"] { position: sticky; top: 0; z-index: 2; background: var(--sage); }
 .topbar ~ main > .alert[role="status"] { top: calc(var(--bar) - 1px); }
 .alert .bare { margin: 0; }
+.alert > .more { flex-basis: 100%; margin-top: 0; }
+.form > .notice { margin-bottom: 0; }
 .finished, .notice { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s6); padding: var(--s3) var(--s4); border-radius: var(--r); background: var(--sage); font-weight: 500; }
 .error { color: var(--danger); font-weight: 500; }
 .page > .error { position: sticky; top: 0; z-index: 2; padding: var(--s3) 0; background: var(--paper); }
