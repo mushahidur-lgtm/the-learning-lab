@@ -1390,14 +1390,14 @@
       {
         "id": "s13-m2",
         "lesson": "s13",
-        "question": "Each week, five people type their own prompt for the same kind of client report, and the reports all look different. What should be standardised first?",
+        "question": "Your team wants to turn one of its tasks into a repeatable Claude workflow. Which task is the best place to start?",
         "answers": [
-          "The inputs, instructions and format, in one setup that all five use",
-          "The time of the week at which each person sends off their prompt",
-          "The model alone, because that's where most of the variation is from",
-          "The length of the prompt, because longer ones give steadier results"
+          "A monthly client report that follows the same steps every time",
+          "A farewell speech for a colleague who is leaving on Friday",
+          "A decision about whether the regional office should be closed",
+          "A first round of ideas for a product that nobody has defined"
         ],
-        "why": "The reports differ because the requests do. One shared setup removes that difference."
+        "why": "Building a workflow pays off when the task comes back and its steps hold still. The other three happen once, or have no fixed steps yet."
       },
       {
         "id": "s13-m3",
@@ -1450,7 +1450,7 @@
       {
         "id": "s15-m2",
         "lesson": "s15",
-        "question": "A training team's Project works well. HR asks to add confidential grievance files to the same Project. What's the best answer?",
+        "question": "A training team's Project works well. HR wants to add confidential grievance files to the same Project. Policy lets HR use Claude for these files. What's the best answer?",
         "answers": [
           "Set up a separate Project, with only the people and files it needs",
           "Add the files, and tell Claude not to mention them to the trainers",
@@ -1462,10 +1462,10 @@
       {
         "id": "s16-m1",
         "lesson": "s16",
-        "question": "A team connects its whole shared drive to a Project. Answers now quote old drafts and files from other departments. What should they do?",
+        "question": "A team gives a Project everything on its shared drive. Answers now quote old drafts and files from other departments. What should they do?",
         "answers": [
-          "Limit it to the folders that matter, and clear out the old drafts",
-          "Connect a second drive, so that there's more good material to find",
+          "Give it only the files that matter, and leave the old drafts out",
+          "Give it a second drive, so that there's more good material to find",
           "Tell Claude in each prompt to use only files that are up to date",
           "Move to a more capable model that can tell old drafts from new ones"
         ],
@@ -1510,14 +1510,14 @@
       {
         "id": "s18-m1",
         "lesson": "s18",
-        "question": "In a shared Project, one member's chats start to use a nickname and a layout that only this person likes. Nobody else sees it. Which layer is the likely cause?",
+        "question": "The brand rules changed last month, and the new rules file is in the Project's knowledge. Articles still follow the old rules. A writing Skill made last year is also in use. Where do you look first?",
         "answers": [
-          "Memory, which has picked up that person's own preferences",
-          "Knowledge, which must contain a file that's out of date",
-          "The instructions, which apply to every member of the Project",
-          "The team's Skill, which must have been changed for everyone"
+          "The Skill, which may still have the old brand rules written into it",
+          "The new rules file, which Claude may need several months to learn",
+          "The model, which may be too weak to follow brand rules of any kind",
+          "The prompts, which may be too short for Claude to notice the rules"
         ],
-        "why": "Everyone shares the instructions, the files and the Skill, so those would affect everyone. Something that follows one person points to memory."
+        "why": "The new facts are in place, so something else must carry the old rules. A Skill from before the change is the likely source. Files don't need time to be learned."
       },
       {
         "id": "s18-m2",
