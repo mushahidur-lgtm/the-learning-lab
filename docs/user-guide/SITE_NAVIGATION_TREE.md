@@ -10,6 +10,7 @@ flowchart TB
   H --> LIB[Course Library]
   H --> PA[Learning Paths]
   H --> RE[Revision]
+  H --> TU[Tutor]
   H --> SE[Settings]
   LIB --> ORG[Organise library]
   LIB --> ADD[Add a course]
@@ -69,6 +70,7 @@ Signed in
 │        └─ Mock exam → short, full
 ├─ Learning Paths → New path, Add to path, move, Remove, Delete path
 ├─ Revision → Due now, Needs more work, Study sessions
+├─ Tutor → Copy instructions, Open Claude, See the text
 └─ Settings
    ├─ Appearance
    ├─ Account → Sign out, Sign out on all devices
@@ -108,6 +110,7 @@ Signed in
 | `/add` | Add a course | `?group=` the subcategory to start with |
 | `/paths` | Learning Paths | |
 | `/revision` | Revision | |
+| `/tutor` | Tutor | |
 | `/settings` | Settings | |
 | `/c/<course>` | Course overview | For example `/c/ccao-f` |
 | `/c/<course>/guide` | Study guide | |

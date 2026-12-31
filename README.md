@@ -12,6 +12,7 @@ The site is for one owner. It has no public sign-up, so you need an account in t
 - **Lessons:** Markdown text that you can read and edit, with a done mark for each one.
 - **Practice:** a course can bring its own interactive page. It runs in a sandbox that can't load or send anything over the web, away from the rest of the app and your sign-in.
 - **Revision:** finished lessons come back at growing gaps. The same page lists topics that need more work and your past study sessions.
+- **Tutor:** copies instructions that make Claude quiz you on a course until you know it. The site itself has no AI in it.
 - **Today:** a short list of what you want to get done, on the dashboard.
 - **Learning paths:** put courses in the order you want to study them.
 - **Udemy links:** link a Udemy course to a course, a module or a lesson. Lessons open on Udemy.

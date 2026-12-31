@@ -21,10 +21,10 @@ flowchart LR
   C --> P[Practice]
   X --> P
   X --> R
-  D --> O[Learning Paths, Settings]
+  D --> O[Learning Paths, Tutor, Settings]
 ```
 
-In words: you sign in and land on the dashboard. From there you open the library or your revision. A course has an overview, a study guide and lessons, and CCAO-F also has practice. Finished lessons come back on the Revision page. Learning Paths and Settings are always in the menu.
+In words: you sign in and land on the dashboard. From there you open the library or your revision. A course has an overview, a study guide and lessons, and CCAO-F also has practice. Finished lessons come back on the Revision page. Learning Paths, Tutor and Settings are always in the menu.
 
 ## Step by step
 
@@ -104,6 +104,18 @@ A part with nothing in it isn't shown. There are no points, streaks or targets.
 ![Revision page with lessons that are due](screenshots/08-revision.jpg)
 
 **Due now** lists finished lessons whose day has come, longest waiting first. It shows ten, and a button shows the rest. **Needs more work** lists weak topics with the reason. **Study sessions** shows when you studied and for how long. The exact rules are in the [study flow](STUDY_FLOW.md).
+
+### Tutor
+
+![Tutor page with a course chosen](screenshots/10-tutor.jpg)
+
+Claude can teach you a course with questions, one at a time. This site has no AI in it, so you need your own Claude account.
+
+1. Choose a **Course**, and a **Part** if you don't want all of it.
+2. Choose **Copy instructions**, then **Open Claude**. Paste the text and send it.
+3. To go on another day, type "save state" in Claude and keep the answer. Next time, paste it after "resume from:".
+
+The text holds the tutor's rules and the names of the lessons. Lesson texts and your progress aren't in it, and what you do in Claude doesn't mark lessons as done.
 
 ## Courses
 

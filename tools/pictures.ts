@@ -34,7 +34,7 @@ await Promise.all([
     await out.goto("/"); await out.getByRole("heading", { name: "Sign in" }).waitFor(); await shoot(out, "01-sign-in"); await out.getByRole("button", { name: "Forgot your password?" }).click(); await shoot(out, "02-reset-password");
     const dark = await s.device({ viewport: { width: 1280, height: 800 }, colorScheme: "dark" }); await ready(dark, "/settings"); await dark.getByRole("radio", { name: "Dark" }).check({ force: true }); await ready(dark, "/"); await shoot(dark, "24-dark"); },
   async () => { const p = await s.device({ viewport: { width: 1280, height: 800 } });
-    for (const [name, to] of [["03-dashboard", "/"], ["04-library", "/library"], ["05-course-overview", "/c/ccao-f"], ["06-lesson", "/c/ccao-f/l/s9"], ["08-revision", "/revision"], ["09-learning-paths", "/paths"], ["12-organise", "/organise"], ["13-add-course", "/add"], ["15-edit-course", "/c/ccao-f/edit"], ["16-settings", "/settings"]] as const) { await ready(p, to); await shoot(p, name); }
+    for (const [name, to] of [["03-dashboard", "/"], ["04-library", "/library"], ["05-course-overview", "/c/ccao-f"], ["06-lesson", "/c/ccao-f/l/s9"], ["08-revision", "/revision"], ["09-learning-paths", "/paths"], ["10-tutor", "/tutor"], ["12-organise", "/organise"], ["13-add-course", "/add"], ["15-edit-course", "/c/ccao-f/edit"], ["16-settings", "/settings"]] as const) { await ready(p, to); await shoot(p, name); }
   },
   async () => { const p = await s.device({ viewport: { width: 1280, height: 800 } });
     await ready(p, "/c/ccao-f/l/s5"); await p.locator(".pn").scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, 260)); await shoot(p, "07-lesson-buttons");

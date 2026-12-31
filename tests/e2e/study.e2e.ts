@@ -9,6 +9,18 @@ import { site, until } from "./site.ts";
 const s = await site(), other = await site({ courses: [] }), A = s.uuids["ccao-f"], dir = mkdtempSync(join(tmpdir(), "lab-"));
 after(async () => { await Promise.all([s.close(), other.close()]); rmSync(dir, { recursive: true, force: true }); });
 
+test("the tutor page copies the skill with the chosen course, or one part of it", async () => {
+  const p = await s.device({ permissions: ["clipboard-read", "clipboard-write"] }), copied = () => p.evaluate(async () => (await navigator.clipboard.readText()).replaceAll("\r\n", "\n")); // Windows changes the line ends
+  await p.goto("/"); await p.getByRole("link", { name: "Tutor" }).click();
+  await p.getByLabel(/^Course/).selectOption({ label: "CCAO-F, Claude Certified Associate, Foundations" }); await p.getByRole("button", { name: "Copy instructions" }).click(); await p.getByText("Copied.").waitFor(); const all = await copied();
+  assert.match(all, /^# Socratic Tutor/); assert.match(all, /Teach me CCAO-F/); for (const t of ["Hallucination detection and verification", "Model and effort selection"]) assert.ok(all.includes(`- ${t}`), t);
+  await p.getByLabel(/^Part/).selectOption({ label: "Output evaluation and quality control" }); assert.equal(await p.getByText("Copied.").count(), 0); await p.getByRole("button", { name: "Copy instructions" }).click(); await p.getByText("Copied.").waitFor(); const part = await copied();
+  assert.ok(part.includes("- Hallucination detection") && !part.includes("- Model and effort selection"));
+  await p.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error("no")); }); await p.getByRole("button", { name: "Copy instructions" }).click(); await p.getByText("couldn't copy").waitFor();
+  await p.locator("summary", { hasText: "See the text" }).click(); assert.equal(await p.getByLabel("Instructions").inputValue(), part);
+  assert.equal(await p.getByRole("link", { name: "Open Claude" }).getAttribute("href"), "https://claude.ai/new");
+});
+
 test("notes and bookmarks have no screens, and the ones saved before stay in the database", async () => {
   await s.d.as(s.me, async q => { await q("insert into public.notes (course_id, lesson_id, body) values ($1, 's1', 'Old words')", [A]); await q("insert into public.bookmarks (course_id, lesson_id) values ($1, 's1')", [A]); });
   const kept = async () => JSON.stringify([await s.rows("notes"), await s.rows("bookmarks")]), before = await kept(), p = await s.device();
