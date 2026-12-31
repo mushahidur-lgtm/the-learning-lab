@@ -13,10 +13,10 @@ export function Help() {
       <PageHead title="Help">The main things you can do here, and where to find them.</PageHead>
       <Part title="Add a course" to="/add" go="Add a course">
         <p>Claude Code can write one for you: name the exam, copy the prompt and paste it there. When the folder is ready, import it. You can also import a folder you already have, or start by hand.</p>
-        <p>An import shows what would change before anything does. Importing a course again keeps your progress and notes.</p></Part>
+        <p>An import shows what would change before anything does. Importing a course again keeps your progress.</p></Part>
       <Part title="Study" to="/library" go="Course Library">
         <p>Open a course and choose its next lesson. At the end, <b>Mark done</b> takes you on. The dashboard remembers where you were.</p>
-        <p>A course is in progress once you have finished a lesson or answered a practice question in it. Notes and bookmarks are on each lesson.</p></Part>
+        <p>A course is in progress once you have finished a lesson or answered a practice question in it.</p></Part>
       <Part title="Practise" to="/tutor" go="Tutor">
         <p>Some courses have a <b>Practice</b> page with questions, drills and a mock exam. Your results are saved. Questions inside a lesson show the answer at once and aren't scored.</p>
         <p>For any course, <b>Tutor</b> gives you instructions to paste into Claude, which then asks you questions.</p></Part>
