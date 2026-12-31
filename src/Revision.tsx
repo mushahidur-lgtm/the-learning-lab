@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import { Link } from "react-router";
 import { db } from "./db.ts";
 import { lastPosition, studied, type Course, type Lesson } from "./model.ts";
@@ -11,8 +11,13 @@ import { useTitle } from "./App.tsx";
 /** How well a lesson came back. It decides when the lesson is due again. */
 export function Rate({ course, lesson }: { course: Course; lesson: Lesson }) {
   const { reviews } = useData(), old = reviews.find(r => r.course === course.id && r.lesson === lesson.id);
-  const say = (x: "knew" | "again") => setReview(course.id, lesson.id, rate(old, x, dayOf(Date.now())));
-  return <span className="acts"><button type="button" className="btn two" onClick={() => say("knew")}>Knew it<span className="sr">: {lesson.title}</span></button><button type="button" className="btn two" onClick={() => say("again")}>Need more work<span className="sr">: {lesson.title}</span></button></span>;
+  const say = (x: "knew" | "again") => (e: MouseEvent<HTMLButtonElement>) => {
+    // The row goes away, so the focus moves to the next one first
+    const li = e.currentTarget.closest("li"), next = (li?.nextElementSibling ?? li?.previousElementSibling)?.querySelector("button") ?? document.getElementById("main");
+    next?.focus({ preventScroll: true });
+    setReview(course.id, lesson.id, rate(old, x, dayOf(Date.now())));
+  };
+  return <span className="acts"><button type="button" className="btn two" onClick={say("knew")}>Knew it<span className="sr">: {lesson.title}</span></button><button type="button" className="btn two" onClick={say("again")}>Need more work<span className="sr">: {lesson.title}</span></button></span>;
 }
 export function useDue() { const { courses, progress, reviews, upgraded } = useData(); return upgraded ? dueLessons(courses, progress, reviews, dayOf(Date.now())) : []; }
 
@@ -43,14 +48,14 @@ export function Revision() {
 
 /** The dashboard's own list for the day. What isn't done stays on it. */
 export function Today() {
-  const { objectives, upgraded } = useData(), due = useDue(), act = useAction(), [title, setTitle] = useState(""), today = dayOf(Date.now());
+  const { objectives, upgraded } = useData(), due = useDue(), act = useAction(), [title, setTitle] = useState(""), today = dayOf(Date.now()), add = useRef<HTMLFormElement>(null);
   if (!upgraded) return null;
   const list = objectives.filter(o => !o.done_at || dayOf(Date.parse(o.done_at)) === today);
   const tick = (o: Objective) => act.run(() => save(() => db.from("objectives").update({ done_at: o.done_at ? null : new Date().toISOString() }).eq("id", o.id), "objectives"));
   return <section aria-labelledby="today"><header className="group"><h2 id="today">Today</h2>{due.length > 0 && <Link to="/revision">{due.length} {due.length === 1 ? "lesson" : "lessons"} to revise</Link>}</header>
-    {list.length > 0 && <ul className="lines panel today">{list.map(o => <li key={o.id} className="line"><label><input type="checkbox" checked={!!o.done_at} disabled={act.busy} onChange={() => tick(o)} /><span>{o.title}</span></label>
-      <button className="bare" disabled={act.busy} aria-label={`Remove ${o.title}`} onClick={() => act.run(() => save(() => db.from("objectives").delete().eq("id", o.id), "objectives"))}><Icon name="close" /></button></li>)}</ul>}
-    <form className="inline" onSubmit={submit(async () => { const t = title.trim(); if (t && await act.run(() => save(() => db.from("objectives").insert({ day: today, title: t, position: lastPosition(objectives) }), "objectives"))) setTitle(""); })}>
+    {list.length > 0 && <ul className="lines panel today">{list.map(o => <li key={o.id} className="line"><label><input type="checkbox" checked={!!o.done_at} onChange={() => tick(o)} /><span>{o.title}</span></label>
+      <button className="bare" aria-label={`Remove ${o.title}`} onClick={async () => { if (await act.run(() => save(() => db.from("objectives").delete().eq("id", o.id), "objectives"))) add.current?.querySelector("input")?.focus({ preventScroll: true }); }}><Icon name="close" /></button></li>)}</ul>}
+    <form ref={add} className="inline" onSubmit={submit(async () => { const t = title.trim(); if (t && await act.run(() => save(() => db.from("objectives").insert({ day: today, title: t, position: lastPosition(objectives) }), "objectives"))) setTitle(""); })}>
       <Field label="What do you want to get done?" value={title} onChange={setTitle} maxLength={200} /><button className="btn two" disabled={act.busy || !title.trim()}>Add</button>{act.error}</form>
   </section>;
 }

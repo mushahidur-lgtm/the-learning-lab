@@ -18,7 +18,7 @@ await s.d.as(s.me, async q => {
 });
 const PAGES = ["/", "/library", "/revision", "/notes", "/bookmarks", "/paths", "/settings", "/organise", "/add", "/c/ccao-f", "/c/ccao-f/guide", "/c/ccao-f/l/s1", "/c/ccao-f/edit", "/c/ccao-f/practice"];
 /** Presses a key until something matching has the focus. */
-const tabTo = async (p: Page, name: RegExp, key = "Tab") => { for (let i = 0; i < 80; i++) { await p.keyboard.press(key); if (name.test(await p.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute("aria-label") ?? (document.activeElement as any)?.labels?.[0]?.textContent ?? document.activeElement?.textContent ?? ""))) return; } throw new Error(`Tab never reached ${name}`); };
+const tabTo = async (p: Page, name: RegExp, key = "Tab") => { for (let i = 0; i < 80; i++) { await p.keyboard.press(key); if (name.test(await p.evaluate(() => document.activeElement === document.body ? "" : (document.activeElement as HTMLElement | null)?.getAttribute("aria-label") ?? (document.activeElement as any)?.labels?.[0]?.textContent ?? document.activeElement?.textContent ?? ""))) return; } throw new Error(`Tab never reached ${name}`); };
 
 describe("layout", { concurrency: 3 }, () => { for (const [name, size] of Object.entries({ desktop: { width: 1440, height: 900 }, tablet: { width: 768, height: 1024 }, mobile: { width: 390, height: 844 } })) for (const colorScheme of ["light", "dark"] as const)
   test(`${name}, ${colorScheme}: every page fits, has no accessibility faults and no errors`, async () => {
@@ -40,9 +40,12 @@ test("by keyboard alone: add an objective, tick it, revise a lesson, mark a less
   await tabTo(p, /^What do you want/); await p.keyboard.type("Do it by keyboard"); await p.keyboard.press("Enter");
   await p.getByText("Do it by keyboard").waitFor(); await p.keyboard.press("Tab"); await tabTo(p, /^Do it by keyboard/, "Shift+Tab");
   assert.notEqual(await p.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle), "none"); await p.keyboard.press("Space");
-  await until(async () => (await s.rows("objectives")).some(o => o.title === "Do it by keyboard" && o.done_at), "the objective is ticked");
+  await until(async () => (await s.rows("objectives")).some(o => o.title === "Do it by keyboard" && o.done_at), "the objective is ticked"); await p.waitForTimeout(400);
+  const focus = () => p.evaluate(() => { const e = document.activeElement as any; return e.labels?.[0]?.textContent ?? e.textContent; });
+  assert.equal(await focus(), "Do it by keyboard"); // saving didn't take the focus away
   await tabTo(p, /lessons? to revise/, "Shift+Tab"); await p.keyboard.press("Enter"); await p.waitForURL("**/revision"); await p.getByRole("heading", { name: "Due now" }).waitFor();
-  await tabTo(p, /^Knew it/); await p.keyboard.press("Enter"); await until(async () => (await s.rows("reviews")).length === 1, "the rating is saved");
+  await tabTo(p, /^Knew it/); await p.keyboard.press("Enter"); await until(async () => (await s.rows("reviews")).length === 1, "the rating is saved"); assert.match(await focus(), /^Knew it/); // on to the next lesson
+  await p.goto("/"); await p.getByText("Do it by keyboard").waitFor(); await tabTo(p, /^Remove Do it/); await p.keyboard.press("Enter"); await p.getByText("Do it by keyboard").waitFor({ state: "detached" }); assert.match(await focus(), /^What do you want/);
   await p.goto("/c/ccao-f/l/s4"); await p.getByRole("heading", { level: 1 }).waitFor(); await tabTo(p, /^Mark done/); await p.keyboard.press("Enter"); await p.waitForURL("**/s5");
   await until(async () => (await s.rows("lesson_progress")).some(l => l.lesson_id === "s4"), "the lesson is done");
 });
