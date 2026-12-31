@@ -2,7 +2,8 @@ import { useState } from "react";
 import { KINDS, type Kind } from "./backup.ts";
 import { makeBackup, previewRestore, runRestore, type Preview, type Report } from "./restore.ts";
 import { useData } from "./store.ts";
-import { useAction } from "./forms.tsx";
+import { Field, submit, useAction } from "./forms.tsx";
+import { isLocked, lock, unlock } from "./lock.ts";
 import { Icon } from "./ui.tsx";
 
 const kinds = Object.keys(KINDS) as Kind[];
@@ -16,25 +17,36 @@ const Names = ({ title, list }: { title: string; list: { kind: Kind; name: strin
 /** Settings, Your data: download everything, or bring a downloaded file back. */
 export function BackupSection() {
   const { upgraded } = useData(), save = useAction(), open = useAction(), go = useAction();
+  const [secret, setSecret] = useState(false), [pass, setPass] = useState(""), [again, setAgain] = useState(""), [locked, setLocked] = useState<File>(), [key, setKey] = useState("");
   const [look, setLook] = useState<Preview>(), [step, setStep] = useState(""), [report, setReport] = useState<Report>();
   const adding = look ? look.plan.items.filter(i => i.is === "add").length : 0, files = look ? look.missing.reduce((n, m) => n + m.paths.length, 0) : 0;
-  const close = () => { setLook(undefined); setStep(""); };
+  const close = () => { setLook(undefined); setStep(""); setLocked(undefined); setKey(""); };
   return (
     <section aria-labelledby="backup"><header className="group"><h2 id="backup">Your data</h2></header>
       <p>The free database plan keeps no backups, so download one now and then. It holds your courses with their text, progress, practice, notes, bookmarks, Udemy links, paths and study records. Earlier versions of courses aren't in it.</p>
       {!upgraded && <p className="soft">Backups need the database update described in the README.</p>}
+      {upgraded && <><label className="check"><input type="checkbox" checked={secret} disabled={save.busy} onChange={e => { setSecret(e.target.checked); setPass(""); setAgain(""); }} /> Protect it with a password</label>
+        {secret && <div className="form">
+          <p className="notice" role="note">Nobody can reset this password. Without it the backup can't be opened, so keep it in a password manager.</p>
+          <Field label="Backup password" type="password" autoComplete="new-password" value={pass} onChange={setPass} hint="At least 12 characters" />
+          <Field label="The same password again" type="password" autoComplete="new-password" value={again} onChange={setAgain} /></div>}</>}
       {save.error}
       <div className="buttons">
         <button className="btn two" disabled={save.busy || go.busy || !upgraded} onClick={() => save.run(async () => {
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(await makeBackup());
-          a.download = `learning-lab-${new Date().toISOString().slice(0, 10)}.zip`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+          if (secret && pass.length < 12) throw new Error("Use at least 12 characters for the password.");
+          if (secret && pass !== again) throw new Error("The two passwords aren't the same.");
+          const a = document.createElement("a"), file = await makeBackup();
+          a.href = URL.createObjectURL(secret ? await lock(file, pass) : file);
+          a.download = `learning-lab-${new Date().toISOString().slice(0, 10)}.${secret ? "lab" : "zip"}`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); setPass(""); setAgain("");
         })}>{save.busy ? "Preparing the backup" : "Download a backup"}</button>
-        {upgraded && <label className="btn two file">{open.busy ? "Checking the file" : "Restore a backup"}<input type="file" className="sr" accept=".zip,application/zip" disabled={open.busy || go.busy} onChange={e => {
+        {upgraded && <label className="btn two file">{open.busy ? "Checking the file" : "Restore a backup"}<input type="file" className="sr" accept=".zip,.lab,application/zip" disabled={open.busy || go.busy} onChange={e => {
           const f = e.target.files?.[0]; e.target.value = "";
-          if (f) { close(); setReport(undefined); open.run(async () => setLook(await previewRestore(f))); }
+          if (f) { close(); setReport(undefined); open.run(async () => { if (await isLocked(f)) setLocked(f); else setLook(await previewRestore(f)); }); }
         }} /></label>}
       </div>
+      {locked && <form className="form" onSubmit={submit(() => open.run(async () => { const p = await previewRestore(await unlock(locked, key)); close(); setLook(p); }))}>
+        <Field label="Password of this backup" type="password" autoComplete="off" value={key} onChange={setKey} required />
+        <div className="buttons"><button className="btn" disabled={open.busy}>{open.busy ? "Opening" : "Open it"}</button><button type="button" className="btn two" disabled={open.busy} onClick={close}>Cancel</button></div></form>}
       {open.error}
       {look && <div className="panel box" role="group" aria-labelledby="restore">
         <h3 id="restore">Backup from {date(look.backup.saved)}</h3>

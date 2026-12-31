@@ -105,6 +105,17 @@ export function udemyChoices<T extends Linked>(all: T[], course: string, lesson:
   });
 }
 
+/** What a course can hold, and the type each file is stored as. The file store accepts these types only (supabase/migrations). */
+export const TYPES: Record<string, string> = { md: "text/markdown", html: "text/html", json: "application/json", css: "text/css", js: "text/javascript", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif", pdf: "application/pdf" };
+export const MAX_FILE = 20 * 1024 * 1024;
+/** Why a file of a package or backup can't be stored. Its name becomes part of an address, so nothing that could lead elsewhere gets through. */
+export function badFile(path: string, size = 0): string | undefined {
+  // The characters are the ones Supabase's file store accepts, without "?". Folders starting with @ hold a course's later versions.
+  if (!/^[\w/!\-.*'() &$@=;:+,]+$/.test(path) || /(^|\/)\.{0,2}(\/|$)|^@/.test(path)) return "its name has characters or parts that can't be used";
+  if (!Object.hasOwn(TYPES, path.split(".").pop()!.toLowerCase())) return "its type isn't one a course can hold";
+  if (size > MAX_FILE) return "it is larger than 20 MB";
+}
+
 const SAFE = /^(?!.*(^|\/)\.\.?(\/|$))[\w][\w ./-]*$/;
 /** Reads a package's course.json. Throws a message the owner can act on. */
 export function readPackage(raw: unknown, files: Set<string>) {

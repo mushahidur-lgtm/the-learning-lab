@@ -1,5 +1,5 @@
 import { sha256 } from "./backup.ts";
-import { canon, freeId, isObj, lastPosition, lessonsOf, readPackage } from "./model.ts";
+import { badFile, canon, freeId, isObj, lastPosition, lessonsOf, readPackage } from "./model.ts";
 import { clearFiles, commit, each, getFile, listFiles, putFile, settle } from "./store.ts";
 
 export type Entry = { path: string; blob: Blob };
@@ -17,7 +17,9 @@ export async function findPackages(entries: Entry[]): Promise<{ found: Found[]; 
   } catch { problems.push("library.json could not be read, so choose a category yourself."); }
   for (const e of entries.filter(e => /(^|\/)course\.json$/.test(e.path))) {
     const dir = e.path.slice(0, -"course.json".length);
-    const files = entries.filter(f => f.path.startsWith(dir)).map(f => ({ path: f.path.slice(dir.length), blob: f.blob }));
+    // Not the hidden files that computers add by themselves
+    const files = entries.filter(f => f.path.startsWith(dir) && !/(^|\/)(\.[^/]*|Thumbs\.db|desktop\.ini)$/i.test(f.path)).map(f => ({ path: f.path.slice(dir.length), blob: f.blob }))
+      .filter(f => { const why = badFile(f.path, f.blob.size); if (why) problems.push(`${dir}${f.path}: left out, because ${why}.`); return !why; });
     try {
       const raw = await json(e), p = readPackage(raw, new Set(files.map(f => f.path)));
       if (!p.slug) throw new Error('"id" needs letters or numbers.');

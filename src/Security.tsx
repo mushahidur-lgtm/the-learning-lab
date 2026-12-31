@@ -24,10 +24,10 @@ const Code = ({ value, onChange }: { value: string; onChange: (v: string) => voi
 export function Forgot({ email: first, onBack }: { email: string; onBack: () => void }) {
   const [email, setEmail] = useState(first), [sent, setSent] = useState(false), act = useAction();
   return <Gate title="Reset your password">
-    {sent ? <p role="status">If that address has an account, a link is on its way. Open it in this browser to choose a new password.</p>
+    {sent ? <p role="status">If that address has an account, a link is on its way. Open it in this browser to choose a new password. If nothing arrives, check your spam folder, then wait an hour and try again.</p>
       : <form className="form" onSubmit={submit(() => act.run(async () => {
           const { error } = await db.auth.resetPasswordForEmail(email.trim(), { redirectTo: location.origin + import.meta.env.BASE_URL });
-          if (error && (error.status === 429 || !error.status)) throw why(error);
+          if (error && !error.status) throw why(error); // no answer at all. Anything else would tell which addresses have an account
           setSent(true);
         }))}>
           <Field label="Email" type="email" autoComplete="username" value={email} onChange={setEmail} required />

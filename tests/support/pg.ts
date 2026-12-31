@@ -13,7 +13,7 @@ alter table auth.mfa_factors enable row level security; -- as on the hosted serv
 create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
 create function auth.uid() returns uuid language sql stable as $$ select (auth.jwt() ->> 'sub')::uuid $$;
 grant usage on schema auth, storage, public to anon, authenticated;
-create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint);
+create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
 create table storage.objects (bucket_id text, name text, primary key (bucket_id, name));
 alter table storage.objects enable row level security;
 grant all on storage.objects to anon, authenticated;
@@ -43,7 +43,7 @@ export async function database({ migrations = Infinity } = {}) {
           const [r] = await q(`select to_jsonb(public.${id(c.t)}(${names.map((n, i) => `${id(n)} => $${i + 1}`).join(", ")})) as out`, names.map(n => typeof c.args![n] === "object" ? JSON.stringify(c.args![n]) : c.args![n]));
           return r.out;
         }
-        const args: unknown[] = [], where = () => { const w = Object.entries(c.eq).map(([k, v]) => `to_jsonb(x.${id(k)}) = $${args.push(JSON.stringify(v))}::jsonb`); return w.length ? " where " + w.join(" and ") : ""; };
+        const args: unknown[] = [], where = () => { const w = Object.entries(c.eq).map(([k, v]) => `to_jsonb(x.${id(k)}) = $${args.push(JSON.stringify(v))}::jsonb`); if (c.in) w.push(`x.${id(c.in[0])} = any($${args.push(c.in[1])}::text[]::timestamptz[])`); return w.length ? " where " + w.join(" and ") : ""; };
         const table = `public.${id(c.t)}`, cols = Object.keys(c.row ?? {});
         if (c.op === "select") return (await q(`select to_jsonb(x) as r from ${table} x${where()}${c.order.length ? " order by " + c.order.map(id).join(", ") : ""}${c.range ? ` limit ${c.range[1] - c.range[0] + 1} offset ${c.range[0]}` : ""}`, args)).map(r => r.r);
         if (c.op === "delete") return (await q(`delete from ${table} x${where()} returning to_jsonb(x) as r`, args)).map(r => r.r);

@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { activity, callouts, canon, cleanProgress, EMPTY, filterCourses, finished, freeId, lessonsOf, moved, parseQuiz, parseWeight, readOld, readPackage, stats, studied, weightText, type Course, readDraft } from "../src/model.ts";
+import { activity, badFile, callouts, canon, cleanProgress, EMPTY, filterCourses, finished, freeId, lessonsOf, moved, parseQuiz, parseWeight, readOld, readPackage, stats, studied, weightText, type Course, readDraft } from "../src/model.ts";
 
 const root = new URL("../courses/", import.meta.url);
 const tree: { id: string; title: string; children: { id: string; title: string; courses: string[] }[] }[] = JSON.parse(readFileSync(new URL("library.json", root), "utf8"));
@@ -124,4 +124,10 @@ test("a quote that names its kind becomes a callout, others stay quotes", () => 
   callouts()(tree);
   assert.deepEqual(tree.children.map(q => q.data?.hProperties.className), [["callout", "tip"], ["callout", "warning"], undefined, undefined, undefined]);
   assert.deepEqual(tree.children.slice(0, 3).map(q => q.children[0].children[0].value), ["Try it", "Careful", "[!OTHER] x"]);
+});
+
+test("a file is refused for a name that could lead elsewhere, a type a course can't hold, or its size", () => {
+  for (const ok of ["README.md", "lessons/a 1.md", "img/image (1).png", "a/..b.md", "x.JPG"]) assert.equal(badFile(ok), undefined, ok);
+  for (const p of ["../a.md", "a/../b.md", "./a.md", "a//b.md", "/a.md", "a/", "..", "a\\b.md", "a?b.md", "a#b.md", "a%2e.md", "a\u0000.md", "é.png", "@old/a.md"]) assert.match(badFile(p)!, /name/, p);
+  assert.match(badFile("run.exe")!, /type/); assert.match(badFile("noend")!, /type/); assert.match(badFile("a.png", 21 * 1024 * 1024)!, /20 MB/);
 });

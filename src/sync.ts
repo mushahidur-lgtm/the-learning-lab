@@ -3,7 +3,8 @@ import { isTime } from "./practice.ts";
 /** Study changes waiting to be saved. Pure, so it can be tested without a database. */
 export type StateRow = { course_id: string; at_lesson?: string | null; last_studied?: string | null; state?: unknown; revision: number };
 export type Op =
-  | { t: "lesson_progress" | "notes" | "bookmarks" | "reviews"; row: { course_id: string; lesson_id: string; [k: string]: unknown }; del?: boolean }
+  | { t: "lesson_progress" | "notes" | "bookmarks" | "reviews"; row: { course_id: string; lesson_id: string; [k: string]: unknown }; del?: boolean;
+      /** For a note: when the texts it may replace were saved, which are the one it started from and its own tries. */ seen?: string[] }
   | { t: "study_sessions"; row: { id: string; course_id: string; started_at: string; ended_at: string } }
   /** `revision` is the saved version this change was made on. `state` is left out when practice didn't change. */
   | { t: "course_state"; row: StateRow }
@@ -30,6 +31,12 @@ export function rebase(mine: StateRow, saved: StateRow | null): { next: StateRow
   const next: StateRow = { course_id: mine.course_id, at_lesson: newer.at_lesson, last_studied: newer.last_studied, revision: saved.revision };
   if (mine.state === undefined) return { next };
   return saved.state == null ? { next: { ...next, state: mine.state } } : { next, held: mine.state };
+}
+
+/** One note from two that were written apart. Nothing is lost, and a text that is already in the other isn't repeated. */
+export function bothNotes(saved: string, mine: string) {
+  // shortcut: over 100,000 letters together the database refuses it, and the app says the change wasn't saved. Split the note if that ever happens.
+  return mine.includes(saved) ? mine : saved.includes(mine) ? saved : `${saved}\n\n--- Also written on another device ---\n\n${mine}`;
 }
 
 export type Lessons = Record<string, number>;

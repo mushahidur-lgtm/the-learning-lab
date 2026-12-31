@@ -15,7 +15,7 @@ The site is for one owner. It has no public sign-up, so you need an account in t
 - **Today:** a short list of what you want to get done, on the dashboard.
 - **Learning paths:** put courses in the order you want to study them.
 - **Udemy links:** link a Udemy course to a course, a module or a lesson. Lessons open on Udemy.
-- **Your data:** download a backup from Settings, and restore it there. It never overwrites what you have. See [Backup and restore](docs/BACKUP-AND-RESTORE.md).
+- **Your data:** download a backup from Settings, with a password if you like, and restore it there. It never overwrites what you have. See [Backup and restore](docs/BACKUP-AND-RESTORE.md).
 - **Sign-in:** password recovery by email, and optional two-step sign-in with an authenticator app.
 
 ## Courses in this repo
@@ -41,13 +41,14 @@ npm ci
 npm run dev
 ```
 
-> **Note:** the local app uses the live database unless you set `VITE_SUPABASE_URL`. Anything you change while signed in is a real change.
+> **Note:** the local app uses the live database, so anything you change while signed in is a real change. To use another project, put `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` (its publishable key) in a file called `.env.local`.
 
 | Command | What it does |
 |---|---|
 | `npm run dev` | Starts the app on your computer |
 | `npm test` | Runs the unit tests, with a real Postgres in memory for the database rules |
 | `npm run test:e2e` | Builds the site and tests it in browsers. Needs `npx playwright install` once |
+| `npm run typecheck` | Checks the types of the app and the tests |
 | `npm run build` | Checks the types and builds the site into `dist` |
 | `npm run preview` | Serves the built site |
 
@@ -63,11 +64,11 @@ Only ever use the publishable key there. It is meant to be public: row level sec
 
 ### Updating a database that is already in use
 
-Run only the files you haven't run yet. `20261230230000_recovery_and_study.sql` came with backups, imports with versions, revision and two-step sign-in. It adds to the database and changes nothing that is there. Run it **before** you publish the app that needs it. Until then those features say the database needs its update, and studying goes on as before.
+Run only the files you haven't run yet. `20261231200000_course_file_types.sql` limits what the file store takes, and is optional. `20261231043611_recovery_and_study.sql` came with backups, imports with versions, revision and two-step sign-in. It adds to the database and changes nothing that is there. Run it **before** you publish the app that needs it. Until then those features say the database needs its update, and studying goes on as before.
 
 ## Publishing
 
-Every push to `main` runs the tests, builds the site and publishes it to GitHub Pages. The steps are in [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+Every push to `main` checks the types, builds the site and runs the unit and browser tests. Only when all of that passes is it published to GitHub Pages. Pull requests run the same checks and publish nothing. The steps are in [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
 ## Add a course
 
@@ -115,6 +116,7 @@ my-course/
 | `courses/` | Course packages |
 | `supabase/migrations/` | Database tables, access rules and storage |
 | `tests/` | Unit tests, and browser tests in `tests/e2e/` |
+| `docs/production-readiness/` | Security, tests, recovery and the state of the project |
 | `docs/design/` | Design system and decisions |
 | `docs/reviews/` | Engineering and security reviews, test results and [known issues](docs/reviews/KNOWN-ISSUES.md) |
 | `CHANGELOG.md` | What changed |

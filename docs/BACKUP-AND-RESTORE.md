@@ -13,7 +13,7 @@ Settings, **Your data**. The free Supabase plan keeps no backups, so this file i
 | Udemy courses and lesson links | |
 | Learning paths, objectives, study sessions and revision results | |
 
-The file isn't encrypted. Anyone who has it can read your notes.
+Anyone who has the plain file can read your notes. Tick **Protect it with a password** to lock it. The file then ends in `.lab`, and nobody can open it without the password, or reset it.
 
 ## Making one
 
@@ -21,7 +21,7 @@ The app first sends any waiting changes and reads everything again, so changes f
 
 ## Restoring one
 
-1. Choose **Restore a backup** and pick the zip. The file is checked and compared with your library. Nothing changes yet.
+1. Choose **Restore a backup** and pick the file. If it is locked, enter its password. The file is checked and compared with your library. Nothing changes yet.
 2. Read the preview. For each kind of record it says how many will be added, are already here, are different here and stay as they are, or can't be restored. Names can be opened under each.
 3. Choose **Restore**. At the end you get the same counts for what was really done.
 
@@ -55,6 +55,8 @@ If the connection drops at the last moment, the app checks whether the records a
 Single bad records don't stop a restore. They are left out, together with what belongs to them, and listed with the reason.
 
 ## The format
+
+A locked file is the zip below, encrypted. It starts with `LABLOCK1`, then 16 bytes of salt, 12 bytes of starting value, and the AES-GCM content. The key comes from the password in Unicode form NFC, by PBKDF2 with SHA-256 and 600,000 rounds. So another program can open it if this app is ever gone.
 
 A zip with:
 

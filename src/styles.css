@@ -143,7 +143,7 @@ nav[aria-label="Library tree"] { margin-top: var(--s6); padding-top: var(--s4); 
 ::placeholder { color: var(--grey); opacity: 1; }
 .field .soft, .field .error { font-size: 14px; }
 .form { display: grid; gap: var(--s6); justify-items: start; max-width: 640px; margin-top: var(--s8); }
-.group + .form { margin-top: 0; }
+.group + .form { margin-top: 0; } .form + .buttons { margin-top: var(--s6); }
 .form .field, .form .buttons { width: 100%; } .form.wide { max-width: none; } .form > .group { width: 100%; margin-top: var(--s4); padding: 0; }
 .form.wide textarea { font: 400 14px/1.65 var(--mono); }
 .inline { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3); padding: var(--s3) 0; }
