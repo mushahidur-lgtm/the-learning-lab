@@ -8,7 +8,7 @@ import { Icon } from "./ui.tsx";
 const n = (x: number, one: string, many = one + "s") => `${x} ${x === 1 ? one : many}`;
 const List = ({ title, items }: { title: string; items: string[] }) => items.length === 0 ? null : <div><h4>{title}</h4><ul>{items.map((x, i) => <li key={i}>{x}</li>)}</ul></div>;
 /** What would be lost from view. It stays in the earlier version. */
-const risky = (c: Change) => c.removed.length + c.edited.length + c.textLost.length;
+const risky = (c: Change) => c.removed.length + c.edited.length + c.textLost.length + (c.untracked ? c.changed.length : 0);
 const summary = (c: Change) => c.is === "new" ? `New, ${n(c.added.length, "lesson")}` : c.is === "same" ? "Nothing changed" : [
   c.back && "Comes back into the library", c.added.length && n(c.added.length, "new lesson"), c.changed.length + c.edited.length && n(c.changed.length + c.edited.length, "changed lesson"), c.removed.length && `${n(c.removed.length, "lesson")} taken out`, c.textLost.length && `${n(c.textLost.length, "lesson")} without text`, c.details && "Outline or course details",
 ].filter(Boolean).join(", ");
@@ -34,7 +34,7 @@ export function Import({ where }: { where?: string }) {
             <div className="line"><label>{c.is === "same" ? <Icon name="check" /> : <input type="checkbox" checked={!off.includes(f.slug)} disabled={go.busy} aria-describedby={id} onChange={() => setOff(off.includes(f.slug) ? off.filter(x => x !== f.slug) : [...off, f.slug])} />}<b>{f.code}</b></label>
               <span className="soft" id={id}>{summary(c)}{c.is === "new" && (f.place ? `, in ${f.place.subcategory}` : ", in the category above")}</span></div>
             {c.is === "update" && <details className="more"><summary><Icon name="right" /><span>What changes in {f.code}</span></summary>
-              <List title="New lessons" items={c.added} /><List title="Changed lessons" items={c.changed} />
+              <List title="New lessons" items={c.added} /><List title="Changed lessons" items={c.changed} />{c.untracked && c.changed.length > 0 && <p className="soft">This course was imported before edits were tracked, so these may include your own changes.</p>}
               <List title="Edited by you in the app, and replaced by the package's text" items={c.edited} />
               <List title="Lessons that lose their text, because the package has none" items={c.textLost} />
               <List title="Lessons taken out" items={c.removed.map(r => r.title + (r.kept && `. You have ${r.kept} on it, which is kept but no longer shown in the course`))} /></details>}</li>; })}</ul>

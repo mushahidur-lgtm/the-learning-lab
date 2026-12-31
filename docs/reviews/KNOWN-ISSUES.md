@@ -4,14 +4,15 @@
 
 ## To do by the owner, in this order
 
-1. Run `supabase/migrations/20261230230000_recovery_and_study.sql` on the live database.
-2. In Supabase, Authentication, URL Configuration: add `https://mushahidur-lgtm.github.io/the-learning-lab/` to the redirect URLs. Without it, password links don't lead back to the site.
-3. Publish.
-4. Download a first backup in the new format.
-5. If you turn two-step sign-in on, add a second authenticator app as a spare.
-6. Optional: turn on leaked password protection. It may need a paid plan.
+1. On the site as it is now, choose Settings, Download my data. It is your safety copy, and the new version can restore it.
+2. Run `supabase/migrations/20261230230000_recovery_and_study.sql` on the live database.
+3. In Supabase, Authentication, URL Configuration: add `https://mushahidur-lgtm.github.io/the-learning-lab/` to the redirect URLs. Without it, password links don't lead back to the site.
+4. Publish.
+5. Download a first backup in the new format.
+6. If you turn two-step sign-in on, add a second authenticator app as a spare.
+7. Optional: turn on leaked password protection. It may need a paid plan.
 
-If the site is published before step 1, studying still works. Backup, restore, import, revision, objectives and two-step sign-in say that the database needs its update.
+If the site is published before step 2, studying still works. Backup, restore, import, revision, objectives and two-step sign-in say that the database needs its update.
 
 ## Limits
 
@@ -19,7 +20,7 @@ If the site is published before step 1, studying still works. Backup, restore, i
 - **Weak topics** come from practice answers, which only CCAO-F has, and from choosing "Need more work". Other courses show none until you rate them.
 - **Study sessions** run from the first to the last thing you did. Reading for more than half an hour without marking or writing anything splits a session.
 - **Two devices, one note:** the later save wins.
-- **First import after the update:** courses imported earlier have no record of their original text, so the preview can say a lesson differs, but not that you edited it.
+- **First import after the update:** courses imported earlier have no record of their original text, so the preview can say a lesson differs, but not that you edited it. It says so next to those lessons.
 - **Earlier versions** are kept until the course is deleted for good. There is no button to delete just one, and they use storage.
 - **Text saved in the app** on a second device that hasn't reloaded since an import goes to the version it was showing.
 

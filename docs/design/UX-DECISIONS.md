@@ -35,7 +35,7 @@ Sources: ui-ux-pro-max searches, frontend-design, Impeccable, and the owner's br
 - Syntax colouring and copy buttons for code: the brief asks to keep them if they exist. They never did, so they weren't added.
 
 ## Technical consequences
-- **Interactive courses** run in a sandboxed frame without access to the shell, its sign-in or the network. They save progress by sending messages to the shell, so a package cannot read notes or other courses.
+- **Interactive courses** run in a sandboxed frame without access to the shell or its sign-in, and can't load or send anything over the web. They save progress by sending messages to the shell, so a package cannot read notes or other courses.
 - **Existing CCAO-F progress** is stored by the browser for the old page's address only, so it will not appear at a new address by itself. It needs an export on the old page and an import in the new one.
 - **Course files** must not sit on a public web address if they are meant to be private. They go in private storage behind sign-in.
 

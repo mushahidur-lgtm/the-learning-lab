@@ -17,7 +17,7 @@
 - Tests with a real Postgres, and browser tests (`npm run test:e2e`).
 
 ### Changed
-- Course pages run under a strict policy with no network access, and everything they send is checked.
+- Course pages run under a strict policy that blocks loading and sending over the web, and everything they send is checked.
 - The published site has a content security policy.
 - An import uploads to a new folder and switches all courses together, so a failure changes nothing.
 - A backup reads everything again first, so it has changes from other devices.

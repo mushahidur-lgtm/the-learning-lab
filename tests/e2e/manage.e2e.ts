@@ -26,7 +26,7 @@ test("importing shows what changes, updates only what was chosen, and the versio
   const src = fileURLToPath(new URL("../../courses/certifications/claude-cert/ccao-f/", import.meta.url)), pack = join(dir, "pack"); cpSync(src, join(pack, "ccao-f"), { recursive: true });
   const file = join(pack, "ccao-f", "course.json"), c = JSON.parse(readFileSync(file, "utf8")), l = c.modules[0].lessons; writeFileSync(join(pack, "ccao-f", l[1].file), "# New text"); const gone = l.shift(); l.push({ id: "extra", title: "Extra lesson" }); writeFileSync(file, JSON.stringify(c));
   const p = await s.device(); await p.goto("/add"); await p.getByLabel("Choose folder").setInputFiles(pack);
-  await p.getByText("What changes in CCAO-F").click(); for (const t of ["Extra lesson", "You have a note, a finished mark on it", "1 lesson would be replaced or taken out"]) await p.getByText(t).first().waitFor();
+  await p.getByText("What changes in CCAO-F").click(); for (const t of ["Extra lesson", "You have a note, a finished mark on it", "2 lessons would be replaced or taken out", "may include your own changes"]) await p.getByText(t).first().waitFor();
   assert.equal((await s.rows("courses")).find(x => x.id === A).content_version, 1);
   await p.getByRole("button", { name: "Import 1 course" }).click(); await p.getByText("1 course imported").waitFor();
   assert.deepEqual([(await s.rows("notes")).length, (await s.rows("lesson_progress")).length, (await s.rows("courses")).find(x => x.id === A).content_version], [1, 1, 2]);
@@ -47,7 +47,7 @@ test("two-step sign-in: set up, asked for at the next sign-in, and turned off ag
 
 test("a forgotten password: the same answer for any address, then a new password from the link", async () => {
   const p = await s.device({ signedIn: false }); await p.goto("/"); await p.getByRole("button", { name: "Forgot your password?" }).click(); await p.getByLabel("Email").fill("nobody@example.test"); await p.getByRole("button", { name: "Email me a link" }).click(); await p.getByText("If that address has an account").waitFor();
-  assert.deepEqual(s.mail, [s.url + "/"]); assert.equal(await p.getByRole("button", { name: /create|sign up/i }).count(), 0);
+  assert.deepEqual(s.mail, [s.home]); assert.equal(await p.getByRole("button", { name: /create|sign up/i }).count(), 0);
   await p.goto("/#access_token=x&type=recovery"); await p.reload(); await p.getByRole("heading", { name: "Choose a new password" }).waitFor(); await p.getByLabel("New password").fill("a brand new password"); await p.getByRole("button", { name: "Save password" }).click(); await p.getByRole("heading", { name: /^Good / }).waitFor(); assert.equal(s.user.password, "a brand new password");
   const q = await s.device({ signedIn: false }); await q.goto("/#error=access_denied&error_code=otp_expired"); await q.getByText("That link has expired").waitFor();
 });

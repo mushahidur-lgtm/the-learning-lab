@@ -9,7 +9,7 @@
 | A visitor | Load the site's code and the public key | Read or write any table or file, or create an account |
 | The signed-in owner | Read and change their own rows and files | Reach another account's |
 | Signed in with a password only, while two-step sign-in is on | Enter the code | Read or write anything, in tables or files. The database refuses, not only the app |
-| A course's own page | Run its code inside its frame, and send practice results | See the app, the sign-in, notes, other courses or the browser's storage, or load anything |
+| A course's own page | Run its code inside its frame, and send practice results | See the app, the sign-in, notes, other courses or the browser's storage, or load or send anything over the web, with the exceptions under What remains |
 
 ## Interactive courses
 
@@ -23,7 +23,7 @@
 4. **Clearing results.** A page can still ask to clear its own course, because its reset button does that. The app now offers Undo, which brings back lessons and results.
 5. **Fonts.** Links to web fonts are taken out, and the app's own copy of Inter goes in, so the page looks the same.
 
-A test page tries 20 or so ways out in Chromium and WebKit, against a server that records every request. None arrived.
+A test page tries 20 or so ways out in Chromium and WebKit, against a server that records every request. None arrived. The site was built and served under `/the-learning-lab/`, as on GitHub Pages.
 
 ## The app
 
@@ -45,7 +45,7 @@ These rules are tested in `tests/schema.test.ts` with the real migrations, two u
 
 | Risk | Size | Note |
 |---|---|---|
-| WebRTC inside a course page | Low | Browsers don't let a content policy block it reliably. A hostile course could use it to send out its own practice results, but nothing else, since it sees nothing else. Import only courses you trust |
+| WebRTC and connection hints in a course page | Low | Browsers don't let a content policy block it reliably. The same goes for hints that only look up or connect to an address, such as `preconnect`, which the test server wouldn't notice. A hostile course could use it to send out its own practice results, but nothing else, since it sees nothing else. Import only courses you trust |
 | The frame can be sent to another page of this site | Low | It stays in the sandbox and has nothing to send there |
 | Lesson pictures from other sites | Low | That site sees that a picture was loaded |
 | Losing every authenticator app | Medium | There are no recovery codes. Add two apps. Otherwise the factor has to be deleted in the Supabase dashboard |

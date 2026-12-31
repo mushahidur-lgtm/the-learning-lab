@@ -34,6 +34,7 @@ export async function findPackages(entries: Entry[]): Promise<{ found: Found[]; 
 export type Change = {
   found: Found; is: "new" | "update" | "same"; back?: boolean; details: boolean;
   added: string[]; changed: string[]; /** Changed in the app since the last import, so this import would replace the owner's own words */ edited: string[];
+  /** Imported before the app kept track, so it can't tell the owner's edits from the package's */ untracked?: boolean;
   removed: { title: string; kept: string }[]; textLost: string[];
 };
 const bytes = async (b: Blob) => new Uint8Array(await b.arrayBuffer());
@@ -54,7 +55,7 @@ export async function previewImport(list: Found[]): Promise<Change[]> {
       differs.add(f.path);
       if (old.hashes?.[f.path] && old.hashes[f.path] !== mine) edited.add(f.path);
     });
-    const c: Change = { ...fresh, added: [], back: !!old.deleted_at || !live(rows.categories, old.category_id) };
+    const c: Change = { ...fresh, added: [], untracked: !old.hashes, back: !!old.deleted_at || !live(rows.categories, old.category_id) };
     for (const l of now) {
       const o = was.find(x => x.id === l.id);
       if (!o) c.added.push(l.title);

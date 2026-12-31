@@ -153,6 +153,25 @@ test("a change made on another device is in the backup", async () => {
   assert.ok((await readBackup(await unzip(await makeBackup()))).rows.notes.some(n => n.body === "from my phone"));
 });
 
+test("lesson text changed on another device is in the backup, also when this one has already read the old text", async () => {
+  const id = await library(); assert.equal(await (await store.getFile(id.a, "lessons/a1.md")).text(), "# Text a");
+  await pg.storage.upload(me, `${owner}/${id.a}/lessons/a1.md`, enc.encode("from my phone"));
+  assert.equal(Buffer.from((await unzip(await makeBackup())).get("courses/a/lessons/a1.md")!).toString(), "from my phone");
+});
+
+test("no backup is made by a sign-in that still needs its code", async () => {
+  await library(); await pg.pg.query("insert into auth.mfa_factors (user_id, status) values ($1, 'verified')", [owner]);
+  await assert.rejects(makeBackup(), /code from your authenticator app/);
+});
+
+test("a backup made by the app before this version restores", async () => {
+  // Written by exportAll of commit 4c3b2f5 from the library above
+  const { readFileSync } = await import("node:fs"), r = await restore(new Blob([readFileSync(new URL("fixtures/backup-format-1.zip", import.meta.url))]));
+  assert.deepEqual(r.failed, []); const got = await shape(owner);
+  assert.deepEqual([got.courses.map((c: any) => c.slug).sort(), got.notes[0].body, got.course_state[0].state, got.path_courses.length, got.udemy_links.length], [["a", "b", "gone"], "Zażółć 🎓\n\"quoted\"", practice, 2, 2]);
+  assert.ok(got.files.some(([p, t]: string[]) => p === "courses:a/lessons/a1.md" && t === "# Text a"));
+});
+
 test("damaged, foreign and newer files are refused with a reason", async () => {
   await library(); const file = await makeBackup(), bytes = new Uint8Array(await file.arrayBuffer());
   const no = (f: Blob, why: RegExp) => assert.rejects(previewRestore(f), why);

@@ -25,7 +25,7 @@ Every course is an independent, portable package that can bring its own interact
 ## Capabilities and Constraints
 - Global navigation: Dashboard, Course Library, Learning Paths, Revision, My Notes, Bookmarks, Settings.
 - Category, subcategory and course hierarchy is stored in the database. Each level can be added, renamed, edited, sorted, moved and deleted.
-- Two course types: standard (Markdown lessons in the shared shell) and interactive (own HTML, CSS and JavaScript, rendered in isolation, with no network access).
+- Two course types: standard (Markdown lessons in the shared shell) and interactive (own HTML, CSS and JavaScript, rendered in isolation, unable to load or send anything over the web).
 - Library: ten certification courses with 193 lessons, all with text, and one package of Udemy courses. 172 of the lessons were added on 30 December 2026, to the nine courses other than CCAO-F.
   - Certifications / Claude Cert: CCAO-F, CCDV-F, CCAR-F, CCDV-P, CCAR-P
   - Certifications / Microsoft Cert: AI-901, AI-103, AI-200, AI-300, AB-100

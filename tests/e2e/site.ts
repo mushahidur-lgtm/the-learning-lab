@@ -5,6 +5,8 @@ import { createServer } from "node:http";
 import { chromium, type Browser, type Page } from "playwright";
 import { database } from "../support/pg.ts";
 
+import { BASE } from "./build.ts";
+
 const DIST = new URL("../../node_modules/.e2e/", import.meta.url), COURSES = new URL("../../courses/", import.meta.url), CODE = "123456", KIND: Record<string, string> = { html: "text/html", js: "text/javascript", css: "text/css", woff2: "font/woff2" };
 export async function site({ courses = ["ccao-f", "ai-901"] } = {}) {
   const d = await database(), id = await d.addUser(randomUUID()), user = { id, email: "owner@example.test", password: "correct horse battery" }, me = { id }, mail: string[] = [];
@@ -32,11 +34,14 @@ export async function site({ courses = ["ccao-f", "ai-901"] } = {}) {
       else { out = await (d.storage as any)[b.op](who, ...b.args, ...(b.op === "upload" ? [new Uint8Array(Buffer.from(b.body, "base64"))] : [])); if (b.op === "download" && out.data) out = { data: Buffer.from(out.data).toString("base64"), error: null }; }
       r.setHeader("content-type", "application/json"); r.end(JSON.stringify(out)); return;
     }
-    const f = new URL("." + path, DIST), file = existsSync(f) && statSync(f).isFile() ? f : new URL("index.html", DIST);
+    // As GitHub Pages does it: nothing outside the site's own folder, and the app for any address in it without a file
+    const inside = path.startsWith(BASE), f = new URL("./" + path.slice(BASE.length), DIST), found = inside && existsSync(f) && statSync(f).isFile();
+    if (!found && (!inside || /\.\w+$/.test(path))) { r.statusCode = 404; r.end(); return; }
+    const file = found ? f : new URL("index.html", DIST);
     r.setHeader("content-type", KIND[file.pathname.split(".").pop()!] ?? "application/octet-stream"); r.end(readFileSync(file));
   });
   await new Promise<void>(go => server.listen(0, "127.0.0.1", go));
-  const url = `http://127.0.0.1:${(server.address() as any).port}`;
+  const url = `http://127.0.0.1:${(server.address() as any).port}`, home = url + BASE;
 
   /** The repo's own courses, put straight into the database. */
   const top = randomUUID(), sub = randomUUID(), uuids: Record<string, string> = {};
@@ -56,11 +61,13 @@ export async function site({ courses = ["ccao-f", "ai-901"] } = {}) {
     const b: Browser = await engine.launch(); open.push(b);
     const c = await b.newContext({ baseURL: url, reducedMotion: "reduce", ...options }); c.setDefaultTimeout(10000);
     if (signedIn) await c.addInitScript(s => { if (location.protocol === "http:" && window === top && !sessionStorage.getItem("seen")) { sessionStorage.setItem("seen", "1"); localStorage.setItem("test-session", s); } }, JSON.stringify({ id, email: user.email, aal: "aal1" }));
-    return c.newPage();
+    const p = await c.newPage(), go = p.goto.bind(p);
+    p.goto = (to, o) => go(to.startsWith("/") ? BASE + to.slice(1) : to, o);
+    return p;
   };
   const rows = async (t: string) => (await d.pg.query(`select * from public.${t} where user_id = $1`, [id])).rows as any[];
   const close = async () => { await Promise.all(open.map(b => b.close())); server.closeAllConnections(); server.close(); };
-  return { d, me, user, url, mail, uuids, sub, addCourse, folder, device, rows, close, CODE };
+  return { d, me, user, url, home, mail, uuids, sub, addCourse, folder, device, rows, close, CODE };
 }
 /** Playwright's Firefox needs Windows parts that not every computer has. Then the test says skipped, never passed. */
 export const starts = async (engine: any) => { try { await (await engine.launch()).close(); return true; } catch { return false; } };

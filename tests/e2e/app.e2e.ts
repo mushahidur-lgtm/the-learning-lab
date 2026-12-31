@@ -57,7 +57,7 @@ test("offline: study goes on, survives a closed page, and is sent once back onli
   await p.getByText("aren't saved online yet").waitFor({ state: "detached" });
   // The queue is in the browser, so closing the page while offline loses nothing
   await p.context().setOffline(true); await p.getByLabel("My note").fill("Second lesson, still offline"); await p.waitForTimeout(300); const c = p.context(); await p.close(); await c.setOffline(false);
-  const again = await c.newPage(); await again.goto("/"); await until(async () => (await s.rows("notes")).some(n => n.body === "Second lesson, still offline"), "sent by the next visit");
+  const again = await c.newPage(); await again.goto(s.home); await until(async () => (await s.rows("notes")).some(n => n.body === "Second lesson, still offline"), "sent by the next visit");
 });
 
 test("two devices: finished lessons from both are kept, and each sees the other's", async () => {

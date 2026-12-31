@@ -332,7 +332,7 @@ function Interactive({ course }: { course: Course }) {
       if (m.type === "open") go(`/c/${course.id}/l/${m.lesson}`);
       if (m.type === "reset") {
         // The page has already saved its empty results by now, so the copy is from before that
-        const was = whole.current ?? p;
+        const was = whole.current ?? p; whole.current = undefined;
         has.current = canon(m.state); resetProgress(course.id, m.state);
         canUndo(was, `${course.code} was reset: its practice results and finished lessons are cleared.`);
       }

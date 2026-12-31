@@ -335,6 +335,8 @@ export async function settle() {
   await flush(); await flush(); // the first may have been under way already
   if (hasUnsaved()) throw new Error("Some changes aren't saved online yet. Check your connection, wait for them to be sent, then try again.");
   await reload().catch(() => { throw new Error("Your library could not be read. Check your connection, then try again."); });
+  if (state.step) throw new Error("Enter the code from your authenticator app first, then try again.");
+  files.clear(); // another device may have changed a text this one has already read
   if (!state.data!.upgraded) throw new Error("The database hasn't had its update yet, so this can't be used. The README says how to run it.");
   return snapshot();
 }

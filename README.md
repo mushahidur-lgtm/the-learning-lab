@@ -10,7 +10,7 @@ The site is for one owner. It has no public sign-up, so you need an account in t
 
 - **Course library:** courses sit in categories and subcategories that you can add, rename, sort and remove in the app.
 - **Lessons:** Markdown text that you can read and edit, with a note, a bookmark and a done mark for each one.
-- **Practice:** a course can bring its own interactive page. It runs in a sandbox with no network access, away from the rest of the app and your sign-in.
+- **Practice:** a course can bring its own interactive page. It runs in a sandbox that can't load or send anything over the web, away from the rest of the app and your sign-in.
 - **Revision:** finished lessons come back at growing gaps. The same page lists topics that need more work and your past study sessions.
 - **Today:** a short list of what you want to get done, on the dashboard.
 - **Learning paths:** put courses in the order you want to study them.
@@ -103,7 +103,7 @@ my-course/
 
 - `weight` is optional: the module's share of the exam, from and to, in percent.
 - Every module and lesson needs its own `id`. Keep ids the same when you update a course, because progress and notes are saved against them.
-- For a course with its own practice page, set `type` to `interactive` and `entry` to its HTML file. It has to hold everything it needs, because it can't load other files or reach the network. [CCAO-F](courses/certifications/claude-cert/ccao-f) is an example.
+- For a course with its own practice page, set `type` to `interactive` and `entry` to its HTML file. It has to hold everything it needs, because it can't load anything else. [CCAO-F](courses/certifications/claude-cert/ccao-f) is an example.
 - `review` is optional: `{ "on": "2026-12-30", "note": "..." }`, when you last checked the text and what you found.
 - To choose where courses go, add them to [`courses/library.json`](courses/library.json).
 

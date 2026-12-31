@@ -28,6 +28,20 @@ Severity: **High** can lose data or expose it. **Medium** can mislead or fail un
 | 16 | Low | Browser tests existed only outside the repository, so their results can't be repeated | `tests/` | Add them, with a real Postgres for the access rules | One command runs them |
 | 17 | Low | Leaked password protection is off in Supabase | Dashboard | The owner turns it on. It may need a paid plan | Supabase's advisor is quiet |
 
+## Outcome
+
+Added after the work, on 30 December 2026. The findings above are as first written.
+
+| # | Outcome |
+|---|---|
+| 1, 2, 3, 6, 7, 8, 11, 12, 13, 14, 15, 16 | Fixed, with tests. 14 and 15 are covered only through the pages that use them |
+| 4 | Fixed for loading, sending and leaving the frame. WebRTC and connection hints can't be blocked reliably. See the [security review](SECURITY-REVIEW.md) |
+| 5 | Fixed, with one change: a save that clears results isn't refused, because the page's own reset looks the same. It can be undone instead |
+| 9, 10 | Built. Tested with a stand-in for Supabase's sign-in, not the hosted one |
+| 17 | Open. Only the owner can change it |
+
+Found during the work: a backup could hold a lesson's old text if another device had changed it after this one read it. Fixed, with a test.
+
 ## Outdated documentation
 
 | Where | Says | Actually |
