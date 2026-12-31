@@ -11,7 +11,7 @@
 
 ### Security
 - Every file in a package or backup has its name, type and size checked. What can't be used is named and left out.
-- Asking for a password link gives the same answer whatever happens.
+- Asking for a password link gives the same answer for every address.
 
 ### For developers
 - The site is published only after the types, unit tests and browser tests have passed.

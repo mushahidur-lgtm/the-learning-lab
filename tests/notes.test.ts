@@ -16,8 +16,8 @@ beforeEach(async () => {
 });
 const shown = (l = "l") => store.peek().data!.notes.find(n => n.lesson === l)?.body, saved = async (l = "l") => (await rows("notes")).find(n => n.lesson_id === l)?.body;
 const write = (s: string, l = "l") => store.setNote("x", l, s);
-/** What another device saves */
-const elsewhere = (body: string | null, l = "l") => pg.as(me, q => body === null ? q("delete from public.notes where lesson_id = $1", [l]) : q("insert into public.notes (course_id, lesson_id, body, updated_at) values ($1, $2, $3, clock_timestamp()) on conflict (course_id, lesson_id) do update set body = excluded.body, updated_at = excluded.updated_at", [c, l, body]));
+/** What another device saves. The clock of this Postgres counts whole milliseconds, so wait for the next one: no two devices save at the very same time. */
+const elsewhere = async (body: string | null, l = "l") => { await wait(3); await pg.as(me, q => body === null ? q("delete from public.notes where lesson_id = $1", [l]) : q("insert into public.notes (course_id, lesson_id, body, updated_at) values ($1, $2, $3, clock_timestamp()) on conflict (course_id, lesson_id) do update set body = excluded.body, updated_at = excluded.updated_at", [c, l, body])); await wait(3); };
 const send = async () => { for (let i = 0; i < 4 && store.hasUnsaved(); i++) await store.flush(); assert.equal(store.hasUnsaved(), false); };
 /** Holds back the answers of reads of one table that start while this is on */
 function slow(table: string) {
@@ -86,4 +86,19 @@ test("a change kept by the version before this one is still sent, without losing
   const op = { t: "notes", row: { course_id: c, lesson_id: "l", body: "From the old version", updated_at: "2026-12-30T10:00:00.000Z" } };
   local.set(`learning-lab-out:${owner}:notes:${c}:l`, JSON.stringify(op)); await signIn(me); await send();
   assert.match(await saved(), /^Old text\.[^]+From the old version$/);
+});
+
+test("hours of writing offline don't make the request too long to send, and the text is saved once", async () => {
+  net.down = true; for (let i = 0; i < 300; i++) { write(`Old text. Draft ${i}`); await store.flush(); await wait(1); }
+  const [kept] = [...local].filter(([k]) => k.includes(":notes:")).map(([, v]) => JSON.parse(v)); assert.ok(kept.seen.length < 30, `${kept.seen.length} times kept`);
+  net.down = false; await send(); assert.equal(await saved(), "Old text. Draft 299");
+});
+
+test("the real Supabase library sends the note's known times whole", async () => {
+  const { createClient } = await import("@supabase/supabase-js"), urls: URL[] = [], times = ["2026-12-31T18:34:27.123456+00:00", "2026-12-31T18:35:00.000Z"];
+  const real = createClient("https://x.test", "k", { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: async u => { urls.push(new URL(String(u))); return new Response("[]", { headers: { "content-type": "application/json" } }); } } });
+  await real.from("notes").update({ body: "x" }).match({ course_id: "c", lesson_id: "l" }).in("updated_at", times).select();
+  await real.from("notes").delete().match({ course_id: "c", lesson_id: "l" }).in("updated_at", times).select();
+  for (const u of urls) assert.deepEqual([u.searchParams.get("lesson_id"), u.searchParams.get("updated_at")!.replaceAll('"', "")], ["eq.l", `in.(${times.join(",")})`]);
+  assert.equal(urls.length, 2);
 });

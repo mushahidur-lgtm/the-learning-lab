@@ -5,7 +5,7 @@
 | Command | What it does | On this computer |
 |---|---|---|
 | `npm run typecheck` | Types of the app and of the tests | Passed |
-| `npm test` | Unit tests, with a real Postgres in memory | 90 passed |
+| `npm test` | Unit tests, with a real Postgres in memory | 92 passed |
 | `npm run test:e2e` | The built site in browsers, with accessibility checks | 32 passed, 3 skipped (Firefox can't start here) |
 
 Browsers have to be installed once: `npx playwright install`. Set `E2E_TRACE=test-results` to keep a recording of every page. Open one at [trace.playwright.dev](https://trace.playwright.dev).
@@ -40,10 +40,11 @@ Checked that they can fail: the frame attack, sign-out, file names, notes and me
 
 If a browser test fails, its recordings are kept for 7 days under the run's Artifacts.
 
-**Not verified:** the new workflow hasn't run on GitHub yet. A pull request runs both checks without publishing anything.
+**Not verified:** the new workflow hasn't run on GitHub yet, and no tool here could check the file's form. The versions of the actions it uses do exist. A pull request runs `checks` and `browsers` and publishes nothing, so `publish` is tried for the first time on `main`. It uses the same action as before.
 
 ## Limits
 
+- Supabase's own library is replaced in the tests, except for the request that saves a note, which is checked against the real one.
 - The Postgres in the tests is version 19. The live database is 17.12.
 - Supabase's own sign-in, email and file store are not tested.
 - `main` isn't protected on GitHub, so a direct push is possible. It still can't publish if a test fails.

@@ -14,7 +14,7 @@ Ready for its one owner. The one serious hole is closed on the live site. The ot
 | Rows and files of one account hidden from others | PASS | `schema.test.ts`. Live rules had the same fingerprint as the repo |
 | Course pages can't reach the app or the web | PASS | Hostile page in Chromium and WebKit |
 | Unsafe file names refused | PASS | Unit and browser tests. Not published |
-| No secret in the repo | PASS | Only the publishable key. GitHub's secret scanning is on |
+| No secret in the repo | PASS | Files and history searched today for secret keys and tokens. GitHub's secret scanning is on |
 | Leaked password protection | FAIL | Off. Needs the Pro plan |
 | An address of its own | FAIL | Shared with two other sites |
 | File types limited in the live bucket | FAIL | Migration ready, not run |
@@ -57,7 +57,7 @@ Ready for its one owner. The one serious hole is closed on the live site. The ot
 
 | Item | Status | Evidence |
 |---|---|---|
-| Types, build, 90 unit tests, 32 browser tests | PASS | Run today |
+| Types, build, 92 unit tests, 32 browser tests | PASS | Run today |
 | Firefox | NEEDS MANUAL VERIFICATION | Can't start here. GitHub will run it |
 | Publishing waits for every test | NEEDS MANUAL VERIFICATION | Written, hasn't run on GitHub |
 | `main` protected | FAIL | Not protected |

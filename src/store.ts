@@ -207,7 +207,8 @@ type NoteOp = Extract<Op, { del?: boolean }> & { t: "notes" };
 async function sendNote(k: string, o: NoteOp, done: () => void) {
   if (ops.get(k) !== o) return; // replaced by a newer edit, which comes next
   const { course_id, lesson_id } = o.row, notes = () => db.from("notes"), first = !o.seen?.length && !o.del, at = o.row.updated_at as string;
-  if (!o.seen?.includes(at)) { o.seen = [...o.seen ?? [], at]; keep(o); } // the reply may be lost, and then the saved text is our own
+  // The reply may be lost, and then the saved text is our own. They travel in the address, so only the first and the latest are kept
+  if (!o.seen?.includes(at)) { const all = [...o.seen ?? [], at]; o.seen = all.length > 21 ? [all[0], ...all.slice(-20)] : all; keep(o); }
   const { data, error } = await (first ? notes().insert(o.row as any) : (o.del ? notes().delete() : notes().update(o.row as any)).match({ course_id, lesson_id }).in("updated_at", o.seen!)).select();
   if (error && error.code !== "23505") throw error;
   if (data?.length) return done();

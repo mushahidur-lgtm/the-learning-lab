@@ -29,7 +29,7 @@ Changed: `public/frame.html`, `src/Account.tsx`, `Backup.tsx`, `Security.tsx`, `
 
 | | Before | After |
 |---|---|---|
-| Unit | 73 | 90 |
+| Unit | 73 | 92 |
 | Browser | 21 passed, 2 skipped | 32 passed, 3 skipped (Firefox) |
 | 29 older checks, kept outside the repo | 29 | 29. One looked for "Sign out" and had to be told which of the two buttons |
 
@@ -37,7 +37,7 @@ Changed tests: `backup`, `model`, `packages`, `schema`, and `frame` and `manage`
 
 ## Problems
 
-**Found and fixed:** baseline findings 1, 3, 4, 5, 6, 7, 8, 9, 10, 13 (the password) and 15. On the way: an older read that ended last could bring back an old course title. The buttons under the new password fields touched them.
+**Found and fixed:** baseline findings 1, 3, 4, 7, 8, 9, 10, 13 (the password) and 15. Findings 5 and 6, about publishing, are written but haven't run on GitHub. On the way: an older read that ended last could bring back an old course title. A review of this work found that hours of writing one note offline could have made its request too long to send, which would have held up every later change. That is fixed and tested. The buttons under the new password fields touched them.
 
 **Found, not fixed**
 
