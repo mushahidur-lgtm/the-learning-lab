@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { KINDS, type Kind } from "./backup.ts";
 import { makeBackup, previewRestore, runRestore, type Preview, type Report } from "./restore.ts";
-import { useData } from "./store.ts";
+import { useData, useStore } from "./store.ts";
+import { remember } from "./remembered.ts";
 import { Field, submit, useAction } from "./forms.tsx";
 import { isLocked, lock, unlock } from "./lock.ts";
 import { Icon } from "./ui.tsx";
@@ -16,7 +17,7 @@ const Names = ({ title, list }: { title: string; list: { kind: Kind; name: strin
 
 /** Settings, Your data: download everything, or bring a downloaded file back. */
 export function BackupSection() {
-  const { upgraded } = useData(), save = useAction(), open = useAction(), go = useAction();
+  const { upgraded } = useData(), { user } = useStore(), save = useAction(), open = useAction(), go = useAction();
   const [secret, setSecret] = useState(false), [pass, setPass] = useState(""), [again, setAgain] = useState(""), [locked, setLocked] = useState<File>(), [key, setKey] = useState("");
   const [look, setLook] = useState<Preview>(), [step, setStep] = useState(""), [report, setReport] = useState<Report>();
   const adding = look ? look.plan.items.filter(i => i.is === "add").length : 0, files = look ? look.missing.reduce((n, m) => n + m.paths.length, 0) : 0;
@@ -37,7 +38,7 @@ export function BackupSection() {
           if (secret && pass !== again) throw new Error("The two passwords aren't the same.");
           const a = document.createElement("a"), file = await makeBackup();
           a.href = URL.createObjectURL(secret ? await lock(file, pass) : file);
-          a.download = `learning-lab-${new Date().toISOString().slice(0, 10)}.${secret ? "lab" : "zip"}`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); setPass(""); setAgain("");
+          a.download = `learning-lab-${new Date().toISOString().slice(0, 10)}.${secret ? "lab" : "zip"}`; a.click(); remember(user?.id, "backup"); setTimeout(() => URL.revokeObjectURL(a.href), 1000); setPass(""); setAgain("");
         })}>{save.busy ? "Preparing the backup" : "Download a backup"}</button>
         {upgraded && <label className="btn two file">{open.busy ? "Checking the file" : "Restore a backup"}<input type="file" className="sr" accept=".zip,.lab,application/zip" disabled={open.busy || go.busy} onChange={e => {
           const f = e.target.files?.[0]; e.target.value = "";

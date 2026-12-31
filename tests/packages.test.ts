@@ -37,6 +37,13 @@ test("importing again shows a course whose parent category was removed", async (
   assert.deepEqual([sub.deleted_at, top.deleted_at, top.title], [null, null, "Data"]);
 });
 
+test("the first course in an empty library gets the category it was given by name, and the preview says one is needed", async () => {
+  const p = await pack(V1, { place: false }); assert.deepEqual([(await previewImport(p))[0].homeless, (await previewImport(await pack(V1)))[0].homeless], [true, false]);
+  assert.deepEqual(await importPackages(p, { category: "Certifications", subcategory: "My courses" }, quiet), ["sql"]);
+  const cats = await rows("categories"), sub = cats.find(c => c.title === "My courses"); assert.deepEqual([cats.length, sub.parent_id, (await rows("courses"))[0].category_id], [2, cats.find(c => c.title === "Certifications").id, sub.id]);
+  assert.equal((await previewImport(await pack(V2, { place: false })))[0].homeless, false); // it already has a place
+});
+
 test("without library.json, a course goes to the chosen category, and is refused before any upload when there is none", async () => {
   const t = await cat("Data", null), pick = await cat("Other", t); await signIn(me); const p = await pack(V1, { place: false });
   await assert.rejects(importPackages(p, undefined, quiet), /Choose a category for SQL/); assert.equal(pg.files.size, 0);

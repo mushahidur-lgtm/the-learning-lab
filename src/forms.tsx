@@ -1,5 +1,6 @@
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import type { Category } from "./model.ts";
+import { useData } from "./store.ts";
 import { Icon } from "./ui.tsx";
 
 /** Runs a save: blocks double presses, and shows what went wrong next to the button. */
@@ -31,6 +32,21 @@ export function Pick({ label, value, onChange, children }: { label: string; valu
 }
 export const SubcategoryOptions = ({ tree }: { tree: Category[] }) => tree.filter(c => c.children.length).map(c =>
   <optgroup key={c.id} label={c.title}>{c.children.map(s => <option key={s.id} value={s.id}>{s.title}</option>)}</optgroup>);
+
+/** Where a new course goes: a subcategory there is, or names for the first one. */
+export function usePlace(group = "") {
+  const { tree } = useData(), subs = tree.flatMap(c => c.children), [id, setId] = useState(group), [category, setCategory] = useState(tree[0]?.title ?? "Certifications"), [subcategory, setSubcategory] = useState("My courses");
+  const where = subs.some(s => s.id === id) ? id : subs.at(0)?.id;
+  return {
+    place: where ?? { category: category.trim(), subcategory: subcategory.trim() }, named: !!where || !!(category.trim() && subcategory.trim()),
+    fields: where ? <Pick label="Category" value={where} onChange={setId}><SubcategoryOptions tree={tree} /></Pick>
+      : <><Field label="Category" value={category} onChange={setCategory} required maxLength={120} /><Field label="Subcategory" value={subcategory} onChange={setSubcategory} required maxLength={120} hint="Both are made for you. You can rename them later." /></>,
+  };
+}
+
+export async function copyText(text: string, instead = "Choose See the text, and copy it from there.") {
+  try { await navigator.clipboard.writeText(text); } catch { throw new Error(`The browser couldn't copy it. ${instead}`); }
+}
 
 /** For what can't be undone: the first press names the loss, the second does it. Keep has the focus, so a double press is harmless. */
 export function Confirm({ label, sure, onYes, disabled, yes = "Delete" }: { label: string; sure: string; yes?: string; onYes: () => void; disabled?: boolean }) {

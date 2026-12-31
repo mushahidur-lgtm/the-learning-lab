@@ -3,7 +3,8 @@ import { badFile, canon, freeId, isObj, lastPosition, lessonsOf, readPackage } f
 import { clearFiles, commit, each, getFile, listFiles, putFile, settle } from "./store.ts";
 
 export type Entry = { path: string; blob: Blob };
-export type Found = ReturnType<typeof readPackage> & { files: Entry[]; place?: { category: string; subcategory: string } };
+export type Place = { category: string; subcategory: string };
+export type Found = ReturnType<typeof readPackage> & { files: Entry[]; place?: Place };
 
 /** Finds every course.json in a chosen folder. library.json, if there, says which category each course goes in. */
 export async function findPackages(entries: Entry[]): Promise<{ found: Found[]; problems: string[] }> {
@@ -34,7 +35,7 @@ export async function findPackages(entries: Entry[]): Promise<{ found: Found[]; 
 
 /** What importing a package would do to one course. Lessons are matched by id. */
 export type Change = {
-  found: Found; is: "new" | "update" | "same"; back?: boolean; details: boolean;
+  found: Found; is: "new" | "update" | "same"; back?: boolean; /** Neither the library nor library.json says where it goes */ homeless: boolean; details: boolean;
   added: string[]; changed: string[]; /** Changed in the app since the last import, so this import would replace the owner's own words */ edited: string[];
   /** Imported before the app kept track, so it can't tell the owner's edits from the package's */ untracked?: boolean;
   removed: { title: string; kept: string }[]; textLost: string[];
@@ -46,7 +47,7 @@ const live = (cats: any[], id: string | null): boolean => { const c = cats.find(
 export async function previewImport(list: Found[]): Promise<Change[]> {
   const rows = await settle(), out: Change[] = [];
   for (const found of list) {
-    const old = rows.courses.find(c => c.slug === found.slug), fresh: Change = { found, is: "new", details: false, added: lessonsOf(found.manifest).map(l => l.title), changed: [], edited: [], removed: [], textLost: [] };
+    const old = rows.courses.find(c => c.slug === found.slug), fresh: Change = { found, is: "new", homeless: !found.place && !(old && live(rows.categories, old.category_id)), details: false, added: lessonsOf(found.manifest).map(l => l.title), changed: [], edited: [], removed: [], textLost: [] };
     if (!old) { out.push(fresh); continue; }
     const was = lessonsOf(old.manifest), now = lessonsOf(found.manifest), files = new Map(found.files.map(f => [f.path, f.blob])), has = new Set(await listFiles(old.id));
     const differs = new Set<string>(), edited = new Set<string>();
@@ -80,9 +81,9 @@ export async function previewImport(list: Found[]): Promise<Change[]> {
 /**
  * Imports the chosen courses, all or none. New text goes to a folder of its own and the courses switch to it together at the end,
  * so a failure half way leaves the library as it was, and the version before stays available on the course's Edit page.
- * Progress, notes and bookmarks are never touched. A course only moves if its category was removed.
+ * Progress, notes and bookmarks are never touched. A course only moves if its category was removed. Returns the courses' ids.
  */
-export async function importPackages(list: Found[], fallback: string | undefined, step: (text: string) => void) {
+export async function importPackages(list: Found[], fallback: string | Place | undefined, step: (text: string) => void) {
   const rows = await settle(), cats = [...rows.categories], added: any[] = [], courses: any[] = [], slugs = rows.courses.map(c => c.slug), folder = "@" + crypto.randomUUID();
   const category = (title: string, parent: string | null) => {
     const kin = cats.filter(c => c.parent_id === parent && !c.deleted_at), hit = kin.find(c => c.title === title);
@@ -96,7 +97,7 @@ export async function importPackages(list: Found[], fallback: string | undefined
     const old = rows.courses.find(c => c.slug === p.slug), id: string = old?.id ?? crypto.randomUUID(), to = old ? folder : undefined;
     let place: { category_id: string; position: number } | undefined;
     if (!old || !live(cats, old.category_id)) {
-      const category_id = p.place ? category(p.place.subcategory, category(p.place.category, null)) : fallback;
+      const to = p.place ?? fallback, category_id = typeof to === "object" ? category(to.subcategory, category(to.category, null)) : to;
       if (!category_id) throw new Error(`Choose a category for ${p.code}.`);
       place = { category_id, position: lastPosition([...rows.courses, ...courses].filter(c => c.category_id === category_id)) };
     }
@@ -108,7 +109,7 @@ export async function importPackages(list: Found[], fallback: string | undefined
     const slug = old?.slug ?? freeId(p.slug, slugs); slugs.push(slug);
     courses.push({ id, slug, code: p.code, title: p.title, description: p.description, type: p.type, manifest: p.manifest, hashes, folder: to ?? null, ...place, expect: old?.content_version ?? null });
   }
-  if (!courses.length) return;
+  if (!courses.length) return [];
   const undo = () => each(courses, c => clearFiles(c.id, c.expect === null ? "" : folder));
   let n = 0;
   try { await each(jobs, async j => { await putFile(j.id, j.path, await j.body(), j.folder); step(`Uploading ${++n} of ${jobs.length} files`); }); }
@@ -116,6 +117,7 @@ export async function importPackages(list: Found[], fallback: string | undefined
   step("Switching to the new version");
   const [first] = courses;
   await commit("import_courses", { p: { categories: added, courses } }, r => r.courses.some(c => c.id === first.id && (first.expect === null || c.folder === folder)), undo);
+  return courses.map(c => c.slug as string);
 }
 
 /** Goes back to an earlier version. The one in use now takes its place in the list. */

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { discard, type Refused } from "./store.ts";
-import { Confirm, Field, useAction } from "./forms.tsx";
+import { Confirm, copyText, Field, useAction } from "./forms.tsx";
 import { Icon } from "./ui.tsx";
 
 /** Changes the database refused. A text stays here until the owner discards it. */
@@ -18,7 +18,7 @@ function RefusedText({ r }: { r: Refused }) {
       <p role="alert">Your note{r.what && ` on ${r.what}`} couldn't be saved, because {r.why}. {r.loose ? "This browser can't keep it either, so copy it before you leave this page." : "The text is kept in this browser until you discard it."}</p>
       <div className="buttons"><button className="btn" onClick={() => act.run(async () => {
         setCopied(false);
-        try { await navigator.clipboard.writeText(r.text!); } catch { throw new Error("The browser couldn't copy it. Choose See the text, and copy it from there."); }
+        await copyText(r.text!);
         setCopied(true);
       })}>Copy</button><Confirm label="Discard" yes="Discard" sure="Discard this text for good?" onYes={() => discard(r.id)} /></div>
       {act.error}{copied && <p role="status">Copied.</p>}

@@ -8,6 +8,7 @@ import { Icon, PageHead, Tick, WeightChart } from "./ui.tsx";
 import { CourseRow } from "./Library.tsx";
 import { useTitle } from "./App.tsx";
 import { Today } from "./Revision.tsx";
+import { GetStarted } from "./Start.tsx";
 
 export function Dashboard() {
   useTitle("Dashboard");
@@ -21,8 +22,8 @@ export function Dashboard() {
   return (
     <div className="page">
       <PageHead title={hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"}>
-        {now ? `You're on lesson ${lesson} of ${s.total} in ${now.code}.` : courses.length ? "Nothing in progress. Pick a course and its next lesson will be waiting here." : "Your library is empty."}
-        {!now && <> <Link className="btn" to="/library">Open the library</Link></>}
+        {now ? `You're on lesson ${lesson} of ${s.total} in ${now.code}.` : courses.length ? "Nothing in progress. Pick a course and its next lesson will be waiting here." : "Your library is empty. Add a course, and its next lesson will be waiting here."}
+        {!now && <> <Link className="btn" to={courses.length ? "/library" : "/add"}>{courses.length ? "Open the library" : "Add a course"}</Link></>}
       </PageHead>
 
       {now && s.next && <section aria-labelledby="continue">
@@ -37,6 +38,7 @@ export function Dashboard() {
           <WeightChart course={now} progress={p} to={`/c/${now.id}`} />
         </div>
       </section>}
+      <GetStarted />
       {courses.length > 0 && <Today />}
       {others.length > 0 && <section><header className="group"><h2>Also in progress</h2></header><ul className="rows panel">{others.slice(0, 4).map(c => <CourseRow key={c.id} course={c} p={progress[c.id]} />)}</ul></section>}
       {upcoming.length > 0 && <section><header className="group"><h2>Next in your paths</h2></header><ul className="rows panel">{upcoming.map(({ x, c }) => <CourseRow key={x.id} course={c} p={progress[c.id] ?? EMPTY} note={x.title} />)}</ul></section>}

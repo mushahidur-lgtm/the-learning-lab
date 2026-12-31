@@ -33,23 +33,25 @@ Notes:
 
 ## Step 3. Make it easy to start
 
-- [ ] a) "Get started" card with four steps, ticked from real data where possible. It can be hidden, and brought back from Settings.
-- [ ] b) An empty library shows the card and one main button.
-- [ ] c) "Add a course" becomes three choices: Claude Code, import a folder, start by hand.
-- [ ] d) After an import: "Open course" and "Plan study time".
-- [ ] e) A short Help page, linked from the menu.
+- [x] a) "Get started" card with four steps, ticked from real data where possible. It can be hidden, and brought back from Settings.
+- [x] b) An empty library shows the card and one main button.
+- [x] c) "Add a course" becomes three choices: Claude Code, import a folder, start by hand.
+- [x] d) After an import: "Open course" and "Plan study time".
+- [x] e) A short Help page, linked from the menu.
 
 Notes:
 - "Plan study time" arrives in step 6, and the check command in step 4. Their buttons and lines are added when they work, so there are no dead buttons.
 - The app doesn't record backups or plans. Without a database change, those two ticks and hiding the card are remembered in each browser separately.
-- An empty library has no category, and a single course folder needs one. This path must offer to make it.
+- An empty library has no category, and a single course folder needs one. Importing and starting by hand now ask for its name and make it.
+- Done now without "Plan study time": the card has three of its four steps, and Help has no calendar part. Step 6 adds them.
+- The prompt comes from `.claude/skills/add-course/SKILL.md`, so step 4d only extends it. Until then Claude checks its own work, and the prompt asks for no drills or mock exam, because a course without a practice page can't hold them.
 
 ## Step 4. Make courses easy to build
 
 - [ ] a) One shared practice template, and one data file for each course. Lesson text comes from the lesson files.
 - [ ] b) `npm run course:build` and `npm run course:check`.
 - [ ] c) CCAO-F looks and works as before. A test proves that results saved by the old page still load.
-- [ ] d) The `/add-course` skill. The prompt on "Add a course" is made from the same text.
+- [ ] d) The `/add-course` skill (started in step 3: add both commands, `library.json`, drills and the mock exam). The prompt on "Add a course" is made from the same text.
 
 Notes:
 - The built `index.html` still holds a copy of the lesson text, because the sandbox can't load other files. It is generated, so there is one source to edit.
@@ -82,6 +84,7 @@ Notes:
 - [ ] g) A stable UID for each session, and a line on deleting old events first.
 - [ ] h) Settings kept in this browser only.
 - [ ] i) Tests: clock changes, commas and accents, long titles, a plan that doesn't fit, no lessons, a finished course.
+- [ ] j) Left from step 3: "Plan study time" on the Get started card and after an import, and the calendar part of Help.
 
 Notes:
 - To check in Google's documentation first: whether its filled-in event page can carry a reminder, and whether importing a file keeps reminders. If not, the screen says so.

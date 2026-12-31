@@ -5,8 +5,10 @@ import { freeId, lastPosition, manifestFields, moved, parseWeight, readDraft, st
 import { remove, save, useData, type Table } from "./store.ts";
 import { switchVersion } from "./packages.ts";
 import { Import } from "./ImportPreview.tsx";
-import { Field, Order, Pick, submit, SubcategoryOptions, useAction } from "./forms.tsx";
-import { PageHead } from "./ui.tsx";
+import skill from "../.claude/skills/add-course/SKILL.md?raw";
+import { coursePrompt } from "./course-prompt.ts";
+import { copyText, Field, Order, Pick, submit, SubcategoryOptions, useAction, usePlace } from "./forms.tsx";
+import { Icon, PageHead } from "./ui.tsx";
 import { Notice, useTitle } from "./App.tsx";
 
 export function Organise() {
@@ -78,32 +80,59 @@ function EditCategory({ id, title, parent, onDone }: { id: string; title: string
 
 export function AddCourse() {
   useTitle("Add a course");
-  const { tree, slugs, courses } = useData(), [params] = useSearchParams(), go = useNavigate(), act = useAction();
-  const subs = tree.flatMap(c => c.children), [group, setGroup] = useState(params.get("group") ?? "");
-  const where = subs.some(s => s.id === group) ? group : subs[0]?.id ?? "";
-  const [code, setCode] = useState(""), [title, setTitle] = useState(""), [about, setAbout] = useState("");
+  const group = useSearchParams()[0].get("group") ?? undefined;
   return (
     <div className="page">
-      <PageHead title="Add a course">{subs.length === 0 ? <>A course needs a subcategory to go in. <Link to="/organise">Add a category and subcategory</Link></> : "Start one by hand, or import packages below."}</PageHead>
-      {subs.length > 0 && <>
-        <form className="form" onSubmit={submit(() => {
-          const slug = freeId(code, slugs);
-          return act.run(async () => {
-            await save(() => db.from("courses").insert({ slug, category_id: where, code: code.trim(), title: title.trim(), description: about.trim(), position: lastPosition(courses.filter(c => c.categoryId === where)) }), "courses");
-            go(`/c/${slug}/edit`);
-          });
-        })}>
-          <Field label="Short code" value={code} onChange={setCode} required maxLength={40} hint={courses.some(c => c.code.toLowerCase() === code.trim().toLowerCase()) ? "You already have a course with this code." : "For example AZ-900"} />
-          <Field label="Title" value={title} onChange={setTitle} required maxLength={200} />
-          <Field label="Description (optional)" value={about} onChange={setAbout} area={2} />
-          <Pick label="Category" value={where} onChange={setGroup}><SubcategoryOptions tree={tree} /></Pick>
-          {act.error}
-          <button className="btn" disabled={act.busy}>Add course</button>
-        </form>
-      </>}
-      <section><header className="group"><h2>Or import course packages</h2></header>
-        <Import where={where} /></section>
+      <PageHead title="Add a course">There are three ways. All of them end with a course in your library.</PageHead>
+      <section><header className="group"><h2>Make it with Claude Code (recommended)</h2></header>
+        <p>Best for a new exam or topic: Claude Code writes the whole course for you.</p><AskClaude /></section>
+      <section><header className="group"><h2>Import a course folder I already have</h2></header>
+        <p>For a folder that Claude Code made, or one you saved before.</p><Import group={group} /></section>
+      <section><header className="group"><h2>Start by hand</h2></header>
+        <p>For a small course, or one you want to write yourself.</p>
+        <details className="more"><summary><Icon name="right" /><span>Fill in the details</span></summary><ByHand group={group} /></details></section>
     </div>
+  );
+}
+function AskClaude() {
+  const act = useAction(), [topic, setTopic] = useState(""), [link, setLink] = useState(""), [copied, setCopied] = useState(""), text = coursePrompt(skill, topic, link);
+  return <>
+    <form className="form" onSubmit={submit(() => act.run(async () => { setCopied(""); await copyText(text, "Select the prompt below and copy it."); setCopied(text); }))}>
+      <Field label="Exam code or topic" value={topic} onChange={setTopic} required maxLength={200} hint="For example AZ-900" />
+      <Field label="Official link (optional)" type="url" value={link} onChange={setLink} maxLength={500} hint="The page with the exam's outline. Without it, Claude Code looks for one." />
+      {topic.trim() && <Field label="Prompt" area={8} readOnly value={text} onChange={() => {}} />}
+      <button className="btn" disabled={act.busy}>Copy prompt</button>
+      {act.error}<p role="status">{copied === text && "Copied."}</p>
+    </form>
+    <ol className="lines panel">{["Paste the prompt into Claude Code and send it.", "Wait until Claude says that every check passed.", "Import the folder it made, under Import a course folder below."].map((x, i) => <li key={x} className="line"><span className="step"><span className="n">{i + 1}</span><span>{x}</span></span></li>)}</ol>
+  </>;
+}
+function ByHand({ group }: { group?: string }) {
+  const { tree, slugs, courses } = useData(), go = useNavigate(), act = useAction(), at = usePlace(group);
+  const [code, setCode] = useState(""), [title, setTitle] = useState(""), [about, setAbout] = useState("");
+  /** The category with this name, made if there is none. After a failed try it is found again, not made twice. */
+  const category = async (name: string, parent_id: string | null, kin: { id: string; title: string; position: number }[]) => {
+    const id = kin.find(c => c.title === name)?.id ?? crypto.randomUUID();
+    if (!kin.some(c => c.id === id)) await save(() => db.from("categories").insert({ id, title: name, parent_id, position: lastPosition(kin) }), "categories");
+    return id;
+  };
+  return (
+    <form className="form" onSubmit={submit(() => {
+      const slug = freeId(code, slugs), { place } = at;
+      return act.run(async () => {
+        const top = typeof place === "object" && await category(place.category, null, tree);
+        const where = typeof place === "object" ? await category(place.subcategory, top as string, tree.find(c => c.id === top)?.children ?? []) : place;
+        await save(() => db.from("courses").insert({ slug, category_id: where, code: code.trim(), title: title.trim(), description: about.trim(), position: lastPosition(courses.filter(c => c.categoryId === where)) }), "courses");
+        go(`/c/${slug}/edit`);
+      });
+    })}>
+      <Field label="Short code" value={code} onChange={setCode} required maxLength={40} hint={courses.some(c => c.code.toLowerCase() === code.trim().toLowerCase()) ? "You already have a course with this code." : "For example AZ-900"} />
+      <Field label="Title" value={title} onChange={setTitle} required maxLength={200} />
+      <Field label="Description (optional)" value={about} onChange={setAbout} area={2} />
+      {at.fields}
+      {act.error}
+      <button className="btn two" disabled={act.busy || !at.named}>Add course</button>
+    </form>
   );
 }
 

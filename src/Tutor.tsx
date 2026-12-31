@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import skill from "../.claude/skills/socratic-tutor/SKILL.md?raw";
 import { weightText, type Course, type Module } from "./model.ts";
 import { useData } from "./store.ts";
-import { Field, Pick, submit, useAction } from "./forms.tsx";
+import { copyText, Field, Pick, submit, useAction } from "./forms.tsx";
 import { Icon, PageHead } from "./ui.tsx";
 import { useTitle } from "./App.tsx";
 
@@ -26,7 +26,7 @@ export function Tutor() {
   const text = instructions(course, part);
   const copy = () => act.run(async () => {
     setCopied("");
-    try { await navigator.clipboard.writeText(text); } catch { throw new Error("The browser couldn't copy it. Choose See the text, and copy it from there."); }
+    await copyText(text);
     setCopied(text);
   });
   return (

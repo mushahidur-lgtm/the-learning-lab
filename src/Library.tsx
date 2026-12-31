@@ -1,12 +1,10 @@
-import { lazy, Suspense, useRef } from "react";
+import { useRef } from "react";
 import { Link, useSearchParams } from "react-router";
 import { EMPTY, filterCourses, stats, studied, type Course, type CourseProgress, type Sort } from "./model.ts";
 import { useData } from "./store.ts";
 import { SubcategoryOptions } from "./forms.tsx";
 import { Icon, PageHead, WeightRule } from "./ui.tsx";
 import { useTitle } from "./App.tsx";
-
-const Import = lazy(() => import("./ImportPreview.tsx").then(m => ({ default: m.Import })));
 
 /** Status in words, with a mark for a finished course. */
 export function Status({ course, p }: { course: Course; p: CourseProgress }) {
@@ -50,10 +48,8 @@ export function Library() {
         <label className="field"><span>Category</span><select value={sub} onChange={e => set({ group: e.target.value })}><option value="">All categories</option><SubcategoryOptions tree={tree} /></select></label>
         <label className="field"><span>Sort by</span><select value={sort} onChange={e => set({ sort: e.target.value === "library" ? "" : e.target.value })}><option value="library">Library order</option><option value="recent">Last studied</option><option value="progress">Progress</option></select></label>
       </div>}
-      {tree.length === 0 && <section className="setup"><p className="lede">Your library is empty. Import your course packages, or start with a category of your own.</p>
-        <Suspense fallback={<p className="soft">Loading</p>}><Import /></Suspense></section>}
       <p className="sr" role="status">{count(found.length)}</p>
-      {tree.length > 0 && courses.length === 0 && <p className="lede">There are no courses yet.</p>}
+      {courses.length === 0 && <p className="lede">Your library is empty. Add your first course, and it is listed here.</p>}
       {courses.length > 0 && found.length === 0 && <p className="lede">No course matches. <button className="btn two" onClick={() => { set({ q: "", group: "" }); search.current?.focus(); }}>Clear search and filter</button></p>}
       {found.length > 0 && groups.map(([id, name, list]) => (
         <section key={id}>
