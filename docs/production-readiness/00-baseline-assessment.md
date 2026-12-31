@@ -2,7 +2,7 @@
 
 31 December 2026, commit `55c8eff`, which is also what is published. No application code, setting or data was changed for this. The live database was only read.
 
-**This repository is public. Don't push this file before the fix for finding 1 is live.**
+**Later the same day:** the fix for finding 1 was published and checked on the live site. This file stays as it was written before the work. What was done is in the [log](06-implementation-log.md), and where things stand is in the [final report](07-final-production-readiness-report.md).
 
 How sure each statement is: **Proven** (run or queried today), **Read** (seen in the code) or **Not verified**.
 

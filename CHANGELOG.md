@@ -1,5 +1,23 @@
 # Changelog
 
+## Not published yet
+
+### Added
+- **A password on a backup**, if you want one. Without it nobody can open the file.
+
+### Fixed
+- Text typed while the app was reading the library could be lost.
+- A note written on two devices keeps both texts. The later one used to replace the other.
+
+### Security
+- Every file in a package or backup has its name, type and size checked. What can't be used is named and left out.
+- Asking for a password link gives the same answer whatever happens.
+
+### For developers
+- The site is published only after the types, unit tests and browser tests have passed.
+- `VITE_SUPABASE_URL` needs `VITE_SUPABASE_KEY` beside it.
+- The two migration files have the names the live database uses. A third, which limits file types, is optional and hasn't been run.
+
 ## 31 December 2026
 
 ### Added
