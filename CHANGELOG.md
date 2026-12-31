@@ -1,6 +1,14 @@
 # Changelog
 
-## Not published yet: engineering review, 30 December 2026
+## 31 December 2026
+
+### Added
+- **Sign out on all devices**, in Settings.
+
+### Security
+- The frame for course pages works only inside the app. Until now another website could load it and run its own page there. Sign out on all devices once, to end older sign-ins.
+
+## 30 December 2026: engineering review
 
 ### Needs a database update
 `supabase/migrations/20261230230000_recovery_and_study.sql`. It only adds. Existing rows stay as they are.

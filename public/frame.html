@@ -6,12 +6,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Course page</title>
 <script>
-addEventListener("message", function page(e) {
-  if (e.source !== parent || !e.data || e.data.type !== "frame:page") return;
-  removeEventListener("message", page);
-  document.open(); document.write(e.data.html); document.close();
-});
-if (parent !== window) parent.postMessage({ type: "frame:ready" }, "*");
+// Only in the app's sandbox, where this page has no address of its own. Anywhere else it does nothing.
+if (self.origin === "null" && parent !== window) {
+  addEventListener("message", function page(e) {
+    if (e.source !== parent || !e.data || e.data.type !== "frame:page") return;
+    removeEventListener("message", page);
+    document.open(); document.write(e.data.html); document.close();
+  });
+  parent.postMessage({ type: "frame:ready" }, "*");
+}
 </script>
 </head>
 <body></body>

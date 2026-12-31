@@ -26,7 +26,7 @@ export const db: any = {
       else setTimeout(() => f("INITIAL_SESSION", wrap(session())));
     },
     signInWithPassword: async (p: object) => { const r = await auth("signIn", p); if (r.data) put(r.data, "SIGNED_IN"); return r; },
-    signOut: async () => { put(null, "SIGNED_OUT"); return { error: null }; }, refreshSession: async () => ({}),
+    signOut: async (o: object) => { await auth("signOut", o); put(null, "SIGNED_OUT"); return { error: null }; }, refreshSession: async () => ({}),
     resetPasswordForEmail: (email: string, o: object) => auth("forgot", { email, ...o }), updateUser: (u: object) => auth("update", u),
     mfa: {
       getAuthenticatorAssuranceLevel: async () => { const r = await auth("factors"); return r.error ? r : { data: { currentLevel: session()!.aal, nextLevel: r.data.totp.length ? "aal2" : "aal1" }, error: null }; },

@@ -18,6 +18,7 @@
 **Now:**
 
 1. **The frame.** `public/frame.html` is the only page a course runs in. It has `sandbox="allow-scripts"` and a policy of its own: inline code and styles, pictures, sound and fonts held in the page itself, and nothing else. The policy keeps applying after the course's page is written into it.
+   It does nothing unless it is in that sandbox, so another website can't use it. This was missing until 31 December 2026: the review had tested what a course page can do, but not who else could load the frame.
 2. **Where it can go.** The app's policy has `frame-src 'self'`, so the frame can't be sent to another site.
 3. **Messages.** `src/practice.ts` checks each one: it must come from that frame, have a known type, name a lesson the course has, and hold results in the expected form. A save can be up to 500,000 bytes, and the database has its own limit of 1,000,000. Finished times must be real dates. A refused message changes nothing and shows a notice.
 4. **Clearing results.** A page can still ask to clear its own course, because its reset button does that. The app now offers Undo, which brings back lessons and results.

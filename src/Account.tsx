@@ -32,10 +32,10 @@ export function Settings() {
     if (!names.length) throw new Error("There is no progress for your courses in that file.");
     say(`Imported ${names.join(", ")}: ${n} more finished ${n === 1 ? "lesson" : "lessons"}, plus any practice results. Nothing was overwritten.`);
   };
-  const leave = () => out.run(async () => {
+  const leave = (scope: "local" | "global") => out.run(async () => {
     if (!stuck) { await flush(); if (hasUnsaved()) { setStuck(true); return; } }
-    const { error } = await db.auth.signOut({ scope: "local" });
-    if (error) throw new Error("Could not sign out. Try again.");
+    const { error } = await db.auth.signOut({ scope });
+    if (error) throw new Error("Could not sign out. Check your connection, then try again.");
   });
   return (
     <div className="page">
@@ -45,7 +45,8 @@ export function Settings() {
       <section><header className="group"><h2>Account</h2></header>
         <p>Signed in as {user?.email}.</p>
         {stuck && <p className="error" role="alert">Some changes haven't been saved online yet. They stay in this browser and are sent when you sign in here again.</p>}
-        {out.error}<button className="btn two" disabled={out.busy} onClick={leave}>{stuck ? "Sign out anyway" : "Sign out"}</button></section>
+        {out.error}<div className="buttons"><button className="btn two" disabled={out.busy} onClick={() => leave("local")}>{stuck ? "Sign out anyway" : "Sign out"}</button>
+          <Confirm label="Sign out on all devices" yes="Sign out" sure="Sign out here and everywhere else? Other devices can stay signed in for up to an hour." disabled={out.busy} onYes={() => leave("global")} /></div></section>
       <SecuritySection />
       <BackupSection />
       <section><header className="group"><h2>Import earlier progress</h2></header>

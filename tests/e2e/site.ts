@@ -9,11 +9,12 @@ import { BASE } from "./build.ts";
 
 const DIST = new URL("../../node_modules/.e2e/", import.meta.url), COURSES = new URL("../../courses/", import.meta.url), CODE = "123456", KIND: Record<string, string> = { html: "text/html", js: "text/javascript", css: "text/css", woff2: "font/woff2" };
 export async function site({ courses = ["ccao-f", "ai-901"] } = {}) {
-  const d = await database(), id = await d.addUser(randomUUID()), user = { id, email: "owner@example.test", password: "correct horse battery" }, me = { id }, mail: string[] = [];
+  const d = await database(), id = await d.addUser(randomUUID()), user = { id, email: "owner@example.test", password: "correct horse battery" }, me = { id }, mail: string[] = [], outs: string[] = [];
   const fail = (code: string) => ({ data: null, error: { code, status: 400, message: code } }), ok = (data: any = {}) => ({ data, error: null });
   const factors = async () => (await d.pg.query("select id, status, factor_type from auth.mfa_factors where user_id = $1", [id])).rows as any[];
   const auth = async (b: any): Promise<any> => {
     if (b.what === "signIn") return b.email === user.email && b.password === user.password ? ok({ id, email: user.email, aal: "aal1" }) : fail("invalid_credentials");
+    if (b.what === "signOut") { outs.push(b.scope); return ok(); }
     if (b.what === "forgot") { mail.push(b.redirectTo); return ok(); }
     if (b.what === "link") return ok({ id, email: user.email, aal: "aal1" });
     const all = await factors(), totp = all.filter(f => f.status === "verified");
@@ -67,7 +68,7 @@ export async function site({ courses = ["ccao-f", "ai-901"] } = {}) {
   };
   const rows = async (t: string) => (await d.pg.query(`select * from public.${t} where user_id = $1`, [id])).rows as any[];
   const close = async () => { await Promise.all(open.map(b => b.close())); server.closeAllConnections(); server.close(); };
-  return { d, me, user, url, home, mail, uuids, sub, addCourse, folder, device, rows, close, CODE };
+  return { d, me, user, url, home, mail, outs, uuids, sub, addCourse, folder, device, rows, close, CODE };
 }
 /** Playwright's Firefox needs Windows parts that not every computer has. Then the test says skipped, never passed. */
 export const starts = async (engine: any) => { try { await (await engine.launch()).close(); return true; } catch { return false; } };

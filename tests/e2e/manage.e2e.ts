@@ -45,6 +45,13 @@ test("two-step sign-in: set up, asked for at the next sign-in, and turned off ag
   await p.reload(); await p.getByRole("button", { name: "Remove", exact: true }).click(); await p.getByRole("button", { name: "Remove", exact: true }).last().click(); await p.getByText("was removed").waitFor();
 });
 
+test("signing out ends this sign-in, or the ones on every device", async () => {
+  const p = await s.device(); s.outs.length = 0; await p.goto("/settings"); await p.getByRole("button", { name: "Sign out", exact: true }).click(); await p.getByRole("heading", { name: "Sign in" }).waitFor();
+  const q = await s.device(); await q.goto("/settings"); await q.getByRole("button", { name: "Sign out on all devices" }).click(); assert.deepEqual(s.outs, ["local"]); // it asks first
+  await q.getByRole("button", { name: "Sign out", exact: true }).last().click(); await q.getByRole("heading", { name: "Sign in" }).waitFor(); assert.deepEqual(s.outs, ["local", "global"]);
+  await q.goto("/notes"); await q.getByRole("heading", { name: "Sign in" }).waitFor();
+});
+
 test("a forgotten password: the same answer for any address, then a new password from the link", async () => {
   const p = await s.device({ signedIn: false }); await p.goto("/"); await p.getByRole("button", { name: "Forgot your password?" }).click(); await p.getByLabel("Email").fill("nobody@example.test"); await p.getByRole("button", { name: "Email me a link" }).click(); await p.getByText("If that address has an account").waitFor();
   assert.deepEqual(s.mail, [s.home]); assert.equal(await p.getByRole("button", { name: /create|sign up/i }).count(), 0);

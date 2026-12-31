@@ -49,4 +49,20 @@ test("a hostile course page reaches nothing outside its frame and can't harm sav
   })));
 });
 
+test("another website can't use the frame to run its own page on this site's address", { concurrency: true }, async t => {
+  const page = "<script>parent.postMessage({ ran: self.origin }, '*')</script>", kinds = { none: "", sameOrigin: 'sandbox="allow-scripts allow-same-origin"', ours: 'sandbox="allow-scripts"' };
+  const elsewhere = createServer((_q, r) => { r.setHeader("content-type", "text/html"); r.end(`${Object.entries(kinds).map(([k, sandbox]) => `<iframe name="${k}" ${sandbox} src="${s.home}frame.html"></iframe>`).join("")}<script>
+    window.got = {}; window.loaded = 0; const send = w => w.postMessage({ type: "frame:page", html: ${JSON.stringify(page).replaceAll("</", "<\\/")} }, "*");
+    onmessage = e => { if (e.data.type === "frame:ready") send(e.source); if (e.data.ran) got[[...document.querySelectorAll("iframe")].find(f => f.contentWindow === e.source).name] = e.data.ran; };
+    for (const f of document.querySelectorAll("iframe")) f.onload = () => { loaded++; send(f.contentWindow); };</script>`); });
+  await new Promise<void>(go => elsewhere.listen(0, go)); // reached as localhost, which is a different site from 127.0.0.1
+  await Promise.all(Object.entries(engines).map(([name, engine]) => t.test(name, async x => {
+    if (!await starts(engine)) return x.skip(`${name} doesn't start on this computer`);
+    const p = await s.device({ engine }); await p.goto(`http://localhost:${(elsewhere.address() as any).port}/`);
+    await p.waitForFunction("got.ours && loaded >= 3"); await p.waitForTimeout(500);
+    assert.deepEqual(await p.evaluate("got"), { ours: "null" }); // only the sandboxed one runs, and it has no address to misuse
+  })));
+  elsewhere.closeAllConnections(); elsewhere.close();
+});
+
 test("the test server does see requests that get through", async () => { await fetch(OUT + "/control"); assert.ok(hits.includes("/control")); });
