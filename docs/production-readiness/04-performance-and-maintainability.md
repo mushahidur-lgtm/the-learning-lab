@@ -4,6 +4,8 @@
 
 ## Measured
 
+Taken before the notes and bookmarks screens were removed. The two note rows are kept as a record.
+
 | | Your kind of library | 2,000 notes and 3,000 sessions |
 |---|---|---|
 | Dashboard ready | 0.9 s | 1.1 s |
@@ -25,8 +27,6 @@ On a slow phone line (1.6 Mbit/s, no compression) with a slowed processor, the f
 ## Decision: change nothing
 
 Typing stays quick with a library far larger than yours. Vite warns about the main file because it is over 500 kB before compression. It holds React, the router and Supabase's library, which every page needs, so splitting it would add requests and save nothing.
-
-**When to act:** if My Notes passes about 1,000 notes and feels slow, show them a page at a time.
 
 ## The database
 

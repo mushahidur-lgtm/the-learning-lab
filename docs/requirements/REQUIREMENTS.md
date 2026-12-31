@@ -50,7 +50,7 @@ P0: the site has no use or isn't safe without it. P1: part of the agreed product
 | FR02 | P0 | The dashboard offers the right next lesson with one click | Built | `model` |
 | FR03 | P0 | Lessons can be read, marked done and undone | Built | `e2e/app` |
 | FR04 | P0 | Progress from several devices is combined, never replaced by older data | Built | `sync`, `e2e/app` |
-| FR05 | P0 | Nothing typed is lost: offline, during loading, or on two devices | Built | `notes`, `e2e/app`, `e2e/study` |
+| FR05 | P0 | Study done offline, during loading or on two devices isn't lost | Built | `notes`, `signin`, `e2e/app` |
 | FR06 | P0 | Courses are packages of their own, added without changing code | Built | `packages`, `model` |
 | FR07 | P0 | An import shows its changes first, and changes everything chosen or nothing | Built | `packages`, `e2e/manage` |
 | FR08 | P0 | Importing again keeps notes and progress, and the version before | Built | `packages` |
@@ -96,7 +96,7 @@ The package format is in the [project README](../../README.md#add-a-course), the
 | NF02 | No secret key in the repository or the site | Met, searched on 31 December 2026 |
 | NF03 | WCAG AA contrast, keyboard use, visible focus, reduced motion | Automated checks pass. No test with a screen reader |
 | NF04 | Usable at 1440, 1280, 1024, 768, 390 and 360 px | Met in Chromium. No test on real devices |
-| NF05 | Typing stays quick with a large library | Met: 13 ms per key with 2,000 notes |
+| NF05 | The dashboard opens quickly with a large library | Measured before the notes screens were removed: 1.1 s with 2,000 notes and 3,000 sessions |
 | NF06 | Publishing only after types, unit tests and browser tests pass | Met since 31 December 2026 |
 | NF07 | An address of its own | **Not met.** Two other sites share the browser storage |
 | NF08 | Recovery tried in a separate project | **Not met.** The steps are written, nobody has done them |
