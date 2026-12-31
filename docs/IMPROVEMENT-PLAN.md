@@ -61,7 +61,7 @@ Notes:
 - The nine other certification courses have no practice questions, and their lessons average 130 to 190 words. In CCAO-F, s14 to s17 have two questions each.
 - `tools/docs.ts` reads the questions from `index.html` and must follow.
 - Done: `tools/practice.html` is the template, `practice.json` in the course folder holds the data. Domains, weights and lesson names come from `course.json`, so they exist once.
-- Old and new page were compared in a browser: 641 screens and 298 messages were identical. The test for old results is in `tests/e2e/practice.e2e.ts`.
+- Old and new page were compared in a browser: 641 steps and 298 messages were identical, and so were 43 pictures (computer, phone, dark). The test for old results is in `tests/e2e/practice.e2e.ts`.
 - The eleven courses made before these rules get warnings where a new course gets errors.
 - The template already supports mock questions of their own. Step 5 only adds them to `practice.json`.
 

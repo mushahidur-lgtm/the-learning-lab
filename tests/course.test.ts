@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { buildPage, checkCourse } from "../tools/course.ts";
@@ -9,7 +9,7 @@ import { NASTY, smallCourse } from "./support/course.ts";
 const CCAO = fileURLToPath(new URL("../courses/certifications/claude-cert/ccao-f", import.meta.url)), text = (...f: string[]) => readFileSync(join(...f), "utf8").replaceAll("\r\n", "\n");
 /** Built, so the only complaints are about what was spoiled. */
 const checked = (change?: Parameters<typeof smallCourse>[0]) => { const dir = smallCourse(change); try { writeFileSync(join(dir, "index.html"), buildPage(dir)); } catch { /* the check says why */ } return checkCourse(dir); };
-const data = (html: string) => new Function(html.slice(html.indexOf("const DOM="), html.indexOf("</script>", html.indexOf("const DOM="))) + ";return { DOM, SK, QB, MQ, DR, MOCK }")();
+const data = (html: string) => new Function(html.slice(html.indexOf("const WEIGHED="), html.indexOf("</script>", html.indexOf("const WEIGHED="))) + ";return { WEIGHED, DOM, SK, QB, MQ, DR, MOCK }")();
 
 test("the CCAO-F page in the repository is what its data makes, with the same question ids as the saved results", () => {
   const page = buildPage(CCAO); assert.equal(text(CCAO, "index.html"), page);
@@ -31,11 +31,22 @@ test("a complete course passes, and its page can't be broken by its text", () =>
   assert.match(SK[0][3], /<li>One <code>code<\/code><\/li>/);
 });
 
+test("a course without published weights doesn't claim to have any", () => {
+  const page = buildPage(smallCourse(c => { for (const m of c.modules) delete m.weight; })), { DOM, WEIGHED } = data(page);
+  assert.deepEqual([DOM.map((d: any) => d.slice(1)), WEIGHED], [[[50, ""], [50, ""]], false]); assert.match(page, /<h2>Two modules<\/h2>/); assert.doesNotMatch(page, /weighted like the exam|domains by weight/);
+  for (const s of ["spread by domain weight", "heaviest domains"]) assert.match(page, new RegExp(`WEIGHED\\?"[^"]*${s}`), s);
+});
+
+test("of the courses in the repository, only CCAO-F has something to fix", () => {
+  const root = new URL("../courses/", import.meta.url), dirs = (readdirSync(root, { recursive: true }) as string[]).filter(f => f.endsWith("course.json")).map(f => dirname(join(fileURLToPath(root), f)));
+  assert.ok(dirs.length >= 11); assert.deepEqual(dirs.filter(d => checkCourse(d).errors.length).map(d => basename(d)), ["ccao-f"]);
+});
+
 test("each mistake is found and explained in plain words", () => {
   const cases: [RegExp, Parameters<typeof smallCourse>[0]][] = [
     [/course\.json.*isn't valid JSON/, (_c, _p, f) => { f["course.json"] = "{ no"; }],
     [/"a" twice/, c => { c.modules[1].lessons[0].id = "a"; }],
-    [/lessons\/b\.md/, (_c, _p, f) => { delete f["lessons/b.md"]; }],
+    [/id "b 1"/, c => { c.modules[1].lessons[0].id = "b 1"; }], [/lessons\/b\.md/, (_c, _p, f) => { delete f["lessons/b.md"]; }],
     [/weights.*add up to 60 to 65/, c => { c.modules[1].weight = [20, 20]; }],
     [/"Ropes".*no weight/, c => { delete c.modules[1].weight; }],
     [/weight of "Ropes"/, c => { c.modules[1].weight = [60, 55]; }],

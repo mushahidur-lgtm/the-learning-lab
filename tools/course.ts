@@ -64,6 +64,7 @@ function look(dir: string): Loaded {
   try { out.course = readPackage(raw, new Set([...files.map(f => f.path), "index.html"])); } catch (e: any) { stop(e.message); return out; }
   const c = out.course, mods = c.manifest.modules, lessons = lessonsOf(c.manifest), old = OLD.has(c.slug), soft = (s: string) => { (old ? warnings : errors).push(s); };
   if (raw.id !== c.slug) errors.push(`The id "${raw.id}" may only have small letters, numbers and hyphens, such as "${c.slug}".`);
+  for (const x of [...mods, ...lessons]) if (!/^[\w-]+$/.test(x.id)) stop(`The id "${x.id}" may only have letters, numbers and hyphens.`);
   if (basename(dir) !== c.slug) errors.push(`The folder is called "${basename(dir)}", but the course's id is "${c.slug}". Give them the same name.`);
   if (!relative(COURSES, dir).startsWith("..") && !read(COURSES, "library.json").includes(`"${c.slug}"`)) errors.push(`courses/library.json doesn't name "${c.slug}" yet, so an import of the whole courses folder wouldn't know where it goes.`);
   if (!files.some(f => f.path === "README.md")) soft("There is no README.md, the course's study guide.");
@@ -150,7 +151,7 @@ export function buildPage(dir: string) {
   const mods = course.manifest.modules, share = shares(mods), lessons = mods.flatMap((m, d) => m.lessons.map(l => ({ ...l, d, parts: l.file ? parts(read(dir, l.file)) : [] }))), isTry = (x: { title: string }) => /^Try it/i.test(x.title), weighed = mods.every(m => m.weight);
   const question = (q: Question) => [q.lesson, esc(q.question), q.answers.map(esc), esc(q.why), q.id], own = p.mock.questions ?? [], all = (own.length ? own : p.questions).length, a = p.about;
   const data = {
-    ID: course.slug, KEY: course.slug.replaceAll("-", ""), DOM: mods.map((m, i) => [esc(m.title), share[i], weighed ? weightText(m.weight!) : ""]),
+    WEIGHED: weighed, ID: course.slug, KEY: course.slug.replaceAll("-", ""), DOM: mods.map((m, i) => [esc(m.title), share[i], weighed ? weightText(m.weight!) : ""]),
     SK: lessons.map(l => [l.id, l.d, esc(l.title), l.parts.filter(x => !isTry(x)).map(x => part(x)).join(""), l.parts.filter(isTry).map(x => part(x, "try")).join("")]),
     QB: p.questions.map(question), MQ: own.map(question), DR: p.drills.sets.map(d => [d.id, esc(d.title), esc(d.about), d.groups.map(esc), d.items.map(i => [esc(i.text), d.groups.indexOf(i.answer), esc(i.why)])]),
     MOCK: p.mock.exams.map(e => [e.questions, e.minutes, esc(e.name), e.questions === all ? null : spread(e.questions, share)]), MNOTE: esc(p.mock.note), DRI: esc(p.drills.intro ?? "These train the calls until they're quick."),
@@ -160,6 +161,7 @@ export function buildPage(dir: string) {
   const lines = (v: unknown) => (Array.isArray(v) && v.some(Array.isArray) ? `[\n${v.map(x => JSON.stringify(x)).join(",\n")}]` : JSON.stringify(v)).replaceAll("<", "\\u003c").replaceAll("\u2028", "\\u2028").replaceAll("\u2029", "\\u2029");
   const words: Record<string, string> = {
     code: esc(course.code), intro: esc(p.intro ?? course.description), first: esc(lessons[0].title), domains: `${NUMBERS[mods.length] ?? mods.length} ${weighed ? "domains, sized by exam weight" : mods.length === 1 ? "module" : "modules"}`,
+    like: weighed ? ", weighted like the exam" : "", map: weighed ? "Exam domains by weight" : "Modules",
     description: esc(`Interactive study page for ${course.code}: ${lessons.length} skills, ${p.questions.length + own.length} original practice questions, sorting drills and timed mock exams.`),
     about: a ? `<h2>${esc(a.title)}</h2>\n${a.facts?.length ? `<div id="facts">${a.facts.map(([n, t]) => `<div><b class="num">${esc(n)}</b>${esc(t)}</div>`).join("")}</div>\n` : ""}<div class="stack">${(a.notes ?? []).map(n => `<p>${esc(n)}</p>\n`).join("")}${a.smallPrint ? `<p class="soft small">${esc(a.smallPrint)}</p>\n` : ""}` : `<div class="stack">`,
     // Settings, Import earlier progress reads such a file as CCAO-F's

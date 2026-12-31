@@ -39,11 +39,16 @@ test("a new course's page works in the app, and its mock questions never reach P
   const dir = smallCourse(); writeFileSync(join(dir, "index.html"), buildPage(dir)); assert.deepEqual(checkCourse(dir).errors, []);
   const p = await s.device(), errors: string[] = []; p.on("pageerror", e => errors.push(e.message)); await p.goto("/add"); await p.getByLabel("Choose folder").setInputFiles(dir); await p.getByRole("button", { name: "Import 1 course" }).click(); await p.getByRole("link", { name: "Open course" }).click();
   await p.goto("/c/tiny/practice"); const f = frameOf(p); await f.locator("#map button").first().waitFor(); await p.locator(".wait").waitFor({ state: "detached" }); await f.getByText("Two domains, sized by exam weight").waitFor(); await f.getByText("40–45%").waitFor();
-  await f.getByRole("link", { name: "Mock exam" }).click(); await f.getByText("Its questions aren't in Practice.").waitFor(); await f.locator('[data-a="mk"]').click();
-  for (let i = 0; i < 4; i++) { assert.match(await f.locator("section:not([hidden]) #qh").innerText(), /^Mock question/); await f.locator('section:not([hidden]) [data-a="ans"][data-v="1"]').click(); if (i < 3) await f.getByRole("button", { name: "Next" }).click(); }
-  await f.getByRole("button", { name: "Submit" }).click(); await f.getByText("0 of 4 right").waitFor(); const id = (await s.rows("courses")).find(c => c.slug === "tiny").id, st = async () => (await s.rows("course_state")).find(c => c.course_id === id)?.state;
-  await until(async () => (await st())?.P.mocks.length === 1, "the mock is saved"); assert.deepEqual((await st()).P.q, {});
-  await f.getByRole("button", { name: "Practise the skills you missed" }).click();
+  const id = (await s.rows("courses")).find(c => c.slug === "tiny").id, st = async () => (await s.rows("course_state")).find(c => c.course_id === id)?.state, qh = f.locator("section:not([hidden]) #qh"), answer = (n: number) => f.locator(`section:not([hidden]) [data-a="ans"][data-v="${n}"]`).click();
+  await f.getByRole("link", { name: "Questions" }).click(); await f.getByRole("button", { name: /^Ropes/ }).click(); const missed = await qh.innerText(); await answer(1); await f.getByRole("button", { name: "End set" }).click();
+  const mock = async (n: number) => {
+    await f.getByRole("link", { name: "Mock exam" }).click(); await f.getByText("Its questions aren't in Practice.").waitFor(); await f.locator('[data-a="mk"]').click();
+    for (let i = 0; i < 4; i++) { assert.match(await qh.innerText(), /^Mock question/); await answer(1); if (i < 3) await f.getByRole("button", { name: "Next" }).click(); }
+    await f.getByRole("button", { name: "Submit" }).click(); await f.getByText("0 of 4 right").waitFor(); await until(async () => (await st())?.P.mocks.length === n, "the mock is saved"); assert.equal(Object.keys((await st()).P.q).length, 1);
+  };
+  // "Missed questions" on the Questions page means answers given in Practice, also while the mock's results are open
+  await mock(1); await f.getByRole("link", { name: "Questions" }).click(); await f.getByRole("button", { name: "Missed questions (1)" }).click(); await f.getByText("Question 1 of 1").waitFor(); assert.equal(await qh.innerText(), missed); await f.getByRole("button", { name: "End set" }).click();
+  await mock(2); await f.getByRole("button", { name: "Practise the skills you missed" }).click();
   const seen: string[] = []; for (let i = 0; i < 6; i++) { seen.push(await f.locator("section:not([hidden]) #qh").innerText()); await f.locator('section:not([hidden]) [data-a="ans"][data-v="0"]').click(); await f.locator("section:not([hidden]) #nx").click(); }
   await f.getByText("6 of 6 right").waitFor(); assert.ok(seen.every(t => !t.startsWith("Mock"))); assert.ok(seen.includes(NASTY)); assert.deepEqual(errors, []);
   await until(async () => Object.keys((await st()).P.q).length === 6, "the answers are saved"); await s.d.pg.query("delete from public.courses where slug = 'tiny'");

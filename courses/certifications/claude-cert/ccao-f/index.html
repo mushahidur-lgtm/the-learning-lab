@@ -71,7 +71,7 @@ summary{cursor:pointer;padding:13px 18px;font-weight:600;min-height:50px;display
 summary::-webkit-details-marker{display:none}summary:hover{background:var(--tint)}
 summary>.ic:first-child{color:var(--soft);transition:transform .18s}details[open]>summary>.ic:first-child{transform:rotate(90deg)}
 summary em{font-style:normal;font-weight:400;color:var(--soft);font-size:16px;margin-inline-start:auto;text-align:end;flex:none}summary em .ic{color:var(--ok)}
-.les{display:grid;grid-template-columns:3fr 2fr;gap:20px 32px;padding:6px 20px 24px 50px}.les b{display:block}.les div>p,.les div>ul,.les div>ol,.les div>pre{margin:6px 0 0}.les ul,.les ol{padding-inline-start:22px}.les pre{overflow-x:auto}
+.les{display:grid;grid-template-columns:3fr 2fr;gap:20px 32px;padding:6px 20px 24px 50px}.les b{display:block}.les .stack>div:not(.row)>:not(b){margin:6px 0 0}.les ul,.les ol{padding-inline-start:22px}.les pre{overflow-x:auto}
 .les mark{background:none;color:inherit;font:600 19px/1.4 var(--head)}
 .try{background:var(--hi);border-radius:8px;padding:16px;}
 
@@ -141,6 +141,7 @@ summary{display:grid;grid-template-columns:20px minmax(0,1fr)}summary em{grid-co
 <section id="v-mock" class="band" hidden></section>
 </main>
 <script>
+const WEIGHED=true;
 const ID="ccao-f";
 const KEY="ccaof";
 const DOM=[
@@ -282,7 +283,7 @@ function today(){
  let t="Set your exam date to get a weekly pace.";
  if(P.date){const[y,m,d]=P.date.split("-").map(Number),now=new Date(),days=Math.round((new Date(y,m-1,d)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
   const wk=Math.max(1,(days-7)/7);
-  t=days<0?"That date has passed. Set a new one if you're sitting it again.":days===0?"It's exam day. Read the scenario, find what's missing, pick the proportionate answer.":left&&days>7?`${days} days left. Learn ${Math.ceil(left/wk)} skills a week and you'll keep the final week for mock exams.`:left?`${days} days left with ${left} skills to go. Start with the heaviest domains.`:`${days} days left and every skill learned. Work on missed questions and mocks.`}
+  t=days<0?"That date has passed. Set a new one if you're sitting it again.":days===0?"It's exam day. Read the scenario, find what's missing, pick the proportionate answer.":left&&days>7?`${days} days left. Learn ${Math.ceil(left/wk)} skills a week and you'll keep the final week for mock exams.`:left?`${days} days left with ${left} skills to go. ${WEIGHED?"Start with the heaviest domains.":"Start with what you know least."}`:`${days} days left and every skill learned. Work on missed questions and mocks.`}
  $("plan").textContent=t}
 const I=(p)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`,CHK=I("M5 12.500l4.500 4.500L19 7.500"),CRS=I("M6 6l12 12M18 6L6 18"),CHV=I("M9 6l6 6-6 6");
 const mc=ids=>ids.filter(x=>P.q[x]?.[2]).length;
@@ -305,7 +306,7 @@ function drills(){const S=X.dr,v=$("v-drills");
  v.innerHTML=`<div class="q"><div class="row split"><h1 class="label">${d[1]}</h1><button data-a="enddr">End drill</button></div><div class="stack"><div class="bar step" aria-hidden="true"><i style="width:${(S.i+done)/n*100}%"></i></div><span class="soft">${S.i+1} of ${n}</span></div><h2 id="qh" tabindex="-1">${it[0]}</h2><div class="opts chips">${d[3].map((b,i)=>{const c=!done?"":i===it[1]?"ok":i===p?"no":"";return`<button data-a="dp" data-v="${i}" class="${c}" ${done?"disabled":""}>${c==="ok"?CHK:c==="no"?CRS:""}${b}</button>`}).join("")}</div>${done?`<div class="why ${p===it[1]?"y":"n"}" role="status"><p><b>${p===it[1]?"Right.":"It's “"+d[3][it[1]]+"”."}</b> ${it[2]}</p><div class="row"><button class="go" data-a="dn" id="nx">Next</button></div></div>`:""}</div>`}
 const fmt=s=>{s=Math.max(0,s);return(s/60|0)+":"+String(s%60).padStart(2,"0")};
 function mock(){const S=X.mk,v=$("v-mock");
- if(!S){v.innerHTML=`<div class="stack"><h1>Mock exam</h1><p>The clock starts at once and you can leave without a score. No feedback until you submit, and questions spread by domain weight. ${MQ.length?"Its questions aren't in Practice.":"The full mock uses the whole bank, so save it for your final week."}</p></div><div class="pick">${MOCK.map(([n,min,name])=>`<button data-a="mk" data-v="${n}"><span>${name}</span><b class="num">${n} questions</b><small>${min} minutes</small></button>`).join("")}</div>${P.mocks.length?`<h2 class="gap">Past mocks</h2><div class="res">${P.mocks.slice(-8).reverse().map(m=>`<span>${new Date(m.t).toLocaleDateString()}, ${m.n} questions</span><div class="bar" aria-hidden="true"><i style="width:${m.r/m.n*100}%"></i></div><b class="num">${pc(m.r/m.n)}</b>`).join("")}</div>`:""}${MNOTE?`<p class="soft gap">${MNOTE}</p>`:""}`;return}
+ if(!S){v.innerHTML=`<div class="stack"><h1>Mock exam</h1><p>The clock starts at once and you can leave without a score. No feedback until you submit, and ${WEIGHED?"questions spread by domain weight":"questions from every module"}. ${MQ.length?"Its questions aren't in Practice.":"The full mock uses the whole bank, so save it for your final week."}</p></div><div class="pick">${MOCK.map(([n,min,name])=>`<button data-a="mk" data-v="${n}"><span>${name}</span><b class="num">${n} questions</b><small>${min} minutes</small></button>`).join("")}</div>${P.mocks.length?`<h2 class="gap">Past mocks</h2><div class="res">${P.mocks.slice(-8).reverse().map(m=>`<span>${new Date(m.t).toLocaleDateString()}, ${m.n} questions</span><div class="bar" aria-hidden="true"><i style="width:${m.r/m.n*100}%"></i></div><b class="num">${pc(m.r/m.n)}</b>`).join("")}</div>`:""}${MNOTE?`<p class="soft gap">${MNOTE}</p>`:""}`;return}
  if(S.done){const r=S.ids.filter(i=>S.ans[i]===0).length;
   v.innerHTML=`<h1>${r} of ${S.ids.length} right, ${pc(r/S.ids.length)}</h1><div class="res">${DOM.map((d,i)=>{const a=S.ids.filter(x=>Q[x].d===i),k=a.filter(x=>S.ans[x]===0).length;return a.length?`<span>${d[0]}</span><div class="bar" aria-hidden="true"><i style="width:${k/a.length*100}%"></i></div><b class="num">${k}/${a.length}</b>`:""}).join("")}</div><div class="row"><button class="go" data-a="endmk" id="fin">Done</button><button data-a="miss">${MQ.length?"Practise the skills you missed":"Practise missed questions"}</button></div><h2 class="gap" style="margin-bottom:14px">Review</h2>${S.ids.map((i,n)=>`<details class="rev"><summary>${CHV}<span>${n+1}. ${S.ans[i]===0?"Right":i in S.ans?"Wrong":"Not answered"}<small> ${Q[i].t}</small></span></summary><div class="q">${opts(S,Q[i],true)}<p>${Q[i].w}</p></div></details>`).join("")}`;return}
  const q=Q[S.ids[S.i]],un=S.ids.length-Object.keys(S.ans).length;
@@ -320,7 +321,7 @@ const begin=(ids,l)=>{X.pr=ses(ids,l);save();go("practice")};
 const A={
  next(){const n=nx();n?A.open(n[0]):go("mock")},
  open(s){if(shell)return tell({type:"course:open",lesson:s});go("learn");setTimeout(()=>{const e=$("L"+s);if(e){e.open=true;e.scrollIntoView({block:"start"});e.firstElementChild.focus({preventScroll:true})}},60)},
- weak(){begin(weak(10),"Weakest first")},miss(){const k=X.mk?.done?X.mk:null,lack=new Set(k?k.ids.filter(i=>!IDS.includes(i)&&k.ans[i]!==0).map(i=>Q[i].s):[]),m=IDS.filter(i=>lack.size?lack.has(Q[i].s):P.q[i]&&!P.q[i][2]||k&&k.ids.includes(i)&&!(i in k.ans));X.mk?.done&&delete X.mk;m.length?begin(shuf(m),lack.size?"Skills to revisit":"Missed questions"):go("practice")},
+ weak(){begin(weak(10),"Weakest first")},miss(){const k=X.mk?.done?X.mk:null,lack=new Set(k&&cur()==="mock"?k.ids.filter(i=>!IDS.includes(i)&&k.ans[i]!==0).map(i=>Q[i].s):[]),m=IDS.filter(i=>lack.size?lack.has(Q[i].s):P.q[i]&&!P.q[i][2]||k&&k.ids.includes(i)&&!(i in k.ans));X.mk?.done&&delete X.mk;m.length?begin(shuf(m),lack.size?"Skills to revisit":"Missed questions"):go("practice")},
  dom(d){begin(shuf(byD(+d)),DOM[d][0])},skill(s){begin(shuf(byS(s)),SK.find(k=>k[0]===s)[2])},
  read(s){P.read[s]?delete P.read[s]:P.read[s]=Date.now();save();learn();document.querySelector(`#L${s} [data-a=read]`)?.focus()},
  ans(o){if(cur()==="mock"){const S=X.mk;S.ans[S.ids[S.i]]=+o;S.ask=S.quit=0;save();mock();$("nx")?.focus({preventScroll:true});return}
