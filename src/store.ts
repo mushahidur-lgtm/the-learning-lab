@@ -258,15 +258,12 @@ export const resetProgress = (id: string, s: unknown) => { mergedPractice(id); s
 export function holdPractice(id: string, s: unknown) { const course_id = uuidOf(id); if (course_id) change([{ t: "held", row: { course_id, state: s } }]); }
 export function mergedPractice(id: string) { drop(`held:${uuidOf(id)}`); }
 
+// No screen writes notes or bookmarks any more. The saved ones stay in the account and in backups, and changes still waiting in a browser are sent.
 export function setNote(id: string, lesson_id: string, body: string) {
   const course_id = uuidOf(id);
   if (!course_id) return;
   const prev = ops.get(`notes:${course_id}:${lesson_id}`) as NoteOp | undefined, saved = server!.notes.find(n => n.course_id === course_id && n.lesson_id === lesson_id);
   change([{ t: "notes", row: { course_id, lesson_id, body, updated_at: new Date().toISOString() }, del: !body.trim(), seen: prev ? prev.seen : saved ? [saved.updated_at] : [] }, ...now(id)]);
-}
-export function setMark(id: string, lesson_id: string, on: boolean) {
-  const course_id = uuidOf(id);
-  if (course_id) change([{ t: "bookmarks", row: { course_id, lesson_id, created_at: new Date().toISOString() }, del: !on }]);
 }
 
 export function setReview(id: string, lesson_id: string, r: { due: string; step: number; rating: "knew" | "again" }) {

@@ -8,7 +8,7 @@ import { db } from "./db.ts";
 import { afterSave, unseen, type Lessons } from "./sync.ts";
 import { emptied, framed, readMessage, type Practice } from "./practice.ts";
 import interFile from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
-import { getFile, getProgress, mergedPractice, offerUndo, putFile, resetProgress, save, setMark, setNote, setProgress, useData } from "./store.ts";
+import { getFile, getProgress, mergedPractice, offerUndo, putFile, resetProgress, save, setProgress, useData } from "./store.ts";
 import { Field, submit, useAction } from "./forms.tsx";
 import { UdemyForLesson, UdemySection } from "./Udemy.tsx";
 import { Rate, useDue } from "./Revision.tsx";
@@ -199,7 +199,7 @@ function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
   const finished = (useLocation().state as { finished?: string } | null)?.finished, main = useRef<HTMLButtonElement>(null);
   const all = lessonsOf(course), i = all.findIndex(l => l.id === lessonId), lesson = all[i];
   const mod = course.modules.find(m => m.lessons.includes(lesson));
-  const t = useText(course, lesson?.file), { notes, marks } = useData(), [writing, write] = useState(""), due = useDue(), noteBox = `note-${lessonId}`;
+  const t = useText(course, lesson?.file), [writing, write] = useState(""), due = useDue();
   useTitle(lesson ? `${lesson.title}, ${course.code}` : "Lesson not found");
   const here = lesson?.file && lesson.id; // opening an empty outline lesson isn't studying
   useEffect(() => { if (here) setProgress(course.id, x => ({ ...x, at: here })); }, [course.id, here]);
@@ -216,7 +216,6 @@ function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
     if (!done) mark(true);
     go(next ? to(next.id) : `/c/${course.id}`, { state: last ? { finished: `${mod.title} complete${mod.weight ? `, ${weightText(mod.weight)} of the exam` : ""}.` } : null });
   };
-  const note = notes.find(n => n.course === course.id && n.lesson === lesson.id)?.body ?? "", marked = marks.some(m => m.course === course.id && m.lesson === lesson.id);
   const file = lesson.file ?? `lessons/${slugify(lesson.id) || i}.md`;
   const addFile = () => save(() => {
     const manifest: Manifest = { ...manifestFields(course), modules: course.modules.map(m => ({ ...m, lessons: m.lessons.map(l => (l.id === lesson.id ? { ...l, file } : l)) })) };
@@ -231,8 +230,7 @@ function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
         <article>
           <h1 className="ltitle">{lesson.title}</h1>
           <p className="meta soft">{mod.title}, lesson {i + 1} of {all.length}</p>
-          <p className="actions"><button className="bare" aria-pressed={marked} onClick={() => setMark(course.id, lesson.id, !marked)}><Icon name={marked ? "marked" : "mark"} />{marked ? "Bookmarked" : "Bookmark"}</button>
-            {writing !== lesson.id && (!lesson.file || t.text !== undefined) && <button className="bare" onClick={() => write(lesson.id)}><Icon name="edit" />{lesson.file ? "Edit text" : "Write this lesson"}</button>}</p>
+          <p className="actions">{writing !== lesson.id && (!lesson.file || t.text !== undefined) && <button className="bare" onClick={() => write(lesson.id)}><Icon name="edit" />{lesson.file ? "Edit text" : "Write this lesson"}</button>}</p>
           {finished && <p className="finished" role="status"><Icon name="check" />{finished}</p>}
           {writing === lesson.id ? <EditText key={lesson.id} course={course} path={file} text={t.text ?? ""} after={lesson.file ? undefined : addFile} onDone={() => { write(""); t.retry(); }} />
             : lesson.file ? (t.text === undefined ? <LoadState {...t} /> : <Prose text={t.text} course={course} dir={file.replace(/[^/]*$/, "")} />) : (
@@ -244,9 +242,6 @@ function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
           )}
           {course.type === "interactive" && course.entry && <p className="drill"><Link className="btn two" to={`/c/${course.id}/practice?lesson=${lesson.id}`}>Practise this lesson</Link></p>}
           <UdemyForLesson key={lesson.id} course={course} mod={mod} lesson={lesson} />
-          <section className="extra"><h2><label htmlFor={noteBox}>My note</label></h2>
-            <textarea id={noteBox} rows={4} maxLength={100000} value={note} onChange={e => setNote(course.id, lesson.id, e.target.value)} placeholder="Write what you want to remember" aria-describedby="note-help" />
-            <p id="note-help" className="soft">Saves as you type. All notes are in <Link to="/notes">My Notes</Link>.</p></section>
           {done && <p className="isdone"><Tick on /><span>Done <span className="soft">{studied(p.done[lesson.id])}</span></span> <button className="btn two" onClick={() => { mark(false); main.current?.focus(); }}>Mark as not done</button></p>}
           {due.some(d => d.course === course && d.lesson === lesson) && <div className="isdone" role="group" aria-label="Revision"><span>Due for revision. How well did you remember it?</span> <Rate course={course} lesson={lesson} /></div>}
           <footer className="pn">

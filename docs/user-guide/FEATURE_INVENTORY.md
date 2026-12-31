@@ -15,8 +15,6 @@
 | [Library search and sort](USER_GUIDE.md#course-library) | Find a course | Course Library | No | `model` |
 | [Lessons](USER_GUIDE.md#lesson) | Read and mark done | Course | Only to load the text | `e2e/app`, `sync` |
 | Edit lesson text | Correct or write a lesson | Lesson | Yes. The draft stays in the browser | - |
-| [Notes](USER_GUIDE.md#my-notes) | Keep own words | Lesson, My Notes | No | `notes`, `e2e/study` |
-| [Bookmarks](USER_GUIDE.md#bookmarks) | Come back to a lesson | Lesson, Bookmarks | No | `e2e/study` |
 | [Revision](USER_GUIDE.md#revision) | Repeat at growing gaps | Revision, lesson | No | `revise`, `e2e/app` |
 | Weak topics | See what to repeat | Revision | No | `revise` |
 | Study sessions | See when you studied | Revision | No | `revise` |
@@ -64,9 +62,9 @@ Nothing in the app was changed for this list. None of these stops you from study
 | 3 | Only CCAO-F has practice questions | Weak topics in the other nine certifications come only from your own ratings |
 | 4 | The exam date can be set only inside CCAO-F's Practice | The dashboard doesn't know it, and other courses can't have one |
 | 5 | The lesson editor can make small quizzes, but no lesson in the packages uses one | A feature nobody meets |
-| 6 | Bookmarks, objectives, lesson links and courses in a path are removed at once, without a question or Undo | A slip has to be repaired by hand. Courses and categories do have Undo |
+| 6 | Objectives, lesson links and courses in a path are removed at once, without a question or Undo | A slip has to be repaired by hand. Courses and categories do have Undo |
 | 7 | The site always starts in the light appearance until you choose another | A device set to dark still shows a light page the first time |
 | 8 | Every address except the first page is answered with status 404 | Pages open normally, but link checkers and some previews call them broken. This comes with GitHub Pages |
 | 9 | A backup has to be made by hand, and nothing reminds you | The longer ago the last one, the more you can lose |
-| 10 | Notes can't be exported by themselves | They are in the backup, in a file meant for the app |
+| 10 | Notes and bookmarks saved earlier can't be seen in the app | They are kept in the account and in every backup |
 | 11 | No course has a recorded text check | The **Text checked** field is empty everywhere in the packages |

@@ -59,8 +59,8 @@ Every message is checked in `src/practice.ts`: a known type, a lesson the course
 
 ## How data is kept
 - Tables, access rules and the private file store are in `supabase/migrations/`. Every row and file belongs to one user, and only that user can read or change it.
-- Lessons, notes, bookmarks, practice, revision ratings and study sessions are kept in this browser until the database confirms them, so a lost connection loses nothing. Objectives and changes to the library need a connection.
-- Each finished lesson is its own row, so two devices can't overwrite each other's. If the same note is edited on two devices, the later save wins.
+- Lessons, practice, revision ratings and study sessions are kept in this browser until the database confirms them, so a lost connection loses nothing. Objectives and changes to the library need a connection.
+- Each finished lesson is its own row, so two devices can't overwrite each other's.
 - Removing hides a category or course until it is put back or deleted for good in Settings.
 - Supabase can serve an old copy of a file after a save, so every download gets its own address.
 - Download a backup makes a zip that can be restored in Settings. What it holds, and its limits, are in [Backup and restore](../BACKUP-AND-RESTORE.md).

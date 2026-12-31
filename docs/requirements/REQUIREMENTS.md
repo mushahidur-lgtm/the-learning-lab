@@ -12,7 +12,7 @@ The owner is studying for professional AI certifications, on a computer, a table
 
 | Person | Needs |
 |---|---|
-| The owner | To study, revise, keep notes and change the library |
+| The owner | To study, revise and change the library |
 | Someone helping with the code | To run it, test it and publish it without risk to real data |
 
 There is one account. No sign-up, no roles, no sharing.
@@ -32,7 +32,7 @@ The gaps between revisions (3, 7, 21, 60 and 120 days) were chosen for this site
 
 | Route | From start to finish |
 |---|---|
-| Study | Dashboard, resume, read, note, mark done, next lesson |
+| Study | Dashboard, resume, read, mark done, next lesson |
 | Revise | Due lesson, recall, open, rate, new date |
 | Practise | Questions, explanation, drills, mock exam, missed questions |
 | Change the library | Choose a package, preview, import, go back if needed |
@@ -60,7 +60,7 @@ P0: the site has no use or isn't safe without it. P1: part of the agreed product
 | FR12 | P1 | CCAO-F practice, scoring and saved results stay as they were | Built | `e2e/practice`, `practice` |
 | FR13 | P1 | Revision at growing gaps, and weak topics from real answers only | Built | `revise` |
 | FR14 | P1 | Objectives for the day and past sessions, without streaks or scores | Built | `e2e/app`, `revise` |
-| FR15 | P1 | Notes and bookmarks for every lesson | Built | `e2e/study` |
+| FR15 | P1 | Notes and bookmarks for every lesson | **Removed** at the owner's request. Saved ones are kept | `e2e/study` |
 | FR16 | P1 | Learning paths | Built | `e2e/study` |
 | FR17 | P1 | Udemy courses linked to a course, module or lesson, opened on Udemy | Built | `udemy`, choices only |
 | FR18 | P1 | Password recovery, optional two-step sign-in, sign out everywhere | Built | `e2e/manage`, with a stand-in for the hosted service |

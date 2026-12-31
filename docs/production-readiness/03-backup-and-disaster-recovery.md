@@ -45,7 +45,7 @@ Optional. Tick **Protect it with a password** before you download. The file then
    ```
 5. Run `npm run dev` and sign in with the new user. **The library must be empty. If it isn't, stop: this is the wrong project.**
 6. Settings, Restore a backup. Choose your latest file.
-7. Compare the numbers in the report with the preview. Open a lesson, a note and the CCAO-F practice page.
+7. Compare the numbers in the report with the preview. Open a lesson and the CCAO-F practice page.
 8. Write down the date and how long it took. Delete `.env.local`, then the test project.
 
 ## Limits

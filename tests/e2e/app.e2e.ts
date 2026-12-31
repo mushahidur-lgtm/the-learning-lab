@@ -16,7 +16,7 @@ await s.d.as(s.me, async q => {
   await q("insert into public.study_sessions (course_id, started_at, ended_at) values ($1, now() - interval '80 minutes', now() - interval '40 minutes')", [A]);
   await q("insert into public.paths (title) values ('Path')");
 });
-const PAGES = ["/", "/library", "/revision", "/notes", "/bookmarks", "/paths", "/settings", "/organise", "/add", "/c/ccao-f", "/c/ccao-f/guide", "/c/ccao-f/l/s1", "/c/ccao-f/edit", "/c/ccao-f/practice"];
+const PAGES = ["/", "/library", "/revision", "/paths", "/settings", "/organise", "/add", "/c/ccao-f", "/c/ccao-f/guide", "/c/ccao-f/l/s1", "/c/ccao-f/edit", "/c/ccao-f/practice"];
 /** Presses a key until something matching has the focus. */
 const tabTo = async (p: Page, name: RegExp, key = "Tab") => { for (let i = 0; i < 80; i++) { await p.keyboard.press(key); if (name.test(await p.evaluate(() => document.activeElement === document.body ? "" : (document.activeElement as HTMLElement | null)?.getAttribute("aria-label") ?? (document.activeElement as any)?.labels?.[0]?.textContent ?? document.activeElement?.textContent ?? ""))) return; } throw new Error(`Tab never reached ${name}`); };
 
@@ -51,16 +51,15 @@ test("by keyboard alone: add an objective, tick it, revise a lesson, mark a less
 });
 
 test("offline: study goes on, survives a closed page, and is sent once back online", async () => {
-  const p = await s.device(); await p.goto("/c/ai-901"); await p.locator(".lessons a").first().click(); await p.getByLabel("My note").waitFor(); await p.waitForTimeout(700);
+  const done = async () => (await s.rows("lesson_progress")).filter(l => l.course_id === s.uuids["ai-901"]).length;
+  const p = await s.device(); await p.goto("/c/ai-901"); await p.locator(".lessons a").first().click(); const mark = p.getByRole("button", { name: /^Mark done/ }); await mark.waitFor(); await p.waitForTimeout(700); const first = p.url();
   await p.context().setOffline(true);
-  await p.getByLabel("My note").fill("Written on a train"); await p.getByRole("button", { name: /^Mark done/ }).click(); await p.getByText("aren't saved online yet").waitFor();
-  assert.ok(!(await s.rows("notes")).some(n => n.body === "Written on a train"));
-  await p.context().setOffline(false);
-  await until(async () => (await s.rows("notes")).some(n => n.body === "Written on a train") && (await s.rows("lesson_progress")).some(l => l.course_id === s.uuids["ai-901"]), "sent after reconnecting");
-  await p.getByText("aren't saved online yet").waitFor({ state: "detached" });
+  await mark.click(); await p.getByText("aren't saved online yet").waitFor(); assert.equal(await done(), 0);
+  await p.context().setOffline(false); await until(async () => await done() === 1, "sent after reconnecting");
+  await p.getByText("aren't saved online yet").waitFor({ state: "detached" }); assert.notEqual(p.url(), first);
   // The queue is in the browser, so closing the page while offline loses nothing
-  await p.context().setOffline(true); await p.getByLabel("My note").fill("Second lesson, still offline"); await p.waitForTimeout(300); const c = p.context(); await p.close(); await c.setOffline(false);
-  const again = await c.newPage(); await again.goto(s.home); await until(async () => (await s.rows("notes")).some(n => n.body === "Second lesson, still offline"), "sent by the next visit");
+  await p.context().setOffline(true); await mark.click(); await p.waitForTimeout(300); assert.equal(await done(), 1); const c = p.context(); await p.close(); await c.setOffline(false);
+  const again = await c.newPage(); await again.goto(s.home); await until(async () => await done() === 2, "sent by the next visit");
 });
 
 test("two devices: finished lessons from both are kept, and each sees the other's", async () => {

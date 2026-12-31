@@ -5,16 +5,16 @@ import { moduleDone, share, weightText, type Course, type CourseProgress, stats 
 const PATHS = {
   again: "M5 12a7 7 0 1 1 2 4.9M5 20v-4h4",
   down: "M6 9l6 6 6-6", up: "M6 15l6-6 6 6", right: "M9 6l6 6-6 6", left: "M15 6l-6 6 6 6", check: "M5 12.5l4.5 4.5L19 7.5",
-  mark: "M7 4h10v16l-5-4-5 4z", marked: "M7 4h10v16l-5-4-5 4z", menu: "M4 7h16M4 12h16M4 17h16", close: "M6 6l12 12M18 6L6 18",
+  menu: "M4 7h16M4 12h16M4 17h16", close: "M6 6l12 12M18 6L6 18",
   collapse: "M4 5h16v14H4zM9.5 5v14M16 10l-2 2 2 2", expand: "M4 5h16v14H4zM9.5 5v14M14 10l2 2-2 2",
   home: "M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z", library: "M5 4h4v16H5zM9 4h4v16H9zM13.5 5.5l3.5-1 3.5 14.5-3.5 1z", path: "M8 6a2 2 0 11-4 0 2 2 0 014 0zM20 18a2 2 0 11-4 0 2 2 0 014 0zM6 8v6a4 4 0 004 4h6",
-  note: "M6 4h8l4 4v12H6zM14 4v4h4M9 12.5h6M9 16h4", settings: "M4 7h8M18 7h2M4 17h2M12 17h8M18 7a3 3 0 11-6 0 3 3 0 016 0zM12 17a3 3 0 11-6 0 3 3 0 016 0z",
+  settings: "M4 7h8M18 7h2M4 17h2M12 17h8M18 7a3 3 0 11-6 0 3 3 0 016 0zM12 17a3 3 0 11-6 0 3 3 0 016 0z",
   search: "M18 11a7 7 0 11-14 0 7 7 0 0114 0zM16 16l4.5 4.5", plus: "M12 5v14M5 12h14", out: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6", list: "M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1",
   award: "M17 9A5 5 0 117 9a5 5 0 0110 0zM9 13.5L7.5 21l4.5-2.5 4.5 2.5-1.5-7.5", edit: "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
   tip: "M9 18h6M10 21h4M8.5 14a6 6 0 117 0c-.5.5-.5 1-.5 1.5H9c0-.5 0-1-.5-1.5z", warning: "M12 4l9 16H3zM12 10v4.5M12 17.300v.2", example: "M5 5h14v14H5zM9 10h6M9 14h4", important: "M6 21V4h11l-2 4 2 4H6",
 };
 export const Icon = ({ name }: { name: keyof typeof PATHS }) => (
-  <svg className={name === "marked" ? "icon full" : "icon"} viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[name]} /></svg>
+  <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[name]} /></svg>
 );
 
 /** Whether a lesson is done. Decorative: the words beside it, or `label`, say the same. */

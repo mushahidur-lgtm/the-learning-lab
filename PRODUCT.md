@@ -13,17 +13,17 @@ React, TypeScript and Vite, with Supabase for sign-in and Postgres. Chosen by th
 One person: the owner, studying for professional AI certifications on a computer, tablet and phone. There is one account, with no public sign-up, roles or sharing.
 
 ## Product Purpose
-The Learning Lab is a private, expandable library of courses. It keeps study guides, lessons, practice, revision, notes and progress together. It succeeds when the owner can open it, resume the right lesson at once, and add a new category or course without touching application code.
+The Learning Lab is a private, expandable library of courses. It keeps study guides, lessons, practice, revision and progress together. It succeeds when the owner can open it, resume the right lesson at once, and add a new category or course without touching application code.
 
 ## Positioning
 Every course is an independent, portable package that can bring its own interactive `index.html`, while the library around it stays the same.
 
 ## Operating Context
-- Study sessions move between reading a lesson, practising, taking notes and following links to outside sources such as Udemy.
+- Study sessions move between reading a lesson, practising and following links to outside sources such as Udemy.
 - CCAO-F (21 skills, 60 questions, 4 sorting drills, 2 mock exam lengths) is the one interactive course. The others are standard.
 
 ## Capabilities and Constraints
-- Global navigation: Dashboard, Course Library, Learning Paths, Revision, My Notes, Bookmarks, Settings.
+- Global navigation: Dashboard, Course Library, Learning Paths, Revision, Settings.
 - Category, subcategory and course hierarchy is stored in the database. Each level can be added, renamed, edited, sorted, moved and deleted.
 - Two course types: standard (Markdown lessons in the shared shell) and interactive (own HTML, CSS and JavaScript, rendered in isolation, unable to load or send anything over the web).
 - Library: ten certification courses with 193 lessons, all with text, and one package of Udemy courses. 172 of the lessons were added on 30 December 2026, to the nine courses other than CCAO-F.
@@ -31,7 +31,7 @@ Every course is an independent, portable package that can bring its own interact
   - Certifications / Microsoft Cert: AI-901, AI-103, AI-200, AI-300, AB-100
   - Certifications / Udemy Courses: Udemy Picks, 23 courses and practice exam sets for the certifications above
 - Study tools: objectives for the day, a revision queue, topics that need more work, and past study sessions. They use only what the owner did or said. No streaks, scores or targets.
-- Importing a course again shows what changes first, keeps notes and progress, and keeps the version before it.
+- Importing a course again shows what changes first, keeps progress, and keeps the version before it.
 - Backup is a file the owner downloads and can restore. It never overwrites what is already there. A password on it is optional. It isn't automatic, and leaves out earlier versions of courses.
 - Offline, an open page goes on saving. Opening the site needs a connection.
 - Sign-in: password, recovery by email, and optional codes from an authenticator app.

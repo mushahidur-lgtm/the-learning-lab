@@ -6,7 +6,7 @@
 
 - The site counts only what you did or said. It never guesses that you know something.
 - Nothing is locked. You can open any lesson, in any order.
-- Finished lessons, notes, bookmarks, practice and ratings also work offline, in a page that is already open.
+- Finished lessons, practice and ratings also work offline, in a page that is already open.
 
 ## The whole flow
 
@@ -105,5 +105,4 @@ A session starts with the first thing you do in a course and ends with the last.
 |---|---|
 | Different lessons finished | Both are kept |
 | Practice results on both | They are combined |
-| The same note written | Both texts are kept, with a line between them |
 | An objective added while offline | It isn't saved. Objectives need a connection |

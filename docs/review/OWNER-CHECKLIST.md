@@ -7,7 +7,6 @@
 ## Before you start
 
 - [ ] Open the site and sign in yourself. Don't give the password to anyone.
-- [ ] Your notes are visible on the dashboard. Close it first if someone else is watching.
 - [ ] Say this first: "These are my own study notes. They aren't official, and nobody has checked them yet."
 - [ ] Have the official guide open. It is linked under **Outline source** on the course overview.
 
@@ -19,7 +18,6 @@
 | ☐ | Course Library | Courses by category, each with a bar for its exam areas |
 | ☐ | Overview of CCAO-F | Six domains: 15, 20, 15, 18, 15 and 17% |
 | ☐ | A lesson | Main facts, a rule, a trap and a task |
-| ☐ | Type a note, reload the page | The note is still there. Take it out again |
 | ☐ | Practice, **10 questions, weakest first** | An explanation after each answer |
 | ☐ | **End set** | Back to the choice of sets. The answers you gave are kept |
 | ☐ | Revision | Lessons that are due, or the message that nothing is |
