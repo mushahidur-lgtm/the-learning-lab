@@ -6,7 +6,7 @@
 |---|---|---|
 | `npm run typecheck` | Types of the app and of the tests | Passed |
 | `npm test` | Unit tests, with a real Postgres in memory | 92 passed |
-| `npm run test:e2e` | The built site in browsers, with accessibility checks | 31 passed, 3 skipped (Firefox can't start here) |
+| `npm run test:e2e` | The built site in browsers, with accessibility checks | 32 passed, 3 skipped (Firefox can't start here) |
 
 Browsers have to be installed once: `npx playwright install`. Set `E2E_TRACE=test-results` to keep a recording of every page. Open one at [trace.playwright.dev](https://trace.playwright.dev).
 
@@ -21,7 +21,7 @@ No test reaches the live project. Each file makes its own database in memory fro
 | Wrong password, two-step sign-in, recovery, signing out here and everywhere | `manage` |
 | Every page at three sizes, light and dark, keyboard, WCAG A and AA | `app` |
 | Offline and back, lessons on two devices | `app` |
-| Learning paths. Notes and bookmarks have no screens, and saved ones stay | `study` |
+| Learning paths, the tutor page. Notes and bookmarks have no screens, and saved ones stay | `study` |
 | A broken package, import, update, earlier versions | `study`, `manage` |
 | Backup, restore, a lost connection, a backup with a password | `study`, `manage` |
 | A hostile course page, the frame used by another site, messages from other windows | `frame`, `study` |

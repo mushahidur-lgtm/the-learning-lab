@@ -2,6 +2,9 @@
 
 ## Next release
 
+### Added
+- **Tutor page:** pick a course or one part of it, and copy instructions that make Claude teach it to you with questions. The session runs in Claude, not in this site.
+
 ### Removed
 - **Notes and bookmarks**, at the owner's request: both pages, the note box and the Bookmark button in lessons, and their lists on the dashboard. What was saved stays in the account and in backups.
 

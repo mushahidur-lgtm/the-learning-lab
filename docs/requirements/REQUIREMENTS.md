@@ -61,6 +61,7 @@ P0: the site has no use or isn't safe without it. P1: part of the agreed product
 | FR13 | P1 | Revision at growing gaps, and weak topics from real answers only | Built | `revise` |
 | FR14 | P1 | Objectives for the day and past sessions, without streaks or scores | Built | `e2e/app`, `revise` |
 | FR15 | P1 | Notes and bookmarks for every lesson | **Removed** at the owner's request. Saved ones are kept | `e2e/study` |
+| FR16a | P2 | Instructions for a tutor session in Claude, made from a course's outline | Built | `e2e/study` |
 | FR16 | P1 | Learning paths | Built | `e2e/study` |
 | FR17 | P1 | Udemy courses linked to a course, module or lesson, opened on Udemy | Built | `udemy`, choices only |
 | FR18 | P1 | Password recovery, optional two-step sign-in, sign out everywhere | Built | `e2e/manage`, with a stand-in for the hosted service |

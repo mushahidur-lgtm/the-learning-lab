@@ -10,6 +10,7 @@ import { NextStep } from "./Security.tsx";
 const page = <K extends string>(get: () => Promise<Record<K, ComponentType>>, name: K) => () => get().then(m => ({ default: m[name] }), () => ({ default: PageFailed }));
 const manage = () => import("./Manage.tsx"), study = () => import("./Study.tsx"), account = () => import("./Account.tsx");
 const Revision = lazy(page(() => import("./Revision.tsx"), "Revision"));
+const Tutor = lazy(page(() => import("./Tutor.tsx"), "Tutor"));
 const Organise = lazy(page(manage, "Organise")), AddCourse = lazy(page(manage, "AddCourse"));
 const Dashboard = lazy(page(study, "Dashboard")), Paths = lazy(page(study, "Paths")), Settings = lazy(page(account, "Settings"));
 // Holds the Markdown reader, which the other pages don't need
@@ -73,6 +74,7 @@ export function App() {
               <Route path="/" element={<Dashboard />} />
               <Route path="/paths" element={<Paths />} />
               <Route path="/revision" element={<Revision />} />
+              <Route path="/tutor" element={<Tutor />} />
               <Route path="/settings" element={<Settings />} />
               <Route path="/organise" element={<Organise />} />
               <Route path="/add" element={<AddCourse />} />

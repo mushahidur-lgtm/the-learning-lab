@@ -3,7 +3,7 @@ import { NavLink } from "react-router";
 import type { Category, Course } from "./model.ts";
 import { Icon } from "./ui.tsx";
 
-const GLOBAL = [["/", "Dashboard", "home"], ["/library", "Course Library", "library"], ["/paths", "Learning Paths", "path"], ["/revision", "Revision", "again"], ["/settings", "Settings", "settings"]] as const;
+const GLOBAL = [["/", "Dashboard", "home"], ["/library", "Course Library", "library"], ["/paths", "Learning Paths", "path"], ["/revision", "Revision", "again"], ["/tutor", "Tutor", "talk"], ["/settings", "Settings", "settings"]] as const;
 export const Brand = () => <><svg className="logo" viewBox="0 0 26 10" aria-hidden="true"><path d="M0 0h12v10H0z" /><path d="M14 0h7v10h-7zM23 0h3v10h-3z" opacity=".4" /></svg><span>The Learning Lab</span></>;
 const KEY = "learning-lab-closed";
 const readClosed = (): string[] => { try { const v = JSON.parse(localStorage.getItem(KEY) ?? "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };

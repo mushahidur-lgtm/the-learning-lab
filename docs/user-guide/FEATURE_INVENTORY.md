@@ -16,6 +16,7 @@
 | [Lessons](USER_GUIDE.md#lesson) | Read and mark done | Course | Only to load the text | `e2e/app`, `sync` |
 | Edit lesson text | Correct or write a lesson | Lesson | Yes. The draft stays in the browser | - |
 | [Revision](USER_GUIDE.md#revision) | Repeat at growing gaps | Revision, lesson | No | `revise`, `e2e/app` |
+| [Tutor](USER_GUIDE.md#tutor) | Be taught with questions, in Claude | Tutor | Yes, in Claude | `e2e/study` |
 | Weak topics | See what to repeat | Revision | No | `revise` |
 | Study sessions | See when you studied | Revision | No | `revise` |
 | [Practice](USER_GUIDE.md#practice) | Questions, drills, mock exams | CCAO-F | Only to open it | `practice`, `e2e/practice`, `e2e/frame` |
