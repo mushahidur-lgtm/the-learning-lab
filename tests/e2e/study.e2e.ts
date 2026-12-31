@@ -57,3 +57,10 @@ test("messages that don't come from the course's own frame are ignored", async (
   await popup.evaluate(() => { for (const m of [{ type: "course:save", data: { P: { q: {} } } }, { type: "course:reset", data: {} }]) opener.postMessage(m, "*"); });
   await p.waitForTimeout(900); assert.equal(await state(), before); assert.equal(p.url(), at); assert.equal(await p.getByText("can't be saved").count(), 0);
 });
+
+test("two devices write the same note: both texts are kept, and the box shows them", async () => {
+  const a = await s.device(), b = await s.device(); for (const p of [a, b]) { await p.goto("/c/ccao-f/l/s4"); await p.getByLabel("My note").waitFor(); }
+  await a.context().setOffline(true); await a.getByLabel("My note").fill("Written on the train"); await b.getByLabel("My note").fill("Written at home"); const body = async () => (await s.rows("notes")).find(n => n.lesson_id === "s4")?.body ?? "";
+  await until(async () => await body() === "Written at home", "the second device saved"); await a.context().setOffline(false);
+  await until(async () => /Written at home[^]+Written on the train/.test(await body()), "both are saved"); assert.equal(await a.getByLabel("My note").inputValue(), await body());
+});

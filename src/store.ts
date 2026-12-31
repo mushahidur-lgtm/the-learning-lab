@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 import type { User } from "@supabase/supabase-js";
 import { db } from "./db.ts";
 import { EMPTY, lessonsOf, TYPES, type Category, type Course, type CourseProgress } from "./model.ts";
-import { apply, opKey, rebase, type Op, type Rows, type StateRow } from "./sync.ts";
+import { apply, bothNotes, opKey, rebase, type Op, type Rows, type StateRow } from "./sync.ts";
 import { isTime } from "./practice.ts";
 import { session } from "./revise.ts";
 
@@ -101,15 +101,26 @@ async function readTable(t: Table) {
     if (data.length < 1000) return out;
   }
 }
+/** What was saved while each read under way was going on. Its answer may be from before that. */
+const reads = new Set<Op[]>(), newest: Partial<Record<Table, number>> = {};
+let turns = 0;
+const land = (o: Op) => { server = apply(server!, o); reads.forEach(r => r.push(o)); };
 /** Reads the given tables again, or everything. */
 export async function reload(...tables: Table[]) {
+  const meanwhile: Op[] = [];
+  reads.add(meanwhile);
+  try { await read(tables, meanwhile, ++turns); } finally { reads.delete(meanwhile); }
+}
+async function read(tables: Table[], meanwhile: Op[], turn: number) {
   const who = state.user?.id, all = !tables.length, list = all ? (Object.keys(KEYS) as Table[]) : tables;
   const got = await Promise.all(list.map(async t => [t, await readTable(t)] as const));
   if (state.user?.id !== who) return;
   // With an authenticator app switched on from another device, this sign-in reads nothing. That must not look like an empty library.
   if (all && !got.find(([t]) => t === "categories")![1]!.length && await lockedOut()) { set({ step: "code" }); return; }
   if (state.user?.id !== who) return;
-  server = { ...server, ...Object.fromEntries(got) } as Rows;
+  const fresh = got.filter(([t]) => (newest[t] ?? 0) < turn); // a later read may have been answered first
+  for (const [t] of fresh) newest[t] = turn;
+  server = meanwhile.reduce(apply, { ...server, ...Object.fromEntries(fresh) } as Rows);
   if (all) loadedAt = Date.now();
   rebuild();
 }
@@ -161,7 +172,7 @@ export function flush(): Promise<void> {
   })().finally(() => { busy = undefined; });
 }
 async function send(k: string, o: Op) {
-  const done = (saved: Op) => { server = apply(server!, saved); if (ops.get(k) === o) drop(k); };
+  const done = (saved: Op) => { land(saved); if (ops.get(k) === o) drop(k); };
   if (o.t === "course_state") {
     const { revision, ...row } = o.row, next = { ...row, revision: revision + 1 };
     const q = revision ? db.from(o.t).update(next).eq("course_id", row.course_id).eq("revision", revision) : db.from(o.t).insert(next);
@@ -169,14 +180,14 @@ async function send(k: string, o: Op) {
     if (error && error.code !== "23505") throw error;
     const now = ops.get(k) as { row: StateRow } | undefined;
     if (data?.length) {
-      server = apply(server!, { t: o.t, row: data[0] });
+      land({ t: o.t, row: data[0] });
       if (now === o) drop(k); else if (now) keep({ t: o.t, row: { ...now.row, revision: revision + 1 } });
       return;
     }
     // Another device saved first
     const cur = await db.from(o.t).select("*").eq("course_id", row.course_id).maybeSingle();
     if (cur.error) throw cur.error;
-    if (cur.data) server = apply(server!, { t: o.t, row: cur.data });
+    if (cur.data) land({ t: o.t, row: cur.data });
     const r = rebase((ops.get(k) as { row: StateRow }).row, cur.data);
     keep({ t: o.t, row: r.next });
     if (r.held !== undefined) keep({ t: "held", row: { course_id: row.course_id, state: r.held } });
@@ -184,11 +195,37 @@ async function send(k: string, o: Op) {
     return;
   }
   if (o.t === "held") return;
+  if (o.t === "notes") return sendNote(k, o as NoteOp, () => done(o));
   const gone = "del" in o && o.del, { data, error } = await (gone ? db.from(o.t).delete().match({ course_id: o.row.course_id, lesson_id: o.row.lesson_id }).select() : db.from(o.t).upsert(o.row as any).select());
   if (error) throw error;
   // Nothing deleted: it was gone already, or this sign-in may no longer see it
   if (gone && !data?.length && await lockedOut()) throw { code: "42501" };
   done(o);
+}
+type NoteOp = Extract<Op, { del?: boolean }> & { t: "notes" };
+/** Saves a note only over a text this browser knows. If another device wrote in the meantime, both texts are kept. */
+async function sendNote(k: string, o: NoteOp, done: () => void) {
+  if (ops.get(k) !== o) return; // replaced by a newer edit, which comes next
+  const { course_id, lesson_id } = o.row, notes = () => db.from("notes"), first = !o.seen?.length && !o.del, at = o.row.updated_at as string;
+  if (!o.seen?.includes(at)) { o.seen = [...o.seen ?? [], at]; keep(o); } // the reply may be lost, and then the saved text is our own
+  const { data, error } = await (first ? notes().insert(o.row as any) : (o.del ? notes().delete() : notes().update(o.row as any)).match({ course_id, lesson_id }).in("updated_at", o.seen!)).select();
+  if (error && error.code !== "23505") throw error;
+  if (data?.length) return done();
+  const cur = await notes().select("*").match({ course_id, lesson_id }).maybeSingle();
+  if (cur.error) throw cur.error;
+  if (!cur.data) { // deleted elsewhere, or this sign-in may no longer see it
+    if (o.del) { if (await lockedOut()) throw { code: "42501" }; return done(); }
+    const again = await notes().insert(o.row as any).select();
+    if (again.error?.code === "23505") return; // written just now, so the next try finds it
+    if (again.error) throw again.error;
+    return done();
+  }
+  land({ t: "notes", row: cur.data });
+  if (ops.get(k) === o) {
+    const body = o.del ? cur.data.body : bothNotes(cur.data.body, o.row.body as string);
+    if (body === cur.data.body) drop(k); else keep({ t: "notes", row: { ...o.row, body, updated_at: new Date().toISOString() }, seen: [cur.data.updated_at] });
+  }
+  rebuild();
 }
 function change(list: Op[]) { list.forEach(keep); rebuild(); if (!state.waiting) later(400); }
 
@@ -222,7 +259,9 @@ export function mergedPractice(id: string) { drop(`held:${uuidOf(id)}`); }
 
 export function setNote(id: string, lesson_id: string, body: string) {
   const course_id = uuidOf(id);
-  if (course_id) change([{ t: "notes", row: { course_id, lesson_id, body, updated_at: new Date().toISOString() }, del: !body.trim() }, ...now(id)]);
+  if (!course_id) return;
+  const prev = ops.get(`notes:${course_id}:${lesson_id}`) as NoteOp | undefined, saved = server!.notes.find(n => n.course_id === course_id && n.lesson_id === lesson_id);
+  change([{ t: "notes", row: { course_id, lesson_id, body, updated_at: new Date().toISOString() }, del: !body.trim(), seen: prev ? prev.seen : saved ? [saved.updated_at] : [] }, ...now(id)]);
 }
 export function setMark(id: string, lesson_id: string, on: boolean) {
   const course_id = uuidOf(id);
