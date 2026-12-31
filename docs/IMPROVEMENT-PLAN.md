@@ -1,0 +1,109 @@
+# Improvement plan
+
+Agreed with the owner, one step at a time on the branch `improvements`. Each step ends with its own commit and a report, then waits for "next". Nothing is pushed to `main` or merged without a clear yes.
+
+After each step: `npm run typecheck`, `npm test`, `npm run build`. After steps that change screens, also `npm run test:e2e`. A bug gets a failing test first. No new package and no database migration without a yes.
+
+"Note" marks where the brief and the code differ, or what is easy to break.
+
+## Step 1. Stop losing data
+
+- [ ] a) Keep the text of a refused change in this browser, across reloads, until it is copied or discarded. Give the real reason.
+- [ ] b) One failing change no longer holds back the others. It is tried again later.
+- [ ] c) Before saving lesson text or a study guide, compare with the stored file. If it changed, show both versions and let the owner choose.
+
+Notes:
+- The note box was taken out on 31 December 2026, so only notes still waiting in a browser can be refused. They still deserve this. The message goes in the app's alert area.
+- The queue holds one entry per record, so two changes to one record are never both waiting. A test will guard that order.
+- `flush()` runs again after 0.3 seconds while anything is left. A failed change needs the 15 second wait, or it would be sent without pause. New changes must not wait behind it, and the message must not blame the connection.
+- Refused text needs a storage key of its own. Under the queue's key it would be sent again after a reload.
+- The comparison must first read which folder the course uses now, because another device may have imported it again.
+- Drafts kept before this change have no starting text. If one differs from the stored file, it counts as a clash.
+- A gap remains between the check and the upload, because the file store can't do both at once.
+
+## Step 2. Small fixes
+
+- [ ] a) "On this page" and the headings take their ids from the same plain text. Repeated headings work, and `##` inside code is ignored.
+- [ ] b) A course counts as started only when a lesson is finished or a practice answer is saved. The last lesson opened is still remembered.
+
+Notes:
+- No course in the repository has a formatted heading today, so a) concerns text written in the app.
+- Setting an exam date also saves practice data. Only real answers, drills and mocks may count.
+- Courses that were only opened will change from "In progress" to "Not started". No saved data changes.
+
+## Step 3. Make it easy to start
+
+- [ ] a) "Get started" card with four steps, ticked from real data where possible. It can be hidden, and brought back from Settings.
+- [ ] b) An empty library shows the card and one main button.
+- [ ] c) "Add a course" becomes three choices: Claude Code, import a folder, start by hand.
+- [ ] d) After an import: "Open course" and "Plan study time".
+- [ ] e) A short Help page, linked from the menu.
+
+Notes:
+- "Plan study time" arrives in step 6, and the check command in step 4. Their buttons and lines are added when they work, so there are no dead buttons.
+- The app doesn't record backups or plans. Without a database change, those two ticks and hiding the card are remembered in each browser separately.
+- An empty library has no category, and a single course folder needs one. This path must offer to make it.
+
+## Step 4. Make courses easy to build
+
+- [ ] a) One shared practice template, and one data file for each course. Lesson text comes from the lesson files.
+- [ ] b) `npm run course:build` and `npm run course:check`.
+- [ ] c) CCAO-F looks and works as before. A test proves that results saved by the old page still load.
+- [ ] d) The `/add-course` skill. The prompt on "Add a course" is made from the same text.
+
+Notes:
+- The built `index.html` still holds a copy of the lesson text, because the sandbox can't load other files. It is generated, so there is one source to edit.
+- Question ids come from their order today (`s1-1`, `s1-2`). They are written out without changing any. Saved sets refer to answers by position, so answers keep their positions in the data.
+- Question text goes into the page as HTML. It must be escaped before other courses use the template.
+- CCAO-F fails the 35% rule until step 5: the right answer is the single longest in 29 of 60 questions, 48%. The check isn't added to the GitHub workflow before then.
+- The nine other certification courses have no practice questions, and their lessons average 130 to 190 words. In CCAO-F, s14 to s17 have two questions each.
+- `tools/docs.ts` reads the questions from `index.html` and must follow.
+
+## Step 5. Fix the CCAO-F questions
+
+- [ ] a) Rewrite options so length gives nothing away. Meaning, ids and right answers stay.
+- [ ] c) Ten new mock questions for approval, before the rest.
+- [ ] b) 60 original mock questions, weighted by domain, never shown in Practice.
+
+Notes:
+- Confirmed: the right answer is the longest in 29 questions and tied for longest in 9, so 38 of 60.
+- Mock answers now count as practice results, and "Practise missed questions" opens them in Practice. Both must change. A mock saved with the old questions must still open.
+- The short mock draws on the same new questions, so taking it first shows some of the full mock.
+- The app reads courses from the owner's library. CCAO-F changes there only after its folder is imported again.
+
+## Step 6. Add study time to the calendar
+
+- [ ] a) "Plan study time" on the course overview, the dashboard and the page after an import.
+- [ ] b) The form, with sensible defaults.
+- [ ] c) A preview: lessons in order, then revision, then mocks. It says when the plan doesn't fit, and what would.
+- [ ] d) "Download calendar file", and "Add to Google Calendar" beside each session. Short import instructions.
+- [ ] e) Clear titles, lesson names, a link to the first lesson, and the reminder.
+- [ ] f) An `.ics` file that follows RFC 5545, made in the browser, with times in UTC.
+- [ ] g) A stable UID for each session, and a line on deleting old events first.
+- [ ] h) Settings kept in this browser only.
+- [ ] i) Tests: clock changes, commas and accents, long titles, a plan that doesn't fit, no lessons, a finished course.
+
+Notes:
+- To check in Google's documentation first: whether its filled-in event page can carry a reminder, and whether importing a file keeps reminders. If not, the screen says so.
+- Nothing in a course says whether it has a mock exam. `course.json` needs a new optional field. No migration.
+
+## Step 7. More fun to use
+
+- [ ] Suggest three small ideas. Build only the chosen ones.
+
+Note: `PRODUCT.md` and `docs/design/DESIGN.md` rule out streaks. Choosing one means changing that rule.
+
+## Step 8. Tidy up
+
+- [ ] a) Prettier and ESLint, with the reformatting in a commit of its own, checked on GitHub.
+- [ ] b) Split `src/store.ts` and `src/Course.tsx`. No change in behaviour.
+- [ ] c) List documents that repeat each other, and propose what to merge or remove. Delete nothing before a yes.
+- [ ] d) Update `README.md`, the user guide and `CHANGELOG.md`.
+
+Note: `typescript-eslint` 8.79 supports TypeScript below 6.1, and this project uses 7.1.2. The options are compared at this step.
+
+## Finish
+
+- [ ] Every check again, a short summary, what couldn't be tested, and a five-minute list to try.
+- [ ] Ask about a pull request.
+- [ ] Reminders for the owner: two-step sign-in with two authenticator apps, protecting `main` and Dependabot security updates, and a domain of the app's own.
