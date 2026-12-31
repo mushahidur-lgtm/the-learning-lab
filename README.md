@@ -63,7 +63,7 @@ Only ever use the publishable key there. It is meant to be public: row level sec
 
 ### Updating a database that is already in use
 
-Run only the files you haven't run yet. `20261230230000_recovery_and_study.sql` came with backups, imports with versions, revision and two-step sign-in. It adds to the database and changes nothing that is there. Run it **before** you publish the app that needs it. Until then those features say the database needs its update, and studying goes on as before.
+Run only the files you haven't run yet. `20261231043611_recovery_and_study.sql` came with backups, imports with versions, revision and two-step sign-in. It adds to the database and changes nothing that is there. Run it **before** you publish the app that needs it. Until then those features say the database needs its update, and studying goes on as before.
 
 ## Publishing
 

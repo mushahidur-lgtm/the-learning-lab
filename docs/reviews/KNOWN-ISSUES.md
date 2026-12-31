@@ -5,7 +5,7 @@
 ## To do by the owner, in this order
 
 1. On the site as it is now, choose Settings, Download my data. It is your safety copy, and the new version can restore it.
-2. Done on 30 December 2026: `supabase/migrations/20261230230000_recovery_and_study.sql` was run on the live database. Every existing row and file was the same afterwards.
+2. Done on 30 December 2026: `supabase/migrations/20261231043611_recovery_and_study.sql` was run on the live database. Every existing row and file was the same afterwards.
 3. Done on 31 December 2026. In Supabase, Authentication, URL Configuration: add `https://mushahidur-lgtm.github.io/the-learning-lab/` to the redirect URLs. Without it, password links don't lead back to the site.
 4. Done on 30 December 2026: published.
 5. Download a first backup in the new format.

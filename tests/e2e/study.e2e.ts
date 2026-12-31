@@ -45,6 +45,16 @@ test("a restore that loses its connection changes nothing, says so, and works th
   await q.unroute("**/__test/file"); await go.click(); await q.getByText(/^\s*Restored\./).waitFor(); assert.ok((await other.rows("notes")).some(x => x.body === "Bring me back"));
 });
 
+test("a backup with a password: a wrong one is refused, the right one restores everything into an empty library", async () => {
+  await other.d.pg.exec("delete from public.paths; delete from public.categories; delete from storage.objects"); other.d.files.clear();
+  const p = await s.device(), save = p.getByRole("button", { name: "Download a backup" }), zip = join(dir, "locked.lab"); await p.goto("/settings"); await p.getByLabel("Protect it with a password").check();
+  await p.getByLabel("Backup password").fill("twelve letters"); await p.getByLabel("The same password again").fill("twelve lettres"); await save.click(); await p.getByText("The two passwords aren't the same").waitFor();
+  await p.getByLabel("The same password again").fill("twelve letters"); const got = p.waitForEvent("download"); await save.click(); const d = await got; assert.match(d.suggestedFilename(), /\.lab$/); await d.saveAs(zip);
+  const q = await other.device(); await q.goto("/settings"); await q.getByLabel("Restore a backup").setInputFiles(zip); const box = q.getByLabel("Password of this backup"); await box.fill("wrong password"); await q.getByRole("button", { name: "Open it" }).click(); await q.getByText("doesn't open").waitFor();
+  await box.fill("twelve letters"); await q.getByRole("button", { name: "Open it" }).click(); await q.getByRole("button", { name: /^Restore \d+ records/ }).click(); await q.getByText(/^\s*Restored\./).waitFor();
+  for (const t of ["courses", "notes", "categories"] as const) assert.equal((await other.rows(t)).length, (await s.rows(t)).length, t);
+});
+
 test("messages that don't come from the course's own frame are ignored", async () => {
   await s.d.as(s.me, q => q("insert into public.course_state (course_id, state) values ($1, '{\"P\":{\"q\":{\"s1-1\":[2,1,1,1764583200000]}}}') on conflict (course_id) do update set state = excluded.state", [A]));
   const p = await s.device(), state = async () => JSON.stringify((await s.rows("course_state")).find(r => r.course_id === A).state); await p.goto("/c/ccao-f/practice"); await p.locator(".wait").waitFor({ state: "detached" }); await p.waitForTimeout(700); const before = await state(), at = p.url();

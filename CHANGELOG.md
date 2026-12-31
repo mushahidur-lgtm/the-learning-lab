@@ -11,7 +11,7 @@
 ## 30 December 2026: engineering review
 
 ### Needs a database update
-`supabase/migrations/20261230230000_recovery_and_study.sql`. It only adds. Existing rows stay as they are.
+`supabase/migrations/20261231043611_recovery_and_study.sql`. It only adds. Existing rows stay as they are.
 
 ### Added
 - **Restore a backup**, with a preview, a report, and all or nothing. Backups now have a format number, counts and checksums, and include removed courses' files.
