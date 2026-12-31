@@ -8,7 +8,7 @@ export function SignIn() {
   if (forgot) return <Forgot email={email} onBack={() => setForgot(false)} />;
   return (
     <Gate title="Sign in">
-      <p className="soft">Your courses, notes and progress are private to your account.</p>
+      <p className="soft">Your courses and progress are private to your account.</p>
       <LinkFailed />
       <form className="form" onSubmit={submit(() => act.run(async () => {
         const { error } = await db.auth.signInWithPassword({ email: email.trim(), password });

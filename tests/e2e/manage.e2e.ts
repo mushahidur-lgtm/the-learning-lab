@@ -18,7 +18,7 @@ test("a downloaded backup restores into an empty library, after a preview", asyn
   await pick.setInputFiles(zip); await q.getByRole("heading", { name: /^Backup from/ }).waitFor(); await q.getByText("Nothing has changed yet").waitFor(); assert.equal((await other.rows("courses")).length, 0);
   await q.getByRole("button", { name: /^Restore \d+ records/ }).click(); await q.getByText(/^\s*Restored\./).waitFor();
   assert.deepEqual([(await other.rows("courses")).map(c => c.slug).sort(), (await other.rows("notes")).map(n => n.body)], [["ai-901", "ccao-f"], ["Keep me"]]);
-  await q.goto("/c/ccao-f/l/s1"); await q.locator(".prose h2, .prose p").first().waitFor(); assert.equal(await q.getByLabel("My note").inputValue(), "Keep me");
+  await q.goto("/c/ccao-f/l/s1"); await q.locator(".prose h2, .prose p").first().waitFor();
   await q.goto("/settings"); await pick.setInputFiles(zip); await q.getByText("Everything in this backup is already here").waitFor();
 });
 
@@ -32,7 +32,7 @@ test("importing shows what changes, updates only what was chosen, and the versio
   assert.deepEqual([(await s.rows("notes")).length, (await s.rows("lesson_progress")).length, (await s.rows("courses")).find(x => x.id === A).content_version], [1, 1, 2]);
   await p.goto(`/c/ccao-f/l/${l[0].id}`); await p.getByRole("heading", { name: "New text" }).waitFor();
   await p.goto("/c/ccao-f/edit"); await p.getByRole("button", { name: "Use version 1" }).click(); await p.getByRole("button", { name: "Use version 2" }).waitFor();
-  await p.goto(`/c/ccao-f/l/${gone.id}`); assert.equal(await p.getByLabel("My note").inputValue(), "Keep me");
+  await p.goto(`/c/ccao-f/l/${gone.id}`); await p.getByRole("heading", { level: 1, name: gone.title }).waitFor(); assert.deepEqual((await s.rows("notes")).map(n => n.body), ["Keep me"]);
 });
 
 test("two-step sign-in: set up, asked for at the next sign-in, and turned off again", async () => {
@@ -49,7 +49,7 @@ test("signing out ends this sign-in, or the ones on every device", async () => {
   const p = await s.device(); s.outs.length = 0; await p.goto("/settings"); await p.getByRole("button", { name: "Sign out", exact: true }).click(); await p.getByRole("heading", { name: "Sign in" }).waitFor();
   const q = await s.device(); await q.goto("/settings"); await q.getByRole("button", { name: "Sign out on all devices" }).click(); assert.deepEqual(s.outs, ["local"]); // it asks first
   await q.getByRole("button", { name: "Sign out", exact: true }).last().click(); await q.getByRole("heading", { name: "Sign in" }).waitFor(); assert.deepEqual(s.outs, ["local", "global"]);
-  await q.goto("/notes"); await q.getByRole("heading", { name: "Sign in" }).waitFor();
+  await q.goto("/revision"); await q.getByRole("heading", { name: "Sign in" }).waitFor();
 });
 
 test("a forgotten password: the same answer for any address, then a new password from the link", async () => {

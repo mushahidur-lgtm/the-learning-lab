@@ -11,7 +11,7 @@ const page = <K extends string>(get: () => Promise<Record<K, ComponentType>>, na
 const manage = () => import("./Manage.tsx"), study = () => import("./Study.tsx"), account = () => import("./Account.tsx");
 const Revision = lazy(page(() => import("./Revision.tsx"), "Revision"));
 const Organise = lazy(page(manage, "Organise")), AddCourse = lazy(page(manage, "AddCourse"));
-const Dashboard = lazy(page(study, "Dashboard")), Notes = lazy(page(study, "Notes")), Bookmarks = lazy(page(study, "Bookmarks")), Paths = lazy(page(study, "Paths")), Settings = lazy(page(account, "Settings"));
+const Dashboard = lazy(page(study, "Dashboard")), Paths = lazy(page(study, "Paths")), Settings = lazy(page(account, "Settings"));
 // Holds the Markdown reader, which the other pages don't need
 const courseCode = page(() => import("./Course.tsx"), "CourseWorkspace");
 const early = location.pathname.startsWith(import.meta.env.BASE_URL + "c/") ? courseCode() : undefined; // fetched alongside the library
@@ -73,8 +73,6 @@ export function App() {
               <Route path="/" element={<Dashboard />} />
               <Route path="/paths" element={<Paths />} />
               <Route path="/revision" element={<Revision />} />
-              <Route path="/notes" element={<Notes />} />
-              <Route path="/bookmarks" element={<Bookmarks />} />
               <Route path="/settings" element={<Settings />} />
               <Route path="/organise" element={<Organise />} />
               <Route path="/add" element={<AddCourse />} />

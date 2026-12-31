@@ -1,4 +1,4 @@
-// Everyday study through the screens: bookmarks, notes, paths, and what happens when something goes wrong.
+// Everyday study through the screens: paths, backups, and what happens when something goes wrong.
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -9,13 +9,14 @@ import { site, until } from "./site.ts";
 const s = await site(), other = await site({ courses: [] }), A = s.uuids["ccao-f"], dir = mkdtempSync(join(tmpdir(), "lab-"));
 after(async () => { await Promise.all([s.close(), other.close()]); rmSync(dir, { recursive: true, force: true }); });
 
-test("a bookmark and a note are saved, survive a reload, and can be changed and taken away", async () => {
-  const p = await s.device(); await p.goto("/c/ccao-f/l/s1"); await p.getByRole("button", { name: "Bookmark", exact: true }).click(); await p.getByLabel("My note").fill("First words");
-  await until(async () => (await s.rows("bookmarks")).length === 1 && (await s.rows("notes"))[0]?.body === "First words", "both are saved");
-  await p.reload(); assert.equal(await p.getByLabel("My note").inputValue(), "First words"); await p.getByRole("button", { name: "Bookmarked" }).waitFor(); // still signed in, too
-  await p.getByLabel("My note").fill("Better words"); await until(async () => (await s.rows("notes"))[0].body === "Better words", "the change is saved");
-  await p.goto("/bookmarks"); await p.getByRole("button", { name: /^Remove bookmark/ }).click(); await p.getByText("No bookmarks yet").waitFor(); await until(async () => (await s.rows("bookmarks")).length === 0, "it is gone");
-  await p.goto("/c/ccao-f/l/s1"); await p.getByLabel("My note").fill(""); await until(async () => (await s.rows("notes")).length === 0, "an emptied note is gone");
+test("notes and bookmarks have no screens, and the ones saved before stay in the database", async () => {
+  await s.d.as(s.me, async q => { await q("insert into public.notes (course_id, lesson_id, body) values ($1, 's1', 'Old words')", [A]); await q("insert into public.bookmarks (course_id, lesson_id) values ($1, 's1')", [A]); });
+  const kept = async () => JSON.stringify([await s.rows("notes"), await s.rows("bookmarks")]), before = await kept(), p = await s.device();
+  for (const path of ["/notes", "/bookmarks"]) { await p.goto(path); await p.getByRole("heading", { name: "Page not found" }).waitFor(); }
+  await p.goto("/c/ccao-f/l/s1"); await p.locator(".prose p").first().waitFor(); assert.equal(await p.getByText(/My note|Bookmark/).count(), 0);
+  await p.getByRole("button", { name: /^Mark done/ }).click(); await until(async () => (await s.rows("lesson_progress")).length === 1, "the lesson is done");
+  await p.goto("/"); await p.getByRole("heading", { name: "Recent activity" }).waitFor(); assert.equal(await p.getByText(/My Notes|Bookmarks|Latest|Old words/i).count(), 0);
+  assert.equal(await kept(), before);
 });
 
 test("a learning path is made, filled, reordered and followed", async () => {
@@ -66,11 +67,4 @@ test("messages that don't come from the course's own frame are ignored", async (
   const [popup] = await Promise.all([p.waitForEvent("popup"), p.evaluate(() => { window.open(location.origin + "/the-learning-lab/frame.html"); })]); await popup.waitForLoadState();
   await popup.evaluate(() => { for (const m of [{ type: "course:save", data: { P: { q: {} } } }, { type: "course:reset", data: {} }]) opener.postMessage(m, "*"); });
   await p.waitForTimeout(900); assert.equal(await state(), before); assert.equal(p.url(), at); assert.equal(await p.getByText("can't be saved").count(), 0);
-});
-
-test("two devices write the same note: both texts are kept, and the box shows them", async () => {
-  const a = await s.device(), b = await s.device(); for (const p of [a, b]) { await p.goto("/c/ccao-f/l/s4"); await p.getByLabel("My note").waitFor(); }
-  await a.context().setOffline(true); await a.getByLabel("My note").fill("Written on the train"); await b.getByLabel("My note").fill("Written at home"); const body = async () => (await s.rows("notes")).find(n => n.lesson_id === "s4")?.body ?? "";
-  await until(async () => await body() === "Written at home", "the second device saved"); await a.context().setOffline(false);
-  await until(async () => /Written at home[^]+Written on the train/.test(await body()), "both are saved"); assert.equal(await a.getByLabel("My note").inputValue(), await body());
 });

@@ -19,8 +19,6 @@ await s.d.as(s.me, async q => {
     await q("insert into public.course_state (course_id, at_lesson, last_studied, state) values ($1, $2, $3, $4)", [id[c], all[Math.min(n, all.length - 1)], ago(c === "ccao-f" ? 0 : from, 40), state && JSON.stringify(state)]);
     await q("insert into public.study_sessions (course_id, started_at, ended_at) values ($1, $2, $3)", [id[c], ago(from, 90), ago(from, 42)]);
   }
-  await q("insert into public.notes (course_id, lesson_id, body, updated_at) values ($1, 's1', 'Give the facts Claude can''t guess: audience, limits, what good looks like.', $2), ($1, 's5', 'Check names, numbers and quotes at the source.', $3)", [id["ccao-f"], ago(2), ago(1)]);
-  await q("insert into public.bookmarks (course_id, lesson_id) values ($1, 's6'), ($1, 's12')", [id["ccao-f"]]);
   await q("insert into public.objectives (day, title, position, done_at) values ($1, 'Finish two CCAO-F lessons', 1, now()), ($1, 'Ten practice questions', 2, null)", [today]);
   const [{ id: path }] = await q("insert into public.paths (title, position) values ('Claude first, then Azure', 1) returning id");
   for (const [i, c] of ["ccao-f", "ccdv-f", "ai-901"].entries()) await q("insert into public.path_courses (path_id, course_id, position) values ($1, $2, $3)", [path, id[c], i]);
@@ -36,10 +34,10 @@ await Promise.all([
     await out.goto("/"); await out.getByRole("heading", { name: "Sign in" }).waitFor(); await shoot(out, "01-sign-in"); await out.getByRole("button", { name: "Forgot your password?" }).click(); await shoot(out, "02-reset-password");
     const dark = await s.device({ viewport: { width: 1280, height: 800 }, colorScheme: "dark" }); await ready(dark, "/settings"); await dark.getByRole("radio", { name: "Dark" }).check({ force: true }); await ready(dark, "/"); await shoot(dark, "24-dark"); },
   async () => { const p = await s.device({ viewport: { width: 1280, height: 800 } });
-    for (const [name, to] of [["03-dashboard", "/"], ["04-library", "/library"], ["05-course-overview", "/c/ccao-f"], ["06-lesson", "/c/ccao-f/l/s9"], ["08-revision", "/revision"], ["09-learning-paths", "/paths"], ["10-notes", "/notes"], ["11-bookmarks", "/bookmarks"], ["12-organise", "/organise"], ["13-add-course", "/add"], ["15-edit-course", "/c/ccao-f/edit"], ["16-settings", "/settings"]] as const) { await ready(p, to); await shoot(p, name); }
+    for (const [name, to] of [["03-dashboard", "/"], ["04-library", "/library"], ["05-course-overview", "/c/ccao-f"], ["06-lesson", "/c/ccao-f/l/s9"], ["08-revision", "/revision"], ["09-learning-paths", "/paths"], ["12-organise", "/organise"], ["13-add-course", "/add"], ["15-edit-course", "/c/ccao-f/edit"], ["16-settings", "/settings"]] as const) { await ready(p, to); await shoot(p, name); }
   },
   async () => { const p = await s.device({ viewport: { width: 1280, height: 800 } });
-    await ready(p, "/c/ccao-f/l/s5"); await p.getByLabel("My note").scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, 260)); await shoot(p, "07-lesson-note-and-buttons");
+    await ready(p, "/c/ccao-f/l/s5"); await p.locator(".pn").scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, 260)); await shoot(p, "07-lesson-buttons");
     await ready(p, "/c/ccao-f/guide"); await shoot(p, "25-study-guide"); await ready(p, "/c/ccao-f"); await at(p, "On Udemy"); await shoot(p, "26-udemy");
     await ready(p, "/add"); await p.getByLabel("Choose folder").setInputFiles(fileURLToPath(new URL("../courses/certifications/claude-cert", import.meta.url))); await p.getByRole("button", { name: /^Import \d+ course/ }).waitFor(); await p.getByRole("button", { name: /^Import \d+ course/ }).scrollIntoViewIfNeeded(); await shoot(p, "14-import-preview");
     await ready(p, "/settings"); await at(p, "Password and two-step sign-in"); await shoot(p, "17-two-step-sign-in"); await at(p, "Your data"); await p.getByLabel("Protect it with a password").check(); await shoot(p, "18-backup");

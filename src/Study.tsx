@@ -2,18 +2,16 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { db } from "./db.ts";
 import { activity, EMPTY, finished, lastPosition, lessonsOf, moved, stats, studied, type Course } from "./model.ts";
-import { save, setMark, useData, type Path } from "./store.ts";
+import { save, useData, type Path } from "./store.ts";
 import { Confirm, Field, Order, Pick, submit, useAction } from "./forms.tsx";
 import { Icon, PageHead, Tick, WeightChart } from "./ui.tsx";
 import { CourseRow } from "./Library.tsx";
 import { useTitle } from "./App.tsx";
 import { Today } from "./Revision.tsx";
 
-const lessonTitle = (c: Course, id: string) => lessonsOf(c).find(l => l.id === id)?.title ?? "A lesson that was removed";
-
 export function Dashboard() {
   useTitle("Dashboard");
-  const { courses, progress, notes, marks, paths, tree } = useData();
+  const { courses, progress, paths, tree } = useData();
   const active = courses.filter(c => progress[c.id]?.last && stats(c, progress[c.id]).next).sort((a, b) => progress[b.id].last! - progress[a.id].last!);
   const [now, ...others] = active, p = now && progress[now.id], s = now && stats(now, p), lesson = s?.next && lessonsOf(now).indexOf(s.next) + 1;
   // A path's next step: its first course that isn't finished
@@ -50,53 +48,13 @@ export function Dashboard() {
               return <li key={id}><Link to={`/c/${id}`}><Tick on={st.status === "Completed"} now={st.started} /><b>{c.code}</b><span className="soft clip1">{c.title}</span><span className="soft num">{st.started ? `${st.done} of ${st.total}` : st.status}</span></Link></li>; })}</ul></div>
         )))}</div></section>}
 
-      {(recent.length > 0 || marks.length > 0 || notes.length > 0) && <div className="columns">
-        {recent.length > 0 && <section><header className="group"><h2>Recent activity</h2></header>
-          <ul className="feed">{recent.map(r => <li key={r.course.id + r.lesson.id}><Tick on={r.done} now /><div><Link to={`/c/${r.course.id}/l/${r.lesson.id}`}>{r.lesson.title}</Link><p className="soft">{r.done ? "Finished" : "Opened"} {studied(r.at)}, {r.course.code}</p></div></li>)}</ul></section>}
-        {recent.length > 0 && <section><header className="group"><h2>Finished so far</h2></header>
+      {recent.length > 0 && <div className="columns">
+        <section><header className="group"><h2>Recent activity</h2></header>
+          <ul className="feed">{recent.map(r => <li key={r.course.id + r.lesson.id}><Tick on={r.done} now /><div><Link to={`/c/${r.course.id}/l/${r.lesson.id}`}>{r.lesson.title}</Link><p className="soft">{r.done ? "Finished" : "Opened"} {studied(r.at)}, {r.course.code}</p></div></li>)}</ul></section>
+        <section><header className="group"><h2>Finished so far</h2></header>
           <p className="soft">{won.length ? `${lessons} ${lessons === 1 ? "lesson" : "lessons"} done in all.` : "Finish every lesson in a module and it is listed here."}</p>
-          <ul className="feed">{won.slice(0, 4).map(f => <li key={f.course.id + (f.module?.id ?? "")}>{f.module ? <Tick on /> : <span className="medal"><Icon name="award" /></span>}<div><Link to={`/c/${f.course.id}`}>{f.module?.title ?? f.course.title}</Link><p className="soft">{f.module ? f.course.code : `Whole course, ${f.course.code}`}, {studied(f.at)}</p></div></li>)}</ul></section>}
-        {marks.length > 0 && <section><header className="group"><h2>Latest bookmarks</h2><Link to="/bookmarks">All bookmarks</Link></header>
-          <ul className="feed">{marks.slice(0, 3).map(m => <li key={m.course + m.lesson}><Icon name="marked" /><div><Link to={`/c/${m.course}/l/${m.lesson}`}>{lessonTitle(code(m.course), m.lesson)}</Link><p className="soft">{code(m.course).code}</p></div></li>)}</ul></section>}
-        {notes.length > 0 && <section><header className="group"><h2>Latest notes</h2><Link to="/notes">All notes</Link></header>
-          <ul className="feed">{notes.slice(0, 3).map(n => <li key={n.course + n.lesson}><Icon name="note" /><div><Link to={`/c/${n.course}/l/${n.lesson}`}>{lessonTitle(code(n.course), n.lesson)}</Link><p className="soft clip">{n.body}</p></div></li>)}</ul></section>}
+          <ul className="feed">{won.slice(0, 4).map(f => <li key={f.course.id + (f.module?.id ?? "")}>{f.module ? <Tick on /> : <span className="medal"><Icon name="award" /></span>}<div><Link to={`/c/${f.course.id}`}>{f.module?.title ?? f.course.title}</Link><p className="soft">{f.module ? f.course.code : `Whole course, ${f.course.code}`}, {studied(f.at)}</p></div></li>)}</ul></section>
       </div>}
-    </div>
-  );
-}
-
-export function Notes() {
-  useTitle("My Notes");
-  const { courses, notes } = useData(), [q, setQ] = useState(""), code = (id: string) => courses.find(c => c.id === id);
-  const hit = notes.filter(n => q.toLowerCase().split(/\s+/).every(w => `${n.body} ${code(n.course)?.code} ${lessonTitle(code(n.course)!, n.lesson)}`.toLowerCase().includes(w)));
-  return (
-    <div className="page">
-      <PageHead title="My Notes" acts={notes.length > 0 && <Field label="Search notes" type="search" value={q} onChange={setQ} />}>
-        {notes.length === 0 ? <>No notes yet. Write one at the end of any lesson. <Link to="/library">Open the library</Link></> : "Everything you wrote in your lessons."}</PageHead>
-      {notes.length > 0 && hit.length === 0 && <p className="lede">No note matches. <button className="btn two" onClick={() => setQ("")}>Clear search</button></p>}
-      <p className="sr" role="status">{q && `${hit.length} ${hit.length === 1 ? "note" : "notes"}`}</p>
-      {courses.map(c => [c, hit.filter(n => n.course === c.id)] as const).filter(g => g[1].length).map(([c, list]) => (
-        <section key={c.id}><header className="group"><h2>{c.code}</h2><span className="soft">{list.length} {list.length === 1 ? "note" : "notes"}</span></header>
-          <ul className="lines panel">{list.map(n => {
-            const known = lessonsOf(c).some(l => l.id === n.lesson);
-            return <li key={n.lesson} className="noted"><div><h3>{known ? <Link to={`/c/${c.id}/l/${n.lesson}`}>{lessonTitle(c, n.lesson)}</Link> : lessonTitle(c, n.lesson)}</h3><span className="soft">{studied(n.at)}</span></div><p className="body">{n.body}</p></li>;
-          })}</ul></section>
-      ))}
-    </div>
-  );
-}
-
-export function Bookmarks() {
-  useTitle("Bookmarks");
-  const { courses, marks } = useData();
-  return (
-    <div className="page">
-      <PageHead title="Bookmarks">{marks.length === 0 ? <>No bookmarks yet. Use Bookmark at the top of any lesson. <Link to="/library">Open the library</Link></> : "Lessons you saved to come back to."}</PageHead>
-      {courses.map(c => [c, marks.filter(m => m.course === c.id)] as const).filter(g => g[1].length).map(([c, list]) => (
-        <section key={c.id}><header className="group"><h2>{c.code}</h2><span className="soft">{list.length} {list.length === 1 ? "lesson" : "lessons"}</span></header>
-          <ul className="lines panel">{list.map(m => <li key={m.lesson} className="line"><Link to={`/c/${c.id}/l/${m.lesson}`}><b>{lessonTitle(c, m.lesson)}</b></Link>
-            <button className="bare" aria-label={`Remove bookmark: ${lessonTitle(c, m.lesson)}`} onClick={() => setMark(c.id, m.lesson, false)}>Remove</button></li>)}</ul></section>
-      ))}
     </div>
   );
 }

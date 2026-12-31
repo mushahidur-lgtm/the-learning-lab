@@ -4,7 +4,7 @@
 
 ## What The Learning Lab is
 
-A private study library for professional AI certifications. It keeps lessons, practice, notes, revision and progress in one place, on a computer, tablet or phone. It holds ten certification courses with 193 lessons, and a list of 23 Udemy courses and practice exams.
+A private study library for professional AI certifications. It keeps lessons, practice, revision and progress in one place, on a computer, tablet or phone. It holds ten certification courses with 193 lessons, and a list of 23 Udemy courses and practice exams.
 
 It is **not** official exam material, and it isn't connected to Anthropic, Microsoft or Udemy. Each course names the source of its outline and the day it was checked.
 
@@ -21,10 +21,10 @@ flowchart LR
   C --> P[Practice]
   X --> P
   X --> R
-  D --> O[Learning Paths, My Notes, Bookmarks, Settings]
+  D --> O[Learning Paths, Settings]
 ```
 
-In words: you sign in and land on the dashboard. From there you open the library or your revision. A course has an overview, a study guide and lessons, and CCAO-F also has practice. Finished lessons come back on the Revision page. Learning Paths, My Notes, Bookmarks and Settings are always in the menu.
+In words: you sign in and land on the dashboard. From there you open the library or your revision. A course has an overview, a study guide and lessons, and CCAO-F also has practice. Finished lessons come back on the Revision page. Learning Paths and Settings are always in the menu.
 
 ## Step by step
 
@@ -95,7 +95,7 @@ Choose **Forgot your password?**, enter your email and choose **Email me a link*
 | **Also in progress** | Up to four other courses you have started |
 | **Next in your paths** | The first unfinished course of each path that you haven't started |
 | **Your library** | Every course with its progress |
-| **Recent activity**, **Finished so far**, **Latest bookmarks**, **Latest notes** | The newest few of each |
+| **Recent activity**, **Finished so far** | The newest few of each |
 
 A part with nothing in it isn't shown. There are no points, streaks or targets.
 
@@ -104,18 +104,6 @@ A part with nothing in it isn't shown. There are no points, streaks or targets.
 ![Revision page with lessons that are due](screenshots/08-revision.jpg)
 
 **Due now** lists finished lessons whose day has come, longest waiting first. It shows ten, and a button shows the rest. **Needs more work** lists weak topics with the reason. **Study sessions** shows when you studied and for how long. The exact rules are in the [study flow](STUDY_FLOW.md).
-
-### My Notes
-
-![My Notes page](screenshots/10-notes.jpg)
-
-Every note you wrote in a lesson, grouped by course, with a search box. To change a note, open its lesson.
-
-### Bookmarks
-
-![Bookmarks page](screenshots/11-bookmarks.jpg)
-
-Lessons you saved with **Bookmark** at the top of a lesson. **Remove** takes one off the list at once.
 
 ## Courses
 
@@ -145,13 +133,12 @@ Each lesson in the packages has a decision rule under **How to decide**, a **Com
 
 Further down are your own things:
 
-![Note, done mark and revision buttons of a lesson](screenshots/07-lesson-note-and-buttons.jpg)
+![Done mark and buttons at the end of a lesson](screenshots/07-lesson-buttons.jpg)
 
 | Part | What it does |
 |---|---|
 | **Practise this lesson** | Only in CCAO-F. Opens the questions of that lesson |
 | **On Udemy** | Links a Udemy course or lecture to the lesson |
-| **My note** | Saves as you type. If you wrote on two devices, both texts are kept |
 | **Mark as not done** | Takes the done mark away |
 | **Knew it**, **Need more work** | Shown when the lesson is due |
 
@@ -205,7 +192,7 @@ Opened with **Edit** beside **Library** in the menu, or **Organise library** on 
 
 ![Import preview: two new courses, three unchanged](screenshots/14-import-preview.jpg)
 
-An import shows first what would change. Untick what you don't want. Importing a course again replaces its text, also what you edited in the app, and keeps notes and progress. The version before it stays under **Earlier versions**.
+An import shows first what would change. Untick what you don't want. Importing a course again replaces its text, also what you edited in the app, and keeps your progress. The version before it stays under **Earlier versions**.
 
 ### Edit course
 
@@ -244,7 +231,7 @@ Nobody can reset a backup password. A restore only adds what is missing and neve
 
 | What | How |
 |---|---|
-| Your whole library, notes and progress | **Download a backup**: a `.zip`, or a `.lab` file with a password |
+| Your whole library and progress, with notes and bookmarks you saved before the app stopped showing them | **Download a backup**: a `.zip`, or a `.lab` file with a password |
 | Course packages | They are inside the backup, one folder per course, and can be imported again |
 | A page on paper | Your browser's own print command. The site has no print layout, and this wasn't tested |
 

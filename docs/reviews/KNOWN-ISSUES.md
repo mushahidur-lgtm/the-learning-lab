@@ -14,10 +14,10 @@
 
 ## Limits
 
-- **Offline** means a page that is already open. Opening the site needs a connection. Finished lessons, notes, bookmarks, practice, ratings and sessions wait in the browser. Objectives and changes to the library need a connection.
+- **Offline** means a page that is already open. Opening the site needs a connection. Finished lessons, practice, ratings and sessions wait in the browser. Objectives and changes to the library need a connection.
 - **Weak topics** come from practice answers, which only CCAO-F has, and from choosing "Need more work". Other courses show none until you rate them.
 - **Study sessions** run from the first to the last thing you did. Reading for more than half an hour without marking or writing anything splits a session.
-- **Two devices, one note:** both texts are kept in the note, with a line between them. If they are over 100,000 letters together, the later one is refused and the app says so.
+- **Notes and bookmarks** have no screens any more. The ones saved before stay in the account and in backups.
 - **First import after the update:** courses imported earlier have no record of their original text, so the preview can say a lesson differs, but not that you edited it. It says so next to those lessons.
 - **Earlier versions** are kept until the course is deleted for good. There is no button to delete just one, and they use storage.
 - **Text saved in the app** on a second device that hasn't reloaded since an import goes to the version it was showing.

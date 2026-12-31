@@ -10,8 +10,6 @@ flowchart TB
   H --> LIB[Course Library]
   H --> PA[Learning Paths]
   H --> RE[Revision]
-  H --> NO[My Notes]
-  H --> BO[Bookmarks]
   H --> SE[Settings]
   LIB --> ORG[Organise library]
   LIB --> ADD[Add a course]
@@ -38,7 +36,7 @@ Signed in
 │  ├─ Today → add, tick or remove an objective, lessons to revise
 │  ├─ Also in progress, Next in your paths → course
 │  ├─ Your library → course, All courses
-│  └─ Recent activity, Finished so far, Latest bookmarks, Latest notes
+│  └─ Recent activity, Finished so far
 ├─ Course Library
 │  ├─ Search, Category, Sort by
 │  ├─ Organise library
@@ -59,9 +57,9 @@ Signed in
 │     │     └─ Remove course
 │     ├─ Study guide → Edit text, or Write one
 │     ├─ Lesson
-│     │  ├─ Bookmark, Edit text or Write this lesson
+│     │  ├─ Edit text or Write this lesson
 │     │  ├─ Practise this lesson (CCAO-F only)
-│     │  ├─ On Udemy, My note
+│     │  ├─ On Udemy
 │     │  ├─ Mark as not done, Knew it, Need more work (when they apply)
 │     │  └─ Previous, Skip for now, Mark done and continue
 │     └─ Practice (CCAO-F only)
@@ -71,8 +69,6 @@ Signed in
 │        └─ Mock exam → short, full
 ├─ Learning Paths → New path, Add to path, move, Remove, Delete path
 ├─ Revision → Due now, Needs more work, Study sessions
-├─ My Notes → Search notes, lesson
-├─ Bookmarks → lesson, Remove
 └─ Settings
    ├─ Appearance
    ├─ Account → Sign out, Sign out on all devices
@@ -95,7 +91,7 @@ Signed in
 
 | Page | From |
 |---|---|
-| A lesson | Dashboard, course overview, contents list, Revision, My Notes, Bookmarks |
+| A lesson | Dashboard, course overview, contents list, Revision |
 | A course | Menu, Dashboard, Course Library, Learning Paths |
 | Practice | Dashboard, course tabs, a lesson, a finished course |
 | Organise library | **Edit** in the menu, the library page, Add a course when there is no category yet |
@@ -112,8 +108,6 @@ Signed in
 | `/add` | Add a course | `?group=` the subcategory to start with |
 | `/paths` | Learning Paths | |
 | `/revision` | Revision | |
-| `/notes` | My Notes | |
-| `/bookmarks` | Bookmarks | |
 | `/settings` | Settings | |
 | `/c/<course>` | Course overview | For example `/c/ccao-f` |
 | `/c/<course>/guide` | Study guide | |

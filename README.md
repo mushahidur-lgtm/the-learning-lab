@@ -1,6 +1,6 @@
 # The Learning Lab
 
-A private study library for certification courses. It keeps lessons, practice, notes and progress in one place, on a computer, tablet or phone.
+A private study library for certification courses. It keeps lessons, practice and progress in one place, on a computer, tablet or phone.
 
 **Site:** https://mushahidur-lgtm.github.io/the-learning-lab/
 
@@ -9,7 +9,7 @@ The site is for one owner. It has no public sign-up, so you need an account in t
 ## What it does
 
 - **Course library:** courses sit in categories and subcategories that you can add, rename, sort and remove in the app.
-- **Lessons:** Markdown text that you can read and edit, with a note, a bookmark and a done mark for each one.
+- **Lessons:** Markdown text that you can read and edit, with a done mark for each one.
 - **Practice:** a course can bring its own interactive page. It runs in a sandbox that can't load or send anything over the web, away from the rest of the app and your sign-in.
 - **Revision:** finished lessons come back at growing gaps. The same page lists topics that need more work and your past study sessions.
 - **Today:** a short list of what you want to get done, on the dashboard.
@@ -30,7 +30,7 @@ Ten certification courses with 193 lessons, and one package of Udemy courses. On
 
 These are study notes, not official exam material. Each course names the source of its outline and the date it was checked. This project isn't affiliated with Anthropic, Microsoft or Udemy.
 
-The site doesn't read this folder. To put the courses in your library, or update them after a change, open **Add course**, choose the `courses` folder and import it. You see what would change before anything does, and can leave courses out. Importing a course again replaces its text and outline, including lesson edits made in the app. Notes and progress stay, and **Edit course** can bring the version before back.
+The site doesn't read this folder. To put the courses in your library, or update them after a change, open **Add course**, choose the `courses` folder and import it. You see what would change before anything does, and can leave courses out. Importing a course again replaces its text and outline, including lesson edits made in the app. Progress stays, and **Edit course** can bring the version before back.
 
 ## Run it on your computer
 
@@ -104,7 +104,7 @@ my-course/
 ```
 
 - `weight` is optional: the module's share of the exam, from and to, in percent.
-- Every module and lesson needs its own `id`. Keep ids the same when you update a course, because progress and notes are saved against them.
+- Every module and lesson needs its own `id`. Keep ids the same when you update a course, because progress is saved against them.
 - For a course with its own practice page, set `type` to `interactive` and `entry` to its HTML file. It has to hold everything it needs, because it can't load anything else. [CCAO-F](courses/certifications/claude-cert/ccao-f) is an example.
 - `review` is optional: `{ "on": "2026-12-30", "note": "..." }`, when you last checked the text and what you found.
 - To choose where courses go, add them to [`courses/library.json`](courses/library.json).

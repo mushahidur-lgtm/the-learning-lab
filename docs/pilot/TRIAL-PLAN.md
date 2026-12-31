@@ -22,11 +22,11 @@
 | Week | Check | It passes when |
 |---|---|---|
 | 1. Safe | Ask for a password email and use it. Set up two-step sign-in with two apps. Sign out on all devices | The email arrives, both apps work, and the phone has to sign in again within about an hour |
-| 2. Phone | Study on a real phone, once without a connection. Write one note on two devices | Nothing is lost, and both texts are in the note |
-| 3. Recovery | Do the [recovery exercise](../production-readiness/03-backup-and-disaster-recovery.md#recovery-exercise) in a new, separate project | Counts match, and a lesson, a note and Practice open |
+| 2. Phone | Study on a real phone, once without a connection. Finish a different lesson on each of two devices | Nothing is lost, and both lessons are done |
+| 3. Recovery | Do the [recovery exercise](../production-readiness/03-backup-and-disaster-recovery.md#recovery-exercise) in a new, separate project | Counts match, and a lesson and Practice open |
 | 4. Content | Compare the [statements to check first](../review/STATEMENTS-TO-CHECK.md) for your certification with the official guide. Try one lesson with a screen reader | Every statement has a result and a date |
 
-**Stop at once if** a note or finished lesson disappears, a page shows something that isn't yours, or a restore changes existing data. Download a backup and don't import anything until the cause is known.
+**Stop at once if** a finished lesson disappears, a page shows something that isn't yours, or a restore changes existing data. Download a backup and don't import anything until the cause is known.
 
 ## What to look at in the end
 
@@ -35,7 +35,7 @@
 | Did you study on the days you planned? | Study sessions on the Revision page. It shows the last 14 study days, so look in week 2 and week 4 | If not, ask what got in the way before adding features |
 | Do lessons stay in your memory? | Keep a tally of **Knew it** and **Need more work**. The site keeps only the last rating of each lesson | If you often need more work, use shorter gaps |
 | Are weak topics right? | Needs more work, against your own feeling | If not, look at the rule of 4 answers and 70% |
-| Did you miss practice in other courses? | Your own notes | If so, choose one course to write questions for |
+| Did you miss practice in other courses? | Your own impression | If so, choose one course to write questions for |
 | What did you never open? | Paths, objectives, Udemy links | Leave it alone, or remove it later |
 
 These are one person's impressions. They don't show that the site works for others, or that it raises exam results.

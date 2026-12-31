@@ -9,7 +9,7 @@ Settings, **Your data**. The free Supabase plan keeps no backups, so this file i
 | Courses, also removed ones, with their current text and files | Earlier versions of a course |
 | Categories and subcategories | Your password and authenticator apps |
 | Finished lessons, course progress and practice results | Unsaved drafts and the sidebar and appearance choices, which stay in the browser |
-| Notes and bookmarks | |
+| Notes and bookmarks saved earlier. The app no longer shows them | |
 | Udemy courses and lesson links | |
 | Learning paths, objectives, study sessions and revision results | |
 

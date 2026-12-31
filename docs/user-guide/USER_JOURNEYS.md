@@ -4,7 +4,7 @@
 
 | Journey | Starts with | Ends with |
 |---|---|---|
-| [1. An evening of study](#journey-1-an-evening-of-study) | Half an hour free | One lesson further, one note |
+| [1. An evening of study](#journey-1-an-evening-of-study) | Half an hour free | One lesson further |
 | [2. The last weeks before CCAO-F](#journey-2-the-last-weeks-before-ccao-f) | An exam date | A list of what to repeat |
 | [3. A new certification](#journey-3-a-new-certification) | A course folder | A course in the library and in a path |
 | [4. A lost phone](#journey-4-a-lost-phone) | Someone may have the sign-in | A new password and a safe library |
@@ -13,20 +13,20 @@
 
 ```mermaid
 flowchart LR
-  A[Dashboard] --> B[Revise what is due] --> C[Resume lesson] --> D[Write a note] --> E[Mark done and continue]
+  A[Dashboard] --> B[Revise what is due] --> C[Resume lesson] --> D[Mark done and continue]
 ```
 
 1. The dashboard says that three lessons are due. The owner opens **Revision**.
 2. They try to recall each one, open it to check, and choose **Knew it** twice and **Need more work** once.
 3. Back on the dashboard, **Resume lesson** opens the next lesson.
-4. They read it, do the task under **Try it in Claude**, and write one line in **My note**.
+4. They read it and do the task under **Try it in Claude**.
 5. **Mark done and continue** saves it and opens the next lesson.
 
 ![Lessons due on the Revision page](screenshots/08-revision.jpg)
 
 | At the end | |
 |---|---|
-| **Saved** | One finished lesson, a note, three ratings, a study session |
+| **Saved** | One finished lesson, three ratings, a study session |
 | **Next** | The weak lesson comes back tomorrow. The two known ones come back in a week or later |
 
 **If the connection drops:** the open page goes on working. A message says that the changes are kept in the browser.

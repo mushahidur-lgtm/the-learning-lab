@@ -1,5 +1,13 @@
 # Changelog
 
+## Next release
+
+### Removed
+- **Notes and bookmarks**, at the owner's request: both pages, the note box and the Bookmark button in lessons, and their lists on the dashboard. What was saved stays in the account and in backups.
+
+### For developers
+- A Socratic tutor skill for Claude Code, in `.claude/skills/`.
+
 ## 31 December 2026: production readiness
 
 ### Added
