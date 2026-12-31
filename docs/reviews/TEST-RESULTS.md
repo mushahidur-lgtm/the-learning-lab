@@ -2,6 +2,8 @@
 
 30 December 2026, commit `316eb26`, on Windows 11 with Node 26.14. GitHub publishes with Node 24.
 
+This is a record of that day. For the present state see the [test report of 31 December](../testing/2026-12-31-browser-and-regression.md).
+
 | Command | Result |
 |---|---|
 | `npm ci` | Done, 0 known vulnerabilities |

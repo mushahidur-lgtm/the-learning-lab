@@ -4,16 +4,13 @@
 
 ## To do by the owner, in this order
 
-1. On the site as it is now, choose Settings, Download my data. It is your safety copy, and the new version can restore it.
+1. In Settings, under Your data, choose Download a backup. It is your safety copy.
 2. Done on 30 December 2026: `supabase/migrations/20261231043611_recovery_and_study.sql` was run on the live database. Every existing row and file was the same afterwards.
 3. Done on 31 December 2026. In Supabase, Authentication, URL Configuration: add `https://mushahidur-lgtm.github.io/the-learning-lab/` to the redirect URLs. Without it, password links don't lead back to the site.
-4. Done on 30 December 2026: published.
-5. Download a first backup in the new format.
-6. If you turn two-step sign-in on, add a second authenticator app as a spare.
-7. Optional: turn on leaked password protection. It needs the Pro plan.
-8. Go through the [dashboard checklist](../production-readiness/05-supabase-dashboard-checklist.md).
-
-If the site is published before step 2, studying still works. Backup, restore, import, revision, objectives and two-step sign-in say that the database needs its update.
+4. Done on 30 and 31 December 2026: published.
+5. If you turn two-step sign-in on, add a second authenticator app as a spare.
+6. Optional: turn on leaked password protection. It needs the Pro plan.
+7. Go through the [dashboard checklist](../production-readiness/05-supabase-dashboard-checklist.md).
 
 ## Limits
 
@@ -28,6 +25,5 @@ If the site is published before step 2, studying still works. Backup, restore, i
 ## Not tested
 
 - The hosted Supabase service: its sign-in, emails, codes, API and file store are stood in for in the tests. The database rules run on a real Postgres.
-- Firefox, real phones and tablets, and screen readers. Sizes were tested in Chromium.
+- Real phones and tablets, and screen readers. Sizes were tested in Chromium. Firefox runs on GitHub's computers only.
 - "Use your own database" in the README, from start to finish.
-- The new publishing steps, with browser tests before every publish, haven't run on GitHub yet.

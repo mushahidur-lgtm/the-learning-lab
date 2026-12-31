@@ -26,7 +26,7 @@ Optional. Tick **Protect it with a password** before you download. The file then
 | Notes or progress are gone | Restore a backup. It adds what is missing and never overwrites |
 | The project is paused | Supabase pauses free projects after about a week with little use. It emails you first. Open the dashboard and resume it. It can be resumed for a year |
 | The project is gone | The exercise below, with your real site afterwards |
-| Someone may have your sign-in | Settings, Sign out on all devices. Then change your password, then sign out on all devices again. A sign-in that is already open can last up to about an hour |
+| Someone may have your sign-in | If they have your only authenticator app too, first add another app in Settings, on a device that is still signed in, and remove the old one. Then Settings, Sign out on all devices. Then change your password, then sign out on all devices again. A sign-in that is already open can last up to about an hour |
 | A bad version was published | On GitHub, open the last good run of the workflow and re-run it, or revert the commit |
 
 ## Recovery exercise

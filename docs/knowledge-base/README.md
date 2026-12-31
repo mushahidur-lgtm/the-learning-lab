@@ -1,0 +1,38 @@
+# Knowledge base
+
+31 December 2026. What the library teaches, and where it comes from.
+
+- [Course catalogue](COURSE-CATALOGUE.md): every course, module and lesson, with links to the text and the source.
+- [CCAO-F question bank](QUESTION-BANK.md): all 60 questions and 4 sorting drills, **with the answers**.
+- [PDF of all three](Learning-Lab-Knowledge-Base.pdf)
+
+The catalogue and the question bank are made from the course packages by `npm run docs`. The live library is a separate copy: text edited in the app isn't here, and a change here reaches the site only when the package is imported again.
+
+## How a lesson is built
+
+| Part | Purpose |
+|---|---|
+| Main facts | What to know, in short |
+| **How to decide** | One rule for choosing between options |
+| **Common trap** | One mistake the exam or daily work invites |
+| Something to try | A task to do before marking the lesson done |
+
+All 193 certification lessons have a rule, a trap and a task.
+
+## Where the content comes from
+
+| Content | Source | Limit |
+|---|---|---|
+| Domains, weights, lesson titles | The official guide named in each course | Checked once, on 29 or 30 December 2026 |
+| Lesson text | Short summaries in our own words, from the guides and product documentation | Not checked by a second person. 172 lessons were added on 30 December 2026 |
+| CCAO-F questions | The course says that they are original practice, not real exam items | Not checked by Anthropic or by a certified person |
+| Udemy courses | Chosen on 30 December 2026 | Links and prices can change. Nothing was copied from Udemy |
+
+## Keeping it right
+
+1. Open the official guide from the course overview and compare the version, areas and weights.
+2. Correct the package in `courses/`, keep every `id`, and import it again. For a small slip, use **Edit text** in the app.
+3. Record the date and what you found, under **Text last checked on** in **Edit course**.
+4. Update the [review inventory](../review/REVIEW-INVENTORY.md) and run `npm run docs`.
+
+Never add real exam questions or text copied from a paid course.

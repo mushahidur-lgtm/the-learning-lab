@@ -5,11 +5,11 @@
 | Commit | What | Published |
 |---|---|---|
 | `ecf2690` | The course frame works only inside the app. Sign out on all devices | Yes |
-| `d27a5d1` | File names and types. One answer to password requests | No |
-| `ce168c4` | More browser tests, types of the tests, publishing after every check | No |
-| `03888bd` | Notes: nothing typed is lost, and both texts are kept | No |
-| `120e49a` | Backup passwords. Migration names | No |
-| This one | Documents | No |
+| `d27a5d1` | File names and types. One answer to password requests | Yes |
+| `ce168c4` | More browser tests, types of the tests, publishing after every check | Yes |
+| `03888bd` | Notes: nothing typed is lost, and both texts are kept | Yes |
+| `120e49a` | Backup passwords. Migration names | Yes |
+| `139d0b5`, `4c3f7d0` | Documents, and a limit on what a long offline note sends | Yes |
 
 ## Files
 
@@ -37,7 +37,7 @@ Changed tests: `backup`, `model`, `packages`, `schema`, and `frame` and `manage`
 
 ## Problems
 
-**Found and fixed:** baseline findings 1, 3, 4, 7, 8, 9, 10, 13 (the password) and 15. Findings 5 and 6, about publishing, are written but haven't run on GitHub. On the way: an older read that ended last could bring back an old course title. A review of this work found that hours of writing one note offline could have made its request too long to send, which would have held up every later change. That is fixed and tested. The buttons under the new password fields touched them.
+**Found and fixed:** baseline findings 1, 3, 4, 7, 8, 9, 10, 13 (the password) and 15. Findings 5 and 6, about publishing, ran on GitHub the same day. On the way: an older read that ended last could bring back an old course title. A review of this work found that hours of writing one note offline could have made its request too long to send, which would have held up every later change. That is fixed and tested. The buttons under the new password fields touched them.
 
 **Found, not fixed**
 
@@ -53,7 +53,7 @@ Changed tests: `backup`, `model`, `packages`, `schema`, and `frame` and `manage`
 
 ## Left for the owner
 
-1. Approve publishing.
+1. Done: published on 31 December 2026.
 2. Site URL and password length in Supabase, and the rest of the [checklist](05-supabase-dashboard-checklist.md).
 3. Decide about the app's address and the file type limit.
 4. Protect `main` and turn on Dependabot on GitHub.

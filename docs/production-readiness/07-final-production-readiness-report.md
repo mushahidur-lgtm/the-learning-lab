@@ -4,7 +4,7 @@
 
 ## 1. Verdict
 
-Ready for its one owner. The one serious hole is closed on the live site. The other improvements are finished and tested on this computer, and **not published**. The largest risk left is that two other sites share the app's address.
+Ready for its one owner. The one serious hole is closed on the live site. The other improvements were published the same day, after every check had passed on GitHub. The largest risk left is that two other sites share the app's address.
 
 ## 2. Security
 
@@ -13,7 +13,7 @@ Ready for its one owner. The one serious hole is closed on the live site. The ot
 | Course frame can't be used by other sites | PASS | Attack repeated on the live site, Chromium and WebKit |
 | Rows and files of one account hidden from others | PASS | `schema.test.ts`. Live rules had the same fingerprint as the repo |
 | Course pages can't reach the app or the web | PASS | Hostile page in Chromium and WebKit |
-| Unsafe file names refused | PASS | Unit and browser tests. Not published |
+| Unsafe file names refused | PASS | Unit and browser tests |
 | No secret in the repo | PASS | Files and history searched today for secret keys and tokens. GitHub's secret scanning is on |
 | Leaked password protection | FAIL | Off. Needs the Pro plan |
 | An address of its own | FAIL | Shared with two other sites |
@@ -41,7 +41,7 @@ Ready for its one owner. The one serious hole is closed on the live site. The ot
 | Item | Status | Evidence |
 |---|---|---|
 | Backup and restore into an empty library | PASS | Every record and file compared |
-| Backup with a password | PASS | Wrong password, changed bytes, and a file made by other code. Not published |
+| Backup with a password | PASS | Wrong password, changed bytes, and a file made by other code |
 | Recovery in a real, separate project | NEEDS MANUAL VERIFICATION | Steps are written, nobody has done them |
 | Automatic backups | FAIL | None. The free plan has none, and the app can't make them by itself |
 
@@ -50,16 +50,16 @@ Ready for its one owner. The one serious hole is closed on the live site. The ot
 | Item | Status | Evidence |
 |---|---|---|
 | Offline changes arrive later | PASS | Browser test |
-| Typing during a read, notes from two devices | PASS | Both failed before. Not published |
+| Typing during a read, notes from two devices | PASS | Both failed before |
 | Import and restore, all or nothing | PASS | Lost connections and replies tested |
 
 ## 7. Tests and publishing
 
 | Item | Status | Evidence |
 |---|---|---|
-| Types, build, 92 unit tests, 32 browser tests | PASS | Run today |
-| Firefox | NEEDS MANUAL VERIFICATION | Can't start here. GitHub will run it |
-| Publishing waits for every test | NEEDS MANUAL VERIFICATION | Written, hasn't run on GitHub |
+| Types, build, 92 unit tests, 35 browser tests | PASS | [run 53026114933](https://github.com/mushahidur-lgtm/the-learning-lab/actions/runs/53026114933). On the owner's computer 32 of the 35 can run |
+| Firefox | PASS | On GitHub's computers, none skipped. Not on a real device |
+| Publishing waits for every test | PASS | Seen on `main`. A failing run hasn't been seen, so nothing has shown it being stopped |
 | `main` protected | FAIL | Not protected |
 
 ## 8. Accessibility and devices
@@ -78,9 +78,8 @@ Ready for its one owner. The one serious hole is closed on the live site. The ot
 
 ## 10. What to do next
 
-1. Send the changes to GitHub as a pull request, which runs every check there, Firefox too, and publishes nothing.
-2. If all is green, publish.
-3. Download a backup with a password.
-4. Set the Site URL and the password length in Supabase.
-5. Decide about an address of its own, then the file type limit.
-6. Do the recovery exercise.
+1. Done: pull request, every check green, published.
+2. Download a backup with a password.
+3. Set the Site URL and the password length in Supabase.
+4. Decide about an address of its own, then the file type limit.
+5. Do the recovery exercise.

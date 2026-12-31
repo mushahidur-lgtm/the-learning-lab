@@ -40,7 +40,7 @@ Checked that they can fail: the frame attack, sign-out, file names, notes and me
 
 If a browser test fails, its recordings are kept for 7 days under the run's Artifacts.
 
-**Not verified:** the new workflow hasn't run on GitHub yet, and no tool here could check the file's form. The versions of the actions it uses do exist. A pull request runs `checks` and `browsers` and publishes nothing, so `publish` is tried for the first time on `main`. It uses the same action as before.
+**Verified on 31 December 2026:** the pull request ran `checks` and `browsers` and skipped `publish`. On `main`, [run 53026114933](https://github.com/mushahidur-lgtm/the-learning-lab/actions/runs/53026114933) passed 92 unit tests and 35 browser tests, Firefox included and none skipped, and then published. The Monday run hasn't come round yet.
 
 ## Limits
 

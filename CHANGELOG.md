@@ -1,6 +1,6 @@
 # Changelog
 
-## Not published yet
+## 31 December 2026: production readiness
 
 ### Added
 - **A password on a backup**, if you want one. Without it nobody can open the file.
@@ -18,7 +18,7 @@
 - `VITE_SUPABASE_URL` needs `VITE_SUPABASE_KEY` beside it.
 - The two migration files have the names the live database uses. A third, which limits file types, is optional and hasn't been run.
 
-## 31 December 2026
+## 31 December 2026: frame fix
 
 ### Added
 - **Sign out on all devices**, in Settings.

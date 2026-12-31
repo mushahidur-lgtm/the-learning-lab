@@ -32,7 +32,7 @@ Every course is an independent, portable package that can bring its own interact
   - Certifications / Udemy Courses: Udemy Picks, 23 courses and practice exam sets for the certifications above
 - Study tools: objectives for the day, a revision queue, topics that need more work, and past study sessions. They use only what the owner did or said. No streaks, scores or targets.
 - Importing a course again shows what changes first, keeps notes and progress, and keeps the version before it.
-- Backup is a file the owner downloads and can restore. It never overwrites what is already there. It isn't automatic, isn't encrypted, and leaves out earlier versions of courses.
+- Backup is a file the owner downloads and can restore. It never overwrites what is already there. A password on it is optional. It isn't automatic, and leaves out earlier versions of courses.
 - Offline, an open page goes on saving. Opening the site needs a connection.
 - Sign-in: password, recovery by email, and optional codes from an authenticator app.
 - No demonstration courses.
