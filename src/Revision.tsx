@@ -45,7 +45,7 @@ export function Revision() {
 export function Today() {
   const { objectives, upgraded } = useData(), due = useDue(), act = useAction(), [title, setTitle] = useState(""), today = dayOf(Date.now());
   if (!upgraded) return null;
-  const list = objectives.filter(o => o.done_at ? dayOf(Date.parse(o.done_at)) === today : o.day <= today);
+  const list = objectives.filter(o => !o.done_at || dayOf(Date.parse(o.done_at)) === today);
   const tick = (o: Objective) => act.run(() => save(() => db.from("objectives").update({ done_at: o.done_at ? null : new Date().toISOString() }).eq("id", o.id), "objectives"));
   return <section aria-labelledby="today"><header className="group"><h2 id="today">Today</h2>{due.length > 0 && <Link to="/revision">{due.length} {due.length === 1 ? "lesson" : "lessons"} to revise</Link>}</header>
     {list.length > 0 && <ul className="lines panel today">{list.map(o => <li key={o.id} className="line"><label><input type="checkbox" checked={!!o.done_at} disabled={act.busy} onChange={() => tick(o)} /><span>{o.title}</span></label>

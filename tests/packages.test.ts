@@ -123,3 +123,9 @@ test("the courses folder imports whole, and importing it again finds nothing to 
   assert.deepEqual([(await rows("courses")).length, at("ai-103"), at("udemy-picks")], [11, "Microsoft Cert", "Udemy Courses"]);
   assert.ok((await previewImport(found)).every(c => c.is === "same"));
 });
+
+test("a course with more than a thousand files in one folder is listed whole", async () => {
+  await importPackages(await pack(V1), undefined, quiet); const [c] = await rows("courses");
+  await pg.pg.query("insert into storage.objects select 'courses', $1 || lpad(n::text, 5, '0') || '.png' from generate_series(1, 1001) n", [`${owner}/${c.id}/img/`]);
+  assert.equal((await store.listFiles(c.id)).filter(f => f.startsWith("img/")).length, 1001);
+});

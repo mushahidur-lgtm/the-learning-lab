@@ -157,7 +157,7 @@ li.mod { margin-left: var(--s6); }
 .choices label { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--hit); padding: 0 var(--s4); border: 1px solid var(--control); border-radius: var(--r); background: var(--surface); font-weight: 500; cursor: pointer; }
 .choices label:has(:checked) { border-color: var(--green); background: var(--sage); }
 .choices label:has(:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
-.choices input, .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); }
+.choices input, .check input, .today input, .change input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); }
 .check { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--hit); font-weight: 500; }
 
 /* ---------- Lists ---------- */
@@ -348,3 +348,5 @@ main:has(> .frame) { display: flex; flex-direction: column; height: 100dvh; } .s
 .changes .change + .change { border-top: 1px solid var(--rule); } .change > .more { margin: 0; padding: 0 var(--s4) var(--s2); } .change label { display: flex; align-items: center; gap: var(--s2); min-height: 44px; } .change h4 { margin: var(--s2) 0 var(--s1); font-size: 14px; } .change ul { padding-left: 20px; list-style: disc; }
 .qr { background: #fff; border-radius: var(--r); padding: var(--s2); box-sizing: content-box; } .key { overflow-wrap: anywhere; user-select: all; }
 .today label { display: flex; align-items: center; gap: var(--s3); flex: 1; min-height: 44px; overflow-wrap: anywhere; } .today .line { flex-wrap: nowrap; } .today :checked + span { color: var(--grey); text-decoration: line-through; } .today + .inline { padding-top: var(--s4); }
+.line:has(> div > a + .soft, > div > b + .soft) { padding-block: var(--s3); } .line > div > a + .soft { margin-top: calc(-1 * var(--s2)); } .page section > ul + .soft { margin-top: var(--s3); }
+.page section > p:has(> .btn) { margin-block: var(--s4); }

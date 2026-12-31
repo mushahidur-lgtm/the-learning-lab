@@ -13,24 +13,30 @@ React, TypeScript and Vite, with Supabase for sign-in and Postgres. Chosen by th
 One person: the owner, studying for professional AI certifications on a computer, tablet and phone. There is one account, with no public sign-up, roles or sharing.
 
 ## Product Purpose
-The Learning Lab is a private, expandable library of courses. It keeps study guides, lessons, practice, notes and progress together. It succeeds when the owner can open it, resume the right lesson at once, and add a new category or course without touching application code.
+The Learning Lab is a private, expandable library of courses. It keeps study guides, lessons, practice, revision, notes and progress together. It succeeds when the owner can open it, resume the right lesson at once, and add a new category or course without touching application code.
 
 ## Positioning
 Every course is an independent, portable package that can bring its own interactive `index.html`, while the library around it stays the same.
 
 ## Operating Context
 - Study sessions move between reading a lesson, practising, taking notes and following links to outside sources such as Udemy.
-- The existing CCAO-F study page (21 skills, 60 questions, 4 sorting drills, 2 mock exam lengths) becomes the first interactive course.
+- CCAO-F (21 skills, 60 questions, 4 sorting drills, 2 mock exam lengths) is the one interactive course. The others are standard.
 
 ## Capabilities and Constraints
-- Global navigation: Dashboard, Course Library, Learning Paths, My Notes, Bookmarks, Settings.
+- Global navigation: Dashboard, Course Library, Learning Paths, Revision, My Notes, Bookmarks, Settings.
 - Category, subcategory and course hierarchy is stored in the database. Each level can be added, renamed, edited, sorted, moved and deleted.
-- Two course types: standard (Markdown lessons in the shared shell) and interactive (own HTML, CSS and JavaScript, rendered in isolation).
-- Initial library, and nothing else:
+- Two course types: standard (Markdown lessons in the shared shell) and interactive (own HTML, CSS and JavaScript, rendered in isolation, with no network access).
+- Library: ten certification courses with 193 lessons, all with text, and one package of Udemy courses. 172 of the lessons were added on 30 December 2026, to the nine courses other than CCAO-F.
   - Certifications / Claude Cert: CCAO-F, CCDV-F, CCAR-F, CCDV-P, CCAR-P
   - Certifications / Microsoft Cert: AI-901, AI-103, AI-200, AI-300, AB-100
+  - Certifications / Udemy Courses: Udemy Picks, 23 courses and practice exam sets for the certifications above
+- Study tools: objectives for the day, a revision queue, topics that need more work, and past study sessions. They use only what the owner did or said. No streaks, scores or targets.
+- Importing a course again shows what changes first, keeps notes and progress, and keeps the version before it.
+- Backup is a file the owner downloads and can restore. It never overwrites what is already there. It isn't automatic, isn't encrypted, and leaves out earlier versions of courses.
+- Offline, an open page goes on saving. Opening the site needs a connection.
+- Sign-in: password, recovery by email, and optional codes from an authenticator app.
 - No demonstration courses.
-- Udemy: store the course link, title, instructor, thumbnail, related lessons and personal completion. Never scrape protected content or bypass access controls. Open on Udemy when embedding isn't authorised.
+- Udemy: store the course link, title, instructor, thumbnail and personal completion. It can be linked to a course, a module or a lesson. Never scrape protected content or bypass access controls. Open on Udemy when embedding isn't authorised.
 - Existing CCAO-F questions, scoring and saved progress must be preserved.
 
 ## Brand Commitments
@@ -40,8 +46,8 @@ Every course is an independent, portable package that can bring its own interact
 - Inter for the interface, JetBrains Mono for code.
 
 ## Evidence on Hand
-- CCAO-F content: `../index.html`.
-- Outlines for the other nine courses come from public official exam pages, each with its source link and the date it was checked. Where no public outline exists, the course stays an empty shell and says so.
+- CCAO-F content: `courses/certifications/claude-cert/ccao-f/`.
+- Outlines for the other nine courses come from public official exam pages, each with its source link and the date it was checked. All ten certifications have one.
 - There are no testimonials, usage figures or course thumbnails. Do not invent any.
 
 ## Product Principles

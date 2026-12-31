@@ -1,0 +1,31 @@
+# Known issues
+
+30 December 2026.
+
+## To do by the owner, in this order
+
+1. Run `supabase/migrations/20261230230000_recovery_and_study.sql` on the live database.
+2. In Supabase, Authentication, URL Configuration: add `https://mushahidur-lgtm.github.io/the-learning-lab/` to the redirect URLs. Without it, password links don't lead back to the site.
+3. Publish.
+4. Download a first backup in the new format.
+5. If you turn two-step sign-in on, add a second authenticator app as a spare.
+6. Optional: turn on leaked password protection. It may need a paid plan.
+
+If the site is published before step 1, studying still works. Backup, restore, import, revision, objectives and two-step sign-in say that the database needs its update.
+
+## Limits
+
+- **Offline** means a page that is already open. Opening the site needs a connection. Finished lessons, notes, bookmarks, practice, ratings and sessions wait in the browser. Objectives and changes to the library need a connection.
+- **Weak topics** come from practice answers, which only CCAO-F has, and from choosing "Need more work". Other courses show none until you rate them.
+- **Study sessions** run from the first to the last thing you did. Reading for more than half an hour without marking or writing anything splits a session.
+- **Two devices, one note:** the later save wins.
+- **First import after the update:** courses imported earlier have no record of their original text, so the preview can say a lesson differs, but not that you edited it.
+- **Earlier versions** are kept until the course is deleted for good. There is no button to delete just one, and they use storage.
+- **Text saved in the app** on a second device that hasn't reloaded since an import goes to the version it was showing.
+
+## Not tested
+
+- The hosted Supabase service: its sign-in, emails, codes, API and file store are stood in for in the tests. The database rules run on a real Postgres.
+- Firefox, real phones and tablets, and screen readers. Sizes were tested in Chromium.
+- "Use your own database" in the README, from start to finish.
+- The browser tests don't run on GitHub before publishing. The unit tests do.

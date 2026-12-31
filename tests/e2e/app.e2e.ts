@@ -1,0 +1,70 @@
+// The app itself: every page at three sizes, the keyboard, going offline and two devices.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { after, describe, test } from "node:test";
+import type { Page } from "playwright";
+import { site, until } from "./site.ts";
+
+const s = await site(), axe = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8"), A = s.uuids["ccao-f"], day = (n: number) => new Date(Date.now() - n * 864e5).toISOString();
+after(s.close);
+await s.d.as(s.me, async q => {
+  await q("insert into public.lesson_progress (course_id, lesson_id, done_at) values ($1, 's1', $2), ($1, 's2', $2), ($1, 's3', $3)", [A, day(9), day(0)]);
+  await q("insert into public.course_state (course_id, at_lesson, last_studied, state) values ($1, 's3', $2, '{\"P\":{\"q\":{\"s1-1\":[1,4,0,1]}}}')", [A, day(0)]);
+  await q("insert into public.notes (course_id, lesson_id, body) values ($1, 's1', 'A note')", [A]); await q("insert into public.bookmarks (course_id, lesson_id) values ($1, 's2')", [A]);
+  await q("insert into public.objectives (day, title) values (current_date - 1, 'Read lesson four'), (current_date, $1)", ["A long objective that has to wrap ".repeat(5).trim()]);
+  await q("insert into public.study_sessions (course_id, started_at, ended_at) values ($1, now() - interval '80 minutes', now() - interval '40 minutes')", [A]);
+  await q("insert into public.paths (title) values ('Path')");
+});
+const PAGES = ["/", "/library", "/revision", "/notes", "/bookmarks", "/paths", "/settings", "/organise", "/add", "/c/ccao-f", "/c/ccao-f/guide", "/c/ccao-f/l/s1", "/c/ccao-f/edit", "/c/ccao-f/practice"];
+/** Presses a key until something matching has the focus. */
+const tabTo = async (p: Page, name: RegExp, key = "Tab") => { for (let i = 0; i < 80; i++) { await p.keyboard.press(key); if (name.test(await p.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute("aria-label") ?? (document.activeElement as any)?.labels?.[0]?.textContent ?? document.activeElement?.textContent ?? ""))) return; } throw new Error(`Tab never reached ${name}`); };
+
+describe("layout", { concurrency: 3 }, () => { for (const [name, size] of Object.entries({ desktop: { width: 1440, height: 900 }, tablet: { width: 768, height: 1024 }, mobile: { width: 390, height: 844 } })) for (const colorScheme of ["light", "dark"] as const)
+  test(`${name}, ${colorScheme}: every page fits, has no accessibility faults and no errors`, async () => {
+    const p = await s.device({ viewport: size, colorScheme, hasTouch: name !== "desktop" }); await p.addInitScript(t => { try { localStorage.setItem("learning-lab-theme", t); } catch { /* the course frame has no storage */ } }, colorScheme); const errors: string[] = [], bad: string[] = [];
+    p.on("pageerror", e => errors.push(e.message)); p.on("console", m => m.type() === "error" && errors.push(m.text()));
+    for (const path of PAGES) {
+      await p.goto(path); await p.locator("main h1, iframe.frame").first().waitFor(); await p.locator(".wait, .loading").waitFor({ state: "detached" }); await p.waitForTimeout(150);
+      if (colorScheme === "dark" && !await p.evaluate(() => getComputedStyle(document.body).backgroundColor.startsWith("rgb(23,"))) bad.push(`${path}: not dark`);
+      const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (wide > 0) bad.push(`${path}: ${wide}px too wide`);
+      await p.evaluate(axe); // evaluate isn't bound by the page's policy, a script tag would be
+      const found = await p.evaluate(() => (globalThis as any).axe.run({ exclude: [["iframe"]] }, { runOnly: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"], iframes: false }).then((r: any) => r.violations.flatMap((v: any) => v.nodes.map((n: any) => `${v.id}: ${n.html.slice(0, 120)}`))));
+      bad.push(...found.map((f: string) => `${path}: ${f}`));
+    }
+    assert.deepEqual(bad, []); assert.deepEqual(errors, []);
+  }); });
+
+test("by keyboard alone: add an objective, tick it, revise a lesson, mark a lesson done", async () => {
+  const p = await s.device(); await p.goto("/"); await p.getByRole("heading", { name: "Today" }).waitFor();
+  await tabTo(p, /^What do you want/); await p.keyboard.type("Do it by keyboard"); await p.keyboard.press("Enter");
+  await p.getByText("Do it by keyboard").waitFor(); await p.keyboard.press("Tab"); await tabTo(p, /^Do it by keyboard/, "Shift+Tab");
+  assert.notEqual(await p.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle), "none"); await p.keyboard.press("Space");
+  await until(async () => (await s.rows("objectives")).some(o => o.title === "Do it by keyboard" && o.done_at), "the objective is ticked");
+  await tabTo(p, /lessons? to revise/, "Shift+Tab"); await p.keyboard.press("Enter"); await p.waitForURL("**/revision"); await p.getByRole("heading", { name: "Due now" }).waitFor();
+  await tabTo(p, /^Knew it/); await p.keyboard.press("Enter"); await until(async () => (await s.rows("reviews")).length === 1, "the rating is saved");
+  await p.goto("/c/ccao-f/l/s4"); await p.getByRole("heading", { level: 1 }).waitFor(); await tabTo(p, /^Mark done/); await p.keyboard.press("Enter"); await p.waitForURL("**/s5");
+  await until(async () => (await s.rows("lesson_progress")).some(l => l.lesson_id === "s4"), "the lesson is done");
+});
+
+test("offline: study goes on, survives a closed page, and is sent once back online", async () => {
+  const p = await s.device(); await p.goto("/c/ai-901"); await p.locator(".lessons a").first().click(); await p.getByLabel("My note").waitFor(); await p.waitForTimeout(700);
+  await p.context().setOffline(true);
+  await p.getByLabel("My note").fill("Written on a train"); await p.getByRole("button", { name: /^Mark done/ }).click(); await p.getByText("aren't saved online yet").waitFor();
+  assert.ok(!(await s.rows("notes")).some(n => n.body === "Written on a train"));
+  await p.context().setOffline(false);
+  await until(async () => (await s.rows("notes")).some(n => n.body === "Written on a train") && (await s.rows("lesson_progress")).some(l => l.course_id === s.uuids["ai-901"]), "sent after reconnecting");
+  await p.getByText("aren't saved online yet").waitFor({ state: "detached" });
+  // The queue is in the browser, so closing the page while offline loses nothing
+  await p.context().setOffline(true); await p.getByLabel("My note").fill("Second lesson, still offline"); await p.waitForTimeout(300); const c = p.context(); await p.close(); await c.setOffline(false);
+  const again = await c.newPage(); await again.goto("/"); await until(async () => (await s.rows("notes")).some(n => n.body === "Second lesson, still offline"), "sent by the next visit");
+});
+
+test("two devices: finished lessons from both are kept, and each sees the other's", async () => {
+  const [laptop, phone] = [await s.device(), await s.device({ viewport: { width: 390, height: 844 } })];
+  for (const p of [laptop, phone]) { await p.goto("/c/ccao-f/l/s6"); await p.getByRole("heading", { level: 1 }).waitFor(); }
+  await phone.goto("/c/ccao-f/l/s7"); await phone.getByRole("heading", { level: 1 }).waitFor();
+  await Promise.all([laptop.getByRole("button", { name: /^Mark done/ }).click(), phone.getByRole("button", { name: /^Mark done/ }).click()]);
+  await until(async () => (await s.rows("lesson_progress")).filter(l => ["s6", "s7"].includes(l.lesson_id)).length === 2, "both lessons are saved");
+  for (const p of [laptop, phone]) { await p.goto("/c/ccao-f"); await until(async () => await p.locator('a[href$="/l/s6"] >> text=Done').count() === 1 && await p.locator('a[href$="/l/s7"] >> text=Done').count() === 1, "each device shows both"); }
+});

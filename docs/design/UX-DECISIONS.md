@@ -20,6 +20,13 @@ Sources: ui-ux-pro-max searches, frontend-design, Impeccable, and the owner's br
 | Courses without notes say "Outline only" and lead with the official guide | "Start" promised lessons that don't exist |
 | Skipped mock questions don't lower mastery | Leaving a question blank says nothing about knowing it. They still count as wrong in the score |
 | One account, no sign-up page | Only the owner uses it |
+| An import shows its changes before it makes them | Replaced text was the one loss the app gave no warning of |
+| A restore never overwrites, even an older note | The owner can delete and restore again. An overwritten note is gone |
+| Revision is one quiet line on the dashboard and a page of its own | Resuming comes first, and a queue of dates would push it down |
+| Two answers in revision, not a scale | Knew it or not is all the next date needs |
+| Weak topics say why they are listed | A bare label would look like a verdict |
+| No streaks, totals or targets for study time | They don't help decide what to do next |
+| Resetting practice can be undone | The page's word alone shouldn't cost months of answers |
 
 ## Rejected suggestions
 - ui-ux-pro-max suggested claymorphism, Baloo 2 and a purple palette, then a Fira Code dashboard. Both conflict with the owner's palette.
@@ -28,7 +35,7 @@ Sources: ui-ux-pro-max searches, frontend-design, Impeccable, and the owner's br
 - Syntax colouring and copy buttons for code: the brief asks to keep them if they exist. They never did, so they weren't added.
 
 ## Technical consequences
-- **Interactive courses** run in a sandboxed frame without access to the shell or its sign-in. They save progress by sending messages to the shell, so a package cannot read notes or other courses.
+- **Interactive courses** run in a sandboxed frame without access to the shell, its sign-in or the network. They save progress by sending messages to the shell, so a package cannot read notes or other courses.
 - **Existing CCAO-F progress** is stored by the browser for the old page's address only, so it will not appear at a new address by itself. It needs an export on the old page and an import in the new one.
 - **Course files** must not sit on a public web address if they are meant to be private. They go in private storage behind sign-in.
 
@@ -38,7 +45,7 @@ Sources: ui-ux-pro-max searches, frontend-design, Impeccable, and the owner's br
 | CCAO-F 1.1, CCDV-F 1.1, CCAR-F 1.2, CCAR-P 1.1, CCDV-P 1.0 | Official exam guide PDFs. Each course's `course.json` holds its link | Domains, weights and skills read from the PDF |
 | AI-901, AI-103, AI-200, AI-300, AB-100 | https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ followed by the code | Domains and weights read on the page |
 
-Only CCAO-F has lesson text. The other nine have the official outline, with no study notes yet.
+All ten have lesson text: 193 lessons, of which 21 are CCAO-F's. The other 172 were added on 30 December 2026. They are study notes written from the official outlines, not official material. Udemy Picks holds 23 more entries, one for each Udemy course or practice exam set. A Udemy course can be linked to a course, a module or a lesson, and always opens on Udemy.
 
 ## How an interactive course saves
 
@@ -46,15 +53,18 @@ The page runs in a sandboxed frame with no access to the app, its storage or the
 
 When results also came from another device, the page gets a second `course:load` marked `merge`. It combines both and saves the result. Lessons finished elsewhere while the page is open are sent the same way.
 
-The page is downloaded from private storage and opened from a local copy, so files beside it won't load. An interactive page has to hold everything it needs, and mustn't change its own address to switch sections, because some browsers block that.
+The page is downloaded from private storage and written into `public/frame.html`, whose policy lets it run its own code and load nothing. An interactive page has to hold everything it needs, and mustn't change its own address to switch sections, because some browsers block that. Links to web fonts are taken out, and the app's copy of Inter is put in.
+
+Every message is checked in `src/practice.ts`: a known type, a lesson the course has, results in the expected form, up to 500,000 bytes. A refused message changes nothing and shows a notice. Question ids start with the lesson's id (`s1-4`), which is how weak topics find their lesson.
 
 ## How data is kept
 - Tables, access rules and the private file store are in `supabase/migrations/`. Every row and file belongs to one user, and only that user can read or change it.
-- Lessons, notes, bookmarks and practice are kept in this browser until the database confirms them, so a lost connection loses nothing. Changes to the library itself need a connection.
+- Lessons, notes, bookmarks, practice, revision ratings and study sessions are kept in this browser until the database confirms them, so a lost connection loses nothing. Objectives and changes to the library need a connection.
 - Each finished lesson is its own row, so two devices can't overwrite each other's. If the same note is edited on two devices, the later save wins.
 - Removing hides a category or course until it is put back or deleted for good in Settings.
 - Supabase can serve an old copy of a file after a save, so every download gets its own address.
-- Download my data makes a zip: `my-data.json`, plus a `courses` folder with the files of every course in the library, which Add course can import again. Files of removed courses are left out. Progress and notes in the json can't be imported yet.
+- Download a backup makes a zip that can be restored in Settings. What it holds, and its limits, are in [Backup and restore](../BACKUP-AND-RESTORE.md).
+- Each import after a course's first writes a new folder in the file store. The course switches to it in one step, and the version before is kept.
 - `courses/` holds the original packages. They are imported through the app and aren't part of the built site.
 
 ## What a lesson can hold

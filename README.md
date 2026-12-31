@@ -10,12 +10,17 @@ The site is for one owner. It has no public sign-up, so you need an account in t
 
 - **Course library:** courses sit in categories and subcategories that you can add, rename, sort and remove in the app.
 - **Lessons:** Markdown text that you can read and edit, with a note, a bookmark and a done mark for each one.
-- **Practice:** a course can bring its own interactive page. It runs in a sandbox, away from the rest of the app and your sign-in.
+- **Practice:** a course can bring its own interactive page. It runs in a sandbox with no network access, away from the rest of the app and your sign-in.
+- **Revision:** finished lessons come back at growing gaps. The same page lists topics that need more work and your past study sessions.
+- **Today:** a short list of what you want to get done, on the dashboard.
 - **Learning paths:** put courses in the order you want to study them.
 - **Udemy links:** link a Udemy course to a course, a module or a lesson. Lessons open on Udemy.
-- **Your data:** download a zip of your courses, notes, bookmarks, links and progress from Settings.
+- **Your data:** download a backup from Settings, and restore it there. It never overwrites what you have. See [Backup and restore](docs/BACKUP-AND-RESTORE.md).
+- **Sign-in:** password recovery by email, and optional two-step sign-in with an authenticator app.
 
 ## Courses in this repo
+
+Ten certification courses with 193 lessons, and one package of Udemy courses. Only CCAO-F has its own practice page.
 
 | Folder | Courses |
 |---|---|
@@ -25,7 +30,7 @@ The site is for one owner. It has no public sign-up, so you need an account in t
 
 These are study notes, not official exam material. Each course names the source of its outline and the date it was checked. This project isn't affiliated with Anthropic, Microsoft or Udemy.
 
-The site doesn't read this folder. To put the courses in your library, or update them after a change, open **Add course**, choose the `courses` folder and import it. Importing a course again replaces its text and outline, including lesson edits made in the app. Notes and progress stay.
+The site doesn't read this folder. To put the courses in your library, or update them after a change, open **Add course**, choose the `courses` folder and import it. You see what would change before anything does, and can leave courses out. Importing a course again replaces its text and outline, including lesson edits made in the app. Notes and progress stay, and **Edit course** can bring the version before back.
 
 ## Run it on your computer
 
@@ -41,18 +46,24 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run dev` | Starts the app on your computer |
-| `npm test` | Runs the unit tests |
+| `npm test` | Runs the unit tests, with a real Postgres in memory for the database rules |
+| `npm run test:e2e` | Builds the site and tests it in browsers. Needs `npx playwright install` once |
 | `npm run build` | Checks the types and builds the site into `dist` |
 | `npm run preview` | Serves the built site |
 
 ## Use your own database
 
 1. Create a [Supabase](https://supabase.com/) project.
-2. Run the SQL in [`supabase/migrations`](supabase/migrations). It creates the tables, the access rules and a private storage bucket for course files.
+2. Run each SQL file in [`supabase/migrations`](supabase/migrations), in order of their names. They create the tables, the access rules and a private storage bucket for course files.
 3. Turn off public sign-ups, then add your user in the Supabase dashboard.
-4. Put your project's address and publishable key in [`src/db.ts`](src/db.ts).
+4. Under Authentication, URL Configuration, add your site's address to the redirect URLs. Password links need it.
+5. Put your project's address and publishable key in [`src/project.ts`](src/project.ts).
 
 Only ever use the publishable key there. It is meant to be public: row level security lets each signed-in user reach only their own rows and files. Never put a secret or service-role key in this repo.
+
+### Updating a database that is already in use
+
+Run only the files you haven't run yet. `20261230230000_recovery_and_study.sql` came with backups, imports with versions, revision and two-step sign-in. It adds to the database and changes nothing that is there. Run it **before** you publish the app that needs it. Until then those features say the database needs its update, and studying goes on as before.
 
 ## Publishing
 
@@ -92,7 +103,8 @@ my-course/
 
 - `weight` is optional: the module's share of the exam, from and to, in percent.
 - Every module and lesson needs its own `id`. Keep ids the same when you update a course, because progress and notes are saved against them.
-- For a course with its own practice page, set `type` to `interactive` and `entry` to its HTML file. [CCAO-F](courses/certifications/claude-cert/ccao-f) is an example.
+- For a course with its own practice page, set `type` to `interactive` and `entry` to its HTML file. It has to hold everything it needs, because it can't load other files or reach the network. [CCAO-F](courses/certifications/claude-cert/ccao-f) is an example.
+- `review` is optional: `{ "on": "2026-12-30", "note": "..." }`, when you last checked the text and what you found.
 - To choose where courses go, add them to [`courses/library.json`](courses/library.json).
 
 ## Where things are
@@ -102,6 +114,8 @@ my-course/
 | `src/` | The app: React, TypeScript and Vite |
 | `courses/` | Course packages |
 | `supabase/migrations/` | Database tables, access rules and storage |
-| `tests/` | Unit tests |
+| `tests/` | Unit tests, and browser tests in `tests/e2e/` |
 | `docs/design/` | Design system and decisions |
+| `docs/reviews/` | Engineering and security reviews, test results and [known issues](docs/reviews/KNOWN-ISSUES.md) |
+| `CHANGELOG.md` | What changed |
 | `PRODUCT.md` | What the product is for, and its limits |
