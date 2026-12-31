@@ -1,0 +1,107 @@
+# The Learning Lab
+
+A private study library for certification courses. It keeps lessons, practice, notes and progress in one place, on a computer, tablet or phone.
+
+**Site:** https://mushahidur-lgtm.github.io/the-learning-lab/
+
+The site is for one owner. It has no public sign-up, so you need an account in the project's Supabase database to use it.
+
+## What it does
+
+- **Course library:** courses sit in categories and subcategories that you can add, rename, sort and remove in the app.
+- **Lessons:** Markdown text that you can read and edit, with a note, a bookmark and a done mark for each one.
+- **Practice:** a course can bring its own interactive page. It runs in a sandbox, away from the rest of the app and your sign-in.
+- **Learning paths:** put courses in the order you want to study them.
+- **Udemy links:** link a Udemy course to a course, a module or a lesson. Lessons open on Udemy.
+- **Your data:** download a zip of your courses, notes, bookmarks, links and progress from Settings.
+
+## Courses in this repo
+
+| Folder | Courses |
+|---|---|
+| [Claude Cert](courses/certifications/claude-cert) | CCAO-F, CCDV-F, CCAR-F, CCDV-P, CCAR-P |
+| [Microsoft Cert](courses/certifications/microsoft-cert) | AI-901, AI-103, AI-200, AI-300, AB-100 |
+| [Udemy Courses](courses/certifications/udemy-courses) | Udemy Picks: 23 courses and practice exam sets for the certs above |
+
+These are study notes, not official exam material. Each course names the source of its outline and the date it was checked. This project isn't affiliated with Anthropic, Microsoft or Udemy.
+
+The site doesn't read this folder. To put the courses in your library, or update them after a change, open **Add course**, choose the `courses` folder and import it. Importing a course again replaces its text and outline, including lesson edits made in the app. Notes and progress stay.
+
+## Run it on your computer
+
+You need Node.js 24, the version the site is built with.
+
+```sh
+npm ci
+npm run dev
+```
+
+> **Note:** the local app uses the live database unless you set `VITE_SUPABASE_URL`. Anything you change while signed in is a real change.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the app on your computer |
+| `npm test` | Runs the unit tests |
+| `npm run build` | Checks the types and builds the site into `dist` |
+| `npm run preview` | Serves the built site |
+
+## Use your own database
+
+1. Create a [Supabase](https://supabase.com/) project.
+2. Run the SQL in [`supabase/migrations`](supabase/migrations). It creates the tables, the access rules and a private storage bucket for course files.
+3. Turn off public sign-ups, then add your user in the Supabase dashboard.
+4. Put your project's address and publishable key in [`src/db.ts`](src/db.ts).
+
+Only ever use the publishable key there. It is meant to be public: row level security lets each signed-in user reach only their own rows and files. Never put a secret or service-role key in this repo.
+
+## Publishing
+
+Every push to `main` runs the tests, builds the site and publishes it to GitHub Pages. The steps are in [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+
+## Add a course
+
+Start one by hand in the app, or make a package: a folder with a `course.json` and its lessons.
+
+```text
+my-course/
+  course.json
+  lessons/
+    first-lesson.md
+```
+
+```json
+{
+  "format": 1,
+  "id": "my-course",
+  "code": "MY-101",
+  "title": "My course",
+  "description": "What it covers.",
+  "type": "standard",
+  "modules": [
+    {
+      "id": "m1",
+      "title": "First module",
+      "weight": [20, 25],
+      "lessons": [
+        { "id": "first-lesson", "title": "First lesson", "file": "lessons/first-lesson.md" }
+      ]
+    }
+  ]
+}
+```
+
+- `weight` is optional: the module's share of the exam, from and to, in percent.
+- Every module and lesson needs its own `id`. Keep ids the same when you update a course, because progress and notes are saved against them.
+- For a course with its own practice page, set `type` to `interactive` and `entry` to its HTML file. [CCAO-F](courses/certifications/claude-cert/ccao-f) is an example.
+- To choose where courses go, add them to [`courses/library.json`](courses/library.json).
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `src/` | The app: React, TypeScript and Vite |
+| `courses/` | Course packages |
+| `supabase/migrations/` | Database tables, access rules and storage |
+| `tests/` | Unit tests |
+| `docs/design/` | Design system and decisions |
+| `PRODUCT.md` | What the product is for, and its limits |
