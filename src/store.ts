@@ -4,6 +4,7 @@ import { db } from "./db.ts";
 import { EMPTY, lessonsOf, type Category, type Course, type CourseProgress } from "./model.ts";
 import { apply, opKey, rebase, type Op, type Rows, type StateRow } from "./sync.ts";
 import { isTime } from "./practice.ts";
+import { session } from "./revise.ts";
 
 const KEYS = {
   categories: "id", courses: "id", lesson_progress: "course_id,lesson_id", course_state: "course_id", notes: "course_id,lesson_id",
@@ -192,6 +193,12 @@ async function send(k: string, o: Op) {
 function change(list: Op[]) { list.forEach(keep); rebuild(); if (!state.waiting) later(400); }
 
 const uuidOf = (slug: string) => server?.courses.find(c => c.slug === slug)?.id as string | undefined;
+/** Counts this moment as studying the course. */
+function now(id: string): Op[] {
+  if (!state.data?.upgraded) return [];
+  const s = session(state.data.sessions, id, Date.now());
+  return [{ t: "study_sessions", row: { id: s.id, course_id: uuidOf(id)!, started_at: new Date(s.from).toISOString(), ended_at: new Date(s.to).toISOString() } }];
+}
 export const getProgress = (id: string) => state.data?.progress[id] ?? EMPTY;
 export function setProgress(id: string, edit: (p: CourseProgress) => CourseProgress, when: number | undefined = Date.now()) {
   const course_id = uuidOf(id), old = getProgress(id), p = edit(old);
@@ -205,6 +212,7 @@ export function setProgress(id: string, edit: (p: CourseProgress) => CourseProgr
       revision: saved?.revision ?? 0, ...prev, course_id, at_lesson: p.at ?? null, last_studied: last ? new Date(last).toISOString() : null,
       ...(p.state !== old.state && { state: p.state ?? null }),
     } },
+    ...(last && Math.abs(Date.now() - last) < 60000 ? now(id) : []), // progress brought in from a file isn't studying
   ]);
 }
 export const resetProgress = (id: string, s: unknown) => { mergedPractice(id); setProgress(id, () => ({ done: {}, state: s }), 0); };
@@ -214,7 +222,7 @@ export function mergedPractice(id: string) { drop(`held:${uuidOf(id)}`); }
 
 export function setNote(id: string, lesson_id: string, body: string) {
   const course_id = uuidOf(id);
-  if (course_id) change([{ t: "notes", row: { course_id, lesson_id, body, updated_at: new Date().toISOString() }, del: !body.trim() }]);
+  if (course_id) change([{ t: "notes", row: { course_id, lesson_id, body, updated_at: new Date().toISOString() }, del: !body.trim() }, ...now(id)]);
 }
 export function setMark(id: string, lesson_id: string, on: boolean) {
   const course_id = uuidOf(id);
@@ -225,11 +233,6 @@ export function setReview(id: string, lesson_id: string, r: { due: string; step:
   const course_id = uuidOf(id);
   if (course_id) change([{ t: "reviews", row: { course_id, lesson_id, due_on: r.due, step: r.step, rating: r.rating, reviewed_at: new Date().toISOString() } }]);
 }
-export function setSession(s: Session) {
-  const course_id = uuidOf(s.course);
-  if (course_id && state.data?.upgraded) change([{ t: "study_sessions", row: { id: s.id, course_id, started_at: new Date(s.from).toISOString(), ended_at: new Date(s.to).toISOString() } }]);
-}
-
 /* Managing the library: waits for the database, and throws a readable message when it fails */
 
 export async function save<T extends { error: any; data?: any }>(run: () => PromiseLike<T>, ...tables: Table[]) {

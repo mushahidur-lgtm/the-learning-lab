@@ -1,68 +1,125 @@
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
-import { registerHooks } from "node:module";
-import { test } from "node:test";
+import { beforeEach, test } from "node:test";
+import { net, owner, pg, rows, signIn, store, wipe } from "./support/app.ts";
+const { findPackages, importPackages, previewImport, switchVersion } = await import("../src/packages.ts");
 
-// The real import code runs against tables held in memory
-let tables: Record<string, any[]> = {}, uploads: string[] = [];
-const from = (t: string) => {
-  const rows = (tables[t] ??= []), ok = (data: any) => Promise.resolve({ data, error: null });
-  const query: any = { order: () => query, range: () => ok(structuredClone(rows)), then: (...a: any[]) => ok(structuredClone(rows)).then(...a) };
-  return {
-    select: () => query,
-    insert: (r: any) => { rows.push({ deleted_at: null, ...r }); return ok(null); },
-    update: (r: any) => ({ eq: (k: string, v: unknown) => { rows.filter(x => x[k] === v).forEach(x => Object.assign(x, r)); return ok(null); } }),
-  };
-};
-const storage = { from: () => ({ upload: async (path: string) => { uploads.push(path); return { error: null }; } }) };
-Object.assign(globalThis, { fakeDb: { from, storage, auth: { onAuthStateChange: (f: any) => f("SIGNED_IN", { user: { id: "owner" } }) } }, document: { addEventListener() {} }, addEventListener() {} });
-registerHooks({ resolve: (name, context, next) => name === "./db.ts" ? { url: "data:text/javascript,export const db = globalThis.fakeDb", shortCircuit: true } : next(name, context) });
-Object.defineProperty(globalThis, "localStorage", { value: {} });
-const { findPackages, importPackages } = await import("../src/packages.ts"), { reload } = await import("../src/store.ts");
-
-const cat = (id: string, title: string, parent_id: string | null, gone = false) => ({ id, title, parent_id, position: 1, deleted_at: gone ? "2026-12-01" : null });
-const saved = (category_id: string) => ({ id: "c1", slug: "sql", code: "OLD", category_id, position: 7, deleted_at: null });
-const pack = (place?: { category: string; subcategory: string }) => ({ slug: "sql", code: "SQL", title: "SQL", description: "", type: "standard" as const, manifest: { modules: [] }, files: [{ path: "course.json", blob: new Blob(["{}"]) }], place });
-const place = { category: "Data", subcategory: "Databases" };
-async function run(categories: any[], course: any, p: ReturnType<typeof pack>, fallback?: string) {
-  tables = { categories, courses: [course] }; uploads = [];
-  await reload(); // the app has always loaded before an import
-  await importPackages([p], fallback, () => {});
-  const c = tables.courses[0], sub = tables.categories.find(x => x.id === c.category_id), top = tables.categories.find(x => x.id === sub.parent_id);
-  return { c, sub, top, shown: !c.deleted_at && !sub.deleted_at && !top.deleted_at };
+const me = { id: owner }, when = "2026-12-01T10:00:00Z", quiet = () => {};
+beforeEach(async () => { await wipe(); await signIn(me); });
+const cat = async (title: string, parent: string | null, gone = false) => { const id = randomUUID(); await pg.as(me, q => q("insert into public.categories (id, title, parent_id, position, deleted_at) values ($1, $2, $3, 1, $4)", [id, title, parent, gone ? when : null])); return id; };
+type L = { id: string; title?: string; text?: string };
+/** A chosen folder with one package in it, read the way the app reads it. */
+async function pack(lessons: L[], { slug = "sql", title = "SQL", place = true, extra = {} as Record<string, string> } = {}) {
+  const course = { format: 1, id: slug, code: slug.toUpperCase(), title, description: "", type: "standard", modules: [{ id: "m", title: "M", lessons: lessons.map(l => ({ id: l.id, title: l.title ?? l.id, ...(l.text !== undefined && { file: `lessons/${l.id}.md` }) })) }] };
+  const files = { [`x/${slug}/course.json`]: JSON.stringify(course), ...(place && { "x/library.json": JSON.stringify([{ title: "Data", children: [{ title: "Databases", courses: [slug] }] }]) }), ...Object.fromEntries(lessons.filter(l => l.text !== undefined).map(l => [`x/${slug}/lessons/${l.id}.md`, l.text!])), ...Object.fromEntries(Object.entries(extra).map(([p, s]) => [`x/${slug}/${p}`, s])) };
+  const { found, problems } = await findPackages(Object.entries(files).map(([path, s]) => ({ path, blob: new Blob([s]) })));
+  assert.deepEqual(problems, []); return found;
 }
+const text = async (slug: string, path: string) => (await store.getFile((await rows("courses")).find(c => c.slug === slug).id, path)).text();
+const V1 = [{ id: "a", text: "one" }, { id: "b", text: "two" }, { id: "c", text: "three" }], V2 = [{ id: "a", text: "ONE" }, { id: "b", text: "two" }, { id: "d", text: "four" }];
+const study = async () => { const [c] = await rows("courses"); await pg.as(me, async q => { for (const l of ["a", "c"]) { await q("insert into public.notes (course_id, lesson_id, body) values ($1, $2, 'my words')", [c.id, l]); await q("insert into public.lesson_progress (course_id, lesson_id) values ($1, $2)", [c.id, l]); } await q("insert into public.course_state (course_id, state, revision) values ($1, '{\"P\":{\"q\":{}}}', 4)", [c.id]); }); };
+const studied = async () => [await rows("notes"), await rows("lesson_progress"), await rows("course_state")];
 
 test("importing again moves a course out of a removed category, to the live one library.json names", async () => {
-  const { c, shown } = await run([cat("t", "Data", null), cat("gone", "Databases", "t", true), cat("live", "Databases", "t")], saved("gone"), pack(place), "other");
-  assert.deepEqual([c.category_id, c.code, shown], ["live", "SQL", true]);
+  const t = await cat("Data", null), gone = await cat("Databases", t, true); await importPackages(await pack(V1), undefined, quiet);
+  await pg.as(me, async q => { await q("update public.courses set category_id = $1", [gone]); }); await signIn(me);
+  const [change] = await previewImport(await pack(V1)); assert.deepEqual([change.is, change.back], ["update", true]);
+  await importPackages(await pack(V1), "other", quiet);
+  const [c] = await rows("courses"), sub = (await rows("categories")).find(x => x.id === c.category_id);
+  assert.deepEqual([sub.title, sub.deleted_at, sub.parent_id], ["Databases", null, t]);
 });
 
 test("importing again shows a course whose parent category was removed", async () => {
-  const { sub, top, shown } = await run([cat("t", "Data", null, true), cat("s", "Databases", "t")], saved("s"), pack(place));
-  assert.deepEqual([top.title, sub.title, shown], ["Data", "Databases", true]);
+  await importPackages(await pack(V1), undefined, quiet); await pg.as(me, q => q("update public.categories set deleted_at = now() where parent_id is null")); await signIn(me);
+  await importPackages(await pack(V1), undefined, quiet);
+  const cats = await rows("categories"), sub = cats.find(x => x.id === (store.snapshot().courses[0] as any).category_id), top = cats.find(x => x.id === sub.parent_id);
+  assert.deepEqual([sub.deleted_at, top.deleted_at, top.title], [null, null, "Data"]);
 });
 
-test("without library.json, a course in a removed category goes to the chosen one", async () => {
-  const cats = () => [cat("t", "Data", null), cat("gone", "Databases", "t", true), cat("pick", "Other", "t")];
-  assert.equal((await run(cats(), saved("gone"), pack(), "pick")).c.category_id, "pick");
-  await assert.rejects(run(cats(), saved("gone"), pack()), /Choose a category for SQL/);
-  assert.deepEqual(uploads, []); // refused before any file was replaced
+test("without library.json, a course goes to the chosen category, and is refused before any upload when there is none", async () => {
+  const t = await cat("Data", null), pick = await cat("Other", t); await signIn(me); const p = await pack(V1, { place: false });
+  await assert.rejects(importPackages(p, undefined, quiet), /Choose a category for SQL/); assert.equal(pg.files.size, 0);
+  await importPackages(p, pick, quiet); assert.equal((await rows("courses"))[0].category_id, pick);
 });
 
 test("importing again leaves a visible course where the owner put it", async () => {
-  const { c } = await run([cat("t", "Data", null), cat("mine", "Mine", "t"), cat("live", "Databases", "t")], saved("mine"), pack(place), "live");
-  assert.deepEqual([c.category_id, c.position, c.code], ["mine", 7, "SQL"]);
+  await importPackages(await pack(V1), undefined, quiet); const mine = await cat("Mine", (await rows("categories")).find(c => !c.parent_id).id);
+  await pg.as(me, q => q("update public.courses set category_id = $1, position = 7", [mine])); await signIn(me);
+  await importPackages(await pack(V2), undefined, quiet); const [c] = await rows("courses");
+  assert.deepEqual([c.category_id, c.position], [mine, 7]);
 });
 
-test("the courses folder imports whole, over a course that is already there", async () => {
+test("the preview names what is new, changed, taken out and edited in the app, and changes nothing", async () => {
+  await importPackages(await pack([...V1, { id: "e", text: "five" }, { id: "f", text: "six" }]), undefined, quiet); await study();
+  const [c] = await rows("courses"); await store.putFile(c.id, "lessons/b.md", new Blob(["my own words"]));
+  const before = [await rows("courses"), [...pg.files.keys()]];
+  const [x, y] = [...await previewImport(await pack([...V2, { id: "e", text: "five", title: "New name" }, { id: "f" }])), ...await previewImport(await pack(V1, { slug: "new" }))];
+  assert.deepEqual([x.is, x.added, x.changed, x.edited, x.textLost], ["update", ["d"], ["a", "New name"], ["b"], ["f"]]);
+  assert.deepEqual(x.removed, [{ title: "c", kept: "a note, a finished mark" }]);
+  assert.deepEqual([y.is, y.added], ["new", ["a", "b", "c"]]);
+  assert.deepEqual([await rows("courses"), [...pg.files.keys()]], before);
+});
+
+test("the same package again is unchanged, and a new study guide or title alone is an update", async () => {
+  await importPackages(await pack(V1), undefined, quiet);
+  const is = async (p: ReturnType<typeof pack>) => { const [c] = await previewImport(await p); return [c.is, c.details]; };
+  assert.deepEqual([await is(pack(V1)), await is(pack(V1, { title: "SQL 2" })), await is(pack(V1, { extra: { "README.md": "Guide" } }))], [["same", false], ["update", true], ["update", true]]);
+});
+
+test("an update keeps progress, notes, practice, the guide written here and the version before it", async () => {
+  await importPackages(await pack(V1), undefined, quiet); await study(); const before = await studied(), [c] = await rows("courses");
+  await store.putFile(c.id, "README.md", new Blob(["my guide"]));
+  await importPackages(await pack(V2, { title: "SQL 2" }), undefined, quiet);
+  assert.deepEqual(await studied(), before);
+  assert.deepEqual([await text("sql", "lessons/a.md"), await text("sql", "README.md"), (await rows("courses"))[0].content_version], ["ONE", "my guide", 2]);
+  assert.deepEqual(store.peek().data!.versions.map(v => [v.version, v.title, v.lessons]), [[1, "SQL", 3]]);
+  // And back again, and forward
+  await switchVersion(c.id, 1);
+  assert.deepEqual([await text("sql", "lessons/a.md"), await text("sql", "lessons/c.md"), (await rows("courses"))[0].title, store.peek().data!.versions[0].version], ["one", "three", "SQL", 2]);
+  await switchVersion(c.id, 2); assert.equal(await text("sql", "lessons/a.md"), "ONE"); assert.deepEqual(await studied(), before);
+  // A third import doesn't reuse a number
+  await switchVersion(c.id, 1); await importPackages(await pack([...V2, { id: "z", text: "z" }]), undefined, quiet);
+  assert.deepEqual([(await rows("courses"))[0].content_version, store.peek().data!.versions.map(v => v.version)], [3, [2, 1]]);
+  // The list of current files leaves earlier versions out, and deleting for good takes them all
+  assert.deepEqual((await store.listFiles(c.id)).sort(), ["README.md", "lessons/a.md", "lessons/b.md", "lessons/d.md", "lessons/z.md"]);
+  await store.clearFiles(c.id); assert.equal(pg.files.size, 0);
+});
+
+test("a failed upload leaves every course as it was, with no files left over", async () => {
+  await importPackages([...await pack(V1), ...await pack(V1, { slug: "two" })], undefined, quiet); await study(); const before = [await rows("courses"), await studied(), [...pg.files.keys()].sort()];
+  net.uploads = 4;
+  await assert.rejects(importPackages([...await pack(V2), ...await pack(V2, { slug: "two" })], undefined, quiet), /Nothing was imported/);
+  assert.deepEqual([await rows("courses"), await studied(), [...pg.files.keys()].sort()], before);
+  assert.equal(await text("sql", "lessons/a.md"), "one");
+});
+
+test("when one course can't be saved, none of them changes", async () => {
+  await importPackages(await pack(V1), undefined, quiet); const files = pg.files.size, [before] = await rows("courses");
+  const bad = await pack(V1, { slug: "two" }); bad[0].type = "broken" as any;
+  await assert.rejects(importPackages([...await pack(V2), ...bad], undefined, quiet), /nothing was changed/);
+  assert.deepEqual([await rows("courses"), pg.files.size, (await rows("course_versions")).length], [[before], files, 0]);
+});
+
+test("two devices importing at once: the second is told, and nothing is lost", async () => {
+  await importPackages(await pack(V1), undefined, quiet);
+  const late = await pack(V2), step = async () => {};
+  let hit = false;
+  await assert.rejects(importPackages(late, undefined, t => { if (!hit && t.startsWith("Switching")) { hit = true; void pg.pg.exec("update public.courses set content_version = 2"); } void step; }), /changed somewhere else/);
+  assert.equal(await text("sql", "lessons/a.md"), "one");
+});
+
+test("when only the reply is lost, the import still counts and its files stay", async () => {
+  await importPackages(await pack(V1), undefined, quiet); net.loseReply = "import_courses";
+  await importPackages(await pack(V2), undefined, quiet); assert.equal(await text("sql", "lessons/a.md"), "ONE");
+});
+
+test("the courses folder imports whole, and importing it again finds nothing to do", async () => {
   const root = new URL("../courses/", import.meta.url);
   const entries = (readdirSync(root, { recursive: true }) as string[]).map(f => f.replaceAll("\\", "/")).filter(f => /\.\w+$/.test(f)).map(path => ({ path: "courses/" + path, blob: new Blob([readFileSync(new URL(path, root))]) }));
-  const { found, problems } = await findPackages(entries);
-  assert.deepEqual(problems, []);
-  tables = { categories: [cat("t", "Certifications", null), cat("s", "Microsoft Cert", "t")], courses: [{ ...saved("s"), slug: "ai-901" }] }; uploads = [];
-  await reload();
-  await importPackages(found, undefined, () => {});
-  const at = (slug: string) => { const c = tables.courses.find(c => c.slug === slug); return [c.id === "c1", tables.categories.find(x => x.id === c.category_id).title]; };
-  assert.deepEqual([tables.courses.length, at("ai-901"), at("ai-103")[1], at("udemy-picks")[1]], [11, [true, "Microsoft Cert"], "Microsoft Cert", "Udemy Courses"]);
-  assert.ok(uploads.includes("owner/c1/lessons/identify-ai-workloads.md"));
+  const { found, problems } = await findPackages(entries); assert.deepEqual(problems, []);
+  await importPackages(found, undefined, quiet);
+  const cats = await rows("categories"), at = (slug: string) => cats.find(x => x.id === store.snapshot().courses.find((c: any) => c.slug === slug).category_id).title;
+  assert.deepEqual([(await rows("courses")).length, at("ai-103"), at("udemy-picks")], [11, "Microsoft Cert", "Udemy Courses"]);
+  assert.ok((await previewImport(found)).every(c => c.is === "same"));
 });

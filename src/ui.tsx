@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { moduleDone, share, weightText, type Course, type CourseProgress, stats } from "./model.ts";
 
 const PATHS = {
+  again: "M5 12a7 7 0 1 1 2 4.9M5 20v-4h4",
   down: "M6 9l6 6 6-6", up: "M6 15l6-6 6 6", right: "M9 6l6 6-6 6", left: "M15 6l-6 6 6 6", check: "M5 12.5l4.5 4.5L19 7.5",
   mark: "M7 4h10v16l-5-4-5 4z", marked: "M7 4h10v16l-5-4-5 4z", menu: "M4 7h16M4 12h16M4 17h16", close: "M6 6l12 12M18 6L6 18",
   collapse: "M4 5h16v14H4zM9.5 5v14M16 10l-2 2 2 2", expand: "M4 5h16v14H4zM9.5 5v14M14 10l2 2-2 2",

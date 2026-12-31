@@ -13,7 +13,7 @@ export function useAction() {
   return { busy, run, error: error && <p className="error" role="alert">{error}</p> };
 }
 
-type FieldProps = { label: string; value: string; onChange: (v: string) => void; hint?: string; error?: string; area?: number; required?: boolean; type?: string; autoComplete?: string; maxLength?: number; placeholder?: string };
+type FieldProps = { label: string; value: string; onChange: (v: string) => void; hint?: string; error?: string; area?: number; required?: boolean; type?: string; autoComplete?: string; maxLength?: number; minLength?: number; inputMode?: "numeric"; placeholder?: string };
 export function Field({ label, value, onChange, hint, error, area, ...rest }: FieldProps) {
   const id = useId(), about = hint || error ? id + "h" : undefined;
   const props = { ...rest, id, value, "aria-describedby": about, "aria-invalid": error ? true : undefined, onChange: (e: { target: { value: string } }) => onChange(e.target.value) };
@@ -33,10 +33,10 @@ export const SubcategoryOptions = ({ tree }: { tree: Category[] }) => tree.filte
   <optgroup key={c.id} label={c.title}>{c.children.map(s => <option key={s.id} value={s.id}>{s.title}</option>)}</optgroup>);
 
 /** For what can't be undone: the first press names the loss, the second does it. Keep has the focus, so a double press is harmless. */
-export function Confirm({ label, sure, onYes, disabled }: { label: string; sure: string; onYes: () => void; disabled?: boolean }) {
+export function Confirm({ label, sure, onYes, disabled, yes = "Delete" }: { label: string; sure: string; yes?: string; onYes: () => void; disabled?: boolean }) {
   const [asked, ask] = useState(false);
   return asked
-    ? <span className="confirm" role="group" aria-label={sure}><span role="status">{sure}</span> <button type="button" className="btn" disabled={disabled} onClick={onYes}>Delete</button> <button type="button" className="btn two" autoFocus onClick={() => ask(false)}>Keep</button></span>
+    ? <span className="confirm" role="group" aria-label={sure}><span role="status">{sure}</span> <button type="button" className="btn" disabled={disabled} onClick={onYes}>{yes}</button> <button type="button" className="btn two" autoFocus onClick={() => ask(false)}>Keep</button></span>
     : <button type="button" className="btn two" onClick={() => ask(true)}>{label}</button>;
 }
 

@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { db } from "./db.ts";
-import { freeId, lastPosition, moved, parseWeight, readDraft, weightText, type Course, type Draft, type Manifest } from "./model.ts";
+import { freeId, lastPosition, manifestFields, moved, parseWeight, readDraft, studied, weightText, type Course, type Draft, type Manifest } from "./model.ts";
 import { remove, save, useData, type Table } from "./store.ts";
-import { findPackages, importPackages, type Found } from "./packages.ts";
+import { switchVersion } from "./packages.ts";
+import { Import } from "./ImportPreview.tsx";
 import { Field, Order, Pick, submit, SubcategoryOptions, useAction } from "./forms.tsx";
-import { Icon, PageHead } from "./ui.tsx";
+import { PageHead } from "./ui.tsx";
 import { Notice, useTitle } from "./App.tsx";
 
 export function Organise() {
@@ -106,38 +107,14 @@ export function AddCourse() {
   );
 }
 
-export function Import({ where }: { where?: string }) {
-  const { slugs, courses } = useData(), act = useAction(), [pack, setPack] = useState<{ found: Found[]; problems: string[] }>(), [done, setDone] = useState<string[]>([]);
-  const all = pack && done.length === pack.found.length && done.length > 0;
-  return (
-    <div className="form">
-      <p>Choose a folder with one or more packages. Each package is a folder with its own <code>course.json</code>.</p>
-      <label className={courses.length ? "btn two file" : "btn file"}>Choose folder<input type="file" className="sr" multiple disabled={act.busy} {...{ webkitdirectory: "" }} onChange={async e => {
-        const list = [...(e.target.files ?? [])].map(f => ({ path: f.webkitRelativePath || f.name, blob: f as Blob }));
-        e.target.value = ""; setDone([]);
-        setPack(await findPackages(list));
-      }} /></label>
-      {pack && <>
-        {pack.problems.length > 0 && <div className="error" role="alert">{pack.problems.map(p => <p key={p}>{p}</p>)}</div>}
-        {pack.found.length === 0 && !pack.problems.length && <p role="alert">There is no course.json in that folder.</p>}
-        <ul className="lines">{pack.found.map(p => <li key={p.slug} className="line"><b>{p.code}</b><span className="soft">{done.includes(p.code) ? <><Icon name="check" />Imported</> : slugs.includes(p.slug) ? "Replaces its text and outline. Notes and progress stay." : p.place ? `${p.place.category}, ${p.place.subcategory}` : "New, in the category above"}</span></li>)}</ul>
-        {act.error}
-        <p className="sr" role="status">{act.busy ? `${done.length} of ${pack.found.length} imported` : ""}</p>
-        {all ? <p role="status">All imported. <Link to="/library">Open the library</Link></p>
-          : pack.found.length > 0 && <button className="btn" disabled={act.busy} onClick={() => { setDone([]); act.run(() => importPackages(pack.found, where, c => setDone(d => [...d, c]))); }}>{act.busy ? `Importing ${done.length + 1} of ${pack.found.length}` : `Import ${pack.found.length} ${pack.found.length === 1 ? "course" : "courses"}`}</button>}
-      </>}
-    </div>
-  );
-}
-
 const lines = (s: string) => s.split("\n").map(x => x.trim()).filter(Boolean);
 export function EditCourse() {
   const { id } = useParams(), { courses } = useData(), course = courses.find(c => c.id === id);
-  return course ? <CourseForm key={course.uuid} course={course} /> : <Notice title="Course not found">It may have been removed. <Link to="/library">Open the library</Link></Notice>;
+  return course ? <CourseForm key={`${course.uuid}:${course.version}`} course={course} /> : <Notice title="Course not found">It may have been removed. <Link to="/library">Open the library</Link></Notice>;
 }
 function CourseForm({ course }: { course: Course }) {
   useTitle(`Edit ${course.code}`);
-  const { tree, courses } = useData(), go = useNavigate(), act = useAction();
+  const { tree, courses, versions } = useData(), go = useNavigate(), act = useAction(), change = useAction(), older = versions.filter(v => v.course === course.id);
   const key = `learning-lab-draft:${course.uuid}:outline`;
   const [saved] = useState(() => ({ code: course.code, title: course.title, about: course.description, where: course.categoryId, goals: (course.objectives ?? []).join("\n"), before: (course.prerequisites ?? []).join("\n"),
     mods: course.modules.map((m): Draft => ({ ...m, weight: m.weight ? weightText(m.weight) : "" })) }));
@@ -149,11 +126,12 @@ function CourseForm({ course }: { course: Course }) {
   const ids = mods.flatMap(m => [m.id, ...m.lessons.map(l => l.id)]);
   const edit = (i: number, m: Partial<Draft>) => setMods(mods.map((x, k) => (k === i ? { ...x, ...m } : x)));
   const swap = <T,>(list: T[], i: number, by: number) => { const a = [...list]; [a[i], a[i + by]] = [a[i + by], a[i]]; return a; };
+  const [checked, setChecked] = useState(course.review?.on ?? ""), [remark, setRemark] = useState(course.review?.note ?? "");
   const newId = (s: string) => freeId(s + "-" + Date.now().toString(36), ids);
 
   const send = () => act.run(async () => {
     if (mods.some(m => parseWeight(m.weight) === null)) throw new Error("An exam weight isn't a percentage. Use 20 or 15-20.");
-    const manifest: Manifest = { entry: course.entry, entryLabel: course.entryLabel, source: course.source, ...(lines(goals).length && { objectives: lines(goals) }), ...(lines(before).length && { prerequisites: lines(before) }),
+    const manifest: Manifest = { ...manifestFields(course), objectives: lines(goals).length ? lines(goals) : undefined, prerequisites: lines(before).length ? lines(before) : undefined, review: checked ? { on: checked, ...(remark.trim() && { note: remark.trim() }) } : undefined,
       modules: mods.map(({ weight, ...m }) => ({ ...m, title: m.title.trim(), ...(parseWeight(weight) && { weight: parseWeight(weight)! }), lessons: m.lessons.map(l => ({ ...l, title: l.title.trim() })) })) };
     await save(() => db.from("courses").update({ code: code.trim(), title: title.trim(), description: about.trim(), manifest,
       ...(where !== course.categoryId && { category_id: where, position: lastPosition(courses.filter(c => c.categoryId === where)) }) }).eq("id", course.uuid), "courses");
@@ -170,6 +148,8 @@ function CourseForm({ course }: { course: Course }) {
         <Pick label="Category" value={where} onChange={setWhere}><SubcategoryOptions tree={tree} /></Pick>
         <Field label="Learning objectives" value={goals} onChange={setGoals} area={3} hint="One on each line" />
         <Field label="Prerequisites" value={before} onChange={setBefore} area={2} hint="One on each line" />
+        <div className="inline"><Field label="Text last checked on" type="date" value={checked} onChange={setChecked} />
+          <Field label="What you found" value={remark} onChange={setRemark} maxLength={500} placeholder="Still matches the official outline" /></div>
         <h2 className="group">Modules and lessons</h2>
         {mods.length === 0 && <p className="soft">No modules yet.</p>}
         {mods.map((m, i) => (
@@ -193,6 +173,11 @@ function CourseForm({ course }: { course: Course }) {
         <div className="buttons"><button className="btn" disabled={act.busy}>Save course</button><Link className="btn two" to={`/c/${course.id}`} onClick={forget}>Cancel</Link>
           <button type="button" className="btn two end" disabled={act.busy} onClick={() => act.run(async () => { await remove({ table: "courses", id: course.uuid, name: course.code }); forget(); go("/library"); })}>Remove course</button></div>
       </form>
+      {older.length > 0 && <section><header className="group"><h2>Earlier versions</h2></header>
+        <p>Kept when you import a course again. You're using version {course.version}. Your progress and notes stay the same whichever one you use.</p>
+        {change.error}
+        <ul className="lines panel">{older.map(v => <li key={v.version} className="line"><div><b>Version {v.version}</b><p className="soft">{v.title}, {v.lessons} {v.lessons === 1 ? "lesson" : "lessons"}, used until {studied(v.replaced)}</p></div>
+          <button className="btn two" disabled={change.busy} aria-label={`Use version ${v.version}`} onClick={() => change.run(async () => { await switchVersion(course.uuid, v.version); forget(); })}>Use this version</button></li>)}</ul></section>}
     </div>
   );
 }

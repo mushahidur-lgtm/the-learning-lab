@@ -5,6 +5,7 @@ import { deleteForever, flush, getProgress, hasUnsaved, holdPractice, putBack, s
 import { Confirm, useAction } from "./forms.tsx";
 import { useTitle } from "./App.tsx";
 import { BackupSection } from "./Backup.tsx";
+import { SecuritySection } from "./Security.tsx";
 import { PageHead } from "./ui.tsx";
 import { pickTheme, savedTheme, THEMES, type Theme } from "./theme.ts";
 
@@ -45,6 +46,7 @@ export function Settings() {
         <p>Signed in as {user?.email}.</p>
         {stuck && <p className="error" role="alert">Some changes haven't been saved online yet. They stay in this browser and are sent when you sign in here again.</p>}
         {out.error}<button className="btn two" disabled={out.busy} onClick={leave}>{stuck ? "Sign out anyway" : "Sign out"}</button></section>
+      <SecuritySection />
       <BackupSection />
       <section><header className="group"><h2>Import earlier progress</h2></header>
         <p>From the original CCAO-F page: open it where you studied, choose Save progress to a file, then choose that file here. Results are added to what you have.</p>

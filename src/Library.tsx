@@ -6,7 +6,7 @@ import { SubcategoryOptions } from "./forms.tsx";
 import { Icon, PageHead, WeightRule } from "./ui.tsx";
 import { useTitle } from "./App.tsx";
 
-const Import = lazy(() => import("./Manage.tsx").then(m => ({ default: m.Import })));
+const Import = lazy(() => import("./ImportPreview.tsx").then(m => ({ default: m.Import })));
 
 /** Status in words, with a mark for a finished course. */
 export function Status({ course, p }: { course: Course; p: CourseProgress }) {

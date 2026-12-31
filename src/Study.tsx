@@ -7,6 +7,7 @@ import { Confirm, Field, Order, Pick, submit, useAction } from "./forms.tsx";
 import { Icon, PageHead, Tick, WeightChart } from "./ui.tsx";
 import { CourseRow } from "./Library.tsx";
 import { useTitle } from "./App.tsx";
+import { Today } from "./Revision.tsx";
 
 const lessonTitle = (c: Course, id: string) => lessonsOf(c).find(l => l.id === id)?.title ?? "A lesson that was removed";
 
@@ -38,6 +39,7 @@ export function Dashboard() {
           <WeightChart course={now} progress={p} to={`/c/${now.id}`} />
         </div>
       </section>}
+      {courses.length > 0 && <Today />}
       {others.length > 0 && <section><header className="group"><h2>Also in progress</h2></header><ul className="rows panel">{others.slice(0, 4).map(c => <CourseRow key={c.id} course={c} p={progress[c.id]} />)}</ul></section>}
       {upcoming.length > 0 && <section><header className="group"><h2>Next in your paths</h2></header><ul className="rows panel">{upcoming.map(({ x, c }) => <CourseRow key={x.id} course={c} p={progress[c.id] ?? EMPTY} note={x.title} />)}</ul></section>}
 

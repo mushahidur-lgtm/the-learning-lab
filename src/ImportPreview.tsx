@@ -1,0 +1,51 @@
+import { useState } from "react";
+import { Link } from "react-router";
+import { findPackages, importPackages, previewImport, type Change } from "./packages.ts";
+import { useData } from "./store.ts";
+import { useAction } from "./forms.tsx";
+import { Icon } from "./ui.tsx";
+
+const n = (x: number, one: string, many = one + "s") => `${x} ${x === 1 ? one : many}`;
+const List = ({ title, items }: { title: string; items: string[] }) => items.length === 0 ? null : <div><h4>{title}</h4><ul>{items.map((x, i) => <li key={i}>{x}</li>)}</ul></div>;
+/** What would be lost from view. It stays in the earlier version. */
+const risky = (c: Change) => c.removed.length + c.edited.length + c.textLost.length;
+const summary = (c: Change) => c.is === "new" ? `New, ${n(c.added.length, "lesson")}` : c.is === "same" ? "Nothing changed" : [
+  c.back && "Comes back into the library", c.added.length && n(c.added.length, "new lesson"), c.changed.length + c.edited.length && n(c.changed.length + c.edited.length, "changed lesson"), c.removed.length && `${n(c.removed.length, "lesson")} taken out`, c.textLost.length && `${n(c.textLost.length, "lesson")} without text`, c.details && "Outline or course details",
+].filter(Boolean).join(", ");
+
+export function Import({ where }: { where?: string }) {
+  const { courses, upgraded } = useData(), look = useAction(), go = useAction(), [list, setList] = useState<Change[]>(), [problems, setProblems] = useState<string[]>([]), [off, setOff] = useState<string[]>([]), [step, setStep] = useState(""), [done, setDone] = useState(0);
+  const todo = list?.filter(c => c.is !== "same") ?? [], chosen = todo.filter(c => !off.includes(c.found.slug)), warn = chosen.reduce((s, c) => s + risky(c), 0);
+  if (!upgraded) return <p className="soft">Importing needs the database update described in the README.</p>;
+  return (
+    <div className="form wide">
+      <p>Choose a folder with one or more packages. Each package is a folder with its own <code>course.json</code>. You see what would change before anything does.</p>
+      <label className={courses.length ? "btn two file" : "btn file"}>{look.busy ? "Comparing with your library" : "Choose folder"}<input type="file" className="sr" multiple disabled={look.busy || go.busy} {...{ webkitdirectory: "" }} onChange={e => {
+        const files = [...(e.target.files ?? [])].map(f => ({ path: f.webkitRelativePath || f.name, blob: f as Blob }));
+        e.target.value = ""; if (!files.length) return;
+        setDone(0); setList(undefined); setOff([]); setProblems([]);
+        look.run(async () => { const p = await findPackages(files); setProblems(p.problems.length || p.found.length ? p.problems : ["There is no course.json in that folder."]); if (p.found.length) setList(await previewImport(p.found)); });
+      }} /></label>
+      {look.error}
+      {problems.length > 0 && <div className="error" role="alert">{problems.map(p => <p key={p}>{p}</p>)}</div>}
+      {list && <>
+        <ul className="lines panel changes">{list.map(c => { const f = c.found, id = `i-${f.slug}`;
+          return <li key={f.slug} className="change">
+            <div className="line"><label>{c.is === "same" ? <Icon name="check" /> : <input type="checkbox" checked={!off.includes(f.slug)} disabled={go.busy} aria-describedby={id} onChange={() => setOff(off.includes(f.slug) ? off.filter(x => x !== f.slug) : [...off, f.slug])} />}<b>{f.code}</b></label>
+              <span className="soft" id={id}>{summary(c)}{c.is === "new" && (f.place ? `, in ${f.place.subcategory}` : ", in the category above")}</span></div>
+            {c.is === "update" && <details className="more"><summary><Icon name="right" /><span>What changes in {f.code}</span></summary>
+              <List title="New lessons" items={c.added} /><List title="Changed lessons" items={c.changed} />
+              <List title="Edited by you in the app, and replaced by the package's text" items={c.edited} />
+              <List title="Lessons that lose their text, because the package has none" items={c.textLost} />
+              <List title="Lessons taken out" items={c.removed.map(r => r.title + (r.kept && `. You have ${r.kept} on it, which is kept but no longer shown in the course`))} /></details>}</li>; })}</ul>
+        {warn > 0 && <p className="notice" role="note">{n(warn, "lesson")} would be replaced or taken out. The version you have now is kept, and you can go back to it from Edit course.</p>}
+        {go.error}
+        <p className="sr" role="status">{go.busy ? step.replace(/\d+ of /, "") : ""}</p>
+        {done ? <p role="status">{n(done, "course")} imported. <Link to="/library">Open the library</Link></p>
+          : todo.length === 0 ? <p role="status">Your library already has all of this.</p>
+          : <div className="buttons"><button className="btn" disabled={go.busy || !chosen.length} onClick={() => go.run(async () => { await importPackages(chosen.map(c => c.found), where, setStep); setDone(chosen.length); })}>{go.busy ? step || "Importing" : `Import ${n(chosen.length, "course")}`}</button>
+            <button className="btn two" disabled={go.busy} onClick={() => setList(undefined)}>Cancel</button></div>}
+      </>}
+    </div>
+  );
+}

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- An interactive course's own page is written into this one, and this policy goes on applying to it: it can run its own code, and load nothing. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Course page</title>
+<script>
+addEventListener("message", function page(e) {
+  if (e.source !== parent || !e.data || e.data.type !== "frame:page") return;
+  removeEventListener("message", page);
+  document.open(); document.write(e.data.html); document.close();
+});
+if (parent !== window) parent.postMessage({ type: "frame:ready" }, "*");
+</script>
+</head>
+<body></body>
+</html>

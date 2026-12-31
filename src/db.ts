@@ -1,4 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
+import { KEY, URL } from "./project.ts";
 
-// Both values are public by design: the database only answers the signed-in owner (supabase/migrations)
-export const db = createClient(import.meta.env.VITE_SUPABASE_URL ?? "https://cnbrfkkputdyswryxntf.supabase.co", "sb_publishable_252epKRnB-dYPRMI_h4QsQ_4F23sfq8");
+/** A password link that is too old comes back with an error in its address, which the client below then clears. */
+export const linkFailed = /[#&?]error_code=/.test(location.hash + location.search);
+export const db = createClient(import.meta.env.VITE_SUPABASE_URL ?? URL, KEY);

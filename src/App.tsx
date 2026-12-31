@@ -5,9 +5,11 @@ import { Drawer, Icon, PageHead, useDrawer, useMedia } from "./ui.tsx";
 import { Brand, Sidebar } from "./Sidebar.tsx";
 import { Library } from "./Library.tsx";
 import { SignIn } from "./SignIn.tsx";
+import { NextStep } from "./Security.tsx";
 
 const page = <K extends string>(get: () => Promise<Record<K, ComponentType>>, name: K) => () => get().then(m => ({ default: m[name] }), () => ({ default: PageFailed }));
 const manage = () => import("./Manage.tsx"), study = () => import("./Study.tsx"), account = () => import("./Account.tsx");
+const Revision = lazy(page(() => import("./Revision.tsx"), "Revision"));
 const Organise = lazy(page(manage, "Organise")), AddCourse = lazy(page(manage, "AddCourse"));
 const Dashboard = lazy(page(study, "Dashboard")), Notes = lazy(page(study, "Notes")), Bookmarks = lazy(page(study, "Bookmarks")), Paths = lazy(page(study, "Paths")), Settings = lazy(page(account, "Settings"));
 // Holds the Markdown reader, which the other pages don't need
@@ -19,7 +21,7 @@ const SIDE = "learning-lab-sidebar";
 const savedSide = () => { try { const v = localStorage.getItem(SIDE); return v === null ? undefined : v === "open"; } catch { return undefined; } };
 
 export function App() {
-  const { user, data, loadFailed, waiting, volatile, rejected, undo } = useStore(), [undoing, setUndoing] = useState(""), was = useRef(user);
+  const { user, data, loadFailed, waiting, volatile, rejected, undo, step } = useStore(), [undoing, setUndoing] = useState(""), was = useRef(user);
   const [menu, showMenu, closeMenu] = useDrawer("menu");
   const [picked, setPicked] = useState(savedSide);
   const small = useMedia("(max-width:900px)"), medium = useMedia("(max-width:1500px)");
@@ -40,6 +42,7 @@ export function App() {
 
   if (user === undefined) return <p className="wait soft" role="status">Loading</p>;
   if (user === null) return <SignIn />;
+  if (step) return <NextStep />;
   const takeBack = async () => { setUndoing("busy"); try { await undo!.run(); dismiss("undo"); setUndoing(""); } catch (e: any) { setUndoing(e.message); } };
   return (
     <div className={`shell ${small ? "small" : open ? "wide" : "rail"}`}>
@@ -69,6 +72,7 @@ export function App() {
               <Route path="/c/:id/*" element={<CourseWorkspace />} />
               <Route path="/" element={<Dashboard />} />
               <Route path="/paths" element={<Paths />} />
+              <Route path="/revision" element={<Revision />} />
               <Route path="/notes" element={<Notes />} />
               <Route path="/bookmarks" element={<Bookmarks />} />
               <Route path="/settings" element={<Settings />} />

@@ -3,12 +3,15 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { savedTheme, withTheme } from "./theme.ts";
-import { callouts, canon, EMPTY, hasNotes, lessonsOf, moduleDone, slugify, stats, studied, weightText, type Course, type CourseProgress, type Manifest } from "./model.ts";
+import { callouts, canon, EMPTY, hasNotes, lessonsOf, longDay, moduleDone, slugify, manifestFields, stats, studied, weightText, type Course, type CourseProgress, type Manifest } from "./model.ts";
 import { db } from "./db.ts";
 import { afterSave, unseen, type Lessons } from "./sync.ts";
-import { getFile, getProgress, mergedPractice, putFile, resetProgress, save, setMark, setNote, setProgress, useData } from "./store.ts";
+import { emptied, framed, readMessage, type Practice } from "./practice.ts";
+import interFile from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import { getFile, getProgress, mergedPractice, offerUndo, putFile, resetProgress, save, setMark, setNote, setProgress, useData } from "./store.ts";
 import { Field, submit, useAction } from "./forms.tsx";
 import { UdemyForLesson, UdemySection } from "./Udemy.tsx";
+import { Rate, useDue } from "./Revision.tsx";
 import { Quiz } from "./Quiz.tsx";
 import { Drawer, Icon, jump, PageHead, Tick, useDrawer, useMedia, WeightChart } from "./ui.tsx";
 import { Notice, useTitle } from "./App.tsx";
@@ -43,7 +46,7 @@ export function CourseWorkspace() {
 
 function Overview({ course, p }: { course: Course; p: CourseProgress }) {
   useTitle(course.code);
-  const s = stats(course, p), order = lessonsOf(course), notes = hasNotes(course), aims = course.objectives || course.prerequisites || course.source;
+  const s = stats(course, p), order = lessonsOf(course), notes = hasNotes(course), aims = course.objectives || course.prerequisites || course.source || course.review;
   return (
     <div className="page overview">
       <PageHead title={course.title}>{course.description}</PageHead>
@@ -82,7 +85,8 @@ function Overview({ course, p }: { course: Course; p: CourseProgress }) {
       {aims && <div className="aims">
         {course.objectives && <section><h2>What you will learn</h2><ul>{course.objectives.map(x => <li key={x}>{x}</li>)}</ul></section>}
         {course.prerequisites && <section><h2>Before you start</h2><ul>{course.prerequisites.map(x => <li key={x}>{x}</li>)}</ul></section>}
-        {course.source && <section><h2>Outline source</h2><p className="soft">{course.source.url ? <a href={course.source.url} target="_blank" rel="noreferrer">{course.source.label}</a> : course.source.label}, checked {new Date(course.source.checked + "T00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}.</p></section>}
+        {course.source && <section><h2>Outline source</h2><p className="soft">{course.source.url ? <a href={course.source.url} target="_blank" rel="noreferrer">{course.source.label}</a> : course.source.label}{longDay(course.source.checked) && `, checked ${longDay(course.source.checked)}`}.</p></section>}
+        {course.review && <section><h2>Text checked</h2><p className="soft">{longDay(course.review.on)}{course.review.note && `. ${course.review.note}`}</p></section>}
       </div>}
     </div>
   );
@@ -132,13 +136,13 @@ function PackageImage({ course, path, alt }: { course: Course; path: string; alt
     let url = "", live = true;
     getFile(course.uuid, decodeURIComponent(path)).then(b => { if (live) set(url = URL.createObjectURL(b)); }, () => {});
     return () => { live = false; URL.revokeObjectURL(url); };
-  }, [course.uuid, path]);
+  }, [course.uuid, course.folder, path]);
   return src ? <img src={src} alt={alt} /> : <span className="soft">{alt}</span>;
 }
 
 type Text = { key?: string; text?: string; failed?: boolean; missing?: boolean };
 function useText(course: Course | undefined, path: string | undefined) {
-  const uuid = course?.uuid, url = path && `${uuid}/${path}`;
+  const uuid = course?.uuid, url = path && `${uuid}/${course?.folder ?? ""}/${path}`;
   const [s, set] = useState<Text>({});
   const [tries, setTries] = useState(0);
   useEffect(() => {
@@ -195,7 +199,7 @@ function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
   const finished = (useLocation().state as { finished?: string } | null)?.finished, main = useRef<HTMLButtonElement>(null);
   const all = lessonsOf(course), i = all.findIndex(l => l.id === lessonId), lesson = all[i];
   const mod = course.modules.find(m => m.lessons.includes(lesson));
-  const t = useText(course, lesson?.file), { notes, marks } = useData(), [writing, write] = useState(""), noteBox = `note-${lessonId}`;
+  const t = useText(course, lesson?.file), { notes, marks } = useData(), [writing, write] = useState(""), due = useDue(), noteBox = `note-${lessonId}`;
   useTitle(lesson ? `${lesson.title}, ${course.code}` : "Lesson not found");
   const here = lesson?.file && lesson.id; // opening an empty outline lesson isn't studying
   useEffect(() => { if (here) setProgress(course.id, x => ({ ...x, at: here })); }, [course.id, here]);
@@ -215,8 +219,7 @@ function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
   const note = notes.find(n => n.course === course.id && n.lesson === lesson.id)?.body ?? "", marked = marks.some(m => m.course === course.id && m.lesson === lesson.id);
   const file = lesson.file ?? `lessons/${slugify(lesson.id) || i}.md`;
   const addFile = () => save(() => {
-    const { modules, entry, entryLabel, objectives, prerequisites, source } = course;
-    const manifest: Manifest = { entry, entryLabel, objectives, prerequisites, source, modules: modules.map(m => ({ ...m, lessons: m.lessons.map(l => (l.id === lesson.id ? { ...l, file } : l)) })) };
+    const manifest: Manifest = { ...manifestFields(course), modules: course.modules.map(m => ({ ...m, lessons: m.lessons.map(l => (l.id === lesson.id ? { ...l, file } : l)) })) };
     return db.from("courses").update({ manifest }).eq("id", course.uuid);
   }, "courses");
   const forwardLabel = done ? (next ? "Next lesson" : "Back to overview") : next ? "Mark done and continue" : "Mark done and finish";
@@ -245,6 +248,7 @@ function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
             <textarea id={noteBox} rows={4} maxLength={100000} value={note} onChange={e => setNote(course.id, lesson.id, e.target.value)} placeholder="Write what you want to remember" aria-describedby="note-help" />
             <p id="note-help" className="soft">Saves as you type. All notes are in <Link to="/notes">My Notes</Link>.</p></section>
           {done && <p className="isdone"><Tick on /><span>Done <span className="soft">{studied(p.done[lesson.id])}</span></span> <button className="btn two" onClick={() => { mark(false); main.current?.focus(); }}>Mark as not done</button></p>}
+          {due.some(d => d.course === course && d.lesson === lesson) && <div className="isdone" role="group" aria-label="Revision"><span>Due for revision. How well did you remember it?</span> <Rate course={course} lesson={lesson} /></div>}
           <footer className="pn">
             {prev ? <Link className="prev" to={to(prev.id)}><span className="way"><Icon name="left" />Previous</span><span className="soft">{prev.title}</span></Link> : <span />}
             {small && <button className="contents" aria-haspopup="dialog" onClick={showContents}><Icon name="list" />Contents</button>}
@@ -260,33 +264,36 @@ function LessonPage({ course, p }: { course: Course; p: CourseProgress }) {
   );
 }
 
-type Saved = { P?: object; X?: object };
 /** Practice results with the app's own list of finished lessons, which is always the right one. */
-const withLessons = (s: Saved | undefined, read: Lessons) => ({ P: { ...s?.P, read }, X: s?.X });
+const withLessons = (s: Practice | undefined, read: Lessons) => ({ P: { ...s?.P, read }, X: s?.X });
+
+let inter: Promise<string> | undefined;
+/** The app's own font, in a form a page without any network can use. Without it the page still works. */
+const font = () => inter ??= fetch(interFile).then(r => r.blob()).then(b => new Promise<string>((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result as string); r.onerror = no; r.readAsDataURL(b); })).catch(() => { inter = undefined; return ""; });
 
 /**
- * Runs a package's own page in a sandbox with no access to the shell, its storage or sign-in.
+ * Runs a package's own page in a sandbox with no access to the shell, its storage, its sign-in or the network (public/frame.html).
  * The page asks for its saved state and posts it back; "read" in that state is the list of finished lessons.
  * Its saves can only add finished lessons. Lessons finished elsewhere while it is open are sent to it.
  * When results also came from another device, the page gets a second course:load marked merge, combines both and saves.
- * It can also ask to open a lesson or to clear the course. Messages are listed in docs/design/UX-DECISIONS.md.
+ * It can also ask to open a lesson or to clear the course. Everything it sends is checked in practice.ts.
  */
 function Interactive({ course }: { course: Course }) {
   useTitle(`${course.code} ${course.entryLabel ?? "interactive"}`);
   const frame = useRef<HTMLIFrameElement>(null), go = useNavigate(), [params, setParams] = useSearchParams();
-  const [state, setState] = useState<"loading" | "slow" | "ready">("loading"), [tries, setTries] = useState(0);
-  const lesson = useRef(params.get("lesson")), { progress, held } = useData(), entry = course.entry, uuid = course.uuid, [src, setSrc] = useState("");
+  const [state, setState] = useState<"loading" | "slow" | "ready">("loading"), [tries, setTries] = useState(0), [refused, setRefused] = useState("");
+  const lesson = useRef(params.get("lesson")), { progress, held } = useData(), entry = course.entry, uuid = course.uuid, folder = course.folder, [html, setHtml] = useState("");
   /** What the page is known to have, so its own saves aren't sent back to it */
-  const has = useRef(""), merging = useRef(false), saved = progress[course.id]?.state as Saved | undefined, done = progress[course.id]?.done, other = held[course.id];
+  const has = useRef(""), merging = useRef(false), saved = progress[course.id]?.state as Practice | undefined, done = progress[course.id]?.done, other = held[course.id];
   const known = useRef<Lessons>({});
-  // Storage serves HTML as plain text, so the page is loaded from a local copy.
+  const again = () => { setHtml(""); setState("loading"); setTries(n => n + 1); };
   // shortcut: files the page links to beside itself won't load, inline them or serve packages from their own address
   useEffect(() => {
     if (!entry) return;
-    let url = "", live = true;
-    getFile(uuid, entry).then(b => b.text()).then(html => { if (live) setSrc(url = URL.createObjectURL(new Blob([withTheme(html, savedTheme())], { type: "text/html" }))); }, () => live && setState("slow"));
-    return () => { live = false; URL.revokeObjectURL(url); };
-  }, [uuid, entry, tries]);
+    let live = true;
+    Promise.all([getFile(uuid, entry).then(b => b.text()), font()]).then(([page, face]) => { if (live) setHtml(framed(withTheme(page, savedTheme()), face)); }, () => live && setState("slow"));
+    return () => { live = false; };
+  }, [uuid, entry, folder, tries]);
   useEffect(() => {
     if (state !== "ready") return;
     const results = saved !== undefined && (other !== undefined || canon(saved) !== has.current), lessons = done ?? {};
@@ -300,15 +307,21 @@ function Interactive({ course }: { course: Course }) {
     const t = setTimeout(() => setState("slow"), 5000);
     return () => clearTimeout(t);
   }, [state]);
-  const heldNow = useRef(other);
-  heldNow.current = other;
+  const heldNow = useRef(other), page = useRef(html), whole = useRef<CourseProgress>(undefined);
+  heldNow.current = other; page.current = html;
   useEffect(() => {
     const ids = new Set(lessonsOf(course).map(l => l.id));
+    // The page's word alone isn't enough to lose results for good
+    const canUndo = (was: CourseProgress, text: string) => offerUndo(text, async () => { setProgress(course.id, () => was, was.last); whole.current = undefined; again(); });
     const onMessage = (e: MessageEvent) => {
       if (!frame.current || e.source !== frame.current.contentWindow) return;
-      const p = getProgress(course.id), saved = p.state as Saved | undefined;
-      if (e.data?.type === "course:ready") {
-        const held = heldNow.current as Saved | undefined;
+      // "*" because a sandboxed page has no address of its own. The site's policy keeps the frame from going anywhere else.
+      if (e.data?.type === "frame:ready") { frame.current.contentWindow!.postMessage({ type: "frame:page", html: page.current }, "*"); return; }
+      const m = readMessage(e.data, ids), p = getProgress(course.id), saved = p.state as Practice | undefined;
+      if (!m) return;
+      if (m.type === "bad") { setRefused(m.why); return; }
+      if (m.type === "ready") {
+        const held = heldNow.current as Practice | undefined;
         has.current = canon(p.state); known.current = p.done;
         frame.current.contentWindow!.postMessage({ type: "course:load", data: withLessons(saved, p.done), lesson: lesson.current, at: p.at }, "*");
         if (held !== undefined) { merging.current = true; frame.current.contentWindow!.postMessage({ type: "course:load", merge: true, data: withLessons(held, p.done) }, "*"); }
@@ -316,15 +329,20 @@ function Interactive({ course }: { course: Course }) {
         // Used once, so a reload returns to the set in progress instead of starting another
         if (lesson.current) { lesson.current = null; setParams({}, { replace: true }); }
       }
-      if (e.data?.type === "course:open" && ids.has(e.data.lesson)) go(`/c/${course.id}/l/${e.data.lesson}`);
-      if (e.data?.type === "course:reset") { has.current = canon(e.data.data); resetProgress(course.id, e.data.data); }
-      if (e.data?.type === "course:save" && e.data.data && typeof e.data.data === "object") {
-        const read: unknown = e.data.data.P?.read;
-        const done = afterSave(p.done, read, known.current, ids);
+      if (m.type === "open") go(`/c/${course.id}/l/${m.lesson}`);
+      if (m.type === "reset") {
+        // The page has already saved its empty results by now, so the copy is from before that
+        const was = whole.current ?? p;
+        has.current = canon(m.state); resetProgress(course.id, m.state);
+        canUndo(was, `${course.code} was reset: its practice results and finished lessons are cleared.`);
+      }
+      if (m.type === "save") {
+        const read = m.state.P?.read, done = afterSave(p.done, read, known.current, ids);
+        if (emptied(saved, m.state)) { whole.current = p; canUndo(p, `The practice results of ${course.code} were cleared.`); }
         known.current = { ...known.current, ...(read as Lessons | undefined) };
-        has.current = canon(e.data.data);
+        has.current = canon(m.state); setRefused("");
         if (merging.current) { merging.current = false; mergedPractice(course.id); }
-        setProgress(course.id, x => ({ ...x, done, state: e.data.data }));
+        setProgress(course.id, x => ({ ...x, done, state: m.state }));
       }
     };
     addEventListener("message", onMessage);
@@ -332,7 +350,8 @@ function Interactive({ course }: { course: Course }) {
   }, [course, go, setParams]);
   if (!course.entry) return <Notice title="No practice here">This course doesn't have an interactive page.</Notice>;
   return <>
-    {state !== "ready" && <p className="wait" role="status">{state === "loading" ? "Loading" : <>This page hasn't loaded yet. <button className="btn two" onClick={() => { setSrc(""); setState("loading"); setTries(n => n + 1); }}>Try again</button></>}</p>}
-    {src && <iframe key={src} ref={frame} className="frame" title={`${course.code} ${course.entryLabel ?? "interactive page"}`} src={src} sandbox="allow-scripts" />}
+    {refused && <p className="alert" role="alert">This page sent something that can't be saved: {refused}. Your last saved results are kept.</p>}
+    {state !== "ready" && <p className="wait" role="status">{state === "loading" ? "Loading" : <>This page hasn't loaded yet. <button className="btn two" onClick={again}>Try again</button></>}</p>}
+    {html && <iframe key={tries} ref={frame} className="frame" title={`${course.code} ${course.entryLabel ?? "interactive page"}`} src={import.meta.env.BASE_URL + "frame.html"} sandbox="allow-scripts" referrerPolicy="no-referrer" />}
   </>;
 }
