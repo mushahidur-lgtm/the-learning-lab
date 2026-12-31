@@ -42,7 +42,7 @@ flowchart LR
 2. Each evening they do **10 questions, weakest first** and read the explanations.
 3. They repeat a drill until every item is right.
 4. In the final week they take the **Full mock**: 60 questions in 103 minutes.
-5. The result shows each domain. **Practise missed questions** starts a set with the wrong ones.
+5. The result shows each domain. **Practise missed questions** starts a set with every question last answered wrong, and those left open in this mock.
 
 ![The two mock exams and past results](screenshots/23-mock-exam.jpg)
 
@@ -78,20 +78,22 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  A[Sign out on all devices] --> B[Change password] --> C[Sign out on all devices again] --> D[Check two-step sign-in] --> E[Download a backup]
+  A[Replace the authenticator app] --> B[Sign out on all devices] --> C[Change password] --> D[Sign out on all devices again] --> E[Download a backup]
 ```
 
-1. On the computer, the owner opens **Settings** and chooses **Sign out on all devices**.
-2. They sign in again and choose **Change password**.
-3. They sign out on all devices once more, so no sign-in from the time between stays.
-4. If the phone had the authenticator app, they add a new app and remove the old one. This works only while they still have another app.
-5. They download a backup with a password.
+**First, if the phone had the authenticator app:** stay signed in on the computer. Signing out without another app locks you out.
+
+1. On the computer, the owner opens **Settings**. With two-step sign-in on, they choose **Add another app**, scan the code with another device, and then remove the lost phone's app from the list.
+2. They choose **Sign out on all devices**.
+3. They sign in again, with the new app, and choose **Change password**.
+4. They sign out on all devices once more, so no sign-in from the time between stays.
+5. They sign in and download a backup with a password.
 
 ![Account and password settings](screenshots/16-settings.jpg)
 
 | At the end | |
 |---|---|
 | **Safe** | The phone can't open the library any more, after up to about an hour |
-| **Remember** | With two-step sign-in on, a second app has to exist **before** the phone is lost |
+| **Remember** | A second app, added before anything is lost, saves the first step |
 
-**If the phone was the only authenticator app:** remove the factor in the Supabase dashboard, under Authentication, Users.
+**If no computer is signed in and the phone had the only app:** remove the factor in the Supabase dashboard, under Authentication, Users.

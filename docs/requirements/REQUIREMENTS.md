@@ -103,7 +103,7 @@ The package format is in the [project README](../../README.md#add-a-course), the
 
 ## 9. Left out on purpose
 
-More accounts, sharing, a phone app, opening the site offline, automatic backups, reminders, reading anything from Udemy, and practice pages for the other nine certifications.
+More accounts, sharing, a phone app, opening the site offline, automatic backups, reminders, and reading anything from Udemy.
 
 ## 10. When it counts as finished
 

@@ -32,8 +32,8 @@
 
 | Question | Where to look | Then |
 |---|---|---|
-| Did you study on the days you planned? | Study sessions on the Revision page | If not, ask what got in the way before adding features |
-| Do lessons stay in your memory? | How often you chose **Need more work** at the second revision | If most of the time, use shorter gaps |
+| Did you study on the days you planned? | Study sessions on the Revision page. It shows the last 14 study days, so look in week 2 and week 4 | If not, ask what got in the way before adding features |
+| Do lessons stay in your memory? | Keep a tally of **Knew it** and **Need more work**. The site keeps only the last rating of each lesson | If you often need more work, use shorter gaps |
 | Are weak topics right? | Needs more work, against your own feeling | If not, look at the rule of 4 answers and 70% |
 | Did you miss practice in other courses? | Your own notes | If so, choose one course to write questions for |
 | What did you never open? | Paths, objectives, Udemy links | Leave it alone, or remove it later |

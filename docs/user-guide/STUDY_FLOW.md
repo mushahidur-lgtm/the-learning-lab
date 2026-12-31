@@ -90,7 +90,7 @@ Mock exam
    └─ Submit ... asks again if questions are unanswered
       ├─ score, and result per domain
       ├─ every question with its explanation
-      └─ Practise missed questions
+      └─ Practise missed questions: all last answered wrong, and those left open here
 ```
 
 The clock starts at once, and the exam ends by itself when the time is up. An unanswered question lowers the score, but doesn't count as a wrong answer in your practice results. The page itself says that the real pass mark, a scaled 720, isn't the same as 72% correct.
