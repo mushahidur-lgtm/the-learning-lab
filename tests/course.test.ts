@@ -18,9 +18,16 @@ test("the CCAO-F page in the repository is what its data makes, with the same qu
   assert.deepEqual(MOCK.map((m: any) => m.slice(0, 4)), [[20, 34, "Short mock", [3, 4, 3, 4, 3, 3]], [60, 103, "Full mock", null]]);
 });
 
+test("CCAO-F's mock exam has 60 questions of its own, spread like the exam", () => {
+  const { QB, MQ, SK, DOM } = data(buildPage(CCAO)); assert.equal(MQ.length, 60);
+  assert.deepEqual(DOM.map((_: any, d: number) => MQ.filter((q: any) => SK.find((k: any) => k[0] === q[0])[1] === d).length), [9, 12, 9, 11, 9, 10]);
+  assert.ok(SK.every((k: any) => MQ.filter((q: any) => q[0] === k[0]).length >= 2), "every lesson has at least two");
+  const said = new Set(QB.flatMap((q: any) => [q[1], q[4]])); assert.ok(MQ.every((q: any) => !said.has(q[1]) && !said.has(q[4])), "none is in Practice");
+});
+
 test("in CCAO-F the length of an answer doesn't give it away, neither the longest nor the shortest", () => {
-  const { questions } = JSON.parse(text(CCAO, "practice.json")), size = (q: any) => q.answers.map((a: string) => a.length);
-  for (const [name, end] of [["longest", Math.max], ["shortest", Math.min]] as const) { const n = questions.filter((q: any) => size(q)[0] === end(...size(q))).length; assert.ok(n <= questions.length * 0.35, `the right answer is the ${name}, or tied for it, in ${n} of ${questions.length}`); }
+  const { questions: bank, mock } = JSON.parse(text(CCAO, "practice.json")), size = (q: any) => q.answers.map((a: string) => a.length);
+  for (const questions of [bank, mock.questions]) for (const [name, end] of [["longest", Math.max], ["shortest", Math.min]] as const) { const n = questions.filter((q: any) => size(q)[0] === end(...size(q))).length; assert.ok(n <= questions.length * 0.35, `the right answer is the ${name}, or tied for it, in ${n} of ${questions.length}`); }
   const { errors, warnings } = checkCourse(CCAO); assert.deepEqual(errors, []); assert.ok(warnings.some(w => /s14.*s15.*s16.*s17/.test(w)));
 });
 
