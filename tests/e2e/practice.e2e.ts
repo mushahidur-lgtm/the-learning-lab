@@ -1,7 +1,11 @@
 // The real CCAO-F page inside the locked-down frame.
 import assert from "node:assert/strict";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { after, test } from "node:test";
 import { firefox, webkit, chromium } from "playwright";
+import { buildPage, checkCourse } from "../../tools/course.ts";
+import { NASTY, smallCourse } from "../support/course.ts";
 import { site, starts, until } from "./site.ts";
 
 const s = await site({ courses: ["ccao-f"] }); after(s.close);
@@ -18,6 +22,31 @@ test("it loads with the app's typeface and saved results in every engine", { con
     assert.equal(await f.evaluate(async () => { await document.fonts.ready; await document.fonts.load("16px Inter"); return [...document.fonts].some(x => x.family.replace(/["']/g, "") === "Inter" && x.status === "loaded"); }), true);
     assert.deepEqual(errors, []);
   })));
+});
+
+test("results saved by the page as it was before the template still load, every one of them", async () => {
+  const old = JSON.parse(readFileSync(new URL("../fixtures/ccao-f-saved.json", import.meta.url), "utf8")); old.X.mk.end = Date.now() + 36e5; // else its time is up
+  // The app keeps finished lessons in a table of their own and hands them to the page
+  await s.d.as(s.me, async q => { await q("update public.course_state set state = $1", [JSON.stringify(old)]); for (const l of Object.keys(old.P.read)) await q("insert into public.lesson_progress (course_id, lesson_id) values ($1, $2) on conflict do nothing", [s.uuids["ccao-f"], l]); });
+  const p = await s.device(); await p.goto("/c/ccao-f/practice"); const f = frameOf(p); await f.locator("#map button").first().waitFor(); await p.locator(".wait").waitFor({ state: "detached" });
+  await f.getByRole("link", { name: "Questions" }).click(); await f.getByText("Question 2 of 10").waitFor(); await f.getByRole("link", { name: "Drills" }).click(); await f.getByText("2 of 8").waitFor();
+  await f.getByRole("link", { name: "Mock exam" }).click(); await f.getByText("2 of 20 answered").waitFor(); await f.getByRole("link", { name: "Today" }).click(); await f.getByRole("button", { name: "Take a mock exam" }).waitFor(); // what it offers when all 21 are finished
+  await f.locator("#date").fill("2027-03-01"); await until(async () => (await state()).P.date === "2027-03-01", "it is saved again");
+  const now = await state(); for (const k of ["q", "drill", "mocks"]) assert.deepEqual(now.P[k], old.P[k], k); assert.deepEqual(now.X, old.X); assert.equal((await s.rows("lesson_progress")).length, 21); await s.d.pg.query("delete from public.lesson_progress");
+});
+
+test("a new course's page works in the app, and its mock questions never reach Practice", async () => {
+  const dir = smallCourse(); writeFileSync(join(dir, "index.html"), buildPage(dir)); assert.deepEqual(checkCourse(dir).errors, []);
+  const p = await s.device(), errors: string[] = []; p.on("pageerror", e => errors.push(e.message)); await p.goto("/add"); await p.getByLabel("Choose folder").setInputFiles(dir); await p.getByRole("button", { name: "Import 1 course" }).click(); await p.getByRole("link", { name: "Open course" }).click();
+  await p.goto("/c/tiny/practice"); const f = frameOf(p); await f.locator("#map button").first().waitFor(); await p.locator(".wait").waitFor({ state: "detached" }); await f.getByText("Two domains, sized by exam weight").waitFor(); await f.getByText("40–45%").waitFor();
+  await f.getByRole("link", { name: "Mock exam" }).click(); await f.getByText("Its questions aren't in Practice.").waitFor(); await f.locator('[data-a="mk"]').click();
+  for (let i = 0; i < 4; i++) { assert.match(await f.locator("section:not([hidden]) #qh").innerText(), /^Mock question/); await f.locator('section:not([hidden]) [data-a="ans"][data-v="1"]').click(); if (i < 3) await f.getByRole("button", { name: "Next" }).click(); }
+  await f.getByRole("button", { name: "Submit" }).click(); await f.getByText("0 of 4 right").waitFor(); const id = (await s.rows("courses")).find(c => c.slug === "tiny").id, st = async () => (await s.rows("course_state")).find(c => c.course_id === id)?.state;
+  await until(async () => (await st())?.P.mocks.length === 1, "the mock is saved"); assert.deepEqual((await st()).P.q, {});
+  await f.getByRole("button", { name: "Practise the skills you missed" }).click();
+  const seen: string[] = []; for (let i = 0; i < 6; i++) { seen.push(await f.locator("section:not([hidden]) #qh").innerText()); await f.locator('section:not([hidden]) [data-a="ans"][data-v="0"]').click(); await f.locator("section:not([hidden]) #nx").click(); }
+  await f.getByText("6 of 6 right").waitFor(); assert.ok(seen.every(t => !t.startsWith("Mock"))); assert.ok(seen.includes(NASTY)); assert.deepEqual(errors, []);
+  await until(async () => Object.keys((await st()).P.q).length === 6, "the answers are saved"); await s.d.pg.query("delete from public.courses where slug = 'tiny'");
 });
 
 test("a reset clears the course, and Undo brings every result back", async () => {

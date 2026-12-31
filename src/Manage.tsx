@@ -104,7 +104,7 @@ function AskClaude() {
       <button className="btn" disabled={act.busy}>Copy prompt</button>
       {act.error}<p role="status">{copied === text && "Copied."}</p>
     </form>
-    <ol className="lines panel">{["Paste the prompt into Claude Code and send it.", "Wait until Claude says that every check passed.", "Import the folder it made, under Import a course folder below."].map((x, i) => <li key={x} className="line"><span className="step"><span className="n">{i + 1}</span><span>{x}</span></span></li>)}</ol>
+    <ol className="lines panel">{["Open Claude Code in your Learning Lab folder, paste the prompt and send it.", "Wait until it says that the course check passed.", "Import the folder it made, under Import a course folder below."].map((x, i) => <li key={x} className="line"><span className="step"><span className="n">{i + 1}</span><span>{x}</span></span></li>)}</ol>
   </>;
 }
 function ByHand({ group }: { group?: string }) {

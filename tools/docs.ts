@@ -9,6 +9,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import type { Practice } from "./course.ts";
 
 const DOCS = new URL("../docs/", import.meta.url), COURSES = new URL("../courses/", import.meta.url), read = (f: URL) => readFileSync(f, "utf8").replaceAll("\r\n", "\n");
 const cell = (s: unknown) => String(s ?? "").replaceAll("|", "\\|").replaceAll("\n", " ");
@@ -29,9 +30,10 @@ ${groups.flatMap(g => g.courses).map(c => `| [${c.code}](#${c.code.toLowerCase()
 ${groups.map(g => `## ${g.title}\n\n${g.courses.map(c => `### ${c.code}\n\n**${c.title}.** ${c.description ?? ""}${c.type === "interactive" ? " It has its own practice page." : ""}\n\n${c.modules.map((m: any) => `**${m.title}**${m.weight ? `, ${weight(m.weight)} of the exam` : ""}\n\n${m.lessons.map((l: any) => `- ${l.file ? `[${l.title}](../../courses/${c.dir}${l.file})` : `${l.title} (no text)`}`).join("\n")}`).join("\n\n")}`).join("\n\n")}`).join("\n\n")}
 `);
 
-/** The practice page keeps its questions in plain constants. */
-const page = read(new URL(`${packs.find(p => p.id === "ccao-f").dir}index.html`, COURSES)), start = page.indexOf("const DOM="), end = page.indexOf("</script>", start);
-const { DOM, SK, QB, DR } = new Function(`${page.slice(start, end)};return { DOM, SK, QB, DR }`)() as { DOM: [string, number][]; SK: [string, number, string, string, string, string, string][]; QB: [string, string, string[], string][]; DR: [string, string, string, string[], [string, number, string][]][] };
+/** CCAO-F's questions, in the order of its lessons. */
+const ccao = packs.find(p => p.id === "ccao-f"), practice = JSON.parse(read(new URL(`${ccao.dir}practice.json`, COURSES))) as Practice;
+const DOM: [string, number][] = ccao.modules.map((m: any) => [m.title, m.weight[0]]), SK: [string, number, string][] = ccao.modules.flatMap((m: any, i: number) => m.lessons.map((l: any) => [l.id, i, l.title]));
+const QB = practice.questions.map(q => [q.lesson, q.question, q.answers, q.why, q.id] as const), DR = practice.drills.sets.map(d => [d.id, d.title, d.about, d.groups, d.items.map(i => [i.text, d.groups.indexOf(i.answer), i.why] as const)] as const);
 writeFileSync(new URL("knowledge-base/QUESTION-BANK.md", DOCS), `${NOTE}# CCAO-F question bank
 
 The ${QB.length} questions and ${DR.length} sorting drills of the CCAO-F practice page. They were written for this library. **They are not real exam questions**, and nobody from Anthropic has checked them.
@@ -42,7 +44,7 @@ The practice page mixes the order of the answers. Here the right one is in bold.
 |---|---|---|---|
 ${DOM.map(([name, w], i) => `| ${name} | ${w}% | ${SK.filter(k => k[1] === i).length} | ${QB.filter(q => SK.find(k => k[0] === q[0])![1] === i).length} |`).join("\n")}
 
-${DOM.map(([name], i) => `## ${name}\n\n${SK.filter(k => k[1] === i).map(k => `### ${k[0].toUpperCase()}. ${k[2]}\n\n${QB.filter(q => q[0] === k[0]).map((q, n) => `**${k[0]}-${n + 1}.** ${q[1]}\n\n${q[2].map((a, j) => `- ${j === 0 ? `**${a}**` : a}`).join("\n")}\n\nWhy: ${q[3]}`).join("\n\n")}`).join("\n\n")}`).join("\n\n")}
+${DOM.map(([name], i) => `## ${name}\n\n${SK.filter(k => k[1] === i).map(k => `### ${k[0].toUpperCase()}. ${k[2]}\n\n${QB.filter(q => q[0] === k[0]).map(q => `**${q[4]}.** ${q[1]}\n\n${q[2].map((a, j) => `- ${j === 0 ? `**${a}**` : a}`).join("\n")}\n\nWhy: ${q[3]}`).join("\n\n")}`).join("\n\n")}`).join("\n\n")}
 
 ## Sorting drills
 

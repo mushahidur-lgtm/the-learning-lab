@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, renameSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
-import { parseQuiz, readPackage } from "../src/model.ts";
 import { coursePrompt } from "../src/course-prompt.ts";
+import { buildPage, checkCourse } from "../tools/course.ts";
+import { smallCourse } from "./support/course.ts";
 
 const skill = readFileSync(new URL("../.claude/skills/add-course/SKILL.md", import.meta.url), "utf8");
 
@@ -14,9 +16,12 @@ test("the course prompt holds the skill without its header, the topic and the li
   assert.match(coursePrompt(skill, "Knots", ""), /Official outline: none given/);
 });
 
-test("what the prompt shows as an example is a course the app can import", () => {
-  const block = (kind: string) => skill.replaceAll("\r\n", "\n").split("```" + kind + "\n")[1].split("\n```")[0];
-  const raw = JSON.parse(block("json")), files = new Set(["course.json", "README.md", ...raw.modules.flatMap((m: any) => m.lessons.map((l: any) => l.file))]);
-  const p = readPackage(raw, files); assert.deepEqual([p.slug, p.type, !!p.manifest.source?.url, !!p.manifest.modules[0].weight], ["az-900", "standard", true, true]);
-  const [q] = parseQuiz(block("quiz")); assert.deepEqual([q.options.length, q.options.filter(o => o.right).length, q.why.length > 0], [4, 1, true]);
+test("what the prompt shows as examples makes a course that builds and passes the check", () => {
+  const blocks = skill.replaceAll("\r\n", "\n").split("```json\n").slice(1).map(b => JSON.parse(b.split("\n```")[0])); assert.equal(blocks.length, 2);
+  const [course, practice] = blocks, more = (q: any, n: number) => Array.from({ length: n }, (_, i) => ({ ...q, id: `${q.id}-${i}`, question: `${q.question} ${i}` })), [id] = course.modules[0].lessons.map((l: any) => l.id);
+  const dir = smallCourse((c, p, files) => {
+    Object.assign(c, course, { modules: [{ ...course.modules[0], weight: [100, 100] }] }); Object.assign(p, practice, { questions: more(practice.questions[0], 3), mock: { ...practice.mock, questions: more(practice.mock.questions[0], 40) } });
+    files[`lessons/${id}.md`] = files["lessons/a.md"]; delete files["lessons/a.md"]; delete files["lessons/b.md"];
+  }), named = join(dir, "..", "az-900"); renameSync(dir, named); writeFileSync(join(named, "index.html"), buildPage(named));
+  assert.deepEqual(checkCourse(named), { errors: [], warnings: [] });
 });

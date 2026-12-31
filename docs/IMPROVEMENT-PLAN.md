@@ -48,10 +48,10 @@ Notes:
 
 ## Step 4. Make courses easy to build
 
-- [ ] a) One shared practice template, and one data file for each course. Lesson text comes from the lesson files.
-- [ ] b) `npm run course:build` and `npm run course:check`.
-- [ ] c) CCAO-F looks and works as before. A test proves that results saved by the old page still load.
-- [ ] d) The `/add-course` skill (started in step 3: add both commands, `library.json`, drills and the mock exam). The prompt on "Add a course" is made from the same text.
+- [x] a) One shared practice template, and one data file for each course. Lesson text comes from the lesson files.
+- [x] b) `npm run course:build` and `npm run course:check`.
+- [x] c) CCAO-F looks and works as before. A test proves that results saved by the old page still load.
+- [x] d) The `/add-course` skill (started in step 3: add both commands, `library.json`, drills and the mock exam). The prompt on "Add a course" is made from the same text.
 
 Notes:
 - The built `index.html` still holds a copy of the lesson text, because the sandbox can't load other files. It is generated, so there is one source to edit.
@@ -60,6 +60,10 @@ Notes:
 - CCAO-F fails the 35% rule until step 5: the right answer is the single longest in 29 of 60 questions, 48%. The check isn't added to the GitHub workflow before then.
 - The nine other certification courses have no practice questions, and their lessons average 130 to 190 words. In CCAO-F, s14 to s17 have two questions each.
 - `tools/docs.ts` reads the questions from `index.html` and must follow.
+- Done: `tools/practice.html` is the template, `practice.json` in the course folder holds the data. Domains, weights and lesson names come from `course.json`, so they exist once.
+- Old and new page were compared in a browser: 641 screens and 298 messages were identical. The test for old results is in `tests/e2e/practice.e2e.ts`.
+- The eleven courses made before these rules get warnings where a new course gets errors.
+- The template already supports mock questions of their own. Step 5 only adds them to `practice.json`.
 
 ## Step 5. Fix the CCAO-F questions
 
