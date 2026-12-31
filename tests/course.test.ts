@@ -18,8 +18,10 @@ test("the CCAO-F page in the repository is what its data makes, with the same qu
   assert.deepEqual(MOCK.map((m: any) => m.slice(0, 4)), [[20, 34, "Short mock", [3, 4, 3, 4, 3, 3]], [60, 103, "Full mock", null]]);
 });
 
-test("CCAO-F has no broken parts; until its questions are rewritten, answer length is its only problem", () => {
-  const { errors, warnings } = checkCourse(CCAO); assert.equal(errors.length, 1); assert.match(errors[0], /longest.*29 of 60/); assert.ok(warnings.some(w => /s14.*s15.*s16.*s17/.test(w)));
+test("in CCAO-F the length of an answer doesn't give it away, neither the longest nor the shortest", () => {
+  const { questions } = JSON.parse(text(CCAO, "practice.json")), size = (q: any) => q.answers.map((a: string) => a.length);
+  for (const [name, end] of [["longest", Math.max], ["shortest", Math.min]] as const) { const n = questions.filter((q: any) => size(q)[0] === end(...size(q))).length; assert.ok(n <= questions.length * 0.35, `the right answer is the ${name}, or tied for it, in ${n} of ${questions.length}`); }
+  const { errors, warnings } = checkCourse(CCAO); assert.deepEqual(errors, []); assert.ok(warnings.some(w => /s14.*s15.*s16.*s17/.test(w)));
 });
 
 test("a complete course passes, and its page can't be broken by its text", () => {
@@ -37,9 +39,9 @@ test("a course without published weights doesn't claim to have any", () => {
   for (const s of ["spread by domain weight", "heaviest domains"]) assert.match(page, new RegExp(`WEIGHED\\?"[^"]*${s}`), s);
 });
 
-test("of the courses in the repository, only CCAO-F has something to fix", () => {
+test("no course in the repository has something to fix", () => {
   const root = new URL("../courses/", import.meta.url), dirs = (readdirSync(root, { recursive: true }) as string[]).filter(f => f.endsWith("course.json")).map(f => dirname(join(fileURLToPath(root), f)));
-  assert.ok(dirs.length >= 11); assert.deepEqual(dirs.filter(d => checkCourse(d).errors.length).map(d => basename(d)), ["ccao-f"]);
+  assert.ok(dirs.length >= 11); assert.deepEqual(dirs.filter(d => checkCourse(d).errors.length).map(d => basename(d)), []);
 });
 
 test("each mistake is found and explained in plain words", () => {

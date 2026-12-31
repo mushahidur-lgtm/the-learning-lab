@@ -67,7 +67,7 @@ Notes:
 
 ## Step 5. Fix the CCAO-F questions
 
-- [ ] a) Rewrite options so length gives nothing away. Meaning, ids and right answers stay.
+- [x] a) Rewrite options so length gives nothing away. Meaning, ids and right answers stay.
 - [ ] c) Ten new mock questions for approval, before the rest.
 - [ ] b) 60 original mock questions, weighted by domain, never shown in Practice.
 
@@ -76,6 +76,9 @@ Notes:
 - Mock answers now count as practice results, and "Practise missed questions" opens them in Practice. Both must change. A mock saved with the old questions must still open.
 - The short mock draws on the same new questions, so taking it first shows some of the full mock.
 - The app reads courses from the owner's library. CCAO-F changes there only after its folder is imported again.
+- Done for a): 23 questions got new wording in 37 options. By length, the right answer is now 1st, 2nd, 3rd and 4th in 15, 17, 16 and 12 questions. A test keeps both the longest and the shortest at 35% or less, ties included.
+- The ten drafts for c) aren't in `practice.json` until the owner approves them.
+- Exam guide 1.1 says that each question states how many answers to select. This page only has questions with one right answer.
 
 ## Step 6. Add study time to the calendar
 

@@ -21,7 +21,7 @@ The practice page mixes the order of the answers. Here the right one is in bold.
 
 **s1-1.** Priya asks Claude to “write a launch plan for our new app.” The result is generic. Which change would help most?
 
-- **Add the audience, budget, launch date and the format her director expects**
+- **Add the audience, budget, date and the director's format**
 - Ask for the plan to be longer and to cover more marketing channels
 - Tell Claude to act as a world-class expert and think creatively
 - Send the same prompt again in a new chat and keep the better version
@@ -39,7 +39,7 @@ Why: Examples show a pattern that adjectives only gesture at. Asking for a self-
 
 **s1-3.** A manager's prompt gives role, context and task, but the output can't be pasted into the team's template. What was missing?
 
-- **The output format, including the sections and length the template needs**
+- **The output format: the sections and length the template needs**
 - A more senior role, so that Claude would know how templates work
 - More background on the company's history and its main competitors
 - A higher effort level, so that Claude would infer the right layout
@@ -60,9 +60,9 @@ Why: Checking the facts and outline first stops an early error reaching every se
 **s2-2.** In a staged workflow, Claude pulls figures from ten reports and then analyses them. Where is a human checkpoint most valuable?
 
 - **After extraction, before the analysis uses the figures**
-- After the analysis, once the conclusions are written
+- After the analysis, once all of the conclusions are written
 - At the very end, when the report is fully formatted
-- Before extraction, while the reports are being chosen
+- Before extraction, while the ten reports are being chosen
 
 Why: An extraction error would flow into every conclusion. Caught later, it means redoing the analysis.
 
@@ -89,9 +89,9 @@ Why: The output is close and the gap is one thing: audience. A targeted iteratio
 **s3-2.** After twelve rounds of corrections, Claude keeps returning to ideas you rejected. What's the best move?
 
 - **Start a new chat with a clean prompt that includes what you've learned**
-- Write a thirteenth correction that lists every rejected idea once more
+- Write a thirteenth correction that lists every one of the rejected ideas
 - Ask Claude to forget all of the earlier messages and then carry on
-- Accept the closest version, since more rounds won't change the result
+- Accept the closest version, since more rounds are unlikely to change it
 
 Why: The chat is full of rejected material that keeps influencing answers. A fresh start with a better prompt keeps the learning and drops the clutter.
 
@@ -140,16 +140,16 @@ Why: Criteria set in advance stop polish from swaying you. Comparing two outputs
 **s5-1.** A client brief from Claude includes market-share figures, two analyst citations and a CEO quote. It's due in an hour. What should you do?
 
 - **Check each one at its source, and cut or flag whatever you can't confirm**
-- Ask Claude if the figures and quotes are accurate, then send the brief
+- Ask Claude whether the figures and quotes are accurate, then send the brief
 - Remove every number, citation and quote so that nothing can be wrong
-- Send it with a footnote saying that parts were produced by an AI tool
+- Send it with a footnote saying that parts of it were produced by an AI tool
 
 Why: Verify at the source. Self-confirmation isn't evidence, deleting everything guts the brief, and a disclaimer doesn't correct errors.
 
 **s5-2.** Which detail in a Claude-written article is the strongest warning sign of a fabrication?
 
 - **A precise statistic credited to a study you can't find anywhere**
-- A general statement that customer habits have changed over time
+- A general statement that customer habits have been changing over time
 - A paragraph that restates the point made in the introduction
 - A sentence that says the evidence on this question is mixed
 
@@ -186,7 +186,7 @@ Why: High-stakes content needs someone qualified to judge it. A role prompt isn'
 
 **s6-3.** A team gives every Claude output the same 45-minute review, including brainstorm notes. What's the best advice?
 
-- **Set review levels by the cost of an error and by where the output goes**
+- **Set review by the cost of an error and where the output goes**
 - Keep it, since a consistent review is the safest option for any team
 - Stop reviewing internal outputs, because only external ones matter
 - Replace the review with a second Claude chat that checks the first
@@ -198,8 +198,8 @@ Why: Review should be proportionate. Some internal outputs still matter a lot, s
 **s7-1.** Finance wants quarterly totals from a 4,000-row spreadsheet, and they must be exact. What should you ask for?
 
 - **That Claude calculate them by running code on the file, then spot-check**
-- That Claude read through the rows and state each total in its summary
-- That Claude give the totals along with how confident it is in each one
+- That Claude read through all the rows and state each total in its summary
+- That Claude give the totals together with how confident it is in each one
 - That Claude calculate them twice in prose, and use them if they match
 
 Why: Exact figures should be computed. Matching prose answers can both be wrong.
@@ -229,8 +229,8 @@ Why: The next step decides the format. A system import needs structure, not pros
 **s8-1.** You need a competitor overview with current facts and sources, then a formatted report to share. Which combination fits?
 
 - **Research for cited facts, then an artifact for the report**
-- Memory for the facts, then a Skill to store the report
-- A connector to your email, then code analysis of results
+- Memory for the facts, then a Skill to store and share the report
+- A connector to your email, then code analysis of the results
 - Chat on its own, since Claude already knows the market
 
 Why: Match each need to one capability: current and cited means research, and shareable means an artifact.
@@ -249,7 +249,7 @@ Why: A repeatable procedure that's useful across chats is what a Skill is for.
 - **Unneeded sources add noise and exposure without helping the task**
 - Claude can't rewrite text while there are connectors turned on
 - Research always replaces the original wording with web content
-- Nothing, as more context reliably leads to better quality work
+- Nothing, as more context reliably leads to better quality work overall
 
 Why: Use what the task needs and leave out the rest. Everything required is already in the paragraph.
 
@@ -276,7 +276,7 @@ Why: Ambiguity and high stakes are where capability and effort earn their cost, 
 **s9-3.** Your default model gives a slightly shallow analysis. The prompt is clear and complete. What's a sensible first adjustment?
 
 - **Raise the effort level, then try a stronger model if it's still short**
-- Shorten the prompt so that the model has less it needs to consider
+- Shorten the prompt so that the model has less information to consider first
 - Add several unrelated documents to give the model more context
 - Move to a faster model, since it can make more attempts at this
 
@@ -287,8 +287,8 @@ Why: Effort is the smaller lever, so it's a sensible first move. Changing model 
 **s10-1.** A very long chat has started ignoring constraints you set at the beginning. What's the best fix?
 
 - **Ask for a summary of decisions and constraints, then start fresh with it**
-- Repeat the constraints in capital letters at the end of every message
-- Carry on, because the model will pick the constraints up again shortly
+- Repeat the constraints in capital letters at the end of every message you send
+- Carry on, because the model will pick up the constraints again after a while
 - Upload the original documents again, so they're the most recent items
 
 Why: A clean chat with a tight summary restores focus. Re-uploading adds to an already crowded context.
@@ -355,7 +355,7 @@ Why: It depends on a relationship, empathy and accountability. The rest are low-
 
 **s12-2.** Claude drafts replies to routine customer questions. A manager wants them sent automatically. What's the best response?
 
-- **Keep a person approving them, and widen autonomy only where errors are cheap**
+- **Keep a person approving; widen autonomy only where errors are cheap**
 - Agree, because drafts that read well have already shown they can be trusted
 - Refuse to use Claude for any customer messages, whatever the subject is
 - Agree, provided a line at the end says that the message came from an AI
@@ -365,9 +365,9 @@ Why: Sent messages are hard to take back. Human review with careful widening sit
 **s12-3.** Which factor most strongly suggests a step should be human-reviewed instead of fully AI-executed?
 
 - **A mistake would be costly and difficult to reverse**
-- The step takes a person more than one hour to do
-- The step uses information from more than one file
-- The step has to be repeated on a regular schedule
+- The step takes a person more than one hour to finish
+- The step uses information from more than one source file
+- The step has to be repeated on a regular weekly schedule
 
 Why: Stakes and reversibility drive oversight. Length and repetition are reasons to delegate, not to hold back.
 
@@ -405,8 +405,8 @@ Why: They need to run it, check it and know who maintains it. Raw history buries
 **s14-1.** A manager expects Claude to produce error-free financial commentary with no review. What should you say?
 
 - **It speeds up drafting, can misstate figures, and finance should still check them**
-- It'll be error-free once the prompt has been refined over a couple of months
-- It shouldn't be used in finance at all, because it sometimes makes mistakes
+- It'll be error-free once the team has refined the prompt over a couple of months
+- It shouldn't be used in finance at all, because it sometimes gets the figures wrong
 - It's accurate enough that checking one report in every ten would be plenty
 
 Why: Honest framing pairs the benefit with the limit and the control. The others oversell or dismiss.
@@ -427,8 +427,8 @@ Why: Acknowledge the real limit and show value with oversight. Blame and overcla
 **s15-1.** A marketing Project needs the rule “always use British spelling.” Where does it belong?
 
 - **Project instructions, since it applies to every chat there**
-- Project knowledge, in a separate file about spelling rules
-- A Skill, so that it loads whenever spelling is discussed
+- Project knowledge, in a separate file about the spelling rules
+- A Skill, so that it loads whenever spelling is being discussed
 - Each prompt, so that people remember to think about it
 
 Why: It's an always-on behaviour rule, so it goes in instructions. Knowledge is for reference material.
@@ -467,9 +467,9 @@ Why: A snapshot is a strength when the version must not move, such as an approve
 **s17-1.** Team members add “our readers are nurses, avoid jargon” to nearly every request. What should you do?
 
 - **Move it into the Project's standing instructions**
-- Save it in a document that people can copy from
-- Remind the team to include it without exception
-- Leave it, since repeating it makes it stronger
+- Save it in a shared document that people can copy from
+- Remind the team to include it without any exception
+- Leave it, since repeating it makes the rule stronger
 
 Why: Repeated constraints belong in standing instructions. Copy-paste depends on everyone remembering.
 
@@ -487,8 +487,8 @@ Why: It's specific to one request. Left in place, it would mislead every later c
 **s18-1.** A six-month-old Project starts quoting a retired pricing schedule. Nobody has edited its instructions. Where do you look first?
 
 - **The knowledge files, for an outdated pricing document**
-- The instructions, which probably need to be rewritten
-- The model, which may have become weaker at pricing
+- The instructions, which probably need to be rewritten by now
+- The model, which may have become weaker at pricing questions
 - The prompts, which staff may be writing too quickly
 
 Why: Wrong facts point to knowledge. The instructions haven't changed, so rewriting them treats the wrong layer.
@@ -504,7 +504,7 @@ Why: The timing and the symptom both point at the Skill. Find what changed befor
 
 **s18-3.** What best prevents a shared Project from slowly getting worse?
 
-- **A named owner who reviews its files and instructions on a schedule**
+- **A named owner who reviews files and instructions on a schedule**
 - A rule that no one may change the Project once it has been set up
 - A habit of adding new files without ever removing the older ones
 - A plan to rebuild it from nothing whenever someone complains
@@ -527,7 +527,7 @@ Why: It's a consequential decision about people with nobody accountable. The top
 **s19-2.** A colleague wants to install a third-party Skill found online to process client files. What should happen first?
 
 - **Review its source, contents and data access against policy**
-- Install it and test it on a small batch of client files
+- Install it and test it on a small batch of real client files
 - Check that it has good ratings and plenty of downloads
 - Ask Claude whether the Skill's description sounds safe
 
@@ -558,7 +558,7 @@ Why: De-identify first. In every other option the identifiable data has already 
 - **People could still be identified by combining those fields**
 - Claude can't analyse a dataset once names are removed
 - Birth dates have to be written in a standard date format
-- There's no concern, because names are the only identifiers
+- There's no real concern, because names are the only identifiers
 
 Why: In small groups, a few ordinary fields can single someone out. Drop or generalise them.
 
@@ -595,7 +595,7 @@ Why: The rule is there and clear. Awareness is what failed, so training is the f
 
 - **Raise it as a policy gap and get guidance before going further**
 - Go ahead, because anything not mentioned must be permitted
-- Send the team for training on the policy as it's written now
+- Send the whole team for training on the policy as it's written now
 - Go ahead quietly, and mention it if somebody asks about it
 
 Why: No rule covers it, so training on the current policy can't help. Silence isn't permission for sensitive uses.
@@ -603,9 +603,9 @@ Why: No rule covers it, so training on the current policy can't help. Silence is
 **s21-3.** Claude's shortlist of award nominees favours one department. What's the most responsible next step?
 
 - **Check the criteria and inputs for bias, and have people decide**
-- Use the list, because an AI has no personal favourites at all
+- Use the list, because an AI doesn't have any personal favourites at all
 - Swap a few names so that every department is represented
-- Ask Claude to confirm that the shortlist it made was fair
+- Ask Claude to confirm that the shortlist it made was a fair one
 
 Why: Skew can come from the inputs or the criteria. Investigate and keep the decision with people. Swapping names hides the cause.
 
