@@ -39,7 +39,7 @@ export function Import({ group }: { group?: string }) {
               <List title="Lessons that lose their text, because the package has none" items={c.textLost} />
               <List title="Lessons taken out" items={c.removed.map(r => r.title + (r.kept && `. You have ${r.kept} on it, which is kept but no longer shown in the course`))} /></details>}</li>; })}</ul>
         {warn > 0 && <p className="notice" role="note">{n(warn, "lesson")} would be replaced or taken out. The version you have now is kept, and you can go back to it from Edit course.</p>}
-        {homeless && <div className="form"><p>Choose where {chosen.filter(c => c.homeless).map(c => c.found.code).join(", ")} goes in your library.</p>{at.fields}</div>}
+        {homeless && <div className="form"><p>Choose a category for {chosen.filter(c => c.homeless).map(c => c.found.code).join(", ")}.</p>{at.fields}</div>}
         {go.error}
         <p className="sr" role="status">{go.busy ? step.replace(/\d+ of /, "") : ""}</p>
         {done.length ? <div><p role="status">{n(done.length, "course")} imported.</p>

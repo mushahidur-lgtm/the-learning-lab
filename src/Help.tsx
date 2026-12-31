@@ -13,7 +13,7 @@ export function Help() {
       <PageHead title="Help">The main things you can do here, and where to find them.</PageHead>
       <Part title="Add a course" to="/add" go="Add a course">
         <p>Claude Code can write one for you: name the exam, copy the prompt and paste it there. When the folder is ready, import it. You can also import a folder you already have, or start by hand.</p>
-        <p>An import shows what would change before anything does. Importing a course again keeps your progress.</p></Part>
+        <p>An import shows what would change before anything does. Importing a course again keeps your progress and replaces its text, also what you edited yourself. The version before stays under <b>Edit course</b>.</p></Part>
       <Part title="Study" to="/library" go="Course Library">
         <p>Open a course and choose its next lesson. At the end, <b>Mark done</b> takes you on. The dashboard remembers where you were.</p>
         <p>A course is in progress once you have finished a lesson or answered a practice question in it.</p></Part>

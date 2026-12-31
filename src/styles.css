@@ -349,3 +349,5 @@ main:has(> .frame) { display: flex; flex-direction: column; height: 100dvh; } .s
 .page section > p:has(> .btn) { margin-block: var(--s4); }
 .help { max-width: 640px; } .help p + p { margin-top: var(--s3); } .form + .lines { margin-top: var(--s6); }
 .line .step .tick + a:not(.bare) { text-decoration: underline; }
+.form > .form { width: 100%; margin-top: 0; }
+.form [role="status"] + .buttons { margin-top: var(--s4); }
