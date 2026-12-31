@@ -201,6 +201,13 @@ test("bad records are reported and left out, with whatever belongs to them, and 
   assert.deepEqual((await rows("courses")).map(c => c.slug).sort(), ["a", "gone"]); assert.equal((await rows("notes")).length, 1); assert.equal((await rows("courses", other)).length, 0);
 });
 
+test("a file name that leads to another course is refused, and the rest is restored", async () => {
+  const id = await library(), file = await asOld(await edit(await makeBackup(), f => { f.set(`courses/a/../${id.b}/lessons/b1.md`, enc.encode("planted")); f.set("courses/a/run.exe", enc.encode("x")); }), () => {});
+  await wipe(); await signIn(me); const r = await restore(file);
+  assert.deepEqual(r.failed.map(f => f.why.split(" ")[1]), ["name", "type"]); assert.equal((await rows("courses")).length, 3);
+  assert.ok(![...pg.files].some(([p, b]) => p.includes("..") || Buffer.from(b).toString() === "planted"));
+});
+
 test("a backup made before formats existed still restores, also when packed again inside a folder", async () => {
   await library(); const want = await shape(owner), file = await asOld(await makeBackup(), d => { for (const k of ["objectives", "study_sessions", "reviews"]) delete d[k]; });
   const inFolder = await edit(file, f => { for (const [p, b] of [...f]) { f.delete(p); if (!p.startsWith("removed/")) f.set("learning-lab/" + p, b); } }); // those never held removed courses' files

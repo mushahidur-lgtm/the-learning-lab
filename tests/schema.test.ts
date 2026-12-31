@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { test } from "node:test";
+import { MAX_FILE, TYPES } from "../src/model.ts";
 import { database } from "./support/pg.ts";
 
 const TABLES = ["categories", "courses", "lesson_progress", "course_state", "notes", "bookmarks", "udemy_courses", "udemy_links", "paths", "path_courses", "course_versions", "objectives", "study_sessions", "reviews"];
@@ -49,6 +50,9 @@ test("with an authenticator app on, a password alone reads and writes nothing", 
     for (const t of TABLES) assert.equal((await d.as({ id: a }, q => q(`select 1 from public.${t}`))).length, 0, t);
     assert.equal(await code(d.as({ id: a }, q => q("insert into public.paths (title) values ('x')"))), "42501");
     assert.equal((await d.storage.download({ id: a }, `${a}/x/f.md`)).error?.statusCode, "404");
+    // A looser rule added later doesn't get around the second step
+    await d.pg.exec("create policy loose on public.courses for all to authenticated using (true) with check (true)");
+    try { assert.equal((await d.as({ id: a }, q => q("select 1 from public.courses"))).length, 0); } finally { await d.pg.exec("drop policy loose on public.courses"); }
     assert.equal((await d.as({ id: a, aal: "aal2" }, q => q("select 1 from public.courses"))).length, 1);
     assert.equal((await d.storage.download({ id: a, aal: "aal2" }, `${a}/x/f.md`)).error, null);
     assert.equal((await d.as({ id: b }, q => q("select 1 from public.courses"))).length, 1); // others aren't affected
@@ -73,4 +77,9 @@ test("the second migration changes nothing that was already there", async () => 
   await old.pg.exec(readFileSync(new URL(readdirSync(dir).sort()[1], dir), "utf8"));
   const after = await all();
   for (const t in before) for (const k in before[t]) assert.deepEqual(after[t][k], before[t][k], `${t}.${k}`);
+});
+
+test("the file store accepts exactly the types the app stores", async () => {
+  const [b] = (await d.pg.query("select public, file_size_limit, allowed_mime_types from storage.buckets where id = 'courses'")).rows as any[];
+  assert.deepEqual([b.public, Number(b.file_size_limit), [...b.allowed_mime_types].sort()], [false, MAX_FILE, [...new Set(Object.values(TYPES))].sort()]);
 });

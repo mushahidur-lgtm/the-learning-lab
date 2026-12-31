@@ -1,5 +1,5 @@
 /** Backup files: reading one, checking it, and working out what a restore would do. Pure, so it is tested without a database. */
-import { canon, isObj, readPackage } from "./model.ts";
+import { badFile, canon, isObj, readPackage } from "./model.ts";
 import { readPractice } from "./practice.ts";
 import type { Rows } from "./sync.ts";
 
@@ -98,7 +98,10 @@ export async function readBackup(zip: Files): Promise<Backup> {
       const row = isObj(r) ? r as Row : {};
       try {
         const own: Files = new Map();
-        if (kind === "courses") { const dir = root + courseDir(row); for (const [p, b] of zip) if (p.startsWith(dir) && p !== dir + "course.json") own.set(p.slice(dir.length), b); }
+        if (kind === "courses") { const dir = root + courseDir(row); for (const [p, b] of zip) if (p.startsWith(dir) && p !== dir + "course.json") {
+          const path = p.slice(dir.length), bad = badFile(path, b.length);
+          if (bad) failed.push({ kind, name: `${row.code}, file ${path}`.slice(0, 120), why: bad }); else own.set(path, b);
+        } }
         const clean = READ[kind](row, own), key = keyOf(clean);
         if (seen.has(key) || (clean.slug && slugs.has(clean.slug))) throw new Error("it is listed twice");
         for (const [col, of, what] of PARENT[kind] ?? []) if (clean[col] !== null && !(kind === "categories" ? rows.categories.some(c => c.id === clean[col] && !c.parent_id) : known[of].has(clean[col]))) throw new Error(`its ${what} isn't in the backup, or couldn't be used`);

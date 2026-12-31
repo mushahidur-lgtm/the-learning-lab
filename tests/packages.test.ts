@@ -124,6 +124,14 @@ test("the courses folder imports whole, and importing it again finds nothing to 
   assert.ok((await previewImport(found)).every(c => c.is === "same"));
 });
 
+test("files a course can't hold are named and left out, and the computer's own files are passed over", async () => {
+  await cat("Data", null);
+  const course = { format: 1, id: "sql", code: "SQL", title: "SQL", modules: [{ id: "m", title: "M", lessons: [{ id: "a", title: "A", file: "a.md" }] }] };
+  const { found, problems } = await findPackages(Object.entries({ "x/library.json": JSON.stringify([{ title: "Data", children: [{ title: "Databases", courses: ["sql"] }] }]), "x/sql/course.json": JSON.stringify(course), "x/sql/a.md": "one", "x/sql/run.exe": "x", "x/sql/50%.md": "x", "x/sql/.DS_Store": "x", "x/sql/img/Thumbs.db": "x" }).map(([path, s]) => ({ path, blob: new Blob([s]) })));
+  assert.deepEqual(problems.map(p => p.split(":")[0]), ["x/sql/run.exe", "x/sql/50%.md"]);
+  await importPackages(found, undefined, quiet); assert.deepEqual(await store.listFiles((await rows("courses"))[0].id), ["a.md"]);
+});
+
 test("a course with more than a thousand files in one folder is listed whole", async () => {
   await importPackages(await pack(V1), undefined, quiet); const [c] = await rows("courses");
   await pg.pg.query("insert into storage.objects select 'courses', $1 || lpad(n::text, 5, '0') || '.png' from generate_series(1, 1001) n", [`${owner}/${c.id}/img/`]);

@@ -13,7 +13,7 @@ alter table auth.mfa_factors enable row level security; -- as on the hosted serv
 create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
 create function auth.uid() returns uuid language sql stable as $$ select (auth.jwt() ->> 'sub')::uuid $$;
 grant usage on schema auth, storage, public to anon, authenticated;
-create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint);
+create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
 create table storage.objects (bucket_id text, name text, primary key (bucket_id, name));
 alter table storage.objects enable row level security;
 grant all on storage.objects to anon, authenticated;

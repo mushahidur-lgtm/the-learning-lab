@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import type { User } from "@supabase/supabase-js";
 import { db } from "./db.ts";
-import { EMPTY, lessonsOf, type Category, type Course, type CourseProgress } from "./model.ts";
+import { EMPTY, lessonsOf, TYPES, type Category, type Course, type CourseProgress } from "./model.ts";
 import { apply, opKey, rebase, type Op, type Rows, type StateRow } from "./sync.ts";
 import { isTime } from "./practice.ts";
 import { session } from "./revise.ts";
@@ -290,11 +290,10 @@ export function getFile(uuid: string, path: string) {
   }
   return f;
 }
-const TYPES: Record<string, string> = { md: "text/markdown", html: "text/html", json: "application/json", css: "text/css", js: "text/javascript", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif", pdf: "application/pdf" };
 /** Writes to the course's current files, or to another folder of it. */
 export async function putFile(uuid: string, path: string, body: Blob, folder = folderOf(uuid)) {
   const k = at(uuid, inFolder(folder, path));
-  body = new Blob([body], { type: TYPES[path.split(".").pop()!.toLowerCase()] ?? "application/octet-stream" }); // the upload takes its type from the file itself
+  body = new Blob([body], { type: TYPES[path.split(".").pop()!.toLowerCase()] }); // the upload takes its type from the file itself
   const { error } = await bucket().upload(k, body, { upsert: true, cacheControl: "0" });
   if (error) throw new Error(`${path} was not saved. Check your connection, then try again.`);
   files.set(k, Promise.resolve(body));
