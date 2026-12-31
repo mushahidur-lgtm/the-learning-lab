@@ -1,14 +1,17 @@
-import { zip } from "./zip.ts";
 import { useSyncExternalStore } from "react";
 import type { User } from "@supabase/supabase-js";
 import { db } from "./db.ts";
-import { EMPTY, type Category, type Course, type CourseProgress } from "./model.ts";
+import { EMPTY, lessonsOf, type Category, type Course, type CourseProgress } from "./model.ts";
 import { apply, opKey, rebase, type Op, type Rows, type StateRow } from "./sync.ts";
+import { isTime } from "./practice.ts";
 
 const KEYS = {
   categories: "id", courses: "id", lesson_progress: "course_id,lesson_id", course_state: "course_id", notes: "course_id,lesson_id",
   bookmarks: "course_id,lesson_id", udemy_courses: "id", udemy_links: "id", paths: "id", path_courses: "path_id,course_id",
+  course_versions: "course_id,version", objectives: "id", study_sessions: "id", reviews: "course_id,lesson_id",
 } as const;
+/** Came with the second migration. Until that has been run, the app works without them. */
+const ADDED: Table[] = ["course_versions", "objectives", "study_sessions", "reviews"];
 export type Table = keyof typeof KEYS;
 
 export type Note = { course: string; lesson: string; body: string; at: number };
@@ -17,14 +20,22 @@ export type UdemyLink = { id: string; udemy_id: string; target_id: string | null
 export type Udemy = { id: string; course: string; url: string; title: string; instructor: string; thumbnail: string | null; position: number; done_at: string | null; links: UdemyLink[] };
 export type Path = { id: string; title: string; position: number; courses: { uuid: string; id: string; position: number }[] };
 export type Removed = { table: "categories" | "courses"; id: string; name: string; at: number };
+export type Objective = { id: string; day: string; title: string; position: number; done_at: string | null };
+export type Session = { id: string; course: string; from: number; to: number };
+export type Review = { course: string; lesson: string; due: string; step: number; rating: "knew" | "again"; at: number };
+export type Version = { course: string; version: number; title: string; lessons: number; replaced: number };
 export type Data = {
   tree: Category[]; courses: Course[]; slugs: string[]; progress: Record<string, CourseProgress>; held: Record<string, unknown>;
   notes: Note[]; marks: Mark[]; udemy: Udemy[]; paths: Path[]; removed: Removed[];
+  /** Whether the database has the study tables, versions and restore */ upgraded: boolean;
+  objectives: Objective[]; sessions: Session[]; reviews: Review[]; versions: Version[];
 };
 export type State = {
   user?: User | null; data?: Data; loadFailed?: boolean;
   /** Changes are kept here but haven't reached the database */
   waiting?: boolean; /** ...and this browser can't keep them either */ volatile?: boolean; rejected?: boolean;
+  /** What the sign-in still needs: a code from the authenticator app, or a new password after a recovery link */
+  step?: "code" | "password";
   undo?: { text: string; run: () => Promise<void> };
 };
 
@@ -32,6 +43,8 @@ let state: State = {}, server: Rows | undefined, loadedAt = 0;
 const ops = new Map<string, Op>(), subs = new Set<() => void>();
 const set = (s: Partial<State>) => { state = { ...state, ...s }; subs.forEach(f => f()); };
 const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
+/** The state as it is now, for code outside the screens */
+export const peek = () => state;
 export const useStore = () => useSyncExternalStore(subscribe, () => state);
 export const useData = () => useStore().data!;
 export const dismiss = (k: "undo" | "rejected") => set({ [k]: undefined });
@@ -45,7 +58,7 @@ function view(rows: Rows): Data {
   const subsOf = (id: string) => live.filter(c => c.parent_id === id);
   const courses: Course[] = tops.flatMap(cat => subsOf(cat.id).flatMap(sub => rows.courses.filter(c => c.category_id === sub.id && !c.deleted_at).sort(by).map(c => ({
     ...c.manifest, id: c.slug, uuid: c.id, code: c.code, title: c.title, description: c.description, type: c.type,
-    category: cat.title, subcategory: sub.title, categoryId: sub.id, position: c.position,
+    category: cat.title, subcategory: sub.title, categoryId: sub.id, position: c.position, folder: c.folder ?? undefined, version: c.content_version ?? 1, imported: ms(c.imported_at ?? null),
   }))));
   // Every course, also removed ones, so restoring brings its progress back
   const slug = new Map<string, string>(rows.courses.map(c => [c.id, c.slug])), shown = new Set(courses.map(c => c.uuid));
@@ -54,7 +67,12 @@ function view(rows: Rows): Data {
   for (const l of rows.lesson_progress) (progress[slug.get(l.course_id)!] ??= { done: {} }).done[l.lesson_id] = Date.parse(l.done_at);
   const item = (r: any, at: string) => ({ course: slug.get(r.course_id)!, lesson: r.lesson_id as string, at: Date.parse(at) });
   const visible = (r: any) => shown.has(r.course_id);
+  const upgraded = !!rows.course_versions && ADDED.every(t => rows[t]);
   return {
+    upgraded, objectives: [...(rows.objectives ?? [])].sort(by),
+    sessions: (rows.study_sessions ?? []).filter(visible).map(s => ({ id: s.id, course: slug.get(s.course_id)!, from: Date.parse(s.started_at), to: Date.parse(s.ended_at) })).sort((a, b) => b.from - a.from),
+    reviews: (rows.reviews ?? []).filter(visible).map(r => ({ course: slug.get(r.course_id)!, lesson: r.lesson_id, due: r.due_on, step: r.step, rating: r.rating, at: Date.parse(r.reviewed_at) })),
+    versions: (rows.course_versions ?? []).filter(visible).map(v => ({ course: slug.get(v.course_id)!, version: v.version, title: v.title, lessons: lessonsOf(v.manifest).length, replaced: Date.parse(v.replaced_at) })).sort((a, b) => b.version - a.version),
     courses, progress, slugs: [...slug.values()],
     tree: tops.map(c => ({ id: c.id, title: c.title, position: c.position, children: subsOf(c.id).map(s => ({ id: s.id, title: s.title, position: s.position, courses: courses.filter(x => x.categoryId === s.id).map(x => x.id) })) })),
     held: Object.fromEntries((rows.held ?? []).map(h => [slug.get(h.course_id)!, h.state])),
@@ -76,6 +94,7 @@ async function readTable(t: Table) {
     let q = db.from(t).select("*");
     for (const k of KEYS[t].split(",")) q = q.order(k);
     const { data, error } = await q.range(out.length, out.length + 999);
+    if (error && ADDED.includes(t) && ["PGRST205", "42P01"].includes(error.code)) return undefined;
     if (error) throw error;
     out = out.concat(data);
     if (data.length < 1000) return out;
@@ -86,7 +105,10 @@ export async function reload(...tables: Table[]) {
   const who = state.user?.id, all = !tables.length, list = all ? (Object.keys(KEYS) as Table[]) : tables;
   const got = await Promise.all(list.map(async t => [t, await readTable(t)] as const));
   if (state.user?.id !== who) return;
-  server = { ...server, ...Object.fromEntries(got) };
+  // With an authenticator app switched on from another device, this sign-in reads nothing. That must not look like an empty library.
+  if (all && !got.find(([t]) => t === "categories")![1]!.length && await lockedOut()) { set({ step: "code" }); return; }
+  if (state.user?.id !== who) return;
+  server = { ...server, ...Object.fromEntries(got) } as Rows;
   if (all) loadedAt = Date.now();
   rebuild();
 }
@@ -118,20 +140,23 @@ function restore() {
 
 let timer = 0, busy: Promise<void> | undefined;
 const later = (ms: number) => { clearTimeout(timer); timer = window.setTimeout(flush, ms); };
+/** Held results wait for the course's page, and study records for their tables. Neither may keep other changes back. */
+const sendable = (o: Op) => o.t !== "held" && (o.t !== "study_sessions" && o.t !== "reviews" || !!server?.[o.t]);
 export function flush(): Promise<void> {
   return busy ??= (async () => {
     clearTimeout(timer);
     for (const [k, o] of [...ops]) {
-      if (o.t === "held" || !state.user || !server) continue;
+      if (!state.user || state.step || !server || !sendable(o)) continue;
       try { await send(k, o); }
       catch (e: any) {
+        if (e?.code === "42501" && await lockedOut().catch(() => false)) { set({ step: "code" }); return; }
         // A database code means it was refused for good, for example because the course is gone. Anything else can be tried again.
         // 42501 is "not allowed", which an expired sign-in also gives, so that change is kept
         if (/^(22|23|42(?!501))/.test(e?.code ?? "")) { drop(k); set({ rejected: true }); rebuild(); }
         else { set({ waiting: true }); later(15000); return; }
       }
     }
-    if ([...ops.values()].some(o => o.t !== "held")) later(300); else if (state.waiting) set({ waiting: false });
+    if (server && !state.step && [...ops.values()].some(sendable)) later(300); else if (state.waiting) set({ waiting: false });
   })().finally(() => { busy = undefined; });
 }
 async function send(k: string, o: Op) {
@@ -158,8 +183,10 @@ async function send(k: string, o: Op) {
     return;
   }
   if (o.t === "held") return;
-  const { error } = await (o.del ? db.from(o.t).delete().match({ course_id: o.row.course_id, lesson_id: o.row.lesson_id }) : db.from(o.t).upsert(o.row));
+  const gone = "del" in o && o.del, { data, error } = await (gone ? db.from(o.t).delete().match({ course_id: o.row.course_id, lesson_id: o.row.lesson_id }).select() : db.from(o.t).upsert(o.row as any).select());
   if (error) throw error;
+  // Nothing deleted: it was gone already, or this sign-in may no longer see it
+  if (gone && !data?.length && await lockedOut()) throw { code: "42501" };
   done(o);
 }
 function change(list: Op[]) { list.forEach(keep); rebuild(); if (!state.waiting) later(400); }
@@ -169,7 +196,7 @@ export const getProgress = (id: string) => state.data?.progress[id] ?? EMPTY;
 export function setProgress(id: string, edit: (p: CourseProgress) => CourseProgress, when: number | undefined = Date.now()) {
   const course_id = uuidOf(id), old = getProgress(id), p = edit(old);
   if (!course_id) return;
-  const lessons = [...new Set([...Object.keys(old.done), ...Object.keys(p.done)])].filter(l => old.done[l] !== p.done[l]);
+  const lessons = [...new Set([...Object.keys(old.done), ...Object.keys(p.done)])].filter(l => old.done[l] !== p.done[l] && (!p.done[l] || isTime(p.done[l])));
   const prev = (ops.get(`course_state:${course_id}`) as { row: StateRow } | undefined)?.row, saved = server!.course_state.find(s => s.course_id === course_id);
   const last = when ?? undefined;
   change([
@@ -194,6 +221,15 @@ export function setMark(id: string, lesson_id: string, on: boolean) {
   if (course_id) change([{ t: "bookmarks", row: { course_id, lesson_id, created_at: new Date().toISOString() }, del: !on }]);
 }
 
+export function setReview(id: string, lesson_id: string, r: { due: string; step: number; rating: "knew" | "again" }) {
+  const course_id = uuidOf(id);
+  if (course_id) change([{ t: "reviews", row: { course_id, lesson_id, due_on: r.due, step: r.step, rating: r.rating, reviewed_at: new Date().toISOString() } }]);
+}
+export function setSession(s: Session) {
+  const course_id = uuidOf(s.course);
+  if (course_id && state.data?.upgraded) change([{ t: "study_sessions", row: { id: s.id, course_id, started_at: new Date(s.from).toISOString(), ended_at: new Date(s.to).toISOString() } }]);
+}
+
 /* Managing the library: waits for the database, and throws a readable message when it fails */
 
 export async function save<T extends { error: any; data?: any }>(run: () => PromiseLike<T>, ...tables: Table[]) {
@@ -201,6 +237,22 @@ export async function save<T extends { error: any; data?: any }>(run: () => Prom
   if (error) throw new Error(error.code === "23505" ? "That already exists." : /^2/.test(error.code ?? "") ? "The database didn't accept that. Check each field." : "Not saved. Check your connection, then try again.");
   await reload(...tables).catch(() => { throw new Error("Saved, but the page could not refresh. Reload it."); });
   return data;
+}
+/**
+ * Runs a database function that does everything or nothing. `landed` finds out from fresh rows whether it did,
+ * for when the reply was lost: then neither "it worked" nor "it failed" may be assumed.
+ */
+export async function commit(fn: string, args: object, landed: (rows: Rows) => boolean, undo: () => Promise<unknown>) {
+  const { data, error } = await db.rpc(fn, args).then(r => r, e => ({ data: null, error: e }));
+  if (!error) { await reload().catch(() => {}); return data; }
+  if (error.code) { // the database answered, so nothing was changed
+    await undo().catch(() => {});
+    throw new Error(error.code === "PGRST202" ? "The database hasn't had its update yet, so this can't be used. The README says how to run it." : error.code === "40001" ? "A course was changed somewhere else in the meantime. Nothing was changed. Try again." : `The database refused this, so nothing was changed. (${error.code})`);
+  }
+  try { await reload(); } catch { throw new Error("The connection was lost, so it isn't known whether this finished. Reload the page when you are online again. Running it again is safe."); }
+  if (landed(server!)) return null;
+  await undo().catch(() => {});
+  throw new Error("The connection was lost. Nothing was changed. Try again.");
 }
 export async function remove(r: Omit<Removed, "at">) {
   const mark = (v: string | null) => save(() => db.from(r.table).update({ deleted_at: v }).eq("id", r.id), r.table);
@@ -218,12 +270,14 @@ export async function deleteForever(r: Removed) {
   await save(() => db.from(r.table).delete().eq("id", r.id));
 }
 
-/* Course files: private storage, {user}/{course}/... */
+/* Course files: private storage. {user}/{course}/..., or {user}/{course}/{folder}/... once a course has been imported again */
 
 const bucket = () => db.storage.from("courses"), at = (uuid: string, path = "") => `${state.user!.id}/${uuid}${path && "/" + path}`;
+const folderOf = (uuid: string) => server?.courses.find(c => c.id === uuid)?.folder as string | null | undefined;
+const inFolder = (folder: string | null | undefined, path: string) => folder ? `${folder}/${path}` : path;
 const files = new Map<string, Promise<Blob>>();
 export function getFile(uuid: string, path: string) {
-  const k = at(uuid, path);
+  const k = at(uuid, inFolder(folderOf(uuid), path));
   let f = files.get(k);
   if (!f) {
     // Supabase keeps serving the old copy for a while after a save, whatever the browser asks for, so each download has its own address
@@ -234,56 +288,98 @@ export function getFile(uuid: string, path: string) {
   return f;
 }
 const TYPES: Record<string, string> = { md: "text/markdown", html: "text/html", json: "application/json", css: "text/css", js: "text/javascript", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif", pdf: "application/pdf" };
-export async function putFile(uuid: string, path: string, body: Blob) {
+/** Writes to the course's current files, or to another folder of it. */
+export async function putFile(uuid: string, path: string, body: Blob, folder = folderOf(uuid)) {
+  const k = at(uuid, inFolder(folder, path));
   body = new Blob([body], { type: TYPES[path.split(".").pop()!.toLowerCase()] ?? "application/octet-stream" }); // the upload takes its type from the file itself
-  const { error } = await bucket().upload(at(uuid, path), body, { upsert: true, cacheControl: "0" });
+  const { error } = await bucket().upload(k, body, { upsert: true, cacheControl: "0" });
   if (error) throw new Error(`${path} was not saved. Check your connection, then try again.`);
-  files.set(at(uuid, path), Promise.resolve(body));
+  files.set(k, Promise.resolve(body));
 }
-async function listFiles(dir: string, failed: string): Promise<string[]> {
-  const { data, error } = await bucket().list(dir, { limit: 1000 });
-  if (error) throw new Error(failed);
-  return (await Promise.all(data.map(f => (f.id ? [`${dir}/${f.name}`] : listFiles(`${dir}/${f.name}`, failed))))).flat();
+async function listAll(dir: string, skip = false): Promise<string[]> {
+  const all: { id: string | null; name: string }[] = [];
+  // The list comes in pages
+  for (;;) {
+    const { data, error } = await bucket().list(dir, { limit: 1000, offset: all.length, sortBy: { column: "name", order: "asc" } });
+    if (error) throw new Error("The course files could not be read. Check your connection, then try again.");
+    all.push(...data);
+    if (data.length < 1000) break;
+  }
+  return (await Promise.all(all.filter(f => !skip || !f.name.startsWith("@")).map(f => (f.id ? [`${dir}/${f.name}`] : listAll(`${dir}/${f.name}`))))).flat();
 }
-async function clearFiles(uuid: string) {
-  const all = await listFiles(at(uuid), "The course files could not be deleted. Check your connection, then try again.");
-  if (all.length) { const { error } = await bucket().remove(all); if (error) throw new Error("The course files could not be deleted. Check your connection, then try again."); }
+/** The course's current files, without those of its earlier versions. */
+export async function listFiles(uuid: string) {
+  const folder = folderOf(uuid), dir = at(uuid, folder ?? "");
+  return (await listAll(dir, !folder)).map(f => f.slice(dir.length + 1));
+}
+/** Deletes a course's files, or one folder of them. */
+export async function clearFiles(uuid: string, folder = "") {
+  const all = await listAll(at(uuid, folder));
+  for (let i = 0; i < all.length; i += 1000) { const { error } = await bucket().remove(all.slice(i, i + 1000)); if (error) throw new Error("The course files could not be deleted. Check your connection, then try again."); }
+}
+export async function removeFiles(uuid: string, paths: string[]) {
+  const folder = folderOf(uuid);
+  if (paths.length) await bucket().remove(paths.map(p => at(uuid, inFolder(folder, p))));
+}
+/** Runs a job for each item, a few at a time. */
+export async function each<T>(list: T[], job: (x: T) => Promise<unknown>, atOnce = 6) {
+  for (let i = 0; i < list.length; i += atOnce) await Promise.all(list.slice(i, i + atOnce).map(job));
 }
 
-/** Everything the owner has, for a file they keep. The courses folder in it can be imported again. */
-export async function exportAll(): Promise<Blob> {
-  const failed = "The download could not be made. Check your connection, then try again.";
-  const { tree, courses } = state.data!, all = [...ops.values()].reduce(apply, server!), out: Parameters<typeof zip>[0] = [];
-  const text = (path: string, v: unknown) => out.push({ path, body: new TextEncoder().encode(JSON.stringify(v, null, 1)) });
-  text("my-data.json", { app: "learning-lab", saved: new Date().toISOString(), ...all });
-  text("courses/library.json", tree);
-  for (const c of courses) {
-    const dir = at(c.uuid), names = (await listFiles(dir, failed)).map(f => f.slice(dir.length + 1)).filter(f => f !== "course.json");
-    // The outline may have been edited since the import, so course.json is written afresh
-    const { manifest } = all.courses.find(r => r.id === c.uuid)!;
-    text(`courses/${c.id}/course.json`, { id: c.id, code: c.code, title: c.title, description: c.description, type: c.type, ...manifest });
-    for (let i = 0; i < names.length; i += 6) out.push(...await Promise.all(names.slice(i, i + 6).map(async f => ({
-      path: `courses/${c.id}/${f}`, body: new Uint8Array(await (await getFile(c.uuid, f).catch(() => { throw new Error(failed); })).arrayBuffer()),
-    }))));
-  }
-  return zip(out);
+export const hasUnsaved = () => [...ops.values()].some(sendable);
+/** Sends what is waiting and reads everything again, so what follows starts from what is really saved. */
+export async function settle() {
+  await flush(); await flush(); // the first may have been under way already
+  if (hasUnsaved()) throw new Error("Some changes aren't saved online yet. Check your connection, wait for them to be sent, then try again.");
+  await reload().catch(() => { throw new Error("Your library could not be read. Check your connection, then try again."); });
+  if (!state.data!.upgraded) throw new Error("The database hasn't had its update yet, so this can't be used. The README says how to run it.");
+  return snapshot();
 }
-export const hasUnsaved = () => [...ops.values()].some(o => o.t !== "held");
+/** Every saved row, with the changes still waiting on top. */
+export const snapshot = (): Rows => [...ops.values()].reduce(apply, server!);
 
 /* Session */
 
-db.auth.onAuthStateChange((_e, session) => {
+/** Whether the account has an authenticator app that this sign-in hasn't used yet. */
+async function needsCode() {
+  const { data, error } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (error) throw error;
+  return data.nextLevel === "aal2" && data.currentLevel !== "aal2";
+}
+/** The same, asked of the server. */
+async function lockedOut() {
+  const [level, list] = await Promise.all([db.auth.mfa.getAuthenticatorAssuranceLevel(), db.auth.mfa.listFactors()]);
+  if (level.error ?? list.error) throw level.error ?? list.error;
+  return level.data!.currentLevel !== "aal2" && list.data!.totp.length > 0;
+}
+/** Goes on with the sign-in. Nothing is read or sent before the second step: the database would answer with an empty library. */
+export async function proceed() {
+  const who = state.user?.id;
+  if (!who) return;
+  const code = await needsCode().catch(() => undefined);
+  if (state.user?.id !== who) return;
+  if (code === undefined) { set({ loadFailed: true }); return; }
+  if (code) { set({ step: "code" }); return; }
+  set({ step: recovering ? "password" : undefined });
+  if (!recovering) load();
+}
+let recovering = false;
+export const recovered = () => { recovering = false; return proceed(); };
+
+db.auth.onAuthStateChange((event, session) => {
   const user = session?.user ?? null;
+  if (event === "PASSWORD_RECOVERY") { recovering = true; if (state.user?.id === user?.id) { setTimeout(proceed); return; } }
   if (state.user !== undefined && state.user?.id === user?.id) return;
+  if (!user) recovering = false;
   server = undefined; files.clear();
   state = { user };
   restore();
   set({});
-  if (user) setTimeout(load); // the client is locked while this callback runs
+  if (user) setTimeout(proceed); // the client is locked while this callback runs
 });
 addEventListener("online", () => { flush(); });
 document.addEventListener("visibilitychange", () => {
-  if (!state.user) return;
+  if (!state.user || state.step) return;
   if (document.visibilityState === "hidden") flush();
   // Another device may have moved on
   else if (server && Date.now() - loadedAt > 60000) reload().catch(() => {});

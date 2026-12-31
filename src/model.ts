@@ -4,11 +4,17 @@ export type Module = { id: string; title: string; weight?: [number, number]; les
 export type Manifest = {
   modules: Module[]; entry?: string; entryLabel?: string; objectives?: string[]; prerequisites?: string[];
   source?: { label: string; url?: string; official: boolean; checked: string };
+  /** When the owner last checked the lesson text against the source, and what they found */
+  review?: { on: string; note?: string };
 };
+/** What of a course is kept in its manifest. An edit starts from this, so fields it doesn't know about survive. */
+export const manifestFields = ({ modules, entry, entryLabel, objectives, prerequisites, source, review }: Manifest): Manifest => ({ modules, entry, entryLabel, objectives, prerequisites, source, review });
 /** `id` is the short name in addresses and never changes; `uuid` is the database key. */
 export type Course = Manifest & {
   id: string; uuid: string; code: string; title: string; description: string; type: "standard" | "interactive";
   category: string; subcategory: string; categoryId: string; position: number;
+  /** Where its files are, when it has been imported again, and which version of its content this is */
+  folder?: string; version?: number; imported?: number;
 };
 export type Category = { id: string; title: string; position: number; children: { id: string; title: string; position: number; courses: string[] }[] };
 /** `at` is the lesson opened last, `last` the time of the last study action. */
@@ -69,6 +75,8 @@ export function studied(ts: number, now = new Date()) {
     : new Date(ts).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 }
 
+/** "30 December 2026", or nothing when it isn't a date. */
+export const longDay = (s: string | undefined) => { const d = /^\d{4}-\d\d-\d\d$/.test(s ?? "") ? new Date(s + "T00:00") : undefined; return d && !Number.isNaN(+d) ? d.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : ""; };
 export const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 /** First free name: "sql", then "sql-2", "sql-3". */
 export function freeId(base: string, taken: Iterable<string>) {
@@ -118,6 +126,7 @@ export function readPackage(raw: unknown, files: Set<string>) {
     modules, ...(type === "interactive" && { entry: file(raw.entry) }), ...(typeof raw.entryLabel === "string" && { entryLabel: raw.entryLabel }),
     ...(list(raw.objectives) && { objectives: list(raw.objectives) }), ...(list(raw.prerequisites) && { prerequisites: list(raw.prerequisites) }),
     ...(isObj(s) && typeof s.label === "string" && { source: { label: s.label, ...(typeof s.url === "string" && /^https:\/\//.test(s.url) && { url: s.url }), official: s.official === true, checked: String(s.checked ?? "") } }),
+    ...(isObj(raw.review) && longDay(String(raw.review.on)) && { review: { on: String(raw.review.on), ...(typeof raw.review.note === "string" && raw.review.note.trim() && { note: raw.review.note.trim().slice(0, 500) }) } }),
   };
   return { slug: slugify(text(raw.id, "id")), code: text(raw.code, "code"), title: text(raw.title, "title"), description: typeof raw.description === "string" ? raw.description : "", type, manifest };
 }

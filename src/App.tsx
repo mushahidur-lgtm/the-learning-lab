@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
 import { Link, Route, Routes, useLocation } from "react-router";
-import { dismiss, load, useStore } from "./store.ts";
+import { dismiss, proceed, useStore } from "./store.ts";
 import { Drawer, Icon, PageHead, useDrawer, useMedia } from "./ui.tsx";
 import { Brand, Sidebar } from "./Sidebar.tsx";
 import { Library } from "./Library.tsx";
@@ -62,7 +62,7 @@ export function App() {
         {waiting && <p className="alert" role="alert">{volatile ? "Your latest changes aren't saved, and this browser can't keep them. Leave this page open until the connection is back." : "Your latest changes aren't saved online yet. They're kept in this browser and will be sent when the connection is back."}</p>}
         {rejected && <p className="alert" role="alert">One change couldn't be saved, because its course was changed or deleted somewhere else. <button className="btn two" onClick={() => dismiss("rejected")}>Close</button></p>}
         {undo && <p className="alert" role="status">{undo.text} <button className="btn two" disabled={undoing === "busy"} onClick={takeBack}>Undo</button> <button className="bare" onClick={() => { dismiss("undo"); setUndoing(""); }}>Close</button>{undoing && undoing !== "busy" && <span className="error"> {undoing}</span>}</p>}
-        {loadFailed ? <Notice title="The library did not load">Check your connection, then try again. If you haven't used the app for a week, Supabase may have paused the project: open its dashboard and restore it. <button className="btn" onClick={load}>Try again</button></Notice>
+        {loadFailed ? <Notice title="The library did not load">Check your connection, then try again. If you haven't used the app for a week, Supabase may have paused the project: open its dashboard and restore it. <button className="btn" onClick={proceed}>Try again</button></Notice>
           : !data ? <p className="page soft" role="status">Loading the library</p>
           : <Suspense fallback={<p className="page soft" role="status">Loading</p>}><Routes>
               <Route path="/library" element={<Library />} />

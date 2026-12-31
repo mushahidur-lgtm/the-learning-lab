@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { db } from "./db.ts";
 import { cleanProgress, lessonsOf, readOld } from "./model.ts";
-import { deleteForever, exportAll, flush, getProgress, hasUnsaved, holdPractice, putBack, setProgress, useData, useStore } from "./store.ts";
+import { deleteForever, flush, getProgress, hasUnsaved, holdPractice, putBack, setProgress, useData, useStore } from "./store.ts";
 import { Confirm, useAction } from "./forms.tsx";
 import { useTitle } from "./App.tsx";
+import { BackupSection } from "./Backup.tsx";
 import { PageHead } from "./ui.tsx";
 import { pickTheme, savedTheme, THEMES, type Theme } from "./theme.ts";
 
 const OLD = "learning-lab-progress";
 export function Settings() {
   useTitle("Settings");
-  const { user } = useStore(), { removed, courses } = useData(), act = useAction(), out = useAction(), bin = useAction(), pack = useAction(), [said, say] = useState("");
+  const { user } = useStore(), { removed, courses } = useData(), act = useAction(), out = useAction(), bin = useAction(), [said, say] = useState("");
   const [here] = useState(() => { try { return Object.keys(cleanProgress(JSON.parse(localStorage.getItem(OLD) ?? "{}"))).length > 0; } catch { return false; } });
   const [stuck, setStuck] = useState(false), [theme, setTheme] = useState(savedTheme);
 
@@ -44,14 +45,7 @@ export function Settings() {
         <p>Signed in as {user?.email}.</p>
         {stuck && <p className="error" role="alert">Some changes haven't been saved online yet. They stay in this browser and are sent when you sign in here again.</p>}
         {out.error}<button className="btn two" disabled={out.busy} onClick={leave}>{stuck ? "Sign out anyway" : "Sign out"}</button></section>
-      <section><header className="group"><h2>Your data</h2></header>
-        <p>The free database plan keeps no backups. Download a copy now and then: a zip with your progress, notes, bookmarks and links, and every course in your library as a folder you can import again. Removed courses are left out.</p>
-        {pack.error}
-        <button className="btn two" disabled={pack.busy} onClick={() => pack.run(async () => {
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(await exportAll());
-          a.download = `learning-lab-${new Date().toISOString().slice(0, 10)}.zip`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-        })}>{pack.busy ? "Preparing the download" : "Download my data"}</button></section>
+      <BackupSection />
       <section><header className="group"><h2>Import earlier progress</h2></header>
         <p>From the original CCAO-F page: open it where you studied, choose Save progress to a file, then choose that file here. Results are added to what you have.</p>
         <div className="buttons">

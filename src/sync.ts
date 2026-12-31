@@ -1,15 +1,18 @@
+import { isTime } from "./practice.ts";
+
 /** Study changes waiting to be saved. Pure, so it can be tested without a database. */
 export type StateRow = { course_id: string; at_lesson?: string | null; last_studied?: string | null; state?: unknown; revision: number };
 export type Op =
-  | { t: "lesson_progress" | "notes" | "bookmarks"; row: { course_id: string; lesson_id: string; [k: string]: unknown }; del?: boolean }
+  | { t: "lesson_progress" | "notes" | "bookmarks" | "reviews"; row: { course_id: string; lesson_id: string; [k: string]: unknown }; del?: boolean }
+  | { t: "study_sessions"; row: { id: string; course_id: string; started_at: string; ended_at: string } }
   /** `revision` is the saved version this change was made on. `state` is left out when practice didn't change. */
   | { t: "course_state"; row: StateRow }
   /** Practice results that met a newer version from another device. The course page merges them when it opens. */
   | { t: "held"; row: { course_id: string; state: unknown } };
 export type Rows = Record<string, any[]>;
 
-export const opKey = (o: Op) => `${o.t}:${o.row.course_id}${"lesson_id" in o.row ? ":" + o.row.lesson_id : ""}`;
-const same = (a: any, b: any) => a.course_id === b.course_id && a.lesson_id === b.lesson_id;
+export const opKey = (o: Op) => `${o.t}:${o.t === "study_sessions" ? o.row.id : o.row.course_id}${"lesson_id" in o.row ? ":" + o.row.lesson_id : ""}`;
+const same = (a: any, b: any) => a.id === b.id && a.course_id === b.course_id && a.lesson_id === b.lesson_id;
 
 /** The rows as they will look once the change is saved. */
 export function apply(rows: Rows, o: Op): Rows {
@@ -35,7 +38,7 @@ export type Lessons = Record<string, number>;
  * The page may be out of date, so its list only adds: a missing lesson stays, and one marked not done elsewhere doesn't come back.
  */
 export function afterSave(done: Lessons, read: unknown, known: Lessons, ids: Set<string>): Lessons {
-  const valid = Object.fromEntries(Object.entries(read && typeof read === "object" ? read : {}).filter(([k, v]) => ids.has(k) && typeof v === "number" && v > 0));
+  const valid = Object.fromEntries(Object.entries(read && typeof read === "object" ? read : {}).filter(([k, v]) => ids.has(k) && isTime(v)));
   return { ...unseen(valid, known), ...done };
 }
 /** Lessons the page hasn't been given yet. */

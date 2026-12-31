@@ -24,3 +24,37 @@ export function zip(files: { path: string; body: Uint8Array<ArrayBuffer> }[]): B
   }
   return new Blob([...parts, ...index, head(0x06054b50, [[2, 0], [2, 0], [2, files.length], [2, files.length], [4, size(index)], [4, at], [2, 0]])], { type: "application/zip" });
 }
+
+const MAX = 500e6;
+/** Reads a zip, also one another program packed again. Throws when it is damaged. */
+export async function unzip(file: Blob): Promise<Map<string, Uint8Array<ArrayBuffer>>> {
+  const bad = (why: string) => new Error(`This file can't be read as a zip: ${why}.`);
+  if (file.size > MAX) throw bad("it is larger than 500 MB");
+  const b = new Uint8Array(await file.arrayBuffer()), v = new DataView(b.buffer), out = new Map<string, Uint8Array<ArrayBuffer>>();
+  let end = b.length - 22;
+  while (end >= 0 && end > b.length - 65558 && v.getUint32(end, true) !== 0x06054b50) end--;
+  if (end < 0 || v.getUint32(end, true) !== 0x06054b50) throw bad("its end is missing, so it may be cut short");
+  let at = v.getUint32(end + 16, true), total = 0;
+  try {
+    for (let n = v.getUint16(end + 10, true); n > 0; n--) {
+      if (v.getUint32(at, true) !== 0x02014b50) throw bad("its list of files is damaged");
+      const how = v.getUint16(at + 10, true), sum = v.getUint32(at + 16, true), packed = v.getUint32(at + 20, true), size = v.getUint32(at + 24, true);
+      const len = v.getUint16(at + 28, true), local = v.getUint32(at + 42, true), path = new TextDecoder().decode(b.subarray(at + 46, at + 46 + len)).replaceAll("\\", "/");
+      at += 46 + len + v.getUint16(at + 30, true) + v.getUint16(at + 32, true);
+      if (path.endsWith("/")) continue;
+      if ((total += size) > MAX) throw bad("it holds more than 500 MB");
+      const from = local + 30 + v.getUint16(local + 26, true) + v.getUint16(local + 28, true), raw = b.slice(from, from + packed);
+      const body = how === 0 ? raw : how === 8 ? await inflate(raw, size) : undefined;
+      if (!body || body.length !== size || crc(body) !== sum) throw bad(`"${path}" is damaged`);
+      out.set(path, body);
+    }
+  } catch (e) { throw e instanceof RangeError || e instanceof TypeError ? bad("it is damaged") : e; }
+  return out;
+}
+/** Stops at the size the zip promises, so a small file can't unpack into something huge. */
+async function inflate(raw: Uint8Array<ArrayBuffer>, size: number) {
+  const out = new Uint8Array(size), from = new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader();
+  let n = 0;
+  for (let r; !(r = await from.read()).done; n += r.value.length) { if (n + r.value.length > size) { from.cancel(); return undefined; } out.set(r.value, n); }
+  return n === size ? out : undefined;
+}
