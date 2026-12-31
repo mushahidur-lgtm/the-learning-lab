@@ -16,6 +16,7 @@ beforeEach(async () => {
 });
 const lessons = async () => (await rows("lesson_progress")).map(r => r.lesson_id).sort(), notes = async () => Object.fromEntries((await rows("notes")).map(n => [n.lesson_id, n.body]));
 const finish = (l: string) => store.setProgress("x", p => ({ ...p, done: { ...p.done, [l]: clock() } }));
+const wipeQueue = async () => { db.from = from; local.clear(); await signIn(me); };
 /** Answers writes of matching rows with this error, and counts them. */
 function failing(match: (t: string, row: any) => boolean, error: object) {
   const n = { tries: 0 };
@@ -63,6 +64,13 @@ test("one change that keeps failing doesn't hold up the others, isn't sent witho
 test("without a connection it stops at the first change", async () => {
   const f = failing(() => true, { code: "", message: "TypeError: Failed to fetch" });
   finish("a"); finish("b"); await store.flush(); assert.equal(f.tries, 1); assert.equal(store.peek().waiting, "offline");
+});
+
+test("an expired sign-in or a database that is down stops it too, because nothing else would get through", async () => {
+  for (const code of ["PGRST301", "PGRST002", "42501", "57P03", "53300", "08006"]) {
+    await wipeQueue(); const f = failing(() => true, { code, message: "no" });
+    finish("a" + code.toLowerCase()); finish("b" + code.toLowerCase()); await store.flush(); assert.equal(f.tries, 1, code); assert.equal(store.peek().waiting, "offline", code); assert.ok(store.hasUnsaved());
+  }
 });
 
 test("a change the network itself won't carry goes to the back, so the others still get through", async () => {

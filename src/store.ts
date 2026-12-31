@@ -184,6 +184,8 @@ const later = (ms: number) => { clearTimeout(timer); timer = window.setTimeout(f
 const sendable = (o: Op) => o.t !== "held" && (o.t !== "study_sessions" && o.t !== "reviews" || !!server?.[o.t]);
 /** When a change last failed on its own. It waits its turn, without holding up the others. */
 const failed = new WeakMap<Op, number>(), RETRY = 15000, resting = (o: Op) => Date.now() - (failed.get(o) ?? 0) < RETRY - 1000;
+/** Not about one change: the sign-in has expired, or the database can't be reached. No code at all means there was no answer. */
+const EVERY = /^(PGRST[03]|42501|08|53|57P)/;
 export function flush(): Promise<void> {
   return busy ??= (async () => {
     clearTimeout(timer);
@@ -196,8 +198,8 @@ export function flush(): Promise<void> {
         // These codes mean it was refused for good, for example because the course is gone. Anything else can be tried again.
         // 42501 is "not allowed", which an expired sign-in also gives, so that change is kept
         if (/^(22|23|42(?!501))/.test(e?.code ?? "")) refuse(k, o, e.code);
-        else if (e?.code) failed.set(o, Date.now());
-        // No code: the database never answered. It may still be this change alone, so the others go first next time
+        else if (e?.code && !EVERY.test(e.code)) failed.set(o, Date.now());
+        // It may still be this change alone, so the others go first next time
         else { ops.delete(k); ops.set(k, o); set({ waiting: "offline" }); later(RETRY); return; }
       }
     }

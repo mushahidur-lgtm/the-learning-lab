@@ -55,6 +55,16 @@ test("lesson text changed on another device: nothing is overwritten, and either 
   assert.deepEqual(await p.evaluate(() => Object.keys(localStorage).filter(k => k.includes("draft"))), []);
 });
 
+test("a first study guide and a first lesson text are saved and shown, and a guide changed elsewhere is a clash", async () => {
+  await s.addCourse({ id: "bare", code: "BARE", title: "Bare", description: "", type: "standard", modules: [{ id: "m", title: "M", lessons: [{ id: "one", title: "One" }] }] }, {});
+  const p = await s.device(), box = p.getByLabel(/^Text, in/), save = p.getByRole("button", { name: "Save text" }), shows = (t: string) => p.locator(".prose p", { hasText: t }).waitFor(), id = s.uuids.bare;
+  await p.goto("/c/bare/guide"); await p.getByRole("button", { name: "Write one" }).click(); await box.fill("First guide"); await save.click(); await shows("First guide");
+  await p.getByRole("button", { name: "Edit text" }).click(); await box.fill("My guide"); await s.d.storage.upload(s.me, `${s.user.id}/${id}/README.md`, new TextEncoder().encode("Phone guide")); await save.click(); assert.equal(await p.getByLabel("The other version").inputValue(), "Phone guide"); await p.getByRole("button", { name: "Keep my version" }).click(); await shows("My guide");
+  await p.goto("/c/bare/l/one"); await p.getByRole("button", { name: "Write this lesson" }).click(); await box.fill("First words"); await save.click(); await shows("First words"); assert.equal(await box.count(), 0);
+  assert.equal((await s.rows("courses")).find(c => c.id === id).manifest.modules[0].lessons[0].file, "lessons/one.md");
+  await s.d.pg.query("delete from public.courses where id = $1", [id]); // the tests after this one count the courses
+});
+
 test("a learning path is made, filled, reordered and followed", async () => {
   const p = await s.device(); await p.goto("/paths"); await p.getByLabel("Path name").fill("My plan"); await p.getByRole("button", { name: "Add path" }).click(); await p.getByRole("heading", { name: "My plan" }).waitFor();
   for (const n of [1, 2]) { await p.getByRole("button", { name: "Add to path" }).click(); await until(async () => (await s.rows("path_courses")).length === n, `${n} in the path`); }
