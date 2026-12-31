@@ -1,6 +1,6 @@
 # Security hardening
 
-31 December 2026. The findings are numbered as in the [baseline](00-baseline-assessment.md).
+31 December 2026. The findings are numbered as in the [baseline](00-baseline-assessment.md). Everything here is published, except the file type migration, which hasn't been run.
 
 ## What changed
 

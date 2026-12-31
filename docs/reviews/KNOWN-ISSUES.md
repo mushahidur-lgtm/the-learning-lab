@@ -28,6 +28,5 @@ If the site is published before step 2, studying still works. Backup, restore, i
 ## Not tested
 
 - The hosted Supabase service: its sign-in, emails, codes, API and file store are stood in for in the tests. The database rules run on a real Postgres.
-- Firefox, real phones and tablets, and screen readers. Sizes were tested in Chromium.
+- Real phones and tablets, and screen readers. Sizes were tested in Chromium. Firefox runs on GitHub's computers only.
 - "Use your own database" in the README, from start to finish.
-- The new publishing steps, with browser tests before every publish, haven't run on GitHub yet.

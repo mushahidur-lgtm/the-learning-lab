@@ -51,6 +51,6 @@ These rules are tested in `tests/schema.test.ts` with the real migrations, two u
 | Lesson pictures from other sites | Low | That site sees that a picture was loaded |
 | Losing every authenticator app | Medium | There are no recovery codes. Add two apps. Otherwise the factor has to be deleted in the Supabase dashboard |
 | Leaked password protection is off | Low | A Supabase setting. It needs the Pro plan |
-| Firefox | Unknown | Playwright's Firefox can't start on the computer used, so the frame wasn't tested there |
+| Firefox | Low | Since 31 December 2026 the frame tests also pass in Firefox, on GitHub's computers. It can't start on the owner's |
 | A backup without a password can be read by anyone who has it | Low | Tick the password box, or keep it somewhere private |
 | Two other sites share this app's address and browser storage | Medium | A fault in one could reach this app's sign-in. An address of its own solves it |

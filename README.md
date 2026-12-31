@@ -51,6 +51,7 @@ npm run dev
 | `npm run typecheck` | Checks the types of the app and the tests |
 | `npm run build` | Checks the types and builds the site into `dist` |
 | `npm run preview` | Serves the built site |
+| `npm run docs` | Takes the pictures for the user guide with made-up data, and writes the course catalogue, the question bank and the PDFs |
 
 ## Use your own database
 
@@ -116,6 +117,8 @@ my-course/
 | `courses/` | Course packages |
 | `supabase/migrations/` | Database tables, access rules and storage |
 | `tests/` | Unit tests, and browser tests in `tests/e2e/` |
+| [`docs/`](docs/README.md) | All documents, starting with the [user guide](docs/user-guide/USER_GUIDE.md) |
+| `tools/` | Makes the pictures and PDFs in `docs` |
 | `docs/production-readiness/` | Security, tests, recovery and the state of the project |
 | `docs/design/` | Design system and decisions |
 | `docs/reviews/` | Engineering and security reviews, test results and [known issues](docs/reviews/KNOWN-ISSUES.md) |
