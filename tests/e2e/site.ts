@@ -2,7 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { chromium, type Browser, type Page } from "playwright";
+import { chromium, type Browser, type BrowserContext, type Page } from "playwright";
 import { database } from "../support/pg.ts";
 
 import { BASE } from "./build.ts";
@@ -15,7 +15,7 @@ export async function site({ courses = ["ccao-f", "ai-901"] } = {}) {
   const auth = async (b: any): Promise<any> => {
     if (b.what === "signIn") return b.email === user.email && b.password === user.password ? ok({ id, email: user.email, aal: "aal1" }) : fail("invalid_credentials");
     if (b.what === "signOut") { outs.push(b.scope); return ok(); }
-    if (b.what === "forgot") { mail.push(b.redirectTo); return ok(); }
+    if (b.what === "forgot") { mail.push(b.redirectTo); return mail.length > 1 ? { data: null, error: { status: 429, code: "over_email_send_rate_limit", message: "wait" } } : ok(); }
     if (b.what === "link") return ok({ id, email: user.email, aal: "aal1" });
     const all = await factors(), totp = all.filter(f => f.status === "verified");
     if (b.what === "factors") return ok({ all, totp });
@@ -56,22 +56,25 @@ export async function site({ courses = ["ccao-f", "ai-901"] } = {}) {
   const folder = (slug: string) => { const dir = all.find(f => f.endsWith("course.json") && JSON.parse(readFileSync(new URL(f, COURSES), "utf8")).id === slug)!.replace("course.json", ""); return Object.fromEntries(all.filter(f => f.startsWith(dir) && /\.\w+$/.test(f)).map(f => [f.slice(dir.length), new Uint8Array(readFileSync(new URL(f, COURSES)))])); };
   for (const s of courses) { const { "course.json": raw, ...files } = folder(s); await addCourse(JSON.parse(Buffer.from(raw).toString()), files); }
 
-  const open: Browser[] = [];
+  const open: Browser[] = [], traced: BrowserContext[] = [], TRACE = process.env.E2E_TRACE;
   /** One device: its own storage, already signed in unless told otherwise. */
   const device = async ({ signedIn = true, engine = chromium, ...options }: any = {}): Promise<Page> => {
     const b: Browser = await engine.launch(); open.push(b);
     const c = await b.newContext({ baseURL: url, reducedMotion: "reduce", ...options }); c.setDefaultTimeout(10000);
-    if (signedIn) await c.addInitScript(s => { if (location.protocol === "http:" && window === top && !sessionStorage.getItem("seen")) { sessionStorage.setItem("seen", "1"); localStorage.setItem("test-session", s); } }, JSON.stringify({ id, email: user.email, aal: "aal1" }));
+    if (TRACE) { await c.tracing.start({ screenshots: true, snapshots: true }); traced.push(c); }
+    if (signedIn) await c.addInitScript(s => { if (location.protocol === "http:" && window === window.top && !sessionStorage.getItem("seen")) { sessionStorage.setItem("seen", "1"); localStorage.setItem("test-session", s); } }, JSON.stringify({ id, email: user.email, aal: "aal1" }));
     const p = await c.newPage(), go = p.goto.bind(p);
     p.goto = (to, o) => go(to.startsWith("/") ? BASE + to.slice(1) : to, o);
     return p;
   };
   const rows = async (t: string) => (await d.pg.query(`select * from public.${t} where user_id = $1`, [id])).rows as any[];
-  const close = async () => { await Promise.all(open.map(b => b.close())); server.closeAllConnections(); server.close(); };
+  const close = async () => {
+    for (const c of traced) await c.tracing.stop({ path: `${TRACE}/${randomUUID()}.zip` }).catch(() => {}); // a closed browser has none
+    await Promise.all(open.map(b => b.close())); server.closeAllConnections(); server.close(); };
   return { d, me, user, url, home, mail, outs, uuids, sub, addCourse, folder, device, rows, close, CODE };
 }
-/** Playwright's Firefox needs Windows parts that not every computer has. Then the test says skipped, never passed. */
-export const starts = async (engine: any) => { try { await (await engine.launch()).close(); return true; } catch { return false; } };
+/** Playwright's Firefox needs Windows parts that not every computer has. Then the test says skipped, never passed. With E2E_ALL, as on GitHub, it fails. */
+export const starts = async (engine: any) => { try { await (await engine.launch()).close(); return true; } catch (e) { if (process.env.E2E_ALL) throw e; return false; } };
 /** Tries again until it holds, for what arrives in its own time. */
 export async function until(f: () => Promise<unknown>, what: string, ms = 8000) {
   for (const end = Date.now() + ms; ; await new Promise(r => setTimeout(r, 100))) { if (await f().catch(() => false)) return; if (Date.now() > end) throw new Error(`Still not so after ${ms} ms: ${what}`); }
