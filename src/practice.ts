@@ -40,7 +40,7 @@ export function readMessage(data: unknown, lessons: Set<string>): Message | null
 
 const results = (s: unknown) => isObj(s) && isObj(s.P) ? Object.entries(s.P).reduce((n, [k, v]) => n + (k !== "read" && v && typeof v === "object" ? Object.keys(v).length : 0), 0) : 0;
 /** Whether anything was answered: a kept result, or an answer in a set, drill or mock that isn't finished. Setting an exam date or opening the page isn't practice. */
-export const practised = (s: unknown) => results(s) > 0 || isObj(s) && isObj(s.X) && Object.values(s.X).some(x => isObj(x) && (isObj(x.ans) && Object.keys(x.ans).length > 0 || typeof x.p === "number" || Number(x.i) > 0));
+export const practised = (s: unknown) => results(s) > 0 || isObj(s) && isObj(s.X) && Object.values(s.X).some(x => isObj(x) && (isObj(x.ans) ? Object.keys(x.ans).length > 0 : typeof x.p === "number" || Number(x.i) > 0));
 /** Whether a save throws away every result there was. That is what a reset looks like, so the app then offers Undo. */
 export const emptied = (before: unknown, after: unknown) => results(before) > 0 && results(after) === 0;
 

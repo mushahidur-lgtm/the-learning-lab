@@ -39,7 +39,7 @@ test("progress picks the next lesson and status", () => {
 
 test("a course counts as started after a finished lesson or a practice answer, not after a look", () => {
   const c = courses[0], l = lessonsOf(c)[5].id, on = (p: object) => stats(c, { done: {}, at: l, last: 5, ...p }), q = { "s1-1": [1, 0, 1, 5] };
-  for (const state of [undefined, { P: { q: {}, read: {}, drill: {}, mocks: [], date: "2027-02-01", dt: 5, reset: 0 }, X: {} }, { P: { read: { s1: 5 } } }, { X: { pr: { ids: ["s1-1"], ans: {}, i: 0 }, dr: { id: "layer", i: 0, r: 0, p: null } } }, "damaged"])
+  for (const state of [undefined, { P: { q: {}, read: {}, drill: {}, mocks: [], date: "2027-02-01", dt: 5, reset: 0 }, X: {} }, { P: { read: { s1: 5 } } }, { X: { pr: { ids: ["s1-1"], ans: {}, i: 0 }, dr: { id: "layer", i: 0, r: 0, p: null } } }, { X: { mk: { ids: ["s1-1", "s1-2"], ans: {}, flag: {}, i: 1 } } }, "damaged"])
     assert.deepEqual([on({ state }).started, on({ state }).status, on({ state }).next?.id], [false, "Not started", l], String(JSON.stringify(state))); // and the lesson opened last is still next
   for (const state of [{ P: { q } }, { P: { drill: { layer: [3, 5] } } }, { P: { mocks: [{ t: 5, n: 20, r: 9 }] } }, { X: { mk: { ids: ["s1-1"], ans: { "s1-1": 2 }, i: 0 } } }, { X: { dr: { id: "layer", i: 1, r: 1, p: null } } }, { X: { dr: { id: "layer", i: 0, r: 0, p: 2 } } }])
     assert.deepEqual([on({ state }).started, on({ state }).status], [true, "In progress"], JSON.stringify(state));
