@@ -4,7 +4,30 @@
   "code": "AI-901",
   "title": "Azure AI Fundamentals",
   "description": "AI concepts, and building with Microsoft Foundry at a foundation level.",
-  "type": "standard",
+  "entry": "index.html",
+  "entryLabel": "Practice",
+  "mock": [
+    {
+      "name": "Short mock",
+      "minutes": 22
+    },
+    {
+      "name": "Full mock",
+      "minutes": 45
+    }
+  ],
+  "objectives": [
+    "Recognise which principle of responsible AI a situation concerns",
+    "Choose a model, its settings and a deployment type for a need",
+    "Name the AI workload that fits a task",
+    "Call a model and an agent in Microsoft Foundry from a small Python app",
+    "Choose between a model, Azure Speech, Azure Language and Content Understanding"
+  ],
+  "prerequisites": [
+    "Reading simple Python code",
+    "Basic knowledge of Azure, such as subscriptions and resources"
+  ],
+  "type": "interactive",
   "source": {
     "label": "Microsoft study guide for AI-901",
     "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901",

@@ -285,7 +285,7 @@ Every course, module and lesson in this repository, with the source of each outl
 
 ### AI-901
 
-**Azure AI Fundamentals.** AI concepts, and building with Microsoft Foundry at a foundation level.
+**Azure AI Fundamentals.** AI concepts, and building with Microsoft Foundry at a foundation level. It has its own practice page.
 
 **Identify AI concepts and capabilities**, 40 to 45% of the exam
 

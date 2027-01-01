@@ -242,6 +242,36 @@ test("the daily five: missed first, then unseen from other domains, the same all
   assert.ok(next.slice(1).every((i: string) => !ids.includes(i)));
 });
 
+test("the daily five: when every answer is right, the questions answered longest ago come back first", async () => {
+  const day = 864e5,
+    now = new Date("2027-02-05T12:00:00").getTime(),
+    bank = JSON.parse(readFileSync("courses/certifications/claude-cert/ccao-f/practice.json", "utf8")).questions.map(
+      (q: any) => q.id as string,
+    ),
+    oldest = bank.slice(0, 5); // all from one domain, so spreading over domains can't choose them
+  await s.d.as(s.me, async q => {
+    await q("delete from public.course_state");
+    await q("insert into public.course_state (course_id, state) values ($1, $2)", [
+      s.uuids["ccao-f"],
+      JSON.stringify({
+        P: {
+          q: Object.fromEntries(bank.map((i: string) => [i, [1, 0, 1, now - (oldest.includes(i) ? 30 : 2) * day]])),
+          read: {},
+          drill: {},
+          mocks: [],
+        },
+      }),
+    ]);
+  });
+  const p = await s.device();
+  await p.clock.setFixedTime(new Date(now));
+  await p.goto("/c/ccao-f/practice");
+  await p.locator(".wait").waitFor({ state: "detached" });
+  await frameOf(p).getByRole("button", { name: "Daily five" }).click();
+  await until(async () => (await state()).X?.five, "the set is saved");
+  assert.deepEqual((await state()).X.five.ids.sort(), oldest.sort());
+});
+
 test("an import that only changes the practice page says so", async () => {
   const dir = smallCourse();
   writeFileSync(join(dir, "index.html"), buildPage(dir));

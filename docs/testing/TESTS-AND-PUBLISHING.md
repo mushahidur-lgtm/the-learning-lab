@@ -25,7 +25,7 @@ No test reaches the live project. Each file makes its own database in memory fro
 | Offline and back, lessons on two devices, the course map | `app` |
 | First steps, adding a course, Help, the study plan and its calendar file | `start` |
 | Pip's reactions, the celebration, the setting, reduced motion | `pip` |
-| The practice page of CCAO-F and of a new course: older results, mock exam, daily five, reset | `practice` |
+| The practice page of CCAO-F and of a small made-up course: older results, mock exam, daily five, reset | `practice` |
 | Learning paths, the tutor page. Notes and bookmarks have no screens, and saved ones stay | `study` |
 | A broken package, import, update, earlier versions | `study`, `manage` |
 | Backup, restore, a lost connection, a backup with a password | `study`, `manage` |
@@ -45,7 +45,7 @@ Checked that they can fail: the frame attack, sign-out, file names, notes and me
 
 If a browser test fails, its recordings are kept for 7 days under the run's Artifacts.
 
-**Last release, 1 January 2027:** [run 53100516367](https://github.com/mushahidur-lgtm/the-learning-lab/actions/runs/53100516367) passed 132 unit tests and 58 browser tests, Firefox included and none skipped, and then published. The Monday run hasn't come round yet.
+**Last release, 1 January 2027:** [run 53182302709](https://github.com/mushahidur-lgtm/the-learning-lab/actions/runs/53182302709) passed 140 unit tests and 58 browser tests, Firefox included and none skipped, and then published. The Monday run hasn't come round yet.
 
 ## What the course check finds
 
