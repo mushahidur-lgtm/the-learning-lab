@@ -241,7 +241,8 @@ test("by keyboard alone: add an objective, tick it, revise a lesson, mark a less
   await tabTo(p, /lessons? to revise/, "Shift+Tab");
   await p.keyboard.press("Enter");
   await p.waitForURL("**/revision");
-  await p.getByRole("heading", { name: "Due now" }).waitFor();
+  await p.getByRole("heading", { name: "Due back" }).waitFor();
+  assert.match(await p.locator(".stamp").first().innerText(), /\d/); // the day it was due, like a stamp in a library book
   await tabTo(p, /^Knew it/);
   await p.keyboard.press("Enter");
   await until(async () => (await s.rows("reviews")).length === 1, "the rating is saved");

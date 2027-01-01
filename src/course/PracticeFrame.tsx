@@ -5,17 +5,22 @@ import { savedTheme, withTheme } from "../theme.ts";
 import { canon, lessonsOf, type Course, type CourseProgress } from "../model.ts";
 import { afterSave, unseen, type Lessons } from "../sync.ts";
 import { emptied, framed, readMessage, type Practice } from "../practice.ts";
-import interFile from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import atkinson from "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
+import corben from "@fontsource/corben/files/corben-latin-700-normal.woff2?url";
 import { getFile, getProgress, mergedPractice, offerUndo, resetProgress, setProgress, useData } from "../store.ts";
 import { Notice, useTitle } from "../App.tsx";
 
 /** Practice results with the app's own list of finished lessons, which is always the right one. */
 const withLessons = (s: Practice | undefined, read: Lessons) => ({ P: { ...s?.P, read }, X: s?.X });
 
-let inter: Promise<string> | undefined;
-/** The app's own font, in a form a page without any network can use. Without it the page still works. */
-const font = () =>
-  (inter ??= fetch(interFile)
+/** Pages made before the owl design ask for Inter. They get the app's own typeface under that name. */
+const FACES = [
+  ["Atkinson Hyperlegible Next", "200 800", atkinson],
+  ["Inter", "100 900", atkinson],
+  ["Corben", "700", corben],
+];
+const embed = (file: string) =>
+  fetch(file)
     .then(r => r.blob())
     .then(
       b =>
@@ -25,9 +30,19 @@ const font = () =>
           r.onerror = no;
           r.readAsDataURL(b);
         }),
-    )
+    );
+let faces: Promise<string> | undefined;
+/** The app's own fonts, in a form a page without any network can use. Without them the page still works. */
+const fonts = () =>
+  (faces ??= Promise.all(
+    FACES.map(
+      async ([name, weight, file]) =>
+        `@font-face{font-family:"${name}";font-weight:${weight};src:url(${await embed(file)}) format("woff2")}`,
+    ),
+  )
+    .then(all => all.join(""))
     .catch(() => {
-      inter = undefined;
+      faces = undefined;
       return "";
     }));
 
@@ -68,7 +83,7 @@ export function Interactive({ course }: { course: Course }) {
   useEffect(() => {
     if (!entry) return;
     let live = true;
-    Promise.all([getFile(uuid, entry).then(b => b.text()), font()]).then(
+    Promise.all([getFile(uuid, entry).then(b => b.text()), fonts()]).then(
       ([page, face]) => {
         if (live) setHtml(framed(withTheme(page, savedTheme()), face));
       },

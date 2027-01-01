@@ -53,10 +53,10 @@ test("losing every answer counts as emptied; the end of a set doesn't", () => {
     [true, false, false, false],
   );
 });
-test("web fonts are taken out and the app's font goes in, before the page's own styles", () => {
+test("web fonts are taken out and the app's fonts go in, before the page's own styles", () => {
   const out = framed(
     `<html><head lang="en"><link rel="stylesheet" href="https://fonts.example/x"><link href=//cdn.example/y><link rel="icon" href="data:,"><style>a{}</style></head>`,
-    "data:font",
+    "@font-face{src:url(data:font)}",
   );
   assert.match(out, /<head lang="en"><style>@font-face.*data:font/);
   assert.doesNotMatch(out, /example/);

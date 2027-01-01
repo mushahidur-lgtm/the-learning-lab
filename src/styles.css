@@ -1636,6 +1636,10 @@ li.mod {
 }
 
 /* ---------- Lesson ---------- */
+/* Text is read on a white page, or a dark one at night */
+.reader {
+  background: var(--surface);
+}
 .study {
   display: grid;
   grid-template-columns: 272px minmax(0, 1fr);
@@ -2031,6 +2035,48 @@ td:first-child {
 }
 .quiz [role="status"]:not(:empty) {
   margin-top: var(--s3);
+}
+.cheer {
+  display: block;
+  margin-top: var(--s2);
+  color: var(--plum);
+  font-weight: 600;
+}
+
+/* ---------- Revision ---------- */
+.hero.desk h1 {
+  font: var(--t-title);
+  font-size: 38px;
+}
+.hero.desk .pip {
+  width: 210px;
+}
+@container (max-width: 640px) {
+  .hero.desk .pip {
+    width: 130px;
+    margin: 0 10px 0 auto;
+  }
+}
+.stamp {
+  flex: none;
+  width: 84px;
+  padding: 4px 0;
+  border: 2px solid;
+  border-radius: 5px;
+  color: var(--stamp);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  transform: rotate(-3deg);
+}
+li:nth-child(even) > .stamp {
+  transform: rotate(2deg);
+}
+.line:has(.stamp) {
+  gap: var(--s2) var(--s4);
+}
+.line:has(.stamp) > div {
+  flex: 1 1 200px;
 }
 
 /* ---------- Practice and sign-in ---------- */

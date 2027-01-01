@@ -45,6 +45,13 @@ test("every colour pair in use meets WCAG AA in both themes", () => {
         }
 });
 
+test("the practice page has the app's colours", () => {
+  const page = readFileSync(new URL("../tools/practice.html", import.meta.url), "utf8"),
+    ours = new Set([...tokens.values()].flat());
+  const look = page.slice(0, page.indexOf("</style>"));
+  for (const c of look.match(/#[0-9a-f]{6}\b/g)!) assert.ok(ours.has(c), `${c} isn't in tokens.css`);
+});
+
 test("colours are typed only in tokens.css", () => {
   assert.deepEqual(styles.match(/#[0-9a-f]{3,8}\b|rgba?\(/gi), null);
 });

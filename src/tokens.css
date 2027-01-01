@@ -37,6 +37,9 @@
   --danger: light-dark(#b0261f, #ffb0a8);
   --danger-wash: light-dark(#fbe5e4, #55304f);
 
+  /* The ink of a library stamp */
+  --stamp: light-dark(#9e3644, #ffb0a8);
+
   /* Books: a cloth for each category. White words, and grooves that fill with gold */
   --book-1: #9e3644;
   --book-2: #2a5c94;

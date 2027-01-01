@@ -1,17 +1,18 @@
 import { useState } from "react";
 import { Icon } from "./ui.tsx";
+import { PIP } from "./pip.ts";
 import { parseQuiz, type Question } from "./model.ts";
 
 /** A ```quiz block in a lesson. Answers aren't scored or saved: scored practice belongs in an interactive course. */
 export const Quiz = ({ text }: { text: string }) => (
   <div className="quiz">
     {parseQuiz(text).map((q, i) => (
-      <Ask key={i} q={q} />
+      <Ask key={i} q={q} cheer={PIP.wrong[i % PIP.wrong.length]} />
     ))}
   </div>
 );
 
-function Ask({ q }: { q: Question }) {
+function Ask({ q, cheer }: { q: Question; cheer: string }) {
   const [pick, setPick] = useState<number>();
   const right = pick !== undefined && q.options[pick].right;
   return (
@@ -48,6 +49,7 @@ function Ask({ q }: { q: Question }) {
         {pick !== undefined && (
           <>
             <b>{right ? "Right." : "Not quite."}</b> {q.why}
+            {!right && <span className="cheer">{cheer}</span>}
           </>
         )}
       </p>

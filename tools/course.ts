@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { badFile, canon, isObj, lessonsOf, longDay, readPackage, weightText, type Module } from "../src/model.ts";
+import { PIP } from "../src/pip.ts";
 
 export type Question = {
   id: string;
@@ -405,6 +406,11 @@ export function buildPage(dir: string) {
     ]),
     MNOTE: esc(p.mock.note),
     DRI: esc(p.drills.intro ?? "These train the calls until they're quick."),
+    PIP: {
+      ...PIP.results,
+      wrong: PIP.wrong,
+      img: `data:image/webp;base64,${readFileSync(new URL("../src/mascot/owl-small.webp", import.meta.url)).toString("base64")}`,
+    },
     TRY: lessons.some(l => l.parts.some(x => x.title === "Try it in Claude")) ? " in Claude" : "",
   };
   // One question or lesson a line, so a change shows up where it was made. "<" is written so that no text can end the script
