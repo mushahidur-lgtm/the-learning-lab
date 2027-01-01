@@ -35,3 +35,15 @@ Database structures touched: none planned. `supabase/migrations/20261231200000_c
 - **Worked examples.** Nine of the ten certification courses have none. They are added course by course in phase 2, with that course's questions, and not all at once in phase 1.
 - **Single answer only.** Four of the five Claude guides say that each item states how many answers to choose. The practice page supports one right answer. It stays that way for now, and each course says so. Changing it would touch saved answers and results.
 - **Independent review.** Nobody with one of these certificates has reviewed the courses. Until a named person does, no course is marked as independently reviewed.
+
+## Phase 2, first course: AI-901
+
+Planned on 1 January 2027, after phase 1 was published. Branch `practice-ai-901`.
+
+- **What changes:** the seven lessons get worked examples and current facts. The course gets a practice page with its own questions, four sorting drills, and a short and a full mock exam. Lesson and module ids stay.
+- **Files:** everything in `courses/certifications/microsoft-cert/ai-901/`, `older` in `courses/library.json`, `tools/practice.html` for the daily five, tests, and the documents that say which courses have practice.
+- **Database:** nothing.
+- **Risks:** a course goes from standard to interactive, which could cost progress if the import were wrong. Microsoft's Python samples change often. Questions could have a second right answer.
+- **Done when:** `course:check` passes without the exception for older courses. A test updates the old version to the new one and finds progress, notes and reviews unchanged. The mock follows the exam weights. Every skill in the study guide has a question. Every question has been read a second time.
+- **Found on the way:** the daily five ignored how long ago a question was answered once all were right. Fixed in the template, so CCAO-F and CCDV-F change too.
+- **Next:** the other seven courses, in the same way.

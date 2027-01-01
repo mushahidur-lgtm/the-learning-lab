@@ -68,15 +68,15 @@ A lesson is listed under **Needs more work** when either is true:
 - You gave at least 4 practice answers on it, and fewer than 70% were right.
 - Your last rating was **Need more work**.
 
-Practice answers exist only in CCAO-F and CCDV-F. In other courses, only your own ratings count.
+Practice answers exist only in CCAO-F, CCDV-F and AI-901. In other courses, only your own ratings count.
 
-## 4. Practice in CCAO-F and CCDV-F
+## 4. Practice in CCAO-F, CCDV-F and AI-901
 
 | Part | Rule |
 |---|---|
 | Mastered | Your latest answer to the question was right. One wrong answer takes it away again |
 | **10 questions, weakest first** | Questions last answered wrong come first, then new ones, then ones you had right |
-| **Daily five** | Five questions in the same order of need, each from the domain with the fewest so far. Chosen once a day. Never from the mock exam |
+| **Daily five** | Five questions in the same order of need, each from the domain with the fewest so far. Among questions you had right, the ones answered longest ago come first. Chosen once a day. Never from the mock exam |
 | Percentage on **Today** | The mastered share of each domain, weighted like the exam |
 | Weekly pace | From your exam date: unread skills divided by the weeks left, keeping the last week free for mock exams |
 | **Drills** | Four exercises. The best score of each is kept |

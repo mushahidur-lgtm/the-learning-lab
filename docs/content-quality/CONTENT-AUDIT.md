@@ -71,6 +71,13 @@ No course, module, lesson or question id changed. Courses that were already impo
 - **Lessons:** 7 for 2 areas. Right and easy to read. The study guide expects that you can read Python, and the lessons show no code.
 - **Open:** worked examples with a little Python, practice.
 
+**Later the same day.** All seven lessons were rewritten, each with a worked example. Four have Python that follows Microsoft's samples. The code was not run, because that needs a paid Azure account.
+
+- **Corrected:** sentiment, key phrases and summaries moved from Azure Language to Foundry models, because Microsoft retires those features on 31 March 2029. Reasoning models take no temperature. A model remembers nothing by itself. Confidence scores exist for document analyzers only.
+- **Practice:** 56 questions, 8 for each lesson, and 40 others for the mock. Every skill in the study guide has at least one. The mock has 17 and 23 questions for the two areas, the middle of Microsoft's ranges.
+- **Second read:** the 96 questions were answered again from a list with mixed answers and no key. All 96 agreed. The same author wrote and read them, so this finds slips and second right answers, not gaps in knowledge.
+- **Open:** an independent reader, and running the code.
+
 ## AI-103
 
 - **Exam:** skills as of 16 April 2026. 700 to pass, 100 minutes.

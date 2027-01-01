@@ -9,7 +9,7 @@
 | CCAR-F | 30 of 30 | Updated | Updated | None | No practice yet | | Awaiting independent subject-matter review |
 | CCDV-P | 25 of 25 | Updated | Updated | None | No practice yet | | Awaiting independent subject-matter review |
 | CCAR-P | 39 of 39 | Updated | Key facts checked | None | No practice yet | | Awaiting independent subject-matter review |
-| AI-901 | 7 of 7 | Updated | Key facts checked | None | No practice yet | | Awaiting independent subject-matter review |
+| AI-901 | 7 of 7 | Updated | Updated | 7 of 7, code not run | 96 of 96 | Yes | Awaiting independent subject-matter review |
 | AI-103 | 14 of 14 | Updated | Updated | None | No practice yet | | Awaiting independent subject-matter review |
 | AI-200 | 9 of 9 | Updated | Updated | None | No practice yet | | Awaiting independent subject-matter review |
 | AI-300 | 14 of 14 | Updated | Key facts checked | None | No practice yet | | Awaiting independent subject-matter review |
@@ -23,13 +23,13 @@
 | Course | Aim of each lesson is clear | Depth | Rule, trap and task | Sources for each lesson |
 |---|---|---|---|---|
 | CCAO-F | Yes | Thin | Yes | Course only |
-| CCDV-F | Yes | Good | Yes | Course only |
-| CCAR-F, AI-901, AI-103, AI-200, AI-300 | Yes | Enough to revise, thin for a first study | Yes | Course only |
+| CCDV-F, AI-901 | Yes | Good | Yes | Course only |
+| CCAR-F, AI-103, AI-200, AI-300 | Yes | Enough to revise, thin for a first study | Yes | Course only |
 | CCDV-P, CCAR-P, AB-100 | Yes | Thin for the level of the exam | Yes | Course only |
 
 "Course only" means that the study guide names the sources and the lessons don't.
 
 ## What would raise it most
 
-1. Worked examples and practice, one course at a time. AI-901 first.
+1. Worked examples and practice, one course at a time. CCDV-F and AI-901 have both.
 2. One qualified person for each course. Start with the course whose exam you take next.

@@ -233,8 +233,12 @@ test("the course map shows what is done, what is next and what is due, and opens
   );
   const ai = await s.device();
   await ai.goto("/c/ccao-f/edit");
-  await ai.goto("/c/ai-901");
+  const { "course.json": raw, ...files } = s.folder("udemy-picks");
+  await s.addCourse(JSON.parse(Buffer.from(raw).toString()), files);
+  await ai.goto("/c/udemy-picks");
   await ai.getByRole("region", { name: "Course map" }).getByRole("link").first().waitFor(); // a course without exam weights or a practice page has one too
+  assert.equal(await ai.getByRole("link", { name: "Practice", exact: true }).count(), 0);
+  await s.d.pg.query("delete from public.courses where slug = 'udemy-picks'");
 });
 
 test("by keyboard alone: add an objective, tick it, revise a lesson, mark a lesson done", async () => {

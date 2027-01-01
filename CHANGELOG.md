@@ -1,6 +1,21 @@
 # Changelog
 
-## Not published yet: courses checked against their sources
+## Not published yet: practice for AI-901
+
+### Added
+- **AI-901 has a practice page:** 56 questions, a daily five, 4 sorting drills, and a mock exam with 40 questions of its own.
+- Its 7 lessons are longer, each with a worked example. Four show a little Python.
+
+### Changed
+- AI-901 follows Microsoft's current advice. New apps use a Foundry model for sentiment and summaries, because those features of Azure Language retire in 2029.
+
+### Fixed
+- **Daily five:** once every question is right, the ones you answered longest ago come back first. Until now they were chosen without looking at the date.
+
+### After publishing
+- Import the courses again. CCAO-F and CCDV-F get the new daily five, and AI-901 its practice. Progress, notes and review dates stay.
+
+## 1 January 2027: courses checked against their sources
 
 ### Changed
 - Ten study guides give more about the exam: pass mark, time, retakes and renewal. AB-100 says that you also need an associate certification.

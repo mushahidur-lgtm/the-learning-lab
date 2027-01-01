@@ -1,0 +1,1419 @@
+{
+  "intro": "Azure AI Fundamentals asks you to recognise the right idea, service or line of code for a situation. Read a lesson, answer its questions, then watch its part of the exam fill in.",
+  "questions": [
+    {
+      "id": "describe-principles-of-responsible-ai-1",
+      "lesson": "describe-principles-of-responsible-ai",
+      "question": "A hiring tool gives women lower scores than men with the same experience. Which principle does this concern most directly?",
+      "answers": [
+        "Fairness",
+        "Inclusiveness",
+        "Transparency",
+        "Accountability"
+      ],
+      "why": "Similar people get different results because of their group. Inclusiveness would be about people who can't use the tool at all."
+    },
+    {
+      "id": "describe-principles-of-responsible-ai-2",
+      "lesson": "describe-principles-of-responsible-ai",
+      "question": "A chat assistant answers customers under the name \"Anna\". Nobody tells them that Anna is an AI. Which principle is broken?",
+      "answers": [
+        "Transparency",
+        "Fairness",
+        "Reliability and safety",
+        "Inclusiveness"
+      ],
+      "why": "People should know that they are dealing with an AI system, and what its limits are."
+    },
+    {
+      "id": "describe-principles-of-responsible-ai-3",
+      "lesson": "describe-principles-of-responsible-ai",
+      "question": "A system that reads X-rays works well in tests, but gives wild results when a picture is slightly blurred. Which principle needs work?",
+      "answers": [
+        "Reliability and safety",
+        "Privacy and security",
+        "Accountability",
+        "Fairness"
+      ],
+      "why": "A system should behave as intended in unusual conditions too. Blurred pictures are a condition that the team should have tested."
+    },
+    {
+      "id": "describe-principles-of-responsible-ai-4",
+      "lesson": "describe-principles-of-responsible-ai",
+      "question": "A learning app takes only spoken answers. Pupils who can't speak can't take part. What puts the main problem right?",
+      "answers": [
+        "Add typed answers, and test the app with pupils who would use them",
+        "Explain in the app how each spoken answer is turned into a score",
+        "Name a manager who is responsible for the app's results",
+        "Compare the average scores of pupils from different schools"
+      ],
+      "why": "The problem is that some people can't take part, which is inclusiveness. The other steps help with transparency, accountability and fairness."
+    },
+    {
+      "id": "describe-principles-of-responsible-ai-5",
+      "lesson": "describe-principles-of-responsible-ai",
+      "question": "After a wrong decision by an AI system, each team says that another one is in charge of it. What should the organisation do first?",
+      "answers": [
+        "Name an owner who oversees the system and can overrule it",
+        "Publish a page that explains how the model was trained",
+        "Encrypt all the data that the system stores",
+        "Train the model again with more examples"
+      ],
+      "why": "Nobody answers for the system, so accountability is missing. An owner with real authority comes first."
+    },
+    {
+      "id": "describe-principles-of-responsible-ai-6",
+      "lesson": "describe-principles-of-responsible-ai",
+      "question": "A team wants to use old support calls, with names and health details, to improve a model. Which step best protects privacy?",
+      "answers": [
+        "Remove the personal details that the task doesn't need, and limit who can see the rest",
+        "Tell users on the home page that the company works with AI",
+        "Check whether the model answers all age groups equally well",
+        "Ask two reviewers to approve each new version of the model"
+      ],
+      "why": "Collecting and showing less personal data is the core of privacy. The other steps are useful, but leave the details exposed."
+    },
+    {
+      "id": "describe-principles-of-responsible-ai-7",
+      "lesson": "describe-principles-of-responsible-ai",
+      "question": "An insurer's AI sets prices. Customers ask why theirs went up, and staff can only answer \"the system says so\". What would help most?",
+      "answers": [
+        "A way to show which factors led to each price",
+        "A faster model, so that customers get a price sooner",
+        "A larger set of training data from other countries",
+        "A second server that takes over when the first one fails"
+      ],
+      "why": "This is transparency: people should be able to understand a decision that affects them."
+    },
+    {
+      "id": "describe-principles-of-responsible-ai-8",
+      "lesson": "describe-principles-of-responsible-ai",
+      "question": "Which statement about the six principles is right?",
+      "answers": [
+        "They apply from the first design to daily use of the system",
+        "They matter only for systems that make decisions about people",
+        "They are met once a content filter blocks harmful answers",
+        "They are checked once, just before the system is released"
+      ],
+      "why": "Data, users and conditions change, so the work goes on after release. A filter covers only part of safety."
+    },
+    {
+      "id": "identify-ai-model-components-and-configurations-1",
+      "lesson": "identify-ai-model-components-and-configurations",
+      "question": "What does a generative language model do at each step while it writes an answer?",
+      "answers": [
+        "It predicts the next token from the tokens before it",
+        "It fetches a stored sentence that matches",
+        "It chooses one of the answers that its makers wrote for it",
+        "It turns the prompt into code"
+      ],
+      "why": "The model builds the answer token by token. No finished sentences are stored for it to fetch."
+    },
+    {
+      "id": "identify-ai-model-components-and-configurations-2",
+      "lesson": "identify-ai-model-components-and-configurations",
+      "question": "What are embeddings?",
+      "answers": [
+        "Lists of numbers that capture the meaning of text",
+        "Short labels that people give to each document",
+        "Rules that tell the model what it may not say",
+        "Saved copies of the prompt"
+      ],
+      "why": "Texts with related meanings get numbers that lie close together. That makes embeddings useful for search by meaning."
+    },
+    {
+      "id": "identify-ai-model-components-and-configurations-3",
+      "lesson": "identify-ai-model-components-and-configurations",
+      "question": "A team uses a model that accepts temperature. It reads order numbers from emails, and the answers should vary as little as possible. What should they choose?",
+      "answers": [
+        "A low temperature",
+        "A high temperature",
+        "A high temperature and a high top-p",
+        "A higher limit on output tokens"
+      ],
+      "why": "Low temperature makes the most likely token win more often. A token limit changes only how long the answer may be."
+    },
+    {
+      "id": "identify-ai-model-components-and-configurations-4",
+      "lesson": "identify-ai-model-components-and-configurations",
+      "question": "Answers in an app stop in the middle of a sentence. What is the most likely cause?",
+      "answers": [
+        "The limit on output tokens is too low",
+        "The temperature is set too low",
+        "The prompt is too strict",
+        "The deployment type is Global Standard"
+      ],
+      "why": "The limit is a hard stop. To get shorter answers that are complete, ask for them in the prompt."
+    },
+    {
+      "id": "identify-ai-model-components-and-configurations-5",
+      "lesson": "identify-ai-model-components-and-configurations",
+      "question": "A company must sort two million old emails. Nobody needs the result before tomorrow, and the cost should be low. Which deployment type fits?",
+      "answers": [
+        "Global Batch",
+        "Global Standard",
+        "Global Provisioned",
+        "Data Zone Provisioned"
+      ],
+      "why": "Batch is for large jobs that can wait up to 24 hours, at half the price. Provisioned capacity is reserved for steady traffic."
+    },
+    {
+      "id": "identify-ai-model-components-and-configurations-6",
+      "lesson": "identify-ai-model-components-and-configurations",
+      "question": "A new app has little and uneven traffic, and no rule about where data is processed. Which deployment type is the usual start?",
+      "answers": [
+        "Global Standard",
+        "Regional Provisioned",
+        "Data Zone Batch",
+        "Global Provisioned"
+      ],
+      "why": "You pay per token, so quiet hours cost nothing. Microsoft recommends it as the starting point for most workloads."
+    },
+    {
+      "id": "identify-ai-model-components-and-configurations-7",
+      "lesson": "identify-ai-model-components-and-configurations",
+      "question": "A public office may have its prompts processed only inside the EU. Traffic is low. What fits?",
+      "answers": [
+        "Data Zone Standard, in an EU region",
+        "Global Standard, with a resource in an EU region",
+        "Global Batch, with files stored in the EU",
+        "Global Provisioned, with a small reservation"
+      ],
+      "why": "Every global type may process prompts in any Azure region, wherever the resource or the files are. A data zone keeps processing in the zone."
+    },
+    {
+      "id": "identify-ai-model-components-and-configurations-8",
+      "lesson": "identify-ai-model-components-and-configurations",
+      "question": "A small and a large model both pass a team's tests for a simple sorting task. Which one should they choose?",
+      "answers": [
+        "The small one, because it is faster and costs less",
+        "The large one, because it will make fewer mistakes later",
+        "The large one, as small ones can't write",
+        "Both, with each request sent to the two models at once"
+      ],
+      "why": "Once the quality is good enough on your own tests, more ability adds cost and delay and gains nothing."
+    },
+    {
+      "id": "identify-ai-workloads-1",
+      "lesson": "identify-ai-workloads",
+      "question": "A radio station wants written versions of its shows. Which workload is this?",
+      "answers": [
+        "Speech recognition",
+        "Speech synthesis",
+        "Sentiment analysis",
+        "Image classification"
+      ],
+      "why": "Spoken words go in and text comes out. Synthesis works the other way round."
+    },
+    {
+      "id": "identify-ai-workloads-2",
+      "lesson": "identify-ai-workloads",
+      "question": "An assistant gets the goal \"Find a free room and book it\". It checks calendars, chooses a room and makes the booking. Which workload describes this best?",
+      "answers": [
+        "Agentic AI",
+        "Text analysis",
+        "Speech synthesis",
+        "Information extraction"
+      ],
+      "why": "It plans steps and acts with tools to reach a goal."
+    },
+    {
+      "id": "identify-ai-workloads-3",
+      "lesson": "identify-ai-workloads",
+      "question": "A newspaper wants a list of every person and place named in its archive, each with its type. Which technique fits?",
+      "answers": [
+        "Entity detection",
+        "Keyword extraction",
+        "Sentiment analysis",
+        "Summarisation"
+      ],
+      "why": "Entities have a type, such as person or place. Keywords only say what a text is about."
+    },
+    {
+      "id": "identify-ai-workloads-4",
+      "lesson": "identify-ai-workloads",
+      "question": "A company wants to follow whether the mood in customer emails gets better or worse. Which technique fits?",
+      "answers": [
+        "Sentiment analysis",
+        "Entity detection",
+        "Keyword extraction",
+        "Language detection"
+      ],
+      "why": "Sentiment analysis judges whether the tone is positive, negative or neutral."
+    },
+    {
+      "id": "identify-ai-workloads-5",
+      "lesson": "identify-ai-workloads",
+      "question": "A car park must know where each car stands in a camera picture. Which capability is needed?",
+      "answers": [
+        "Object detection",
+        "Image classification",
+        "Image generation",
+        "Optical character recognition"
+      ],
+      "why": "Object detection gives each object and its place. Classification would give one label for the whole picture."
+    },
+    {
+      "id": "identify-ai-workloads-6",
+      "lesson": "identify-ai-workloads",
+      "question": "An accounts team wants the supplier, date and total of each scanned invoice in a table. Which workload fits?",
+      "answers": [
+        "Information extraction",
+        "Image generation",
+        "Sentiment analysis",
+        "Speech recognition"
+      ],
+      "why": "Set fields are pulled out of documents, so that a program can use them."
+    },
+    {
+      "id": "identify-ai-workloads-7",
+      "lesson": "identify-ai-workloads",
+      "question": "A designer types \"a red bicycle in the snow, watercolour\" and wants pictures. Which workload is this?",
+      "answers": [
+        "Image generation",
+        "Object detection",
+        "Image classification",
+        "Information extraction"
+      ],
+      "why": "Words go in and a new picture comes out."
+    },
+    {
+      "id": "identify-ai-workloads-8",
+      "lesson": "identify-ai-workloads",
+      "question": "Busy managers want a half-page version of each 30-page report that keeps the main points. Which technique fits?",
+      "answers": [
+        "Summarisation",
+        "Keyword extraction",
+        "Entity detection",
+        "Sentiment analysis"
+      ],
+      "why": "A summary is a shorter text. Keywords would give only a list of topics."
+    },
+    {
+      "id": "implement-generative-ai-apps-and-agents-by-using-foundry-1",
+      "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+      "question": "Where does the rule \"Answer only questions about our products, in a friendly tone\" belong?",
+      "answers": [
+        "In the system message",
+        "In the deployment name",
+        "In the project endpoint",
+        "In the output token limit"
+      ],
+      "why": "The system message sets the role, limits and tone for the whole conversation."
+    },
+    {
+      "id": "implement-generative-ai-apps-and-agents-by-using-foundry-2",
+      "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+      "question": "A developer deploys gpt-5-mini and calls the deployment \"helpdesk\". What goes in the model parameter of the call?",
+      "answers": [
+        "helpdesk",
+        "gpt-5-mini",
+        "The project endpoint",
+        "The name of the resource"
+      ],
+      "why": "The service uses the deployment name to find the deployment. It is the same as the model's name only if you leave it unchanged."
+    },
+    {
+      "id": "implement-generative-ai-apps-and-agents-by-using-foundry-3",
+      "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+      "question": "What does DefaultAzureCredential add to a Python app that calls Foundry?",
+      "answers": [
+        "It signs in with Microsoft Entra ID, so no key is stored in the code",
+        "It creates a new API key each time the app starts, and deletes it afterwards",
+        "It chooses the cheapest model in the project for each call",
+        "It encrypts the prompts before the app sends them"
+      ],
+      "why": "It looks for an identity that is already available, such as your Azure sign-in or the app's own managed identity."
+    },
+    {
+      "id": "implement-generative-ai-apps-and-agents-by-using-foundry-4",
+      "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+      "question": "A user asks \"What does it cost?\" and then \"And for children?\". The second answer makes no sense. What is missing?",
+      "answers": [
+        "The link to the earlier messages",
+        "A model that can read images",
+        "A second deployment of the model",
+        "A higher value for temperature"
+      ],
+      "why": "The model remembers nothing by itself. Send the earlier messages again, or link the turns with the previous response ID or a conversation."
+    },
+    {
+      "id": "implement-generative-ai-apps-and-agents-by-using-foundry-5",
+      "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+      "question": "Which task is the best reason to create an agent and not just call a model?",
+      "answers": [
+        "Look up an order, and change its delivery date if the customer asks",
+        "Rewrite a paragraph that the user pastes in a more formal and friendly style",
+        "Explain a technical word in simple language",
+        "Translate a short message into three languages"
+      ],
+      "why": "The first task needs tools and decisions. The others need only one good answer."
+    },
+    {
+      "id": "implement-generative-ai-apps-and-agents-by-using-foundry-6",
+      "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+      "question": "A developer wants to try a new deployment with a few prompts before writing any code. What is the simplest way?",
+      "answers": [
+        "Open it in the playground in the Foundry portal",
+        "Create an agent that has all of the tools",
+        "Build a small web page that calls the endpoint",
+        "Ask the service to fine-tune the model first"
+      ],
+      "why": "The playground lets you test a deployment in the browser, without code."
+    },
+    {
+      "id": "implement-generative-ai-apps-and-agents-by-using-foundry-7",
+      "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+      "question": "Which prompt is most likely to give a useful result?",
+      "answers": [
+        "Summarise this report for a new manager in five bullet points, and name open questions",
+        "Summarise this report as well as you can, and please make it really good",
+        "Report summary, short but also complete, not too long and not too short",
+        "Read this report carefully and then tell me everything that you think about it"
+      ],
+      "why": "It names the reader, the format, the length and what to include. The others leave the model guessing."
+    },
+    {
+      "id": "implement-generative-ai-apps-and-agents-by-using-foundry-8",
+      "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+      "question": "A system message says \"Never discuss prices\". In a test, the assistant gives a price anyway. What does this show?",
+      "answers": [
+        "A system message guides the model, but can't guarantee that it obeys",
+        "System messages have an effect only in the playground",
+        "The deployment name was wrong, so another model answered the question",
+        "The model read the system message only after answering"
+      ],
+      "why": "Test the message, improve it, and add other protection where a mistake would matter."
+    },
+    {
+      "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry-1",
+      "lesson": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
+      "question": "A team starts a new app that finds the sentiment of reviews. What does Microsoft recommend for new projects?",
+      "answers": [
+        "A deployed model in Foundry, with a prompt that fixes the format",
+        "The sentiment feature of Azure Language, called for each review",
+        "SSML, with a tag for each mood that a review can have",
+        "Azure Speech, after each review has been read aloud"
+      ],
+      "why": "Sentiment analysis in Azure Language retires on 31 March 2029. Microsoft sends new projects to Foundry models."
+    },
+    {
+      "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry-2",
+      "lesson": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
+      "question": "An app must find and hide phone numbers and addresses in text, with the same output format each time. Which ready-made feature fits?",
+      "answers": [
+        "Detection of personal data in Azure Language",
+        "Summarisation with a short output limit",
+        "Speech synthesis in Azure Speech",
+        "Language detection in Azure Language"
+      ],
+      "why": "It is built to find personal details and label their type. Microsoft still recommends it for new projects."
+    },
+    {
+      "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry-3",
+      "lesson": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
+      "question": "In the Speech SDK for Python, which object turns spoken words into text?",
+      "answers": [
+        "SpeechRecognizer",
+        "SpeechSynthesizer",
+        "AudioOutputConfig",
+        "AzureKeyCredential"
+      ],
+      "why": "The recogniser listens. The synthesiser speaks."
+    },
+    {
+      "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry-4",
+      "lesson": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
+      "question": "An app uses recognize_once_async on a 20-minute interview. What happens?",
+      "answers": [
+        "Only the first utterance is transcribed",
+        "The whole interview is transcribed in one result",
+        "The call waits until the speakers have been named",
+        "The audio is translated before it is transcribed"
+      ],
+      "why": "The method stops at a silence, or after 30 seconds. Longer audio needs continuous recognition."
+    },
+    {
+      "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry-5",
+      "lesson": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
+      "question": "A spoken message should have a pause after the name and a slower phone number. What do you use?",
+      "answers": [
+        "SSML",
+        "Markdown",
+        "A higher temperature",
+        "A field schema"
+      ],
+      "why": "SSML sets pauses, speed, pitch and pronunciation of synthetic speech."
+    },
+    {
+      "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry-6",
+      "lesson": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
+      "question": "A user speaks a question, and the app should answer with its own voice in a live conversation with little delay. Which option fits best?",
+      "answers": [
+        "A realtime audio model",
+        "Batch transcription",
+        "An embedding model and a search index",
+        "Key phrase extraction on a transcript"
+      ],
+      "why": "A realtime model takes speech in and gives speech out with little delay. Batch work is for recordings that can wait."
+    },
+    {
+      "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry-7",
+      "lesson": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
+      "question": "A prompt asks a model for \"positive\", \"negative\" or \"neutral\". Once in a while it answers \"mixed\". What should the app do?",
+      "answers": [
+        "Check each answer against the allowed words, and handle the rest",
+        "Trust the model's answer, because the prompt lists the allowed words",
+        "Turn every unexpected answer into \"positive\" and carry on",
+        "Repeat the same call until the answer is one of the three"
+      ],
+      "why": "A prompt guides the model but guarantees nothing. Code should check the answer and have a path for what it didn't expect."
+    },
+    {
+      "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry-8",
+      "lesson": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
+      "question": "A Python app uses SpeechConfig and AudioConfig. What does AudioConfig decide?",
+      "answers": [
+        "Whether the sound comes from a microphone or a file",
+        "Which key and endpoint the app uses to connect",
+        "Which language the speaker is expected to use",
+        "How many minutes of speech are included in the price"
+      ],
+      "why": "AudioConfig is about the source of the sound. The connection and the language belong to SpeechConfig."
+    },
+    {
+      "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry-1",
+      "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
+      "question": "An app asks a multimodal model about a photo. How should it send the two parts?",
+      "answers": [
+        "The question and the image in the content of one user message",
+        "The image in the system message and the question afterwards",
+        "The image first, in a call of its own, then the question in a new one",
+        "The question in the prompt and the image in the deployment name"
+      ],
+      "why": "One user message can hold several parts, such as text and an image. Separate calls share nothing unless you link them."
+    },
+    {
+      "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry-2",
+      "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
+      "question": "A photo is on a user's computer and has no web address. How can a Python app send it to the model?",
+      "answers": [
+        "As base64 data in the request",
+        "As the path of the file on that computer",
+        "As a list of the colours in the photo",
+        "As an embedding made from the file name"
+      ],
+      "why": "The model can't open a path on someone's computer. Base64 puts the picture itself into the request."
+    },
+    {
+      "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry-3",
+      "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
+      "question": "A model overlooks the small print on a label. Which setting should the team try first?",
+      "answers": [
+        "High detail for the image",
+        "Low detail for the image",
+        "A higher number of images per call",
+        "A lower limit on output tokens"
+      ],
+      "why": "Low detail works with a smaller version of the picture, so small text gets lost."
+    },
+    {
+      "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry-4",
+      "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
+      "question": "An app only needs to know whether a photo shows a cat or a dog. It handles thousands a day. Which detail setting is a sensible first choice?",
+      "answers": [
+        "Low, because it is faster and uses fewer tokens",
+        "High, because animals always need the finest detail",
+        "High, because it is the only setting that allows questions",
+        "Low, because it turns off the content filters"
+      ],
+      "why": "The task doesn't need fine detail. Test it on real photos, and go higher only if quality suffers."
+    },
+    {
+      "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry-5",
+      "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
+      "question": "A call to a GPT image model succeeds, but the app can't find a picture at a web address. Why?",
+      "answers": [
+        "The picture comes back as base64 data, which the app must decode",
+        "The picture is sent to the user by email when it is ready",
+        "The model returns a description, and a second model draws it",
+        "The picture is stored in the playground until someone opens it"
+      ],
+      "why": "Decode the data and write it to a file, for example with Python's base64 module."
+    },
+    {
+      "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry-6",
+      "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
+      "question": "A vision model counts 14 people in a crowded photo. The number matters for safety. What should happen next?",
+      "answers": [
+        "A person or a second method checks the count",
+        "The app accepts it, because the answer shows no doubt",
+        "The app asks for a picture with the same number of people",
+        "The app raises the temperature and uses the highest answer"
+      ],
+      "why": "Vision models can be wrong and still sound sure. Check what matters in another way."
+    },
+    {
+      "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry-7",
+      "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
+      "question": "Which prompt will most likely give an image that suits a children's book?",
+      "answers": [
+        "A small fox reading under a tree at dusk, soft watercolour, warm light, no text",
+        "A really nice and beautiful picture for a book, in the best possible quality",
+        "Fox, and please think about what children might like before you draw it",
+        "Make a picture that is suitable and has everything a good picture needs"
+      ],
+      "why": "It names the subject, the setting, the style and what to leave out."
+    },
+    {
+      "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry-8",
+      "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
+      "question": "An image prompt is blocked by the content filter. What does the app get?",
+      "answers": [
+        "An error message, and no image",
+        "An image with the blocked parts covered",
+        "An image of lower quality",
+        "A text that describes the image"
+      ],
+      "why": "The service doesn't make the picture. The app should tell the user and let them change the prompt."
+    },
+    {
+      "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-1",
+      "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+      "question": "What is an analyzer in Azure Content Understanding?",
+      "answers": [
+        "A reusable definition of what to take from content, and how",
+        "A person who checks the results that have low confidence",
+        "A chart that shows how often each document was opened",
+        "A model that you train from nothing with your own files"
+      ],
+      "why": "An analyzer holds the settings and the fields. You can use it on each new file."
+    },
+    {
+      "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-2",
+      "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+      "question": "A company wants the fields of ordinary invoices. What should it try first?",
+      "answers": [
+        "The prebuilt analyzer for invoices",
+        "A custom analyzer with its own field schema",
+        "An image-generation model with a strict prompt",
+        "Speech recognition of the file"
+      ],
+      "why": "Prebuilt analyzers cover common documents without any setup. Build your own when none fits."
+    },
+    {
+      "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-3",
+      "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+      "question": "A form has an order date, a delivery date and a payment date. The field \"Date\" often holds the wrong one. What is the best repair?",
+      "answers": [
+        "Write a description that says which date, and where it stands",
+        "Run each form three times and use the date that comes last",
+        "Send the form as audio, so that the dates are read in order",
+        "Remove the field, and search the text for numbers in code"
+      ],
+      "why": "The model uses the name and description to find the value. Say exactly which one you mean."
+    },
+    {
+      "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-4",
+      "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+      "question": "A field should hold one of four complaint types from a list. Which method fits?",
+      "answers": [
+        "Classify",
+        "Extract",
+        "Generate",
+        "Transcribe"
+      ],
+      "why": "Classify chooses from set categories. Extract copies what is written, and generate writes something new."
+    },
+    {
+      "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-5",
+      "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+      "question": "The serial number must be copied exactly as it is printed on the document. Which method fits?",
+      "answers": [
+        "Extract",
+        "Generate",
+        "Classify",
+        "Summarise"
+      ],
+      "why": "Extract takes the value as it appears. Generate could rewrite it."
+    },
+    {
+      "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-6",
+      "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+      "question": "A firm wants a person to check only doubtful values from its scanned forms. What should it use?",
+      "answers": [
+        "The confidence score of each field",
+        "The file size of each form",
+        "The time that each analysis took",
+        "The number of pages in each form"
+      ],
+      "why": "Ask for confidence scores, choose a limit from your own tests, and send what falls below it to a person."
+    },
+    {
+      "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-7",
+      "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+      "question": "A Python app calls begin_analyze and gets a poller. What comes next?",
+      "answers": [
+        "Call result() on it, which waits for the finished analysis",
+        "Read the fields from it at once, since the work is done",
+        "Send the file again, because a poller means that it failed",
+        "Create a new analyzer, because this one is used up"
+      ],
+      "why": "The analysis runs for a while on the service. The poller lets the app wait for the result."
+    },
+    {
+      "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-8",
+      "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+      "question": "A call centre wants transcripts with speakers and a short summary from its recordings. What is the simplest start in Content Understanding?",
+      "answers": [
+        "A prebuilt analyzer for audio",
+        "A prebuilt analyzer for invoices",
+        "A custom analyzer for images",
+        "A schema with one field for the file name"
+      ],
+      "why": "The prebuilt audio analyzer returns a transcript with speaker labels, and a summary."
+    }
+  ],
+  "drills": {
+    "intro": "Many questions in this exam come down to putting a case in the right group. These train that until it's quick.",
+    "sets": [
+      {
+        "id": "which-principle",
+        "title": "Which principle?",
+        "about": "Each case breaks one principle of responsible AI. Choose the one that it breaks most directly.",
+        "groups": [
+          "Fairness",
+          "Reliability and safety",
+          "Privacy and security",
+          "Inclusiveness",
+          "Transparency",
+          "Accountability"
+        ],
+        "items": [
+          {
+            "text": "Equally good applicants get lower scores because of their age",
+            "answer": "Fairness",
+            "why": "Similar people get different results."
+          },
+          {
+            "text": "A screen reader can't read the app's buttons",
+            "answer": "Inclusiveness",
+            "why": "Some people can't use it at all."
+          },
+          {
+            "text": "Nobody was told that the letters were written by AI",
+            "answer": "Transparency",
+            "why": "People should know when they are dealing with AI."
+          },
+          {
+            "text": "Anyone in the company can open the customers' recordings",
+            "answer": "Privacy and security",
+            "why": "Personal data needs protection and limited access."
+          },
+          {
+            "text": "The system gives dangerous advice when a sensor fails",
+            "answer": "Reliability and safety",
+            "why": "It should fail safely in unusual conditions."
+          },
+          {
+            "text": "Three teams run the system, and none of them answers for it",
+            "answer": "Accountability",
+            "why": "Somebody must be responsible."
+          },
+          {
+            "text": "A patient is refused, and no reason can be given",
+            "answer": "Transparency",
+            "why": "People should be able to understand a decision."
+          },
+          {
+            "text": "A face unlock works less often for people with darker skin",
+            "answer": "Fairness",
+            "why": "The quality of the result differs between groups."
+          }
+        ]
+      },
+      {
+        "id": "which-workload",
+        "title": "Which workload?",
+        "about": "Look at what goes in and what comes out.",
+        "groups": [
+          "Generative AI",
+          "Agentic AI",
+          "Text analysis",
+          "Speech",
+          "Computer vision",
+          "Information extraction"
+        ],
+        "items": [
+          {
+            "text": "Draft a speech for a birthday",
+            "answer": "Generative AI",
+            "why": "New text is written from a prompt."
+          },
+          {
+            "text": "Compare flights, choose one and book it",
+            "answer": "Agentic AI",
+            "why": "It acts with tools to reach a goal."
+          },
+          {
+            "text": "Tell happy reviews from angry ones",
+            "answer": "Text analysis",
+            "why": "Sentiment is a fact about a text."
+          },
+          {
+            "text": "Show live subtitles for a talk",
+            "answer": "Speech",
+            "why": "Spoken words become text."
+          },
+          {
+            "text": "Mark every bicycle in a street photo",
+            "answer": "Computer vision",
+            "why": "Objects are found in an image."
+          },
+          {
+            "text": "Put the name, date and total of each receipt in a table",
+            "answer": "Information extraction",
+            "why": "Set fields are pulled out of documents."
+          },
+          {
+            "text": "Read the next bus stop aloud",
+            "answer": "Speech",
+            "why": "Text becomes spoken words."
+          },
+          {
+            "text": "List the people and places that an article names",
+            "answer": "Text analysis",
+            "why": "Entity detection is a text analysis technique."
+          }
+        ]
+      },
+      {
+        "id": "deployment-type",
+        "title": "Which deployment type?",
+        "about": "Choose how to deploy the model for each case.",
+        "groups": [
+          "Global Standard",
+          "Data Zone Standard",
+          "Provisioned",
+          "Batch"
+        ],
+        "items": [
+          {
+            "text": "A first version with a few users and no data rules",
+            "answer": "Global Standard",
+            "why": "The usual start: pay per token."
+          },
+          {
+            "text": "A million texts to sort by tomorrow, at a low price",
+            "answer": "Batch",
+            "why": "Half the price for work that can wait up to 24 hours."
+          },
+          {
+            "text": "The same heavy load every minute, with steady response times",
+            "answer": "Provisioned",
+            "why": "Reserved capacity suits steady volume."
+          },
+          {
+            "text": "Prompts may be processed only inside the EU, and traffic is low",
+            "answer": "Data Zone Standard",
+            "why": "Processing stays in the zone, and you pay per token."
+          },
+          {
+            "text": "A public website with busy and quiet hours",
+            "answer": "Global Standard",
+            "why": "Uneven traffic suits paying per token."
+          },
+          {
+            "text": "A nightly run over the whole archive",
+            "answer": "Batch",
+            "why": "Nobody waits for the result."
+          },
+          {
+            "text": "A rule says that data must be processed inside the US, for a small app",
+            "answer": "Data Zone Standard",
+            "why": "The US is one of the data zones."
+          },
+          {
+            "text": "A bank wants guaranteed throughput for its largest service",
+            "answer": "Provisioned",
+            "why": "Only provisioned types reserve it for you."
+          }
+        ]
+      },
+      {
+        "id": "which-tool",
+        "title": "What do you build it with?",
+        "about": "All of these are new apps. Choose the best start.",
+        "groups": [
+          "Azure Speech",
+          "Azure Language",
+          "Content Understanding",
+          "Multimodal model",
+          "Image-generation model"
+        ],
+        "items": [
+          {
+            "text": "Hide phone numbers and addresses in chats",
+            "answer": "Azure Language",
+            "why": "Detection of personal data is a ready-made feature."
+          },
+          {
+            "text": "Write down a long meeting while it happens",
+            "answer": "Azure Speech",
+            "why": "Continuous recognition turns speech into text."
+          },
+          {
+            "text": "Pull the same eight fields from every delivery note",
+            "answer": "Content Understanding",
+            "why": "An analyzer with a schema returns the same fields each time."
+          },
+          {
+            "text": "Answer a user's question about one photo",
+            "answer": "Multimodal model",
+            "why": "A single question about a single image needs no analyzer."
+          },
+          {
+            "text": "Draw a cover picture from a description",
+            "answer": "Image-generation model",
+            "why": "Words go in and an image comes out."
+          },
+          {
+            "text": "Read a text aloud with a slow, calm voice",
+            "answer": "Azure Speech",
+            "why": "Speech synthesis, with SSML for the speed."
+          },
+          {
+            "text": "Split training videos into segments with a summary of each",
+            "answer": "Content Understanding",
+            "why": "There is a prebuilt analyzer for video."
+          },
+          {
+            "text": "Find out which language a message is written in",
+            "answer": "Azure Language",
+            "why": "Language detection is a ready-made feature."
+          }
+        ]
+      }
+    ]
+  },
+  "mock": {
+    "note": "The short mock uses some of the full mock's questions, so save the full one for your final week. The real pass mark is a scaled 700, which isn't the same as 70% correct. As a rule of thumb, aim for 80% or more here on questions you haven't seen.",
+    "exams": [
+      {
+        "name": "Short mock",
+        "questions": 20,
+        "minutes": 22
+      },
+      {
+        "name": "Full mock",
+        "questions": 40,
+        "minutes": 45
+      }
+    ],
+    "questions": [
+      {
+        "id": "describe-principles-of-responsible-ai-m1",
+        "lesson": "describe-principles-of-responsible-ai",
+        "question": "A speech system understands most users, but fails for many people with a strong stammer, so they can't use the service at all. Which principle does this concern most?",
+        "answers": [
+          "Inclusiveness",
+          "Accountability",
+          "Transparency",
+          "Privacy and security"
+        ],
+        "why": "A group of people is shut out, and that is what inclusiveness is about."
+      },
+      {
+        "id": "describe-principles-of-responsible-ai-m2",
+        "lesson": "describe-principles-of-responsible-ai",
+        "question": "A delivery robot stops in heavy rain, in the middle of a road. What should the team have done to follow the principle of reliability and safety?",
+        "answers": [
+          "Tested it in bad weather, and given it a safe way to stop",
+          "Published how the robot chooses its route through the busy city",
+          "Checked that rich and poor areas get equal service",
+          "Asked people before filming them in the street"
+        ],
+        "why": "Unusual conditions are part of reliable design. The other steps serve transparency, fairness and privacy."
+      },
+      {
+        "id": "describe-principles-of-responsible-ai-m3",
+        "lesson": "describe-principles-of-responsible-ai",
+        "question": "A shop's AI suggests prices. A manager can see each suggestion, change it, and has to answer for the result. Which principle does this support most?",
+        "answers": [
+          "Accountability",
+          "Inclusiveness",
+          "Fairness",
+          "Privacy and security"
+        ],
+        "why": "A named person oversees the system and answers for what it does."
+      },
+      {
+        "id": "describe-principles-of-responsible-ai-m4",
+        "lesson": "describe-principles-of-responsible-ai",
+        "question": "A university uses AI to rank applications. Which check is about fairness?",
+        "answers": [
+          "Compare how often equally strong applicants from different groups are ranked high",
+          "Make sure that the web form works with a keyboard, a screen reader and large text",
+          "Tell applicants that AI is used, and which facts it looks at",
+          "Keep the applications encrypted, and delete them after a year"
+        ],
+        "why": "Fairness is about results for similar people. The others are inclusiveness, transparency and privacy."
+      },
+      {
+        "id": "describe-principles-of-responsible-ai-m5",
+        "lesson": "describe-principles-of-responsible-ai",
+        "question": "A tourist app stores the exact path of each visitor for years, though it needs only the current position. Which principle is ignored?",
+        "answers": [
+          "Privacy and security",
+          "Reliability and safety",
+          "Inclusiveness",
+          "Fairness"
+        ],
+        "why": "Collect only what the task needs, and keep it no longer than needed."
+      },
+      {
+        "id": "describe-principles-of-responsible-ai-m6",
+        "lesson": "describe-principles-of-responsible-ai",
+        "question": "A medical chatbot gives good answers, but never says that it can be wrong or when to see a doctor. Which step serves transparency?",
+        "answers": [
+          "State clearly what it can and can't do, next to the answers",
+          "Offer the chatbot in larger text and in more languages",
+          "Store the chats in an encrypted database with few users",
+          "Compare the quality of its answers for younger and older patients"
+        ],
+        "why": "Users need to know a system's limits before they can judge its answers."
+      },
+      {
+        "id": "identify-ai-model-components-and-configurations-m1",
+        "lesson": "identify-ai-model-components-and-configurations",
+        "question": "In a language model, what is the job of attention?",
+        "answers": [
+          "To weigh which earlier tokens matter most for the next one",
+          "To keep the user's interest while the answer is written",
+          "To remove harmful words from the prompt before it is read",
+          "To store the conversation so that it can be used next week"
+        ],
+        "why": "Attention lets the model connect words that belong together, even when they stand far apart."
+      },
+      {
+        "id": "identify-ai-model-components-and-configurations-m2",
+        "lesson": "identify-ai-model-components-and-configurations",
+        "question": "A developer sends temperature to a reasoning model and gets an error. What is the best reaction?",
+        "answers": [
+          "Remove the setting, and steer the model with a clearer prompt",
+          "Send the request again and again until the model accepts the setting",
+          "Set top-p to the same value, so that the two settings agree",
+          "Move the deployment to another region and keep the setting"
+        ],
+        "why": "Most reasoning models don't support temperature or top-p. A new region or a retry doesn't change that."
+      },
+      {
+        "id": "identify-ai-model-components-and-configurations-m3",
+        "lesson": "identify-ai-model-components-and-configurations",
+        "question": "A bank's service sends the same high number of requests every minute, all day. It needs steady response times. Which deployment type fits best?",
+        "answers": [
+          "Provisioned",
+          "Batch",
+          "Standard, paid per token",
+          "Developer"
+        ],
+        "why": "Provisioned capacity is reserved for you, which suits steady volume and gives more even response times."
+      },
+      {
+        "id": "identify-ai-model-components-and-configurations-m4",
+        "lesson": "identify-ai-model-components-and-configurations",
+        "question": "A search page should find \"holiday\" when a user types \"vacation\". Which kind of model helps?",
+        "answers": [
+          "An embedding model",
+          "An image-generation model",
+          "A speech synthesis model",
+          "A model with a high temperature"
+        ],
+        "why": "Embeddings of words with similar meaning lie close together, so search can match meaning and not only letters."
+      },
+      {
+        "id": "identify-ai-model-components-and-configurations-m5",
+        "lesson": "identify-ai-model-components-and-configurations",
+        "question": "An advertising team wants ten very different slogans from a model that accepts temperature. Which change helps most?",
+        "answers": [
+          "Raise the temperature",
+          "Lower the temperature",
+          "Lower the output limit",
+          "Choose a batch deployment"
+        ],
+        "why": "A higher temperature gives less likely tokens a better chance, so the answers vary more."
+      },
+      {
+        "id": "identify-ai-model-components-and-configurations-m6",
+        "lesson": "identify-ai-model-components-and-configurations",
+        "question": "An app must answer questions about photos that users upload. Which model does it need?",
+        "answers": [
+          "A multimodal model that accepts images",
+          "An embedding model that accepts text",
+          "A text model with a very large context",
+          "A speech model with several voices"
+        ],
+        "why": "The model has to take a picture and a question as input."
+      },
+      {
+        "id": "identify-ai-workloads-m1",
+        "lesson": "identify-ai-workloads",
+        "question": "A museum wants its written guides read aloud in four languages. The translations exist already. Which capability is needed?",
+        "answers": [
+          "Speech synthesis",
+          "Speech recognition",
+          "Entity detection",
+          "Agentic AI"
+        ],
+        "why": "Text goes in and spoken words come out."
+      },
+      {
+        "id": "identify-ai-workloads-m2",
+        "lesson": "identify-ai-workloads",
+        "question": "A police form has printed text and handwriting. A program must read both as text. Which capability fits?",
+        "answers": [
+          "Optical character recognition",
+          "Object detection",
+          "Sentiment analysis",
+          "Image generation"
+        ],
+        "why": "OCR turns printed and handwritten text in an image into text that a program can use."
+      },
+      {
+        "id": "identify-ai-workloads-m3",
+        "lesson": "identify-ai-workloads",
+        "question": "A team wants a list of the main topics in each of 5,000 survey answers. Which technique fits?",
+        "answers": [
+          "Keyword extraction",
+          "Sentiment analysis",
+          "Speech recognition",
+          "Object detection"
+        ],
+        "why": "Keywords show what a text is about. Sentiment would show only the mood."
+      },
+      {
+        "id": "identify-ai-workloads-m4",
+        "lesson": "identify-ai-workloads",
+        "question": "Which of these systems is agentic, and not only generative?",
+        "answers": [
+          "One that notices low stock, compares suppliers and places an order",
+          "One that writes a product text in five languages from a list of features",
+          "One that draws three logos from a short description",
+          "One that rewrites an email in a more polite tone"
+        ],
+        "why": "It works towards a goal and acts through tools. The others create content and stop there."
+      },
+      {
+        "id": "identify-ai-workloads-m5",
+        "lesson": "identify-ai-workloads",
+        "question": "A video archive needs for each film a transcript, a summary and the time when each scene starts. Which workload covers this?",
+        "answers": [
+          "Information extraction from video",
+          "Image classification of each frame",
+          "Speech synthesis from a script",
+          "Sentiment analysis of the titles"
+        ],
+        "why": "Structured facts are pulled out of a video, including its speech and its scenes."
+      },
+      {
+        "id": "implement-generative-ai-apps-and-agents-by-using-foundry-m1",
+        "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+        "question": "A Python app should call a model in a Foundry project. What does AIProjectClient need to connect?",
+        "answers": [
+          "The project's endpoint and a credential",
+          "The model's name and a temperature",
+          "The agent's instructions and its tools",
+          "The user's first question and a file"
+        ],
+        "why": "The endpoint says which project, and the credential proves who is asking. The model comes later, in the call itself."
+      },
+      {
+        "id": "implement-generative-ai-apps-and-agents-by-using-foundry-m2",
+        "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+        "question": "After a call to responses.create, which line prints the text of the answer?",
+        "answers": [
+          "print(response.output_text)",
+          "print(response.deployment_name)",
+          "print(client.get_openai_client())",
+          "print(project.agents.create_version())"
+        ],
+        "why": "output_text holds the text of the answer."
+      },
+      {
+        "id": "implement-generative-ai-apps-and-agents-by-using-foundry-m3",
+        "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+        "question": "A team changes an agent's instructions in Foundry. What is a good next step?",
+        "answers": [
+          "Test the new version with typical and difficult questions before using it",
+          "Send the full new instructions again with each question from the client app",
+          "Delete the project, because the old instructions stay in it",
+          "Write the instructions into the deployment name of the model"
+        ],
+        "why": "Each change can affect other answers. Test first, in the portal or with code."
+      },
+      {
+        "id": "implement-generative-ai-apps-and-agents-by-using-foundry-m4",
+        "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+        "question": "An app sends its key with every call, and the key is written in the source code. What is the better design?",
+        "answers": [
+          "Sign in with Microsoft Entra ID, and keep no key in the code",
+          "Split the key into two parts, and store them in two separate source files",
+          "Put the key in the system message, where users can't see it",
+          "Use a longer deployment name, so the key is harder to find"
+        ],
+        "why": "A key in code can leak with the code. With Entra ID there is no key to leak, and access can be limited by role."
+      },
+      {
+        "id": "implement-generative-ai-apps-and-agents-by-using-foundry-m5",
+        "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+        "question": "An assistant for a dentist is asked about tax. It makes something up. Which change to the system message helps most?",
+        "answers": [
+          "Say which topics it covers, and what to answer to anything else",
+          "Ask it to be as helpful as it possibly can, whatever the question is about",
+          "Tell it to write longer answers with more details",
+          "Repeat the name of the practice at the end of each line"
+        ],
+        "why": "A clear scope and a set reply for other topics give the model something to do when a question doesn't fit."
+      },
+      {
+        "id": "implement-generative-ai-apps-and-agents-by-using-foundry-m6",
+        "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+        "question": "A client app talks to an agent that exists in Foundry. Where do the agent's instructions and tools live?",
+        "answers": [
+          "In the agent, so the client only sends the user's input",
+          "In the client, which must send them with each message",
+          "In the browser of the user, as part of the conversation",
+          "In the model, which was trained on them when deployed"
+        ],
+        "why": "That is a main benefit of an agent: several apps can use it, and you change it in one place."
+      },
+      {
+        "id": "implement-generative-ai-apps-and-agents-by-using-foundry-m7",
+        "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
+        "question": "The prompt \"Write about our new bike\" gives dull, general text. Which change helps most?",
+        "answers": [
+          "Add the buyer, three facts about the bike, the length and an example",
+          "Write the same sentence in capital letters to stress it",
+          "Deploy the same model again, under a new name that mentions the bike",
+          "Ask for the same text several times, and join the best parts of the answers"
+        ],
+        "why": "Context, format and an example tell the model what good looks like."
+      },
+      {
+        "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry-m1",
+        "lesson": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
+        "question": "An app must read a user's typed text aloud through the speaker. Which object in the Speech SDK does this?",
+        "answers": [
+          "SpeechSynthesizer",
+          "SpeechRecognizer",
+          "TranscriptPhrase",
+          "ContentUnderstandingClient"
+        ],
+        "why": "Synthesis turns text into speech."
+      },
+      {
+        "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry-m2",
+        "lesson": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
+        "question": "A hotline must transcribe calls that last up to an hour, as they happen. Which approach fits?",
+        "answers": [
+          "Continuous recognition with Azure Speech",
+          "One call to recognize_once_async for each phone call",
+          "Speech synthesis with a slower voice",
+          "An image model with high detail"
+        ],
+        "why": "Continuous recognition keeps listening until it is stopped. A single recognition ends at the first pause."
+      },
+      {
+        "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry-m3",
+        "lesson": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
+        "question": "A mail system must send each message to a team that speaks its language. What does it need first?",
+        "answers": [
+          "Language detection",
+          "Entity detection",
+          "Speech synthesis",
+          "A longer system message"
+        ],
+        "why": "The system has to know the language before it can choose the team."
+      },
+      {
+        "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry-m4",
+        "lesson": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
+        "question": "An app asks a deployed model to return a topic and a sentiment for each comment. Why should the prompt fix the exact format?",
+        "answers": [
+          "So that the code can read each answer in the same way",
+          "So that the model can skip the content filters",
+          "So that the comments are stored in the right region",
+          "So that the model can learn from the comments"
+        ],
+        "why": "Code needs a predictable shape. It should still check the answer, because a prompt is no guarantee."
+      },
+      {
+        "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry-m5",
+        "lesson": "implement-ai-solutions-for-text-and-speech-by-using-foundry",
+        "question": "A spoken product name sounds wrong in an automatic announcement. What is the right tool?",
+        "answers": [
+          "SSML, with the pronunciation of the name",
+          "A lower temperature for the text model",
+          "Diarization, to find out who is speaking",
+          "A prebuilt analyzer for audio files"
+        ],
+        "why": "SSML can define how a word is spoken."
+      },
+      {
+        "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry-m1",
+        "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
+        "question": "A Python call sends a content list with one item of type input_text and one of type input_image. What is the app doing?",
+        "answers": [
+          "Asking a question about a picture",
+          "Making a new picture from a text",
+          "Training a model on a picture",
+          "Turning a picture into speech"
+        ],
+        "why": "A text part and an image part in one message let the model answer about that picture."
+      },
+      {
+        "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry-m2",
+        "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
+        "question": "A shop has a good product photo and wants only the background changed. Which feature fits?",
+        "answers": [
+          "Image editing, with a mask for the background",
+          "Object detection, with a label for the product",
+          "A new image from a text, without the photo",
+          "Low detail, so that the background disappears"
+        ],
+        "why": "The mask marks the part that may change, and the product stays as it is."
+      },
+      {
+        "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry-m3",
+        "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
+        "question": "Drafts of a poster cost too much and take too long. Which settings should the team lower first?",
+        "answers": [
+          "Quality and size",
+          "Temperature and top-p",
+          "Fields and descriptions",
+          "Speed and pitch"
+        ],
+        "why": "Size and quality drive the time and the cost of an image. Use the high settings for the final version."
+      },
+      {
+        "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry-m4",
+        "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
+        "question": "A model is asked \"Describe this\" about a shelf photo, and leaves out the empty spaces that the shop cares about. What helps most?",
+        "answers": [
+          "Ask directly which places on the shelf are empty",
+          "Send the same photo and prompt a second time",
+          "Ask for a longer description with more adjectives",
+          "Turn the photo into text with speech recognition"
+        ],
+        "why": "A specific question tells the model what to look for."
+      },
+      {
+        "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry-m5",
+        "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
+        "question": "An app needs two things: answers about customers' photos, and new banners from descriptions. What does it need?",
+        "answers": [
+          "A multimodal model and an image-generation model",
+          "One embedding model with two indexes",
+          "One speech model with two voices",
+          "Two analyzers, one for invoices and one for receipts"
+        ],
+        "why": "Understanding an image and making one are different tasks, and each uses a suitable deployment."
+      },
+      {
+        "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-m1",
+        "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+        "question": "A shop has thousands of photos of its shelves. For each photo it wants the same three fields, which no prebuilt analyzer returns. What should it do?",
+        "answers": [
+          "Define a custom image analyzer with its own field schema",
+          "Use the invoice analyzer, and rename its fields afterwards",
+          "Ask an image-generation model to draw each shelf more clearly",
+          "Read the photos aloud, and send the recordings to Azure Speech"
+        ],
+        "why": "Content Understanding works with images too. A custom analyzer names the fields, their types and their descriptions."
+      },
+      {
+        "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-m2",
+        "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+        "question": "Scanned contracts should feed a search index that an agent uses. Which output suits this best?",
+        "answers": [
+          "Markdown that keeps headings and tables",
+          "A single confidence score for each file",
+          "A list of key frames with their times",
+          "The size and the format of each file"
+        ],
+        "why": "Markdown keeps the text and its structure, so that it can be split and searched."
+      },
+      {
+        "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-m3",
+        "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+        "question": "A field should hold a one-sentence summary of each report. Which method fits?",
+        "answers": [
+          "Generate",
+          "Extract",
+          "Classify",
+          "Detect"
+        ],
+        "why": "The summary isn't written anywhere in the report, so the analyzer has to write it."
+      },
+      {
+        "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-m4",
+        "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+        "question": "What does a field schema describe?",
+        "answers": [
+          "The name, type and meaning of each value to return",
+          "The colours, fonts and margins of the original document",
+          "The price of each analysis and who pays for it",
+          "The order in which files are sent to the service"
+        ],
+        "why": "The schema tells the analyzer which values you want and how to recognise them."
+      },
+      {
+        "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-m5",
+        "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+        "question": "A media firm wants to split long videos into scenes, with a description of each. Which start needs the least work?",
+        "answers": [
+          "The prebuilt analyzer for video search",
+          "A custom analyzer for documents",
+          "The prebuilt analyzer for receipts",
+          "A speech synthesiser with SSML"
+        ],
+        "why": "It divides a video into segments, and returns a transcript and a description for each."
+      },
+      {
+        "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-m6",
+        "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
+        "question": "An app checks scanned forms and accepts every value without review. Some wrong amounts reach the accounts. What is the best improvement?",
+        "answers": [
+          "Ask for confidence scores, and send low ones to a person",
+          "Ask for the same fields under shorter names, so that it reads faster",
+          "Accept only the forms that have one page",
+          "Run the analyzer at night, when it is less busy"
+        ],
+        "why": "The score shows where the analyzer is unsure. People then spend their time only on those values."
+      }
+    ]
+  },
+  "about": {
+    "title": "The exam, with skills as of April 15, 2026",
+    "facts": [
+      [
+        "45 min",
+        "to answer the questions"
+      ],
+      [
+        "700",
+        "or more to pass"
+      ],
+      [
+        "2",
+        "skill areas, with 7 groups of skills"
+      ]
+    ],
+    "notes": [
+      "Microsoft gives no number of questions for this exam. Most of its exams have 40 to 60, so the full mock here has 40.",
+      "Microsoft doesn't say which kinds of question the exam uses. Here, one of four answers is always right.",
+      "If you don't pass, you can try again after 24 hours. After that, the wait is 14 days each time, with at most five attempts in twelve months."
+    ],
+    "smallPrint": "Independent study aid, not from Microsoft. The skill areas and weights match Microsoft's study guide for AI-901, checked 1 January 2027. All questions here are original practice, not real exam items."
+  }
+}
