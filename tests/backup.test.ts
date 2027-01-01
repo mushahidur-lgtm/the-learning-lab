@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
 import { beforeEach, test } from "node:test";
 import { net, owner, pg, rows, signIn, store, wipe } from "./support/app.ts";
 const { makeBackup, previewRestore, runRestore } = await import("../src/restore.ts"),
   { readBackup } = await import("../src/backup.ts"),
-  { unzip, zip } = await import("../src/zip.ts");
+  { unzip, zip } = await import("../src/zip.ts"),
+  { findPackages, importPackages } = await import("../src/packages.ts"),
+  { lock, unlock } = await import("../src/lock.ts");
 
 const other = await pg.addUser(randomUUID()),
   me = { id: owner },
@@ -518,4 +521,76 @@ test("a backup made before formats existed still restores, also when packed agai
     got = await shape(owner);
   assert.deepEqual([r.failed, got.lesson_progress, got.path_courses], [[], want.lesson_progress, want.path_courses]);
   assert.equal(got.courses.find((c: any) => c.slug === "gone").manifest.modules[0].lessons[0].file, undefined);
+});
+
+test("a course updated by an import comes back as it is now, and its older backup doesn't undo the update", async () => {
+  const dir = new URL("../courses/certifications/claude-cert/ccdv-f/", import.meta.url),
+    now = (readdirSync(dir, { recursive: true }) as string[])
+      .map(p => p.replaceAll("\\", "/"))
+      .filter(p => /\.\w+$/.test(p))
+      .map(path => ({ path, body: readFileSync(new URL(path, dir)) })),
+    lesson = now.find(f => f.path.startsWith("lessons/"))!.path;
+  const take = async (files: { path: string; body: Buffer }[]) =>
+    importPackages(
+      (
+        await findPackages([
+          ...files.map(f => ({ path: "x/ccdv-f/" + f.path, blob: new Blob([new Uint8Array(f.body)]) })),
+          {
+            path: "x/library.json",
+            blob: new Blob(['[{"title":"C","children":[{"title":"S","courses":["ccdv-f"]}]}]']),
+          },
+        ])
+      ).found,
+      undefined,
+      () => {},
+    );
+  await take(now.map(f => (f.path === lesson ? { ...f, body: Buffer.from("the old text") } : f)));
+  const first = await makeBackup();
+  await take(now);
+  const [c] = await rows("courses");
+  assert.match(c.folder, /^@/, "the new files are beside the old ones");
+  const second = await makeBackup(),
+    text = async () => (await store.getFile((await rows("courses"))[0].id, lesson)).text(),
+    want = now.find(f => f.path === lesson)!.body.toString();
+
+  const r = await restore(first);
+  assert.deepEqual([r.added, r.files, r.failed, await text()], [{}, 0, [], want]);
+
+  await wipe();
+  await signIn(me);
+  await restore(second);
+  assert.equal(await text(), want);
+  const id = (await rows("courses"))[0].id,
+    there = [...pg.files].map(([p, b]) => [p.split(`/${id}/`)[1], Buffer.from(b).toString("base64")]);
+  assert.deepEqual(
+    there.filter(([p]) => p !== "course.json").sort(),
+    now
+      .filter(f => f.path !== "course.json")
+      .map(f => [f.path, f.body.toString("base64")])
+      .sort(),
+  );
+});
+
+test("a large backup with a password, 2,000 files and 40 MB, comes back whole", async () => {
+  const id = await library();
+  const big: [string, Uint8Array][] = [
+    ...Array.from({ length: 2000 }, (_, i): [string, Uint8Array] => [`more/${i}.md`, enc.encode(`Text ${i}`)]),
+    ...[1, 2].map((n): [string, Uint8Array] => [`big${n}.pdf`, new Uint8Array(20 * 1024 * 1024).fill(n)]),
+  ];
+  const at = (p: string) => `${owner}/${id.b}/${p}`;
+  await pg.as(me, q =>
+    q("insert into storage.objects select 'courses', unnest($1::text[])", [big.map(([p]) => at(p))]),
+  );
+  for (const [p, body] of big) pg.files.set(at(p), body);
+  const file = await lock(await makeBackup(), "a long test password");
+  assert.ok(file.size > 40e6);
+  await wipe();
+  await signIn(me);
+  const r = await restore(await unlock(file, "a long test password"));
+  assert.deepEqual(r.failed, []);
+  const b = (await rows("courses")).find(c => c.slug === "b").id,
+    mine = [...pg.files].filter(([p]) => p.includes(`/${b}/`));
+  assert.equal(mine.length, 2004);
+  assert.ok(mine.find(([p]) => p.endsWith("big2.pdf"))![1].every((x: number) => x === 2));
+  assert.equal(Buffer.from(mine.find(([p]) => p.endsWith("more/1999.md"))![1]).toString(), "Text 1999");
 });
