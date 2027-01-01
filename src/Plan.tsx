@@ -18,6 +18,8 @@ import {
 import { useData, useStore } from "./store.ts";
 import { recall, remember } from "./remembered.ts";
 import { Field, Pick } from "./forms.tsx";
+import { Desk } from "./Mascot.tsx";
+import { PIP } from "./pip.ts";
 import { PageHead } from "./ui.tsx";
 import { useTitle } from "./App.tsx";
 
@@ -33,34 +35,31 @@ export function PlanTime() {
     recent.find(c => at(c).started && at(c).next) ??
     courses.find(c => at(c).next) ??
     courses[0];
+  if (!course)
+    return (
+      <div className="page">
+        <Desk title="Plan study time" says={PIP.noPlan}>
+          <Link className="btn" to="/add">
+            Add a course
+          </Link>
+        </Desk>
+      </div>
+    );
   return (
     <div className="page">
       <PageHead title="Plan study time">
         Choose when you study, look at the sessions, then put them in your calendar.
       </PageHead>
-      {!course ? (
-        <section>
-          <p>Your library is empty, so there is nothing to plan yet.</p>
-          <p>
-            <Link className="btn" to="/add">
-              Add a course
-            </Link>
-          </p>
-        </section>
-      ) : (
-        <>
-          <div className="form">
-            <Pick label="Course" value={course.id} onChange={id => setQuery({ course: id }, { replace: true })}>
-              {courses.map(c => (
-                <option key={c.id} value={c.id}>
-                  {c.code}, {c.title}
-                </option>
-              ))}
-            </Pick>
-          </div>
-          <PlanFor key={course.id} course={course} />
-        </>
-      )}
+      <div className="form">
+        <Pick label="Course" value={course.id} onChange={id => setQuery({ course: id }, { replace: true })}>
+          {courses.map(c => (
+            <option key={c.id} value={c.id}>
+              {c.code}, {c.title}
+            </option>
+          ))}
+        </Pick>
+      </div>
+      <PlanFor key={course.id} course={course} />
     </div>
   );
 }
@@ -131,7 +130,7 @@ function PlanFor({ course }: { course: Course }) {
             hint="Leave it empty if there is none."
           />
         </div>
-        <fieldset className="choices" aria-describedby={wrong.days && "days"}>
+        <fieldset className="choices days" aria-describedby={wrong.days && "days"}>
           <legend>Days</legend>
           {WEEK.map(d => (
             <label key={d}>

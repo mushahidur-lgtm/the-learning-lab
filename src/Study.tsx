@@ -5,8 +5,8 @@ import { activity, EMPTY, finished, lastPosition, lessonsOf, moved, stats, studi
 import { save, useData, type Path } from "./store.ts";
 import { Confirm, Field, Order, Pick, submit, useAction } from "./forms.tsx";
 import { PageHead, Spark, Tick, WeightChart } from "./ui.tsx";
-import { Book, cloth } from "./Book.tsx";
-import { Mascot } from "./Mascot.tsx";
+import { Book, cloth, Cloth } from "./Book.tsx";
+import { Desk, Mascot } from "./Mascot.tsx";
 import { PIP } from "./pip.ts";
 import { useTitle } from "./App.tsx";
 import { Today } from "./Revision.tsx";
@@ -193,6 +193,34 @@ export function Paths() {
   const { paths, courses } = useData(),
     act = useAction(),
     [title, setTitle] = useState("");
+  const form = (
+    <form
+      className="inline"
+      onSubmit={submit(async () => {
+        if (
+          title.trim() &&
+          (await act.run(() =>
+            save(() => db.from("paths").insert({ title: title.trim(), position: lastPosition(paths) }), "paths"),
+          ))
+        )
+          setTitle("");
+      })}
+    >
+      <Field label="Path name" value={title} onChange={setTitle} required maxLength={120} />
+      <button className="btn two" disabled={act.busy}>
+        Add path
+      </button>
+      {act.error}
+    </form>
+  );
+  if (!paths.length)
+    return (
+      <div className="page">
+        <Desk title="Learning Paths" says={PIP.noPaths}>
+          {form}
+        </Desk>
+      </div>
+    );
   return (
     <div className="page">
       <PageHead title="Learning Paths">
@@ -205,24 +233,7 @@ export function Paths() {
         <header className="group">
           <h2>New path</h2>
         </header>
-        <form
-          className="inline"
-          onSubmit={submit(async () => {
-            if (
-              title.trim() &&
-              (await act.run(() =>
-                save(() => db.from("paths").insert({ title: title.trim(), position: lastPosition(paths) }), "paths"),
-              ))
-            )
-              setTitle("");
-          })}
-        >
-          <Field label="Path name" value={title} onChange={setTitle} required maxLength={120} />
-          <button className="btn two" disabled={act.busy}>
-            Add path
-          </button>
-          {act.error}
-        </form>
+        {form}
       </section>
     </div>
   );
@@ -255,6 +266,7 @@ function PathCard({ path, courses }: { path: Path; courses: Course[] }) {
               <li key={x.id} className="line">
                 <span className="step">
                   <span className="n">{i + 1}</span>
+                  <Cloth of={c.categoryId} />
                   <span>
                     <Link to={`/c/${c.id}`}>
                       <b>{c.code}</b>

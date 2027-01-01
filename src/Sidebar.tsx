@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { NavLink } from "react-router";
 import type { Category, Course } from "./model.ts";
+import { Cloth } from "./Book.tsx";
 import { PipFace } from "./Mascot.tsx";
 import { Icon } from "./ui.tsx";
 
@@ -56,6 +57,7 @@ export function Sidebar({
       <li key={id}>
         <button className={`branch d${depth}`} aria-expanded={open} onClick={() => toggle(id)}>
           <Icon name={open ? "down" : "right"} />
+          {depth === 2 && <Cloth of={id} />}
           <span>{title}</span>
           {count !== undefined && <span className="count">{count}</span>}
         </button>

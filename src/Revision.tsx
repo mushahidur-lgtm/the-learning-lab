@@ -5,7 +5,7 @@ import { lastPosition, studied, type Course, type Lesson } from "./model.ts";
 import { save, setReview, useData, type Objective, type Session } from "./store.ts";
 import { dayOf, dueLessons, rate, weakTopics } from "./revise.ts";
 import { Field, submit, useAction } from "./forms.tsx";
-import { Mascot } from "./Mascot.tsx";
+import { Desk } from "./Mascot.tsx";
 import { PIP } from "./pip.ts";
 import { Icon, PageHead } from "./ui.tsx";
 import { useTitle } from "./App.tsx";
@@ -82,14 +82,11 @@ export function Revision() {
   );
   return (
     <div className="page">
-      <div className="hero desk">
-        <div className="say">
-          <h1>Revision</h1>
-          <p className="lede">{due.length ? PIP.due(due.length) : PIP.notDue}</p>
-        </div>
-        <Mascot mood={due.length ? "hello" : "sleepy"} width={210} />
-        <div className="board" />
-      </div>
+      <Desk
+        title="Revision"
+        says={due.length ? PIP.due(due.length) : PIP.notDue}
+        mood={due.length ? "hello" : "sleepy"}
+      />
       {due.length > 0 && (
         <section aria-labelledby="due">
           <header className="group">

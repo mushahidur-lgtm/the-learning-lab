@@ -2043,6 +2043,29 @@ td:first-child {
   font-weight: 600;
 }
 
+.cloth {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 18px;
+  border-radius: 2px;
+  box-shadow: inset -2px 0 0 var(--shade);
+  vertical-align: -3px;
+}
+h3 > .cloth {
+  margin-right: 10px;
+}
+.choices + .check {
+  margin-top: var(--s2);
+}
+.days label {
+  gap: 7px;
+  padding: 0 9px;
+}
+.desk .inline {
+  padding: 0;
+}
+
 /* ---------- Revision ---------- */
 .hero.desk h1 {
   font: var(--t-title);

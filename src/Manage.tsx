@@ -22,6 +22,7 @@ import { coursePrompt } from "./course-prompt.ts";
 import { copyText, Field, Order, Pick, submit, SubcategoryOptions, useAction, usePlace } from "./forms.tsx";
 import { Icon, PageHead } from "./ui.tsx";
 import { Notice, useTitle } from "./App.tsx";
+import { Cloth } from "./Book.tsx";
 
 export function Organise() {
   useTitle("Organise library");
@@ -71,7 +72,10 @@ export function Organise() {
             return (
               <div key={sub.id} className="sub panel">
                 <div className="line">
-                  <h3>{sub.title}</h3>
+                  <h3>
+                    <Cloth of={sub.id} />
+                    {sub.title}
+                  </h3>
                   <span className="acts">
                     <Order
                       name={sub.title}

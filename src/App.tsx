@@ -3,7 +3,7 @@ import { Link, Route, Routes, useLocation } from "react-router";
 import { dismissUndo, proceed, useStore } from "./store.ts";
 import { RefusedChanges } from "./Refused.tsx";
 import { Drawer, Icon, PageHead, useDrawer, useMedia } from "./ui.tsx";
-import { Mascot } from "./Mascot.tsx";
+import { Mascot, Waiting } from "./Mascot.tsx";
 import { PIP } from "./pip.ts";
 import { Brand, Sidebar } from "./Sidebar.tsx";
 import { Library } from "./Library.tsx";
@@ -78,12 +78,7 @@ export function App() {
     }
   };
 
-  if (user === undefined)
-    return (
-      <p className="wait soft" role="status">
-        Loading
-      </p>
-    );
+  if (user === undefined) return <Waiting>Loading</Waiting>;
   if (user === null) return <SignIn />;
   if (step) return <NextStep />;
   const takeBack = async () => {
@@ -173,17 +168,9 @@ export function App() {
             </button>
           </Notice>
         ) : !data ? (
-          <p className="page soft" role="status">
-            Loading the library
-          </p>
+          <Waiting>Loading the library</Waiting>
         ) : (
-          <Suspense
-            fallback={
-              <p className="page soft" role="status">
-                Loading
-              </p>
-            }
-          >
+          <Suspense fallback={<Waiting>Loading</Waiting>}>
             <Routes>
               <Route path="/library" element={<Library />} />
               <Route path="/c/:id/*" element={<CourseWorkspace />} />

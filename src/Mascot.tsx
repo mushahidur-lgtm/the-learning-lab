@@ -1,3 +1,4 @@
+import { useEffect, useState, type ReactNode } from "react";
 import face from "./mascot/owl-face.webp";
 import full from "./mascot/owl-full.webp";
 import home from "./mascot/owl-library-scene.webp";
@@ -33,6 +34,50 @@ export function Mascot({ mood = "hello", width }: { mood?: Mood; width: number }
 
 /** Pip's face, for the logo. */
 export const PipFace = () => <img className="face" src={face} width="36" height="36" alt="" />;
+
+/** The top of a page where Pip stands on a board: the title, Pip's line, and what to do. */
+export const Desk = ({
+  title,
+  says,
+  mood,
+  children,
+}: {
+  title: string;
+  says: string;
+  mood?: Mood;
+  children?: ReactNode;
+}) => (
+  <div className="hero desk">
+    <div className="say">
+      <h1>{title}</h1>
+      <p className="lede">{says}</p>
+      {children}
+    </div>
+    <Mascot mood={mood} width={210} />
+    <div className="board" />
+  </div>
+);
+
+/** Words while something loads. Pip only comes when it takes more than a second. */
+export function Waiting({ children }: { children: string }) {
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setLate(true), 1000);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <div className="page">
+      <p className="soft" role="status">
+        {children}
+      </p>
+      {late && (
+        <div className="perch">
+          <Mascot mood="thinking" width={160} />
+        </div>
+      )}
+    </div>
+  );
+}
 
 /** Pip in the library. The left of the picture stays out of view: its poster says "Kids books", and this isn't a children's app. */
 export const PipAtHome = () => (

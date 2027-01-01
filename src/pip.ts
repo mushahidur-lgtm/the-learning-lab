@@ -9,6 +9,11 @@ export const PIP = {
   idle: "Nothing in progress. Pick a book, and its next lesson will be waiting here.",
   /** Dashboard, before the first course */
   empty: "Your shelf is empty. Add a course, and its next lesson will be waiting here.",
+  /** The library, paths, tutor and study plan, when there is nothing in them yet */
+  noCourses: "Your shelf is empty. Your first course gets a place of its own here.",
+  noPaths: "No paths yet. Name one, then put your courses in the order you want to study them.",
+  noTutor: "The tutor needs a course with lessons. Add one, and I'll have your questions ready.",
+  noPlan: "There is nothing to plan yet. Add a course, and we can find time for it.",
   /** Revision */
   due: (n: number) =>
     n === 1

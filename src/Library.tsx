@@ -4,6 +4,8 @@ import { filterCourses, type Sort } from "./model.ts";
 import { useData } from "./store.ts";
 import { SubcategoryOptions } from "./forms.tsx";
 import { Book } from "./Book.tsx";
+import { Desk } from "./Mascot.tsx";
+import { PIP } from "./pip.ts";
 import { Icon, PageHead } from "./ui.tsx";
 import { useTitle } from "./App.tsx";
 
@@ -48,6 +50,16 @@ export function Library() {
           .filter(g => g[2].length)
       : [["", "All courses", found] as const];
 
+  if (!courses.length)
+    return (
+      <div className="page">
+        <Desk title="Library" says={PIP.noCourses}>
+          <Link className="btn" to={sub ? `/add?group=${sub}` : "/add"}>
+            Add a course
+          </Link>
+        </Desk>
+      </div>
+    );
   return (
     <div className="page">
       <PageHead
@@ -64,8 +76,7 @@ export function Library() {
           </>
         }
       >
-        {courses.length > 0 &&
-          "Each band on a book is a part of its exam, as thick as it counts. Bands turn gold as you finish lessons."}
+        {"Each band on a book is a part of its exam, as thick as it counts. Bands turn gold as you finish lessons."}
       </PageHead>
       {courses.length > 0 && (
         <div className="tools">
@@ -100,9 +111,6 @@ export function Library() {
       <p className="sr" role="status">
         {count(found.length)}
       </p>
-      {courses.length === 0 && (
-        <p className="lede">Your library is empty. Add your first course, and it is listed here.</p>
-      )}
       {courses.length > 0 && found.length === 0 && (
         <p className="lede">
           No course matches.{" "}

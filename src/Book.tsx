@@ -14,6 +14,12 @@ export const cloth = (tree: Category[], categoryId: string) =>
     1
   })`;
 
+/** A small spine in a category's colour, beside its name or its courses. Decoration: the name says the same. */
+export function Cloth({ of }: { of: string }) {
+  const { tree } = useData();
+  return <i className="cloth" style={{ background: cloth(tree, of) }} aria-hidden="true" />;
+}
+
 /** A course as a book. Its bands are the exam's domains, as thick as their weight, and fill with gold as lessons are finished. */
 export function Book({ course: c, note, when }: { course: Course; note?: string; when?: boolean }) {
   const { tree, progress } = useData(),
