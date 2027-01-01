@@ -34,7 +34,7 @@ The text and links of every lesson are in the [course catalogue](../knowledge-ba
 
 | Content | Where | Source | Review | Open points |
 |---|---|---|---|---|
-| Exam facts | `README.md` of each course | Official guides | Pending | AI-200 and AI-300 give no version date. The Microsoft courses give no fee, length or pass mark |
+| Exam facts | `README.md` of each course | Official guides | Pending | AI-200 and AI-300 give no version date. The Microsoft courses give no fee, because it depends on the country. AB-100 gives no length |
 | Areas and weights | `course.json` of each course | Official guides | Pending | Microsoft gives ranges. The bar on the overview uses the middle |
 | Lesson text | `lessons/` of each course | Guides and product documentation, in our own words | Pending | Single facts have no link to their source |
 | CCAO-F questions, answers and explanations | `index.html` of CCAO-F, listed in the [question bank](../knowledge-base/QUESTION-BANK.md) | Original practice, says the course | Pending | Some answers are a matter of judgement, as in the exam. Nobody who holds the certificate has tried them |

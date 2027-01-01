@@ -22,6 +22,9 @@ Every source was opened on **1 January 2027**. Nothing here comes from a search 
 | AB-100 | [Study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-100) | Skills as of **11 January 2027**, still ahead | 11 December 2026 | Skills, weights, pass mark 700 | Confirmed. An exam before that date may follow an older list |
 | AB-100 | [Certification page](https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-business-solutions-architect/) |  |  | An associate certification is also required | Was missing and was added |
 | Microsoft courses | [Exam duration and experience](https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience) |  |  | 45 minutes for fundamentals. 100 minutes without labs, 120 with labs. Most exams have 40 to 60 questions | AB-100's own page gives no length, so the course says so |
+| Microsoft courses | [Exam retake policy](https://learn.microsoft.com/en-us/credentials/support/retake-policy) | | | Waits and the limit of five attempts | Added |
+| Microsoft courses | [Renewing a certification](https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification) | | 14 January 2025 | Free renewal every year. Fundamentals don't expire | Added |
+| AI-901, AI-103, AI-200, AI-300 | Certification pages: [AI-103](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/), [AI-200](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-cloud-developer-associate/), [AI-300](https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/), [AI-901](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/) | | | 100, 120 and 120 minutes. The price depends on the country. AI-901's page gives no length, so its 45 minutes come from the general page | Added |
 
 ## Product facts: Claude courses
 
@@ -50,6 +53,11 @@ Every source was opened on **1 January 2027**. Nothing here comes from a search 
 | CCDV-F | `--bare`, `--output-format json`, what rewind tracks | [CLI reference](https://code.claude.com/docs/en/cli-reference)<br>[Run Claude Code programmatically](https://code.claude.com/docs/en/headless)<br>[Checkpointing](https://code.claude.com/docs/en/checkpointing) | no date<br>no date<br>no date | Confirmed |  |
 | CCDV-F | A leftover `ANTHROPIC_API_KEY` beats federation | [Workload Identity Federation](https://platform.claude.com/docs/en/build-with-claude/workload-identity-federation) | no date | Confirmed |  |
 | CCDV-F | 60 days' notice before a model is retired | [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) | no date | Confirmed |  |
+| CCDV-F | Admin API keys can't call Claude | [Admin API keys](https://platform.claude.com/docs/en/manage-claude/admin-api-keys) | no date | Confirmed | |
+| CCDV-F | Thinking blocks go back unchanged | [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) | no date | Confirmed | |
+| CCDV-F | The SDK retries twice, and not inside a stream | [Claude API errors](https://platform.claude.com/docs/en/api/errors) | no date | Confirmed | |
+| CCDV-F | stdio keeps standard output for the protocol. `isError` for a failed tool | [MCP transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports), [MCP tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) | 25 November 2025 | Confirmed | |
+| CCDV-F | Managed settings win | [Settings files](https://code.claude.com/docs/en/settings) | no date | Corrected | For a few keys, a stricter value from elsewhere counts |
 | CCDV-F | Several of the newest models reject `tool_choice` `any` and `tool` | [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) | no date | Confirmed | The page lists the models |
 
 ## Product facts: Microsoft courses

@@ -8,7 +8,8 @@ The modules and lesson titles follow Microsoft's official study guide for AI-901
 | Time | 45 minutes |
 | Questions | Microsoft gives no number for this exam. Most have 40 to 60 |
 | Fee | Depends on your country |
-| Renewal | Microsoft lists yearly renewal for associate, expert and specialty certifications, not for fundamentals |
+| Retakes | Wait 24 hours after the first failed attempt, then 14 days each time. Five attempts at most in 12 months |
+| Renewal | None. Fundamentals certifications don't expire |
 
 ## Outline
 

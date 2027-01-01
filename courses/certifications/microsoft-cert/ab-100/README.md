@@ -8,6 +8,7 @@ The modules and lesson titles follow Microsoft's official study guide for AB-100
 | Time | Not stated on the exam's own page. Check it when you book |
 | Questions | Microsoft gives no number for this exam. Most have 40 to 60 |
 | Fee | Depends on your country |
+| Retakes | Wait 24 hours after the first failed attempt, then 14 days each time. Five attempts at most in 12 months |
 | Renewal | Every year, with a free online assessment |
 | For the certificate | Passing AB-100 isn't enough. You also need one of the associate certifications on [Microsoft's list](https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-business-solutions-architect/), such as AI-103 or AI-300 |
 

@@ -9,7 +9,7 @@ The evidence is in the [source register](SOURCE-REGISTER.md), the overview in th
 - **Exam outlines:** domains, weights and skills of all ten courses match the official guides.
 - **Exam facts:** nothing was wrong. Some were missing, most of all for the Microsoft courses. They were added.
 - **Lessons:** five statements were incomplete or behind the documentation, and were corrected. Key product facts were compared with the documentation. General advice was read for sense, not proved.
-- **Questions:** all 252 (120 CCAO-F, 132 CCDV-F) and 8 drills were read with their answers and explanations. No wrong answer key was found, and no question was changed.
+- **Questions:** all 252 (120 CCAO-F, 132 CCDV-F) and 8 drills were read with their answers and explanations. No wrong answer key was found. One explanation in CCDV-F was too absolute and was corrected.
 - **Teaching:** nine of the ten courses have no worked examples, and eight have no practice. That is the largest gap.
 
 ## What was changed, and why
@@ -19,7 +19,8 @@ The evidence is in the [source register](SOURCE-REGISTER.md), the overview in th
 | CCAO-F study guide | Fee, validity, question style, retakes, renewal | In the guide, but missing here |
 | CCDV-F, CCAR-F, CCDV-P, CCAR-P study guides | Retakes and renewal. Question style where it was missing | You need them to plan an attempt |
 | CCAO-F, CCDV-F study guides | Practice always has one right answer | The guides say that each item states how many to choose |
-| Five Microsoft study guides | Pass mark, time, number of questions, fee and renewal | They gave none of these |
+| CCDV-F, mock question configuration-and-sdlc-integration-m1 | The explanation said that nothing overrides managed settings | For a few keys, a stricter value from elsewhere counts. The right answer stays |
+| Five Microsoft study guides | Pass mark, time, number of questions, fee, retakes and renewal | They gave none of these |
 | AB-100 study guide | An associate certification is also needed. The skill list starts on 11 January 2027 | Passing the exam alone doesn't give the certificate |
 | AI-200, AI-300 study guides | They say that Microsoft gives no date for the skill list | The gap was invisible |
 | CCAR-F, CLAUDE.md lesson | `/context all` beside `/memory` | The documentation has moved on from the guide |
@@ -37,13 +38,13 @@ No course, module, lesson or question id changed. Courses that were already impo
 - **Exam:** guide 1.1, effective 7 December 2026. 70 items (60 scored), 120 minutes, 720, $99, 12 months.
 - **Lessons:** 21, the shortest in the library (74 to 117 words). Accurate, each with a rule, a trap and a task. They state the decision and explain little.
 - **Questions:** 60 for practice, 60 only for the mock, 4 drills. The mock follows the weights exactly. The right answer is the longest, or as long as the longest, in 15 and 19 of 60. Some wrong answers are easy to rule out, for example in s8-3 and s20-3.
-- **Open:** worked examples, and harder wrong answers.
+- **Open:** worked examples, and harder wrong answers. The study guide says that version 1.0 had seven domains. The current guide doesn't say so, and the old one wasn't opened, so this is unclear.
 
 ## CCDV-F
 
 - **Exam:** guide 1.1, effective 7 December 2026. 70 items (60 scored), 120 minutes, 720, $125, 12 months.
 - **Lessons:** 24, each with a worked example. The fullest course. The sums in the examples are right.
-- **Questions:** 72 for practice, 60 only for the mock, 4 drills. The mock follows the weights. The right answer is the longest or equal in 22 of 72 and 21 of 60. Answers that depend on exact product behaviour were compared with the documentation.
+- **Questions:** 72 for practice, 60 only for the mock, 4 drills. The mock follows the weights. The right answer is the longest or equal in 22 of 72 and 21 of 60. The product facts in the register were compared with the documentation. The other answers rest on general engineering practice.
 - **Open:** nothing that we know of, apart from the independent review.
 
 ## CCAR-F
