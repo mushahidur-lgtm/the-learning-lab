@@ -4,6 +4,8 @@
 
 These are the facts that would do most harm if they were wrong, because you would plan by them. The wording is copied from the course packages. After a check, replace "Pending" with the result, name and date. If the text changes later, set it back to "Pending".
 
+**Added on 1 January 2027:** Claude compared statements 1 to 19 with the official guides again. All of them match. The Microsoft courses now give the pass mark and, except for AB-100, the time. AI-200 and AI-300 have no version date because Microsoft gives none. Statements 20 to 22 are choices of this site, so there is no source to compare. "Pending" below still means that no person has checked them. The evidence is in the [source register](../content-quality/SOURCE-REGISTER.md).
+
 ## Exam facts: Claude certifications
 
 Where: the study guide of each course, `courses/certifications/claude-cert/<course>/README.md`. CCAO-F also shows them on its Practice page.

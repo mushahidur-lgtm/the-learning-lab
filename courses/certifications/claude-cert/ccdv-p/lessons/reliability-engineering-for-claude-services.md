@@ -5,7 +5,7 @@ Different failures look alike in a dashboard. Tell them apart before you choose 
 - Rate limit (429): slow down, queue, use `retry-after`.
 - Overload (529) and server errors: back off with jitter, then fall back.
 - Refusal: a successful response with `stop_reason` `refusal`. Read the details and use a fallback path.
-- Context limit: `model_context_window_exceeded` means shorten the input, not retry.
+- Context limit: `model_context_window_exceeded` means the answer was cut off because the window is full. Treat it as incomplete and shorten the input. The same request would stop again.
 - Circuit breakers stop repeated calls to something that is failing.
 - Fallback models and platforms may lack a feature you rely on. Test them regularly.
 
