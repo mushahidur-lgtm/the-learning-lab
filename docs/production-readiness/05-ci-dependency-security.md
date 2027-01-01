@@ -17,7 +17,7 @@ The build was already in good order: few rights, no secrets, and nothing is publ
 | The default for new workflows | Read only, and Actions can't approve pull requests | PASS |
 | Publishing | Needs `checks` and `browsers`. Only from `main`, also in the settings of the `github-pages` environment | PASS |
 | Secrets in Actions | None exist, and none are needed | PASS |
-| Secrets in the repository | Nothing in the files or in all 77 commits: no Supabase secret key, GitHub or Anthropic token, AWS key, private key or database address with a password | PASS |
+| Secrets in the repository | Nothing in the files or in all 77 commits: no Supabase secret key, GitHub or Anthropic token, AWS key, private key or database address with a password. PDFs and the lock file weren't searched | PASS |
 | The published site | Holds the publishable key only, which is meant to be public. Row security decides what it can reach | PASS |
 | GitHub's secret scanning | On, also for pushes. No alerts | PASS |
 | Third-party actions | None. All five come from GitHub itself, by major version | PASS |

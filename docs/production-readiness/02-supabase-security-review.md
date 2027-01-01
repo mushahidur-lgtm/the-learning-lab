@@ -2,11 +2,11 @@
 
 1 January 2027. Everything was read, nothing was changed. No content of anyone's rows was looked at.
 
-**PASS**: seen today on the live project. **NEEDS ATTENTION**: seen, and not as it should be. **NOT VERIFIED**: only the dashboard shows it. **REQUIRES OWNER APPROVAL**: ready, but it waits for your yes.
+**PASS**: the live setting or rule was read today and is as it should be. Where behaviour was tested, the text says on what. **NEEDS ATTENTION**: seen, and not as it should be. **NOT VERIFIED**: only the dashboard shows it. **REQUIRES OWNER APPROVAL**: ready, but it waits for your yes.
 
 ## Summary
 
-Nobody can read or change data without signing in, and a signed-in person reaches only their own rows and files. That was seen live, not only in the code. What remains are settings that only you can change.
+Nobody can read or change data without signing in: that was tried on the live project. A signed-in person reaches only their own rows and files: the rules for that were read on the live project, and they were tested on a Postgres in memory with the same migrations. Nobody signed in to the live project to try it. What remains are settings that only you can change.
 
 | Subject | Status |
 |---|---|
@@ -38,7 +38,7 @@ With the public key and no sign-in, each of the 14 tables answers 401, "permissi
 ### Two-step sign-in
 | Step | How it works | Status |
 |---|---|---|
-| Rule in the database | A *restrictive* rule on every table and on the files. Someone with a confirmed authenticator app and a sign-in without its code reads and writes nothing. Another rule can't loosen it | PASS, live and in `schema.test.ts` |
+| Rule in the database | A *restrictive* rule on every table and on the files. Someone with a confirmed authenticator app and a sign-in without its code reads and writes nothing. Another rule can't loosen it | PASS. The rule was read live, and tested in `schema.test.ts` |
 | Turning it on | Needs a right code before it counts. An app that was begun and never confirmed is removed first | PASS in `manage.e2e.ts`, against a stand-in |
 | Signing in | Any of the owner's apps will do. The library isn't loaded before the code | PASS in `signin.test.ts` and `manage.e2e.ts` |
 | Refreshing a sign-in | The level is in the token, and the database reads it at each request | PASS in the tests. NOT VERIFIED against the hosted service |

@@ -7,7 +7,7 @@
 | `npm run typecheck` | Types of the app and of the tests | Passed |
 | `npm run lint`, `npm run format:check` | Likely mistakes, and the layout of the code | Passed |
 | `npm run course:check` | `library.json` and every course package | Passed |
-| `npm test` | Unit tests, with a real Postgres in memory | 132 passed |
+| `npm test` | Unit tests, with a real Postgres in memory | 140 passed |
 | `npm run test:e2e` | The built site in browsers, with accessibility checks | 55 passed, 3 skipped (Firefox can't start here) |
 
 Browsers have to be installed once: `npx playwright install`. Set `E2E_TRACE=test-results` to keep a recording of every page. Open one at [trace.playwright.dev](https://trace.playwright.dev).
