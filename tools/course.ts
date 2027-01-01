@@ -1,13 +1,15 @@
 // Makes and checks a course's practice page.
 // npm run course:build -- <course folder>   writes index.html from tools/practice.html, practice.json, course.json and the lessons
-// npm run course:check -- <course folder>   says what is wrong with a course, in plain words
+// npm run course:check                       says what is wrong with every course and with library.json, in plain words
+// npm run course:check -- <course folder>   the same for one course
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { plugins, type Heading } from "../src/headings.ts";
 import { badFile, canon, isObj, lessonsOf, longDay, readPackage, weightText, type Module } from "../src/model.ts";
 import { PIP } from "../src/pip.ts";
 
@@ -40,21 +42,8 @@ export type Practice = {
 };
 const COURSES = fileURLToPath(new URL("../courses/", import.meta.url)),
   TEMPLATE = new URL("practice.html", import.meta.url);
-/** Made before these rules. What they lack is a warning, not an error. */
-const OLD = new Set([
-  "ccao-f",
-  "ccdv-f",
-  "ccar-f",
-  "ccdv-p",
-  "ccar-p",
-  "ai-901",
-  "ai-103",
-  "ai-200",
-  "ai-300",
-  "ab-100",
-  "udemy-picks",
-]);
 const LONGEST = 0.35,
+  LARGE = 2e6,
   PARTS = ["What to know", "Worked example", "How to decide", "Common trap", "Try it"];
 
 const read = (...f: string[]) =>
@@ -107,6 +96,68 @@ function part({ title, text }: { title: string; text: string }, kind = "") {
   return single ? `<p${attr}>${name}${rule ? `<mark>${one}</mark>` : one}</p>` : `<div${attr}>${name}${html}</div>`;
 }
 
+/** What library.json says. `older` courses were made before these rules, so what they lack is a warning, not an error. */
+type Library = { ids: string[]; older: string[]; errors: string[] };
+function readLibrary(root: string): Library {
+  const out: Library = { ids: [], older: [], errors: [] };
+  let tree: any;
+  try {
+    tree = JSON.parse(read(root, "library.json"));
+  } catch (e: any) {
+    out.errors.push(`The file isn't valid JSON, or isn't there: ${e.message}`);
+    return out;
+  }
+  const groups = Array.isArray(tree)
+    ? tree.flatMap((t: any) => (Array.isArray(t?.children) ? t.children : [null]))
+    : [];
+  if (!groups.length || !groups.every((g: any) => isObj(g) && full(g.title) && Array.isArray(g.courses)))
+    out.errors.push(
+      'It should be a list of categories. Each has "children", and each of those a "title" and a list of "courses".',
+    );
+  for (const g of list(groups)) {
+    for (const id of Array.isArray(g.courses) ? g.courses : [])
+      if (!full(id)) out.errors.push(`${JSON.stringify(id)} isn't the id of a course.`);
+      else if (out.ids.includes(id)) out.errors.push(`It names "${id}" twice.`);
+      else out.ids.push(id);
+    if (Array.isArray(g.older)) out.older.push(...g.older);
+  }
+  for (const id of out.older)
+    if (!out.ids.includes(id)) out.errors.push(`"older" names "${id}", which isn't one of its courses.`);
+  return out;
+}
+/** Links and pictures in a text that the app can't follow. `dir` is where the text is, as in Prose. */
+function deadLinks(path: string, text: string, files: Set<string>) {
+  const out: string[] = [],
+    heads: Heading[] = [],
+    links: string[] = [];
+  const see = {
+    a: ({ href = "", children }: any) => {
+      links.push(href);
+      return children;
+    },
+    img: ({ src = "" }: any) => {
+      if (/^https?:/.test(src)) return null;
+      let file = src;
+      try {
+        file = decodeURIComponent(new URL(src, `http://x/${path.replace(/[^/]*$/, "")}`).pathname.slice(1));
+      } catch {
+        /* then there is no such file either */
+      }
+      if (!files.has(file)) out.push(`${path} shows the picture "${src}", but the package has no such file.`);
+      return null;
+    },
+  };
+  renderToStaticMarkup(createElement(Markdown, { remarkPlugins: plugins(heads), components: see }, text));
+  for (const href of links)
+    if (
+      href.startsWith("#") ? !heads.some(h => "#" + h.id === decodeURIComponent(href)) : !/^(https?|mailto):/.test(href)
+    )
+      out.push(
+        `${path} links to "${href}", which leads nowhere in the app. Use a full address, or name the lesson instead.`,
+      );
+  return out;
+}
+
 type Loaded = {
   errors: string[];
   warnings: string[];
@@ -114,7 +165,10 @@ type Loaded = {
   course?: ReturnType<typeof readPackage>;
   practice?: Practice;
 };
-function look(dir: string): Loaded {
+function look(
+  dir: string,
+  library = relative(COURSES, dir).startsWith("..") ? undefined : readLibrary(COURSES),
+): Loaded {
   const errors: string[] = [],
     warnings: string[] = [],
     out: Loaded = { errors, warnings, broken: false },
@@ -142,6 +196,10 @@ function look(dir: string): Loaded {
   for (const f of files) {
     const why = badFile(f.path, f.size);
     if (why) errors.push(`${f.path} can't be imported, because ${why}.`);
+    else if (f.size > LARGE)
+      warnings.push(
+        `${f.path} is ${Math.round(f.size / 1e6)} MB, which is slow to open on a phone. Make it smaller if you can.`,
+      );
   }
   const raw = json("course.json"),
     has = files.some(f => f.path === "practice.json"),
@@ -156,33 +214,43 @@ function look(dir: string): Loaded {
   const c = out.course,
     mods = c.manifest.modules,
     lessons = lessonsOf(c.manifest),
-    old = OLD.has(c.slug),
+    old = !!library?.older.includes(c.slug),
     soft = (s: string) => {
       (old ? warnings : errors).push(s);
     };
   if (raw.id !== c.slug)
-    errors.push(`The id "${raw.id}" may only have small letters, numbers and hyphens, such as "${c.slug}".`);
+    errors.push(
+      `course.json: The id "${raw.id}" may only have small letters, numbers and hyphens, such as "${c.slug}".`,
+    );
   for (const x of [...mods, ...lessons])
-    if (!/^[\w-]+$/.test(x.id)) stop(`The id "${x.id}" may only have letters, numbers and hyphens.`);
+    if (!/^[\w-]+$/.test(x.id)) stop(`course.json: The id "${x.id}" may only have letters, numbers and hyphens.`);
   if (basename(dir) !== c.slug)
     errors.push(
       `The folder is called "${basename(dir)}", but the course's id is "${c.slug}". Give them the same name.`,
     );
-  if (!relative(COURSES, dir).startsWith("..") && !read(COURSES, "library.json").includes(`"${c.slug}"`))
+  if (library && !library.ids.includes(c.slug))
     errors.push(
-      `courses/library.json doesn't name "${c.slug}" yet, so an import of the whole courses folder wouldn't know where it goes.`,
+      `library.json doesn't name "${c.slug}" yet, so an import of the whole courses folder wouldn't know where it goes.`,
     );
+  if (raw.format !== 1) errors.push('course.json needs "format": 1. The app knows no other.');
+  if (raw.type !== "standard" && raw.type !== "interactive")
+    errors.push(`course.json: The "type" should be "standard" or "interactive", not "${raw.type}".`);
+  for (const m of mods) if (!m.lessons.length) errors.push(`course.json: The module "${m.title}" has no lessons.`);
+  if (list(raw.mock).length !== (c.manifest.mock ?? []).length)
+    errors.push("course.json: Each mock exam needs a name and 1 to 600 minutes, and there can be ten at most.");
   if (!files.some(f => f.path === "README.md")) soft("There is no README.md, the course's study guide.");
 
   // readPackage leaves out a weight or link it can't use, so look at what was written
   const weights = list(raw.modules).map((m, i) => ({ name: mods[i].title, w: m.weight }));
   for (const { name, w } of weights)
     if (w != null && (!mods.find(m => m.title === name)?.weight || w[0] > w[1]))
-      errors.push(`The weight of "${name}" isn't usable. Write two percentages, from low to high, such as [20, 25].`);
+      errors.push(
+        `course.json: The weight of "${name}" isn't usable. Write two percentages, from low to high, such as [20, 25].`,
+      );
   const some = weights.filter(x => x.w != null);
   if (some.length && some.length < weights.length)
     errors.push(
-      `${weights
+      `course.json: ${weights
         .filter(x => x.w == null)
         .map(x => `"${x.name}"`)
         .join(", ")} has no weight, but other modules do. Give all of them one, or none.`,
@@ -191,18 +259,20 @@ function look(dir: string): Loaded {
     const [lo, hi] = [0, 1].map(k => mods.reduce((n, m) => n + m.weight![k], 0));
     if (lo > 102 || hi < 98)
       errors.push(
-        `The exam weights add up to ${lo === hi ? lo : `${lo} to ${hi}`} percent. They should come to about 100.`,
+        `course.json: The exam weights add up to ${lo === hi ? lo : `${lo} to ${hi}`} percent. They should come to about 100.`,
       );
   }
   const s = c.manifest.source;
   if (!s)
     errors.push(
-      "There is no source. Say where the outline comes from, with a label, a link and the date you checked it.",
+      "course.json: There is no source. Say where the outline comes from, with a label, a link and the date you checked it.",
     );
   else {
-    if (!s.url) errors.push("The source has no link that starts with https://.");
+    if (!s.url) errors.push("course.json: The source has no link that starts with https://.");
     if (!longDay(s.checked) || s.checked > new Date(Date.now() + 864e5).toISOString().slice(0, 10))
-      errors.push('The source has no usable date in "checked". Write the day you looked at it, such as 2026-12-31.');
+      errors.push(
+        'course.json: The source has no usable date in "checked". Write the day you looked at it, such as 2026-12-31.',
+      );
     if (!s.official) warnings.push("The source is marked as unofficial.");
   }
 
@@ -225,6 +295,9 @@ function look(dir: string): Loaded {
       x.length > 1 && x.length === lessons.length ? "all of them" : x.map(l => l.id).join(", "),
     empty = about.filter(l => !l.text),
     written = about.filter(l => l.text);
+  const paths = new Set(files.map(f => f.path));
+  for (const path of new Set(["README.md", ...lessons.map(l => l.file)]))
+    if (path && paths.has(path)) errors.push(...deadLinks(path, read(dir, path), paths));
   if (empty.length) errors.push(`These lessons have no text: ${ids(empty)}.`);
   for (const name of PARTS) {
     const without = written.filter(l => l.lacks.includes(name));
@@ -249,7 +322,8 @@ function look(dir: string): Loaded {
     stop("practice.json isn't a description of a practice page.");
     return out;
   }
-  const practice = p as any as Practice,
+  const from = errors.length,
+    practice = p as any as Practice,
     seen = new Set<string>(),
     bank = list(practice.questions),
     own = list(practice.mock?.questions);
@@ -338,6 +412,7 @@ function look(dir: string): Loaded {
         if (there < n) stop(`"${e.name}" needs ${n} questions on "${mods[i].title}", but there are only ${there}.`);
       });
   }
+  errors.push(...errors.splice(from).map(e => (/^(practice|course)\.json/.test(e) ? e : `practice.json: ${e}`)));
   out.practice = practice;
   return out;
 }
@@ -449,24 +524,48 @@ export function buildPage(dir: string) {
     );
 }
 
+type Checked = { errors: string[]; warnings: string[] };
 /** Everything that is wrong with a course (errors), and what could be better (warnings). */
-export function checkCourse(dir: string): { errors: string[]; warnings: string[] } {
-  const { errors, warnings, broken, practice } = look(dir),
-    page = join(dir, "index.html");
-  if (practice && !broken) {
-    if (!existsSync(page)) errors.push("The practice page isn't made yet. Run npm run course:build for this folder.");
-    else if (read(page) !== buildPage(dir))
-      errors.push("The practice page is older than its data. Run npm run course:build for this folder again.");
+export function checkCourse(dir: string, library?: Library): Checked {
+  try {
+    const { errors, warnings, broken, practice } = look(dir, library),
+      page = join(dir, "index.html");
+    if (practice && !broken) {
+      if (!existsSync(page)) errors.push("The practice page isn't made yet. Run npm run course:build for this folder.");
+      else if (read(page) !== buildPage(dir))
+        errors.push("The practice page is older than its data. Run npm run course:build for this folder again.");
+    }
+    return { errors, warnings };
+  } catch (e: any) {
+    return { errors: [`course.json or practice.json has something the check can't read: ${e.message}`], warnings: [] };
   }
-  return { errors, warnings };
+}
+/** The same for a whole courses folder: library.json, every course in the folder, and whether the two agree. */
+export function checkLibrary(root: string): (Checked & { name: string })[] {
+  const library = readLibrary(root),
+    dirs = (readdirSync(root, { recursive: true }) as string[])
+      .filter(f => basename(f) === "course.json")
+      .map(f => dirname(join(root, f)))
+      .sort(),
+    named = new Set(dirs.map(d => basename(d)));
+  for (const id of library.ids)
+    if (!named.has(id)) library.errors.push(`It names "${id}", but there is no folder with that course.`);
+  for (const id of named) {
+    const n = dirs.filter(d => basename(d) === id).length;
+    if (n > 1) library.errors.push(`"${id}" is the id of ${n} folders. Keep one.`);
+  }
+  return [
+    { name: "library.json", errors: library.errors, warnings: [] },
+    ...dirs.map(d => ({ name: basename(d), ...checkCourse(d, library) })),
+  ];
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [what, folder] = process.argv.slice(2),
-    dir = folder && resolve(process.env.INIT_CWD ?? ".", folder);
-  if (!dir || (what !== "build" && what !== "check")) {
+    dir = folder ? resolve(process.env.INIT_CWD ?? ".", folder) : COURSES;
+  if ((what !== "build" && what !== "check") || (what === "build" && !folder)) {
     console.error(
-      "Name the course folder, for example:\nnpm run course:check -- courses/certifications/claude-cert/ccao-f",
+      "Name the course folder, for example:\nnpm run course:build -- courses/certifications/claude-cert/ccao-f",
     );
     process.exit(1);
   }
@@ -479,19 +578,22 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       process.exitCode = 1;
     }
   else {
-    const { errors, warnings } = checkCourse(dir),
+    const all = !folder || existsSync(join(dir, "library.json")),
       show = (title: string, l: string[]) => {
-        if (l.length) console.log(`\n${title}\n${l.map(x => `- ${x}`).join("\n")}`);
+        if (l.length) console.log(`\n${title}\n${l.map(x => `- ${x}`).join("\n")}\n`);
       };
-    console.log(
-      errors.length
-        ? `${basename(dir)}: ${errors.length} ${errors.length === 1 ? "problem" : "problems"} to fix.`
-        : warnings.length
-          ? `${basename(dir)}: nothing has to be fixed, but ${warnings.length} ${warnings.length === 1 ? "thing" : "things"} could be better.`
-          : `${basename(dir)}: every check passed.`,
-    );
-    show("To fix:", errors);
-    show("Could be better:", warnings);
-    if (errors.length) process.exitCode = 1;
+    for (const { name, errors, warnings } of all ? checkLibrary(dir) : [{ name: basename(dir), ...checkCourse(dir) }]) {
+      console.log(
+        errors.length
+          ? `${name}: ${errors.length} ${errors.length === 1 ? "problem" : "problems"} to fix.`
+          : warnings.length
+            ? `${name}: nothing has to be fixed, but ${warnings.length} ${warnings.length === 1 ? "thing" : "things"} could be better.`
+            : `${name}: every check passed.`,
+      );
+      show("To fix:", errors);
+      if (!all) show("Could be better:", warnings);
+      if (errors.length) process.exitCode = 1;
+    }
+    if (all) console.log("\nFor what could be better in a course, name its folder after the command.");
   }
 }

@@ -54,7 +54,7 @@ npm run dev
 | `npm run lint` | Looks for likely mistakes with ESLint |
 | `npm run format` | Lays out the code with Prettier. `npm run format:check` only checks it |
 | `npm run course:build -- <course folder>` | Makes a course's practice page from `tools/practice.html` and its `practice.json` |
-| `npm run course:check -- <course folder>` | Checks a course and explains what to fix |
+| `npm run course:check` | Checks `library.json` and every course, as GitHub does before publishing. Name a course folder after `--` to see what could be better in it |
 | `npm run typecheck` | Checks the types of the app and the tests |
 | `npm run build` | Checks the types and builds the site into `dist` |
 | `npm run preview` | Serves the built site |

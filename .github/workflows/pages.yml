@@ -22,6 +22,8 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm run lint
+      # Every course in courses/, and library.json. One broken course stops the publishing
+      - run: npm run course:check
       # Types of the app and of the tests, then the site itself
       - run: npm run build
         env:

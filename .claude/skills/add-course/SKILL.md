@@ -144,6 +144,7 @@ npm run course:check -- courses/<category>/<subcategory>/<id>
 
 - Repair what the check names, build again and check again, until it says that every check passed. Repair what "could be better" as well. Only an unofficial source may stay on that list.
 - Never edit `index.html` yourself. The build makes it.
+- Then run `npm run course:check` without a folder. It also checks `library.json`, and the site can't be published while it finds a fault. Don't put the new course under `older` there: that is for courses from before these rules.
 - Then check what a command can't: every topic of the outline is in a lesson, every right answer is right, and no wrong answer could be right too.
 
 ## 6. Tell me
