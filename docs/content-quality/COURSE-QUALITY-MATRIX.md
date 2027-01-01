@@ -10,7 +10,7 @@
 | CCDV-P | 25 of 25 | Updated | Updated | None | No practice yet | | Awaiting independent subject-matter review |
 | CCAR-P | 39 of 39 | Updated | Key facts checked | None | No practice yet | | Awaiting independent subject-matter review |
 | AI-901 | 7 of 7 | Updated | Updated | 7 of 7, code not run | 96 of 96 | Yes | Awaiting independent subject-matter review |
-| AI-103 | 14 of 14 | Updated | Updated | 14 of 14, code not run | 137 of 137 | Yes | Awaiting independent subject-matter review |
+| AI-103 | 14 of 14 | Updated | Updated | 14 of 14, code not run | 139 of 139 | Yes | Awaiting independent subject-matter review |
 | AI-200 | 9 of 9 | Updated | Updated | None | No practice yet | | Awaiting independent subject-matter review |
 | AI-300 | 14 of 14 | Updated | Key facts checked | None | No practice yet | | Awaiting independent subject-matter review |
 | AB-100 | 10 of 10 | Requires clarification: length | Key facts checked, one unclear | None | No practice yet | | Requires clarification |

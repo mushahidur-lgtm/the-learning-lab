@@ -52,7 +52,7 @@ Planned on 1 January 2027, after phase 1 was published. Branch `practice-ai-901`
 
 Planned on 1 January 2027, after AI-901 was published. Branch `practice-ai-103`.
 
-- **What changes:** the 14 lessons get worked examples and current facts. The course gets 87 practice questions, 6 to 8 for each lesson, four sorting drills, and a mock exam with 50 questions of its own, short and full. Lesson and module ids stay.
+- **What changes:** the 14 lessons get worked examples and current facts. The course gets 89 practice questions, 6 to 9 for each lesson, four sorting drills, and a mock exam with 50 questions of its own, short and full. Lesson and module ids stay.
 - **Out of date in the course today:**
   - Azure AI Search is now called Foundry IQ.
   - The visual workflows in Foundry were retired on 1 December 2026. Microsoft points to Agent Framework.

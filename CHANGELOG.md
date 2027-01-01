@@ -3,7 +3,7 @@
 ## Not published yet: practice for AI-103
 
 ### Added
-- **AI-103 has a practice page:** 87 questions, a daily five, 4 sorting drills, and a mock exam with 50 questions of its own.
+- **AI-103 has a practice page:** 89 questions, a daily five, 4 sorting drills, and a mock exam with 50 questions of its own.
 - Its 14 lessons are longer, each with a worked example. Four show Python or a pipeline file.
 
 ### Changed

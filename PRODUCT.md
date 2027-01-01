@@ -20,7 +20,7 @@ Every course is an independent, portable package that can bring its own interact
 
 ## Operating Context
 - Study sessions move between reading a lesson, practising and following links to outside sources such as Udemy.
-- CCAO-F (21 lessons, 60 practice questions), CCDV-F (24 lessons, 72 practice questions), AI-901 (7 lessons, 56 practice questions) and AI-103 (14 lessons, 87 practice questions) are interactive. Each has a daily five, 4 sorting drills and a mock exam in 2 lengths with questions of its own: 60, 60, 40 and 50. The others are standard.
+- CCAO-F (21 lessons, 60 practice questions), CCDV-F (24 lessons, 72 practice questions), AI-901 (7 lessons, 56 practice questions) and AI-103 (14 lessons, 89 practice questions) are interactive. Each has a daily five, 4 sorting drills and a mock exam in 2 lengths with questions of its own: 60, 60, 40 and 50. The others are standard.
 
 ## Capabilities and Constraints
 - Global navigation: Dashboard, Course Library, Learning Paths, Revision, Tutor, Settings, Help.

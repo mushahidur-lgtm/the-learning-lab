@@ -664,6 +664,18 @@
     {
       "id": "design-and-implement-multimodal-understanding-workflows-8",
       "lesson": "design-and-implement-multimodal-understanding-workflows",
+      "question": "A house advert has six photos. The app should write one short text about all of them together. What should it send?",
+      "answers": [
+        "All the photos in one message, with the length it wants",
+        "Each photo in a message of its own, and then join the texts",
+        "The best photo, with a request to guess what the others show",
+        "All the photos in one message, with the highest temperature"
+      ],
+      "why": "One message can hold several pictures, so the model sees them together. Without a length in the prompt, the text may be far too long."
+    },
+    {
+      "id": "design-and-implement-multimodal-understanding-workflows-9",
+      "lesson": "design-and-implement-multimodal-understanding-workflows",
       "question": "A garden app shows a photo of a plant. The user asks, \"Why are the lower leaves yellow?\" How should the app call the model?",
       "answers": [
         "With the photo and the question in the same message",
@@ -964,6 +976,18 @@
     {
       "id": "build-retrieval-and-grounding-pipelines-6",
       "lesson": "build-retrieval-and-grounding-pipelines",
+      "question": "New contracts arrive as scans. The indexer shows no error, but a search never finds their text. Other PDFs work. What is missing?",
+      "answers": [
+        "A step that reads the text in the pictures (OCR)",
+        "A semantic ranker that puts the scans higher in the list",
+        "Larger chunks, so that a whole contract stays together",
+        "A list of synonyms for the legal terms"
+      ],
+      "why": "A scan is a picture of a page and holds no text to index. OCR makes text from it, which is then cut into chunks like any other."
+    },
+    {
+      "id": "build-retrieval-and-grounding-pipelines-7",
+      "lesson": "build-retrieval-and-grounding-pipelines",
       "question": "Many manuals explain steps only in diagrams. Users ask in words. How do you make the diagrams findable?",
       "answers": [
         "Let a model describe each one, and index the description",
@@ -1139,7 +1163,7 @@
           {
             "text": "The agent gives legal advice, which its instructions forbid",
             "answer": "Task adherence",
-            "why": "It broke a rule from its instructions."
+            "why": "It broke a rule from its instructions. This evaluator is in preview."
           },
           {
             "text": "The answer describes how to hurt somebody",
