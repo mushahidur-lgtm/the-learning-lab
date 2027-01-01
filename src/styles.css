@@ -346,6 +346,7 @@ main > .alert[role="status"] {
 .form > .notice {
   margin-bottom: 0;
 }
+.finished,
 .notice {
   display: flex;
   align-items: center;
@@ -2066,6 +2067,149 @@ h3 > .cloth {
   padding: 0;
 }
 
+.finished {
+  background: var(--right);
+}
+.choices + .choices {
+  margin-top: var(--s4);
+}
+.choices + p {
+  margin-top: var(--s2);
+}
+
+/* ---------- Pip's reactions ---------- */
+/* The whole picture moves, never a part of it. Without motion everything is simply there */
+@keyframes hop {
+  0% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-14px) rotate(-3deg);
+  }
+  75% {
+    transform: translateY(0) rotate(1.5deg);
+  }
+}
+@keyframes cheer {
+  0% {
+    transform: translateY(40px);
+  }
+  35% {
+    transform: translateY(-26px) rotate(-5deg);
+  }
+  60% {
+    transform: translateY(0) rotate(4deg);
+  }
+  80% {
+    transform: translateY(-9px) rotate(-2deg);
+  }
+}
+@keyframes fly {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--turn)) translateX(0) scale(0.3);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--turn)) translateX(var(--far)) scale(1.1);
+  }
+}
+.pip {
+  transform-origin: 50% 100%;
+}
+.pip.hop {
+  animation: hop 420ms ease-out;
+}
+.pip.cheer {
+  animation: cheer 800ms ease-out;
+}
+/* From the page of the book Pip holds */
+.sparks {
+  position: absolute;
+  left: 80%;
+  top: 46%;
+}
+.sparks i {
+  position: absolute;
+  opacity: 0;
+  animation: fly 900ms ease-out var(--late);
+}
+.sparks .spark {
+  width: 20px;
+  height: 20px;
+}
+.peek {
+  position: fixed;
+  right: var(--s6);
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s3);
+  pointer-events: none;
+}
+.peek p {
+  max-width: 230px;
+  margin-bottom: 42px;
+  padding: var(--s3) var(--s4);
+  border: 2px solid var(--plum);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  font-weight: 600;
+  box-shadow: var(--float);
+}
+.peek.big p {
+  margin-bottom: 84px;
+}
+.peek > span,
+.party span:has(> .pip) {
+  position: relative;
+  display: block;
+}
+.party {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--float);
+}
+.party::backdrop {
+  background: var(--veil);
+}
+.party > div {
+  display: grid;
+  justify-items: center;
+  gap: var(--s3);
+  padding-top: var(--s10);
+  text-align: center;
+}
+.party h2 {
+  font: var(--t-title);
+}
+.party p {
+  max-width: 34ch;
+  font-size: 18px;
+}
+.party .buttons {
+  justify-content: center;
+  margin: var(--s2) 0 var(--s3);
+}
+/* The finished book, gold from end to end */
+.gilt {
+  width: 100%;
+  height: 72px;
+  margin-top: calc(-1 * var(--s3));
+  border: solid;
+  border-width: 14px 24px;
+  background: var(--spark);
+}
+
 /* ---------- Revision ---------- */
 .hero.desk h1 {
   font: var(--t-title);
@@ -2199,6 +2343,11 @@ main:has(> .frame) {
   }
 }
 @media (max-width: 900px) {
+  /* On the edge of the bar with the lesson's buttons */
+  .peek {
+    right: var(--s2);
+    bottom: calc(60px + env(safe-area-inset-bottom));
+  }
   html {
     scroll-padding: calc(var(--bar) + 16px) 0 84px;
   }

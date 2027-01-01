@@ -1,7 +1,7 @@
 /** A course's own practice page, kept apart from the app. */
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
-import { savedTheme, withTheme } from "../theme.ts";
+import { savedPip, savedTheme, withTheme } from "../theme.ts";
 import { canon, lessonsOf, type Course, type CourseProgress } from "../model.ts";
 import { afterSave, unseen, type Lessons } from "../sync.ts";
 import { emptied, framed, readMessage, type Practice } from "../practice.ts";
@@ -85,7 +85,7 @@ export function Interactive({ course }: { course: Course }) {
     let live = true;
     Promise.all([getFile(uuid, entry).then(b => b.text()), fonts()]).then(
       ([page, face]) => {
-        if (live) setHtml(framed(withTheme(page, savedTheme()), face));
+        if (live) setHtml(framed(withTheme(page, savedTheme(), savedPip()), face));
       },
       () => live && setState("slow"),
     );

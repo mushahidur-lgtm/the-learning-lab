@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { db } from "./db.ts";
 import { activity, EMPTY, finished, lastPosition, lessonsOf, moved, stats, studied, type Course } from "./model.ts";
@@ -12,7 +12,13 @@ import { useTitle } from "./App.tsx";
 import { Today } from "./Revision.tsx";
 import { GetStarted } from "./Start.tsx";
 
+let greeted = false;
 export function Dashboard() {
+  // One welcome for each time the app is opened
+  const [first] = useState(() => !greeted);
+  useEffect(() => {
+    greeted = true;
+  }, []);
   useTitle("Dashboard");
   const { courses, progress, paths, tree } = useData();
   const active = courses
@@ -76,7 +82,7 @@ export function Dashboard() {
             )}
           </div>
         </div>
-        <Mascot width={320} />
+        <Mascot width={320} move={first ? "hop" : undefined} />
         {now ? <WeightChart course={now} progress={p} to={`/c/${now.id}`} /> : <div className="board" />}
       </section>
       <div className="columns">

@@ -3,7 +3,7 @@ import { db, linkFailed } from "./db.ts";
 import { proceed, recovered, useData, useStore } from "./store.ts";
 import { Confirm, Field, submit, useAction } from "./forms.tsx";
 import { useTitle } from "./App.tsx";
-import { PipAtHome } from "./Mascot.tsx";
+import { PipAtHome, usePip } from "./Mascot.tsx";
 import { Brand } from "./Sidebar.tsx";
 
 type AuthError = { code?: string; status?: number; message: string };
@@ -29,6 +29,7 @@ export const why = (e: AuthError) =>
 /** `scene`: Pip's library beside the form. Only on sign-in itself, never where a password is changed. */
 export const Gate = ({ title, children, scene }: { title: string; children: ReactNode; scene?: boolean }) => {
   useTitle(title);
+  const pip = usePip();
   const form = (
     <main className="signin" id="main">
       <p className="brand">
@@ -38,7 +39,7 @@ export const Gate = ({ title, children, scene }: { title: string; children: Reac
       {children}
     </main>
   );
-  return scene ? (
+  return scene && pip !== "hidden" ? (
     <div className="welcome">
       {form}
       <PipAtHome />

@@ -23,6 +23,11 @@ export const PIP = {
     "Nothing is due back today. A lesson returns three days after you finish it, then at longer gaps each time you know it.",
   /** After a wrong answer, under the explanation */
   wrong: ["Better here than in the exam.", "Now you know what it was testing.", "That's how it sticks."],
+  /** A finished lesson, in turn. Each comes after "Lesson 9 done." */
+  lesson: ["Nicely done.", "That one's yours now.", "Good work."],
+  module: "That's a whole module. Nicely done.",
+  /** A finished course, once */
+  course: (total: number) => `All ${total} lessons, cover to cover. That book is gold now, and you did that.`,
   /** When a practice set, a drill or a mock exam is over */
   results: {
     all: "Every one right. Nicely done.",

@@ -4,6 +4,7 @@ import { Link, NavLink, Route, Routes, useParams } from "react-router";
 import { EMPTY } from "./model.ts";
 import { useData } from "./store.ts";
 import { Notice } from "./App.tsx";
+import { Cheer } from "./course/Cheer.tsx";
 import { Guide } from "./course/Guide.tsx";
 import { LessonPage } from "./course/LessonPage.tsx";
 import { Overview } from "./course/Overview.tsx";
@@ -63,6 +64,7 @@ export function CourseWorkspace() {
           }
         />
       </Routes>
+      <Cheer course={course} />
     </>
   );
 }

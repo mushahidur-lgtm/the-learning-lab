@@ -3,7 +3,7 @@ import { Link, Route, Routes, useLocation } from "react-router";
 import { dismissUndo, proceed, useStore } from "./store.ts";
 import { RefusedChanges } from "./Refused.tsx";
 import { Drawer, Icon, PageHead, useDrawer, useMedia } from "./ui.tsx";
-import { Mascot, Waiting } from "./Mascot.tsx";
+import { Perch, Waiting } from "./Mascot.tsx";
 import { PIP } from "./pip.ts";
 import { Brand, Sidebar } from "./Sidebar.tsx";
 import { Library } from "./Library.tsx";
@@ -209,11 +209,7 @@ export function Notice({ title, children, pip }: { title: string; children: Reac
   return (
     <div className="page">
       <PageHead title={title}>{children}</PageHead>
-      {pip && (
-        <div className="perch">
-          <Mascot mood="thinking" width={260} />
-        </div>
-      )}
+      {pip && <Perch mood="thinking" width={260} />}
     </div>
   );
 }

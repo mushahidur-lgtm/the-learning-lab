@@ -1,8 +1,12 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { savedPip, watchPip } from "./theme.ts";
+import { Spark } from "./ui.tsx";
 import face from "./mascot/owl-face.webp";
 import full from "./mascot/owl-full.webp";
 import home from "./mascot/owl-library-scene.webp";
 import small from "./mascot/owl-small.webp";
+
+export const usePip = () => useSyncExternalStore(watchPip, savedPip);
 
 export type Mood = "hello" | "thinking" | "celebrate" | "sleepy";
 /** One picture for now. To give a mood its own, import it here and change its line. */
@@ -17,11 +21,13 @@ const MOODS: Record<Mood, { small: string; full: string }> = {
  * Pip the owl. Decoration only: what Pip has to say is normal text beside it.
  * The books under Pip end in a flat edge, so let it stand on the edge of something. `width` is the widest it gets.
  */
-export function Mascot({ mood = "hello", width }: { mood?: Mood; width: number }) {
+export function Mascot({ mood = "hello", width, move }: { mood?: Mood; width: number; move?: "hop" | "cheer" }) {
+  const mode = usePip();
+  if (mode === "hidden") return null;
   const { small, full } = MOODS[mood];
   return (
     <img
-      className="pip"
+      className={move && mode === "lively" ? `pip ${move}` : "pip"}
       src={small}
       srcSet={`${small} 384w, ${full} 769w`}
       sizes={`${width}px`}
@@ -33,7 +39,37 @@ export function Mascot({ mood = "hello", width }: { mood?: Mood; width: number }
 }
 
 /** Pip's face, for the logo. */
-export const PipFace = () => <img className="face" src={face} width="36" height="36" alt="" />;
+export const PipFace = () =>
+  usePip() === "hidden" ? null : <img className="face" src={face} width="36" height="36" alt="" />;
+
+/** Sparks that fly from Pip's book. Only for a moment, and only when Pip is lively. */
+export const Sparks = ({ count }: { count: number }) =>
+  usePip() === "lively" ? (
+    <span className="sparks" aria-hidden="true">
+      {Array.from({ length: count }, (_, i) => (
+        <i
+          key={i}
+          style={
+            {
+              "--turn": `${-172 + (i * 164) / count}deg`,
+              "--far": `${70 + ((i * 53) % 90)}px`,
+              "--late": `${(i % 4) * 50}ms`,
+            } as React.CSSProperties
+          }
+        >
+          <Spark />
+        </i>
+      ))}
+    </span>
+  ) : null;
+
+/** Pip on a piece of shelf */
+export const Perch = ({ mood, width }: { mood: Mood; width: number }) =>
+  usePip() === "hidden" ? null : (
+    <div className="perch">
+      <Mascot mood={mood} width={width} />
+    </div>
+  );
 
 /** The top of a page where Pip stands on a board: the title, Pip's line, and what to do. */
 export const Desk = ({
@@ -53,8 +89,12 @@ export const Desk = ({
       <p className="lede">{says}</p>
       {children}
     </div>
-    <Mascot mood={mood} width={210} />
-    <div className="board" />
+    {usePip() !== "hidden" && (
+      <>
+        <Mascot mood={mood} width={210} />
+        <div className="board" />
+      </>
+    )}
   </div>
 );
 
@@ -70,11 +110,7 @@ export function Waiting({ children }: { children: string }) {
       <p className="soft" role="status">
         {children}
       </p>
-      {late && (
-        <div className="perch">
-          <Mascot mood="thinking" width={160} />
-        </div>
-      )}
+      {late && <Perch mood="thinking" width={160} />}
     </div>
   );
 }
