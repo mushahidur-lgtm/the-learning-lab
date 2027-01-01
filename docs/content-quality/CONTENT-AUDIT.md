@@ -1,0 +1,101 @@
+# Content audit
+
+1 January 2027. Claude compared the course text with official sources, read every lesson of the ten certification courses, and read every practice question. **This is not an independent review.** Claude also wrote most of this material, so a person who holds the certificate should still check it.
+
+The evidence is in the [source register](SOURCE-REGISTER.md), the overview in the [quality matrix](COURSE-QUALITY-MATRIX.md), and the rules in the [review guidelines](CONTENT-REVIEW-GUIDELINES.md).
+
+## Result
+
+- **Exam outlines:** domains, weights and skills of all ten courses match the official guides.
+- **Exam facts:** nothing was wrong. Some were missing, most of all for the Microsoft courses. They were added.
+- **Lessons:** five statements were incomplete or behind the documentation, and were corrected. Key product facts were compared with the documentation. General advice was read for sense, not proved.
+- **Questions:** all 252 (120 CCAO-F, 132 CCDV-F) and 8 drills were read with their answers and explanations. No wrong answer key was found. One explanation in CCDV-F was too absolute and was corrected.
+- **Teaching:** nine of the ten courses have no worked examples, and eight have no practice. That is the largest gap.
+
+## What was changed, and why
+
+| Where | Change | Why |
+|---|---|---|
+| CCAO-F study guide | Fee, validity, question style, retakes, renewal | In the guide, but missing here |
+| CCDV-F, CCAR-F, CCDV-P, CCAR-P study guides | Retakes and renewal. Question style where it was missing | You need them to plan an attempt |
+| CCAO-F, CCDV-F study guides | Practice always has one right answer | The guides say that each item states how many to choose |
+| CCDV-F, mock question configuration-and-sdlc-integration-m1 | The explanation said that nothing overrides managed settings | For a few keys, a stricter value from elsewhere counts. The right answer stays |
+| Five Microsoft study guides | Pass mark, time, number of questions, fee, retakes and renewal | They gave none of these |
+| AB-100 study guide | An associate certification is also needed. The skill list starts on 11 January 2027 | Passing the exam alone doesn't give the certificate |
+| AI-200, AI-300 study guides | They say that Microsoft gives no date for the skill list | The gap was invisible |
+| CCAR-F, CLAUDE.md lesson | `/context all` beside `/memory` | The documentation has moved on from the guide |
+| CCDV-P, reliability lesson | A full context window also means a cut-off answer | Only half of the advice was there |
+| AI-103, multimodal lesson | Pro mode was a preview, and a newer preview has an agentic mode | The feature changed |
+| AI-200, container lesson | CPU or memory rules **alone** can't start from zero | They can, together with another rule |
+| AI-200, Redis lesson | The rule about switching on the module holds for Redis 7.4 | Redis 8.2 (preview) includes it |
+| Nine courses | "Checked" date is now 1 January 2027 | CCDV-F already had it |
+| Udemy Picks, two entries | Last updated: December 2026 | Changed on Udemy |
+
+No course, module, lesson or question id changed. Courses that were already imported keep their old text until they are imported again.
+
+## CCAO-F
+
+- **Exam:** guide 1.1, effective 7 December 2026. 70 items (60 scored), 120 minutes, 720, $99, 12 months.
+- **Lessons:** 21, the shortest in the library (74 to 117 words). Accurate, each with a rule, a trap and a task. They state the decision and explain little.
+- **Questions:** 60 for practice, 60 only for the mock, 4 drills. The mock follows the weights exactly. The right answer is the longest, or as long as the longest, in 15 and 19 of 60. Some wrong answers are easy to rule out, for example in s8-3 and s20-3.
+- **Open:** worked examples, and harder wrong answers. The study guide says that version 1.0 had seven domains. The current guide doesn't say so, and the old one wasn't opened, so this is unclear.
+
+## CCDV-F
+
+- **Exam:** guide 1.1, effective 7 December 2026. 70 items (60 scored), 120 minutes, 720, $125, 12 months.
+- **Lessons:** 24, each with a worked example. The fullest course. The sums in the examples are right.
+- **Questions:** 72 for practice, 60 only for the mock, 4 drills. The mock follows the weights. The right answer is the longest or equal in 22 of 72 and 21 of 60. The product facts in the register were compared with the documentation. The other answers rest on general engineering practice.
+- **Open:** nothing that we know of, apart from the independent review.
+
+## CCAR-F
+
+- **Exam:** guide 1.2, effective December 2026. 60 items in 4 of 6 scenarios, 120 minutes, 720, $125, 12 months.
+- **Lessons:** 30, clear and short. Where the guide and today's documentation differ (`Task`, `allowed-tools`, `/memory`), the lessons give both.
+- **Open:** worked examples, practice, and cases built on scenarios like those in the exam.
+
+## CCDV-P
+
+- **Exam:** guide 1.0, effective November 2026. 70 items (60 scored), 120 minutes, 720, $175, 12 months. Multiple choice and multiple response.
+- **Lessons:** 25 short summaries. For a professional exam they name the right decisions and show few trade-offs.
+- **Open:** worked examples, practice.
+
+## CCAR-P
+
+- **Exam:** guide 1.1, effective 7 December 2026. 70 items (60 scored), 120 minutes, 720, $175, 12 months.
+- **Lessons:** 39, the widest course. The same limit as CCDV-P: little room for trade-offs.
+- **Open:** worked examples, practice.
+
+## AI-901
+
+- **Exam:** skills as of 15 April 2026. 700 to pass, 45 minutes.
+- **Lessons:** 7 for 2 areas. Right and easy to read. The study guide expects that you can read Python, and the lessons show no code.
+- **Open:** worked examples with a little Python, practice.
+
+## AI-103
+
+- **Exam:** skills as of 16 April 2026. 700 to pass, 100 minutes.
+- **Lessons:** 14. Foundry is named as it is today.
+- **Open:** worked examples, practice. Preview features, such as tool guardrails and agentic mode, can change soon.
+
+## AI-200
+
+- **Exam:** no date on the skill list. 700 to pass, 120 minutes.
+- **Lessons:** 9 that hold many exact facts, so this course goes out of date fastest. Most of these facts were compared with the documentation.
+- **Open:** worked examples, practice. A few general facts, such as AKS commands and Durable Functions, weren't compared with a source.
+
+## AI-300
+
+- **Exam:** no date on the skill list. 700 to pass, 120 minutes.
+- **Lessons:** 14, right on the points that were compared.
+- **Open:** worked examples, practice. Evaluation advice and chunk sizes are general practice, without a source.
+
+## AB-100
+
+- **Exam:** skills as of 11 January 2027. 700 to pass. Time not stated on its page.
+- **Lessons:** 10 that cover a wide outline, so each topic gets a line or two.
+- **Requires clarification:** the length of the exam, and the name "AI hub", which the study guide uses and the page that we opened doesn't.
+- **Open:** worked examples, practice. Dynamics 365 features vary by region and licence, and were compared only in part.
+
+## Udemy Picks
+
+Not a certification course. All 23 links open and match their exam. Ratings and Personal Plan status are from 30 December 2026.

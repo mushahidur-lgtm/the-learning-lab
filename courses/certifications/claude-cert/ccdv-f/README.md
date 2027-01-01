@@ -10,6 +10,8 @@ This course teaches the 24 skills in the eight domains of the official exam guid
 | To pass | 720 on a scale of 100–1,000 |
 | Fee | $125 USD |
 | Valid for | 12 months |
+| Retakes | Wait 14 days after the first failed attempt, 30 after the second and 90 after the third. Four attempts at most in 12 months |
+| Renewal | A free online assessment before it expires. After that, the full exam at the full fee |
 | Before you start | No required course or certificate |
 
 The largest domains are Applications and Integration (20%), Agents and Workflows (17%) and Prompt and Context Engineering (15%). Together they make up half of the exam.
@@ -24,7 +26,9 @@ The largest domains are Applications and Integration (20%), Agents and Workflows
 
 ## About this material
 
-Independent study aid, not from Anthropic. The domains, weights and skill names match the [official exam guide 1.1 (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf), checked 1 January 2027. The facts about Claude come from Anthropic's product documentation, read on the same day. Claude changes often, so check the current documentation for anything you will rely on. All questions are original practice, not real exam items.
+Independent study aid, not from Anthropic. The domains, weights and skill names match the [official exam guide 1.1 (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf), checked 1 January 2027. The facts about Claude come from Anthropic's product documentation, read on the same day. Claude changes often, so check the current documentation for anything you will rely on. All questions are original practice, not real exam items. The real exam says for each question how many answers to choose. Practice here always has one right answer.
+
+Review: on 1 January 2027 the outline and the exam facts were compared with the official guide. No independent expert has reviewed this course.
 
 ## On Udemy
 

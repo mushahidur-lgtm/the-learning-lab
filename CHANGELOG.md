@@ -1,6 +1,19 @@
 # Changelog
 
-## Not published yet: checks before publishing
+## Not published yet: courses checked against their sources
+
+### Changed
+- Ten study guides give more about the exam: pass mark, time, retakes and renewal. AB-100 says that you also need an associate certification.
+- Five lessons were corrected, in CCAR-F, CCDV-P, AI-103 and AI-200.
+- Two Udemy entries have a newer date.
+
+### After publishing
+- Import the courses again to see the changes. Progress stays.
+
+### For developers
+- `docs/content-quality` holds the audit, its sources and the rules for a review. The plan for the whole project is `docs/QUALITY-PROJECT-PLAN.md`.
+
+## 1 January 2027: checks before publishing
 
 ### For developers
 - `npm run course:check` without a folder checks `library.json` and every course in it. GitHub runs it before publishing, and one broken course stops the publishing.

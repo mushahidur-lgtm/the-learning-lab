@@ -5,7 +5,7 @@ CLAUDE.md holds instructions that Claude reads at the start of a session. Its lo
 - User level, `~/.claude/CLAUDE.md`, is yours alone. Project level, `CLAUDE.md` or `.claude/CLAUDE.md`, is shared with the team.
 - A CLAUDE.md in a subdirectory covers that part of the code.
 - `@path` imports other files. `.claude/rules/` splits a long file by topic.
-- `/memory` shows which files are loaded, so check it first when behaviour differs between people.
+- When behaviour differs between people, first check which files are loaded. The exam guide names `/memory` for this. Current documentation uses `/context all` to check, and `/memory` to open and edit the files.
 - CLAUDE.md is guidance. Permission rules and hooks are enforced.
 
 ## How to decide

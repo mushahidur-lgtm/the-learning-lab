@@ -1293,7 +1293,7 @@
           "It is allowed in that project, but nowhere else",
           "Claude Code asks the developer which file to follow"
         ],
-        "why": "Nothing overrides managed settings. A deny rule also wins over an allow rule from any level."
+        "why": "Your own files and --settings can't loosen a managed rule. A deny rule also wins over an allow rule from any level."
       },
       {
         "id": "configuration-and-sdlc-integration-m2",

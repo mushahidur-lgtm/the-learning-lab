@@ -4,6 +4,8 @@
 
 These are the facts that would do most harm if they were wrong, because you would plan by them. The wording is copied from the course packages. After a check, replace "Pending" with the result, name and date. If the text changes later, set it back to "Pending".
 
+**Added on 1 January 2027:** Claude compared statements 1 to 19 with the official guides again. They match, except for one that wasn't checked: "down from 7" in statement 4. The current guide doesn't say how many domains the old one had. The Microsoft courses now give the pass mark and, except for AB-100, the time. AI-200 and AI-300 have no version date because Microsoft gives none. Statements 20 to 22 are choices of this site, so there is no source to compare. "Pending" below still means that no person has checked them. The evidence is in the [source register](../content-quality/SOURCE-REGISTER.md).
+
 ## Exam facts: Claude certifications
 
 Where: the study guide of each course, `courses/certifications/claude-cert/<course>/README.md`. CCAO-F also shows them on its Practice page.
@@ -35,7 +37,7 @@ Where: the study guide of each course, `courses/certifications/claude-cert/<cour
 | 18 | AB-100 | Skills measured as of January 11, 2027. This date is still ahead, so an exam before it may follow an older list | Pending |
 | 19 | AI-200, AI-300 | No version date is given in the package | Add one |
 
-The Microsoft courses give no fee, length or pass mark. Look those up before you book.
+The Microsoft courses give the pass mark and, except for AB-100, the length. The fee depends on your country, so look it up before you book.
 
 ## Advice that isn't a fact
 

@@ -6,16 +6,16 @@ Every course, module and lesson in this repository, with the source of each outl
 
 | Course | Title | Modules | Lessons | Outline from | Checked |
 |---|---|---|---|---|---|
-| [CCAO-F](#ccao-f) | Claude Certified Associate, Foundations | 6 | 21 | [CCAO-F exam guide 1.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) | 2026-12-29 |
+| [CCAO-F](#ccao-f) | Claude Certified Associate, Foundations | 6 | 21 | [CCAO-F exam guide 1.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) | 2027-01-01 |
 | [CCDV-F](#ccdv-f) | Claude Certified Developer, Foundations | 8 | 24 | [CCDV-F exam guide 1.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) | 2027-01-01 |
-| [CCAR-F](#ccar-f) | Claude Certified Architect, Foundations | 5 | 30 | [CCAR-F exam guide 1.2](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf) | 2026-12-30 |
-| [CCDV-P](#ccdv-p) | Claude Certified Developer, Professional | 8 | 25 | [CCDV-P exam guide 1.0](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) | 2026-12-30 |
-| [CCAR-P](#ccar-p) | Claude Certified Architect, Professional | 7 | 39 | [CCAR-P exam guide 1.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) | 2026-12-30 |
-| [AI-901](#ai-901) | Azure AI Fundamentals | 2 | 7 | [Microsoft study guide for AI-901](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901) | 2026-12-30 |
-| [AI-103](#ai-103) | Developing AI Apps and Agents on Azure | 5 | 14 | [Microsoft study guide for AI-103](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103) | 2026-12-30 |
-| [AI-200](#ai-200) | Developing AI Cloud Solutions on Azure | 4 | 9 | [Microsoft study guide for AI-200](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200) | 2026-12-30 |
-| [AI-300](#ai-300) | Operationalizing Machine Learning and Generative AI Solutions | 5 | 14 | [Microsoft study guide for AI-300](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-300) | 2026-12-30 |
-| [AB-100](#ab-100) | Agentic AI Business Solutions Architect | 3 | 10 | [Microsoft study guide for AB-100](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-100) | 2026-12-30 |
+| [CCAR-F](#ccar-f) | Claude Certified Architect, Foundations | 5 | 30 | [CCAR-F exam guide 1.2](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf) | 2027-01-01 |
+| [CCDV-P](#ccdv-p) | Claude Certified Developer, Professional | 8 | 25 | [CCDV-P exam guide 1.0](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) | 2027-01-01 |
+| [CCAR-P](#ccar-p) | Claude Certified Architect, Professional | 7 | 39 | [CCAR-P exam guide 1.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) | 2027-01-01 |
+| [AI-901](#ai-901) | Azure AI Fundamentals | 2 | 7 | [Microsoft study guide for AI-901](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901) | 2027-01-01 |
+| [AI-103](#ai-103) | Developing AI Apps and Agents on Azure | 5 | 14 | [Microsoft study guide for AI-103](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103) | 2027-01-01 |
+| [AI-200](#ai-200) | Developing AI Cloud Solutions on Azure | 4 | 9 | [Microsoft study guide for AI-200](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200) | 2027-01-01 |
+| [AI-300](#ai-300) | Operationalizing Machine Learning and Generative AI Solutions | 5 | 14 | [Microsoft study guide for AI-300](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-300) | 2027-01-01 |
+| [AB-100](#ab-100) | Agentic AI Business Solutions Architect | 3 | 10 | [Microsoft study guide for AB-100](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-100) | 2027-01-01 |
 | [UDEMY](#udemy) | Udemy Picks | 10 | 23 | [Udemy](https://www.udemy.com/) | 2026-12-30 |
 
 ## Claude Cert
