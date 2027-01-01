@@ -110,12 +110,35 @@ Notes:
 
 ## Step 8. Tidy up
 
-- [ ] a) Prettier and ESLint, with the reformatting in a commit of its own, checked on GitHub.
-- [ ] b) Split `src/store.ts` and `src/Course.tsx`. No change in behaviour.
-- [ ] c) List documents that repeat each other, and propose what to merge or remove. Delete nothing before a yes.
-- [ ] d) Update `README.md`, the user guide and `CHANGELOG.md`.
+- [x] a) Prettier and ESLint, with the reformatting in a commit of its own, checked on GitHub.
+- [x] b) Split `src/store.ts` and `src/Course.tsx`. No change in behaviour.
+- [x] c) List documents that repeat each other, and propose what to merge or remove. Delete nothing before a yes.
+- [x] d) Update `README.md`, the user guide and `CHANGELOG.md`.
 
-Note: `typescript-eslint` 8.79 supports TypeScript below 6.1, and this project uses 7.1.2. The options are compared at this step.
+Notes:
+- `typescript-eslint` 8.79 supports TypeScript below 6.1, and this project uses 7.1.2. Both are installed the way Microsoft describes: `@typescript/native` is version 7 and gives `tsc`, and `typescript` is version 6, for ESLint only.
+- The built site was compared before and after the reformatting. The only difference is where a space between two pieces of text is stored, which looks the same.
+
+### Documents that repeat each other
+
+A proposal. Nothing has been deleted or merged, and nothing will be before a yes. Everything removed stays in the Git history.
+
+| Keep | Merge into it, then remove | Why |
+|---|---|---|
+| `docs/BACKUP-AND-RESTORE.md` | `production-readiness/03-backup-and-disaster-recovery.md` | Both explain the backup, its password and its limits. Only the "When something goes wrong" table and the recovery exercise are new, and move over |
+| `production-readiness/supabase-auth-settings.md`, renamed to cover the whole dashboard | `production-readiness/05-supabase-dashboard-checklist.md` | Five settings are in both |
+| `security-audit/` (four files) | `reviews/SECURITY-REVIEW.md`, `production-readiness/01-security-hardening.md` | The audit says that it joins the earlier reviews. The steps for the file type migration move over |
+| `reviews/KNOWN-ISSUES.md` | The to-do lists in `production-readiness/07-final-production-readiness-report.md` and `security-audit/03-REMEDIATION-REPORT.md` | The owner's tasks are in three places |
+| `README.md`, Publishing and the commands | `production-readiness/02-testing-and-ci.md`, which could move to `docs/testing/` | Commands and the GitHub jobs are in both |
+
+| Remove without merging | Why |
+|---|---|
+| `reviews/TEST-RESULTS.md` | It says itself that a later report replaces it |
+| `production-readiness/00-baseline-assessment.md`, `06-implementation-log.md`, `07-final-production-readiness-report.md` and `prompts/` | Records of work that is finished. The audit and the known issues hold what still matters |
+| `reviews/COMPREHENSIVE-ENGINEERING-REVIEW.md` | Findings of 30 December, all dealt with or listed in the known issues |
+| `design/redesign/` and `design/DESIGN-REVIEW.md` | Records of the redesign. `DESIGN.md` and the guidelines hold the rules |
+
+Links to these files would be corrected in the same change. The user guide, requirements, knowledge base, review pack, trial plan and the other design files don't repeat each other enough to change.
 
 ## Finish
 

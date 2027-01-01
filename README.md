@@ -10,8 +10,10 @@ The site is for one owner. It has no public sign-up, so you need an account in t
 
 - **Course library:** courses sit in categories and subcategories that you can add, rename, sort and remove in the app.
 - **Lessons:** Markdown text that you can read and edit, with a done mark for each one.
-- **Practice:** a course can bring its own interactive page. It runs in a sandbox that can't load or send anything over the web, away from the rest of the app and your sign-in.
+- **Course map:** each course shows its lessons as stops on a path: done, next, and due for revision.
+- **Practice:** a course can bring its own interactive page. It runs in a sandbox that can't load or send anything over the web, away from the rest of the app and your sign-in. CCAO-F has questions, a daily set of five, drills and a mock exam with questions of its own.
 - **Revision:** finished lessons come back at growing gaps. The same page lists topics that need more work and your past study sessions.
+- **Study plan:** choose days and times, see each session, then download one calendar file for Google Calendar, Outlook or Apple Calendar. The site has no access to your calendar.
 - **Tutor:** copies instructions that make Claude quiz you on a course until you know it. The site itself has no AI in it.
 - **Today:** a short list of what you want to get done, on the dashboard.
 - **Learning paths:** put courses in the order you want to study them.
@@ -49,6 +51,10 @@ npm run dev
 | `npm run dev` | Starts the app on your computer |
 | `npm test` | Runs the unit tests, with a real Postgres in memory for the database rules |
 | `npm run test:e2e` | Builds the site and tests it in browsers. Needs `npx playwright install` once |
+| `npm run lint` | Looks for likely mistakes with ESLint |
+| `npm run format` | Lays out the code with Prettier. `npm run format:check` only checks it |
+| `npm run course:build -- <course folder>` | Makes a course's practice page from `tools/practice.html` and its `practice.json` |
+| `npm run course:check -- <course folder>` | Checks a course and explains what to fix |
 | `npm run typecheck` | Checks the types of the app and the tests |
 | `npm run build` | Checks the types and builds the site into `dist` |
 | `npm run preview` | Serves the built site |
@@ -70,11 +76,13 @@ Run only the files you haven't run yet. `20261231200000_course_file_types.sql` l
 
 ## Publishing
 
-Every push to `main` checks the types, builds the site and runs the unit and browser tests. Only when all of that passes is it published to GitHub Pages. Pull requests run the same checks and publish nothing. The steps are in [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+Every push to `main` checks the layout, the code and the types, builds the site and runs the unit and browser tests. Only when all of that passes is it published to GitHub Pages. Pull requests run the same checks and publish nothing. The steps are in [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
 ## Add a course
 
-Start one by hand in the app, or make a package: a folder with a `course.json` and its lessons.
+The easiest way is Claude Code. Open this folder in it and type `/add-course AZ-900`, with your own exam code. It researches the official outline, writes the lessons, questions and mock exam, checks them, and tells you how to import the folder. **Add course** in the app has the same instructions as a prompt you can copy.
+
+You can also start a course by hand in the app, or make a package yourself: a folder with a `course.json` and its lessons.
 
 ```text
 my-course/
@@ -106,7 +114,8 @@ my-course/
 
 - `weight` is optional: the module's share of the exam, from and to, in percent.
 - Every module and lesson needs its own `id`. Keep ids the same when you update a course, because progress is saved against them.
-- For a course with its own practice page, set `type` to `interactive` and `entry` to its HTML file. It has to hold everything it needs, because it can't load anything else. [CCAO-F](courses/certifications/claude-cert/ccao-f) is an example.
+- For a course with its own practice page, set `type` to `interactive` and `entry` to its HTML file. It has to hold everything it needs, because it can't load anything else. Don't write that page by hand: put the questions in `practice.json` and run `npm run course:build`. [CCAO-F](courses/certifications/claude-cert/ccao-f) is an example.
+- `mock` is optional: the name and minutes of each mock exam, so a study plan can make time for it.
 - `review` is optional: `{ "on": "2026-12-30", "note": "..." }`, when you last checked the text and what you found.
 - To choose where courses go, add them to [`courses/library.json`](courses/library.json).
 
@@ -114,12 +123,13 @@ my-course/
 
 | Path | What it holds |
 |---|---|
-| `src/` | The app: React, TypeScript and Vite |
+| `src/` | The app: React, TypeScript and Vite. `src/store/` keeps and saves the data, `src/course/` holds the course pages |
 | `courses/` | Course packages |
 | `supabase/migrations/` | Database tables, access rules and storage |
 | `tests/` | Unit tests, and browser tests in `tests/e2e/` |
 | [`docs/`](docs/README.md) | All documents, starting with the [user guide](docs/user-guide/USER_GUIDE.md) |
-| `tools/` | Makes the pictures and PDFs in `docs` |
+| `tools/` | Builds and checks courses, and makes the pictures and PDFs in `docs` |
+| `.claude/skills/` | Skills for Claude Code: add a course, and the tutor |
 | `docs/production-readiness/` | Security, tests, recovery and the state of the project |
 | `docs/design/` | Design system and decisions |
 | `docs/reviews/` | Engineering and security reviews, test results and [known issues](docs/reviews/KNOWN-ISSUES.md) |

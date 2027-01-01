@@ -5,11 +5,35 @@
 ### Added
 - **Tutor page:** pick a course or one part of it, and copy instructions that make Claude teach it to you with questions. The session runs in Claude, not in this site.
 
+- **Get started** card, **Help** page, and a clearer **Add a course** page with three ways.
+- **Make a course with Claude Code:** a prompt to copy, and the `/add-course` skill behind it.
+- **Plan study time:** choose days and times, see every session, and put them in Google Calendar, Outlook or Apple Calendar.
+- **Course map** on each course overview.
+- **Daily five** in CCAO-F's practice: five questions a day, missed ones first.
+- **A mock exam with its own questions** in CCAO-F: 60 that Practice never shows.
+
+### Changed
+- A course is in progress only once a lesson is finished or a practice question is answered. Opening a lesson isn't enough.
+- CCAO-F's answers no longer give themselves away by their length. Question ids and saved results stay as they were.
+
+### Fixed
+- A text the database refuses is kept, with the real reason, until you copy or discard it. It used to be lost.
+- One change that keeps failing no longer holds up the others.
+- Saving a lesson or study guide no longer overwrites a newer text from another device. You see both and choose.
+- "On this page" links work for headings with code in them, for repeated headings, and ignore ## inside code.
+
+### After publishing
+- Import CCAO-F again to get its new questions, mock exam, daily five and mock sessions in the study plan. Progress stays.
+
 ### Removed
 - **Notes and bookmarks**, at the owner's request: both pages, the note box and the Bookmark button in lessons, and their lists on the dashboard. What was saved stays in the account and in backups.
 
 ### For developers
 - A Socratic tutor skill for Claude Code, in `.claude/skills/`.
+- `npm run course:build` and `npm run course:check`. Practice pages come from one template, `tools/practice.html`, and a `practice.json` in each course.
+- Prettier and ESLint, checked on GitHub. ESLint needs TypeScript 6, so that is installed beside TypeScript 7, which still checks the types.
+- `src/store.ts` and `src/Course.tsx` are split into smaller files in `src/store/` and `src/course/`.
+- The test site's build stops if the live database client is left in it.
 
 ## 31 December 2026: production readiness
 

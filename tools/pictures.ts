@@ -120,6 +120,7 @@ await Promise.all(
         ["08-revision", "/revision"],
         ["09-learning-paths", "/paths"],
         ["10-tutor", "/tutor"],
+        ["27-plan-study-time", "/plan?course=ccao-f"],
         ["12-organise", "/organise"],
         ["13-add-course", "/add"],
         ["15-edit-course", "/c/ccao-f/edit"],

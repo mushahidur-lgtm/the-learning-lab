@@ -20,10 +20,11 @@ Every course is an independent, portable package that can bring its own interact
 
 ## Operating Context
 - Study sessions move between reading a lesson, practising and following links to outside sources such as Udemy.
-- CCAO-F (21 skills, 60 questions, 4 sorting drills, 2 mock exam lengths) is the one interactive course. The others are standard.
+- CCAO-F (21 skills, 60 questions, a daily five, 4 sorting drills, 2 mock exam lengths with 60 questions of their own) is the one interactive course. The others are standard.
 
 ## Capabilities and Constraints
-- Global navigation: Dashboard, Course Library, Learning Paths, Revision, Tutor, Settings.
+- Global navigation: Dashboard, Course Library, Learning Paths, Revision, Tutor, Settings, Help.
+- Study plan: sessions in a calendar file the owner imports. No calendar account access.
 - Category, subcategory and course hierarchy is stored in the database. Each level can be added, renamed, edited, sorted, moved and deleted.
 - Two course types: standard (Markdown lessons in the shared shell) and interactive (own HTML, CSS and JavaScript, rendered in isolation, unable to load or send anything over the web).
 - Library: ten certification courses with 193 lessons, all with text, and one package of Udemy courses. 172 of the lessons were added on 30 December 2026, to the nine courses other than CCAO-F.

@@ -1,6 +1,6 @@
 # User guide documents
 
-These files explain [The Learning Lab](https://mushahidur-lgtm.github.io/the-learning-lab/) without needing to open it. They describe the site as published on 31 December 2026, commit `854ed18`.
+These files explain [The Learning Lab](https://mushahidur-lgtm.github.io/the-learning-lab/) without needing to open it. They describe the next release, as in the [changelog](../../CHANGELOG.md), on 31 December 2026.
 
 > **The site is private.** It has one owner and no sign-up. The pictures come from a test copy with made-up study records, never from the owner's account.
 

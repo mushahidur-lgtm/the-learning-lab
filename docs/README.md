@@ -14,6 +14,7 @@
 | [production-readiness](production-readiness/07-final-production-readiness-report.md) | The work behind the last release, step by step | |
 | [reviews](reviews/KNOWN-ISSUES.md) | Earlier engineering and security reviews, and known issues | |
 | [design](design/DESIGN.md) | Design system and decisions | |
+| [Improvement plan](IMPROVEMENT-PLAN.md) | The steps of the latest round of work, and what was left | |
 | [Backup and restore](BACKUP-AND-RESTORE.md) | How backups work, and their format | |
 
 `npm run docs` rebuilds the pictures, the course catalogue, the question bank and every PDF.
