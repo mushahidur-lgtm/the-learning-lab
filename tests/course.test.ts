@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { buildPage, checkCourse } from "../tools/course.ts";
+import { buildPage, checkCourse, checkLibrary } from "../tools/course.ts";
 import { NASTY, smallCourse } from "./support/course.ts";
 
 const CCAO = fileURLToPath(new URL("../courses/certifications/claude-cert/ccao-f", import.meta.url)),
@@ -126,16 +127,116 @@ test("a course without published weights doesn't claim to have any", () => {
     assert.match(page, new RegExp(`WEIGHED\\?"[^"]*${s}`), s);
 });
 
-test("no course in the repository has something to fix", () => {
-  const root = new URL("../courses/", import.meta.url),
-    dirs = (readdirSync(root, { recursive: true }) as string[])
-      .filter(f => f.endsWith("course.json"))
-      .map(f => dirname(join(fileURLToPath(root), f)));
-  assert.ok(dirs.length >= 11);
+test("no course in the repository has something to fix, and library.json names them all", () => {
+  const all = checkLibrary(fileURLToPath(new URL("../courses", import.meta.url)));
+  assert.ok(all.length >= 12, "library.json and eleven courses");
   assert.deepEqual(
-    dirs.filter(d => checkCourse(d).errors.length).map(d => basename(d)),
+    all.filter(c => c.errors.length),
     [],
   );
+});
+
+/** A courses folder with one good course in it, and library.json as given. */
+const library = (ids: unknown, change?: Parameters<typeof smallCourse>[0]) => {
+  const dir = smallCourse(change),
+    root = dirname(dir);
+  try {
+    writeFileSync(join(dir, "index.html"), buildPage(dir));
+  } catch {
+    /* the check says why */
+  }
+  writeFileSync(
+    join(root, "library.json"),
+    typeof ids === "string"
+      ? ids
+      : JSON.stringify([{ id: "c", title: "C", children: [{ id: "s", title: "S", courses: ids }] }]),
+  );
+  return root;
+};
+const wrong = (root: string) =>
+  checkLibrary(root)
+    .flatMap(c => c.errors.map(e => `${c.name}: ${e}`))
+    .join("\n");
+
+test("library.json and the folders have to agree", () => {
+  assert.equal(wrong(library(["tiny"])), "");
+  assert.match(wrong(library("{ no")), /^library\.json: .*isn't valid JSON/);
+  for (const shape of [
+    "{}",
+    "[]",
+    '[{"id":"c","title":"C"}]',
+    '[{"id":"c","title":"C","children":[{"id":"s","title":"S"}]}]',
+  ])
+    assert.match(wrong(library(shape)), /^library\.json: .*children.*courses/, shape);
+  assert.match(wrong(library(["tiny", "gone"])), /^library\.json: .*"gone".*no folder/);
+  assert.match(wrong(library(["tiny", "tiny"])), /^library\.json: .*"tiny" twice/);
+  assert.match(wrong(library(["tiny", 7])), /^library\.json: .*7/);
+  // "s" is a category's id, which isn't the same as a course's
+  assert.match(
+    wrong(
+      library([], c => {
+        c.id = "s";
+      }),
+    ),
+    /library\.json doesn't name "s"/,
+  );
+  const twice = library(["tiny"]);
+  cpSync(join(twice, "tiny"), join(twice, "more", "tiny"), { recursive: true });
+  assert.match(wrong(twice), /"tiny" is the id of 2 folders/);
+});
+
+test("one broken course doesn't hide what is wrong with another", () => {
+  const root = library(["tiny", "other", "odd"]),
+    other = smallCourse((c, p) => {
+      c.id = "other";
+      p.questions[1].why = "";
+    }),
+    write = (id: string, text: string) => {
+      mkdirSync(join(root, id));
+      writeFileSync(join(root, id, "course.json"), text);
+    };
+  cpSync(other, join(root, "other"), { recursive: true });
+  write("odd", "null");
+  const said = wrong(root);
+  assert.match(said, /^other: practice\.json: Question a-2 .*why/m);
+  assert.match(said, /^odd: course\.json/m);
+});
+
+test("an older course is only warned about what the newer rules ask, and library.json says which are older", () => {
+  const root = library("", (_c, _p, f) => {
+      delete f["README.md"];
+    }),
+    groups = (more: object) =>
+      JSON.stringify([{ id: "c", title: "C", children: [{ id: "s", title: "S", courses: ["tiny"], ...more }] }]);
+  writeFileSync(join(root, "library.json"), groups({}));
+  assert.match(wrong(root), /README\.md/);
+  writeFileSync(join(root, "library.json"), groups({ older: ["tiny"] }));
+  assert.equal(wrong(root), "");
+  assert.match(
+    checkLibrary(root)
+      .flatMap(c => c.warnings)
+      .join(),
+    /README\.md/,
+  );
+  writeFileSync(join(root, "library.json"), groups({ older: ["gone"] }));
+  assert.match(wrong(root), /library\.json: .*older.*"gone"/);
+});
+
+test("the command that publishing waits for fails when a course is broken, and names the course and the file", () => {
+  const run = (root: string) =>
+    spawnSync(process.execPath, [fileURLToPath(new URL("../tools/course.ts", import.meta.url)), "check", root], {
+      encoding: "utf8",
+    });
+  const good = run(library(["tiny"]));
+  assert.equal(good.status, 0, good.stderr);
+  assert.match(good.stdout, /tiny: every check passed/);
+  const bad = run(
+    library(["tiny"], (_c, p) => {
+      p.questions[1].lesson = "zz";
+    }),
+  );
+  assert.equal(bad.status, 1);
+  assert.match(bad.stdout, /tiny: 2 problems[^]*practice\.json: Question a-2/);
 });
 
 test("each mistake is found and explained in plain words", () => {
@@ -309,6 +410,60 @@ test("each mistake is found and explained in plain words", () => {
       },
     ],
     [
+      /course\.json.*"format": 1/,
+      c => {
+        c.format = 2;
+      },
+    ],
+    [
+      /course\.json.*"type".*"interactiv"/,
+      c => {
+        c.type = "interactiv";
+      },
+    ],
+    [
+      /course\.json.*"Ropes" has no lessons/,
+      c => {
+        c.modules[1].lessons = [];
+      },
+    ],
+    [
+      /course\.json.*600 minutes/,
+      (c, p) => {
+        c.mock[0].minutes = p.mock.exams[0].minutes = 700;
+      },
+    ],
+    [
+      /lessons\/a\.md shows the picture "\.\.\/gone\.png"/,
+      (_c, _p, f) => {
+        f["lessons/a.md"] += "\n\n![A knot](../gone.png)";
+      },
+    ],
+    [
+      /README\.md links to "lessons\/b\.md"/,
+      (_c, _p, f) => {
+        f["README.md"] += " See [the next lesson](lessons/b.md).";
+      },
+    ],
+    [
+      /lessons\/b\.md links to "#nowhere"/,
+      (_c, _p, f) => {
+        f["lessons/b.md"] += "\n\n[Up](#nowhere)";
+      },
+    ],
+    [
+      /notes\.docx can't be imported/,
+      (_c, _p, f) => {
+        f["notes.docx"] = "x";
+      },
+    ],
+    [
+      /practice\.json: The drill "Sort"/,
+      (_c, p) => {
+        p.drills.sets[0].groups = ["Yes"];
+      },
+    ],
+    [
       /Worked example/,
       (_c, _p, f) => {
         f["lessons/a.md"] = f["lessons/a.md"].replace("## Worked example", "Example");
@@ -331,4 +486,14 @@ test("each mistake is found and explained in plain words", () => {
   const old = smallCourse();
   writeFileSync(join(old, "index.html"), "old");
   assert.match(checkCourse(old).errors.join(), /course:build/);
+});
+
+test("links and pictures that work are left alone, and a very large file gets a remark", () => {
+  const { errors, warnings } = checked((_c, _p, f) => {
+    f["pictures/a knot.png"] = "x".repeat(2e6 + 1);
+    f["lessons/a.md"] +=
+      "\n\n![A knot](../pictures/a%20knot.png) [Up](#h-common-trap) [Guide](https://example.test) `[not](a-link.md)`\n\n```text\n[nor](this.md)\n```";
+  });
+  assert.deepEqual(errors, []);
+  assert.match(warnings.join(), /pictures\/a knot\.png is 2 MB/);
 });

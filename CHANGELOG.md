@@ -1,6 +1,21 @@
 # Changelog
 
-## Next release: Pip the owl
+## Not published yet: checks before publishing
+
+### For developers
+- `npm run course:check` without a folder checks `library.json` and every course in it. GitHub runs it before publishing, and one broken course stops the publishing.
+- It also finds courses without a folder, folders that aren't registered, ids used twice, links and pictures that lead nowhere, and a wrong type or format.
+- The instructions to copy under **Add course** mention the new check.
+- Once a month, Dependabot opens pull requests for new package versions. Pull requests also run `npm audit`.
+- Reports of a production readiness review are in `docs/production-readiness`.
+
+## 1 January 2027: practice for CCDV-F
+
+### Added
+- **CCDV-F has a practice page:** 72 questions, a daily five, 4 sorting drills, and a mock exam with 60 questions of its own.
+- Its 24 lessons are longer, each with a worked example. Progress stays.
+
+## 31 December 2026: Pip the owl
 
 ### Changed
 - **A new look.** Courses are books on a shelf, and their bands fill with gold as you finish lessons. New colours and typefaces, in light and dark.

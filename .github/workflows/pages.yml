@@ -22,13 +22,16 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm run lint
+      # Every course in courses/, and library.json. One broken course stops the publishing
+      - run: npm run course:check
       # Types of the app and of the tests, then the site itself
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
       - run: npm test
+      # Not when publishing: a fault reported overnight in a package shouldn't hold up an urgent repair
       - name: Known vulnerabilities in packages
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || github.event_name == 'pull_request'
         run: npm audit --audit-level=high
       # GitHub Pages shows this for any address it has no file for, so links to lessons open
       - run: cp dist/index.html dist/404.html

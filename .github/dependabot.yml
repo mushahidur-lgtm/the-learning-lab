@@ -1,0 +1,23 @@
+# Opens pull requests for new versions, once a month. They go through the same checks as any other, and nothing is merged by itself.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      # Small updates come together. Large ones, and the library that talks to the database, each on their own
+      small:
+        update-types: [minor, patch]
+        exclude-patterns: ["@supabase/*"]
+    ignore:
+      # Has to stay at the version of Node the site is built with
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

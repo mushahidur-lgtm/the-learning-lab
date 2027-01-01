@@ -36,3 +36,11 @@ test("reads back what it wrote, and zips that other programs compressed", async 
   dir.writeUInt32LE(10, 24); // it claims to be small, so unpacking stops
   await assert.rejects(unzip(new Blob([Buffer.concat([head, packed, dir, end])])), /damaged/);
 });
+
+test("a file that says it holds more than 500 MB is refused before anything is unpacked", async () => {
+  const { unzip } = await import("../src/zip.ts"),
+    b = Buffer.from(await zip([{ path: "a.md", body: new TextEncoder().encode("x") }]).arrayBuffer());
+  b.writeUInt32LE(600e6, b.readUInt32LE(b.length - 6) + 24);
+  await assert.rejects(unzip(new Blob([b])), /more than 500 MB/);
+  await assert.rejects(unzip({ size: 500e6 + 1 } as Blob), /larger than 500 MB/);
+});

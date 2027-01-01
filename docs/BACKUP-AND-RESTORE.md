@@ -15,6 +15,8 @@ Settings, **Your data**. The free Supabase plan keeps no backups, so this file i
 
 Anyone who has the plain file can read your notes. Tick **Protect it with a password** to lock it. The file then ends in `.lab`, and nobody can open it without the password, or reset it. The password needs at least 12 characters. Keep it in a password manager, not beside the file.
 
+A plain file shows damage, but not a change that someone made on purpose, because its list of checksums can be changed too. A locked file shows both. Use a locked one if it will be anywhere that others can reach.
+
 ## Making one
 
 The app first sends any waiting changes and reads everything again, so changes from your other devices are in it. If something can't be sent or read, no file is made and the reason is shown.
@@ -102,7 +104,7 @@ Backups made before formats existed count as format 1 and still restore. They ha
 
 ## Limits
 
-- 500 MB, unpacked. The zip is built in the browser's memory.
+- 500 MB, unpacked. The zip is built in the browser's memory. 40 MB in 2,000 files is tested, with a password.
 - It has to be downloaded by hand. Nothing makes backups on a schedule.
 - Closing the page during an import or restore can leave unused files behind. They are never shown and do no harm, but they use space.
 - Restoring was tested against a real Postgres with this project's own migrations, not against the hosted service.

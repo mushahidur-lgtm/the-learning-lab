@@ -11,7 +11,7 @@ The site is for one owner. It has no public sign-up, so you need an account in t
 - **Course library:** courses sit in categories and subcategories that you can add, rename, sort and remove in the app.
 - **Lessons:** Markdown text that you can read and edit, with a done mark for each one.
 - **Course map:** each course shows its lessons as stops on a path: done, next, and due for revision.
-- **Practice:** a course can bring its own interactive page. It runs in a sandbox that can't load or send anything over the web, away from the rest of the app and your sign-in. CCAO-F has questions, a daily set of five, drills and a mock exam with questions of its own.
+- **Practice:** a course can bring its own interactive page. It runs in a sandbox that can't load or send anything over the web, away from the rest of the app and your sign-in. CCAO-F and CCDV-F have questions, a daily set of five, drills and a mock exam with questions of its own.
 - **Revision:** finished lessons come back at growing gaps. The same page lists topics that need more work and your past study sessions.
 - **Study plan:** choose days and times, see each session, then download one calendar file for Google Calendar, Outlook or Apple Calendar. The site has no access to your calendar.
 - **Tutor:** copies instructions that make Claude quiz you on a course until you know it. The site itself has no AI in it.
@@ -54,7 +54,7 @@ npm run dev
 | `npm run lint` | Looks for likely mistakes with ESLint |
 | `npm run format` | Lays out the code with Prettier. `npm run format:check` only checks it |
 | `npm run course:build -- <course folder>` | Makes a course's practice page from `tools/practice.html` and its `practice.json` |
-| `npm run course:check -- <course folder>` | Checks a course and explains what to fix |
+| `npm run course:check` | Checks `library.json` and every course, as GitHub does before publishing. Name a course folder after `--` to see what could be better in it |
 | `npm run typecheck` | Checks the types of the app and the tests |
 | `npm run build` | Checks the types and builds the site into `dist` |
 | `npm run preview` | Serves the built site |
@@ -76,7 +76,7 @@ Run only the files you haven't run yet. `20261231200000_course_file_types.sql` l
 
 ## Publishing
 
-Every push to `main` checks the layout, the code and the types, builds the site and runs the unit and browser tests. Only when all of that passes is it published to GitHub Pages. Pull requests run the same checks and publish nothing. The steps are in [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+Every push to `main` checks the layout, the code, every course and the types, builds the site and runs the unit and browser tests. Only when all of that passes is it published to GitHub Pages. Pull requests run the same checks and publish nothing. The steps are in [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
 ## Add a course
 
@@ -114,10 +114,10 @@ my-course/
 
 - `weight` is optional: the module's share of the exam, from and to, in percent.
 - Every module and lesson needs its own `id`. Keep ids the same when you update a course, because progress is saved against them.
-- For a course with its own practice page, set `type` to `interactive` and `entry` to its HTML file. It has to hold everything it needs, because it can't load anything else. Don't write that page by hand: put the questions in `practice.json` and run `npm run course:build`. [CCAO-F](courses/certifications/claude-cert/ccao-f) is an example.
+- For a course with its own practice page, set `type` to `interactive` and `entry` to its HTML file. It has to hold everything it needs, because it can't load anything else. Don't write that page by hand: put the questions in `practice.json` and run `npm run course:build`. [CCDV-F](courses/certifications/claude-cert/ccdv-f) is an example that passes every check.
 - `mock` is optional: the name and minutes of each mock exam, so a study plan can make time for it.
 - `review` is optional: `{ "on": "2026-12-30", "note": "..." }`, when you last checked the text and what you found.
-- To choose where courses go, add them to [`courses/library.json`](courses/library.json).
+- To choose where courses go, add them to [`courses/library.json`](courses/library.json). Courses listed there under `older` were made before the present rules, so the check only remarks on what they lack.
 
 ## Where things are
 
