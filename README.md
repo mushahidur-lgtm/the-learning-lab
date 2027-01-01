@@ -130,8 +130,7 @@ my-course/
 | [`docs/`](docs/README.md) | All documents, starting with the [user guide](docs/user-guide/USER_GUIDE.md) |
 | `tools/` | Builds and checks courses, and makes the pictures and PDFs in `docs` |
 | `.claude/skills/` | Skills for Claude Code: add a course, and the tutor |
-| `docs/production-readiness/` | Security, tests, recovery and the state of the project |
 | `docs/design/` | Design system and decisions |
-| `docs/reviews/` | Engineering and security reviews, test results and [known issues](docs/reviews/KNOWN-ISSUES.md) |
+| [`docs/reviews/KNOWN-ISSUES.md`](docs/reviews/KNOWN-ISSUES.md) | What the owner still has to do, and known limits |
 | `CHANGELOG.md` | What changed |
 | `PRODUCT.md` | What the product is for, and its limits |

@@ -1,8 +1,10 @@
-# Supabase sign-in settings
+# Supabase and GitHub settings
 
-31 December 2026. Nothing here was changed. **Seen** means read today from the project's public settings or from Supabase's advisor. Everything else has to be looked up in the dashboard by you.
+31 December 2026. Go through it now, and then twice a year. Nothing here was changed. **Seen** means read today from the project's public settings or from Supabase's advisor. Everything else has to be looked up in the dashboard by you.
 
 Open the [dashboard](https://supabase.com/dashboard/project/cnbrfkkputdyswryxntf), then **Authentication** in the left menu.
+
+## Sign-in
 
 | Setting | Where | Should be | Today | Plan |
 |---|---|---|---|---|
@@ -42,3 +44,25 @@ Turn it on in the app: Settings, Password and two-step sign-in. Add a second aut
 
 ### Emails
 The built-in mail service sends only to members of your Supabase organisation, and only a few an hour. For one owner who is a member that is enough. Send yourself one password email to be sure it arrives.
+
+## Everything else in Supabase
+
+| Item | Why it matters | Where | Correct | How to check | Can it be automated? |
+|---|---|---|---|---|---|
+| Users | An account you don't know is a warning | Authentication, Users | Only accounts you made | Look at the list and last sign-in | No |
+| Row security | The only thing between the public key and your data | Database, Policies | On for every table | Security advisor, and `schema.test.ts` for the migrations | Yes. **Seen** |
+| New tables | A table made in the dashboard is open until row security is on | Table Editor | Make tables with a migration only | Security advisor | Yes |
+| File bucket | Private, 20 MB, known types only | Storage, Files, `courses` | Not public | Look at the bucket's settings | Yes. **Private and 20 MB seen. Types not limited yet** |
+| Migrations | The repo must match what is live | Database, Migrations | Same names as in `supabase/migrations` | Compare | Yes. **Both match. The file type one waits** |
+| Advisors | Supabase's own warnings | Advisors, Security and Performance | Nothing but leaked passwords and unused indexes | Look | Yes. **Security seen** |
+| API keys | The secret key passes every rule | Project Settings, API Keys | Only the publishable key is used anywhere | Search the repo for `sb_secret` and `service_role` | Yes. GitHub's secret scanning is on |
+| Pausing | A paused project means the site doesn't work | Emails from Supabase | Study or open the dashboard each week | You get an email about a week before | No |
+| Organisation access | A member can see everything | Organisation, Team | Only you, with two-step sign-in on your Supabase account | Look | No |
+
+## On GitHub
+
+| Item | Where | Correct | Today |
+|---|---|---|---|
+| Two-step sign-in on your account | Your settings, Password and authentication | On | Not verified |
+| Protect `main` | Settings, Rules | Require `checks` and `browsers` to pass | Not protected |
+| Dependabot security updates | Settings, Advanced Security | On | Off |

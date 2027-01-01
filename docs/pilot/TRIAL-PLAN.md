@@ -14,7 +14,7 @@
 ## Before you start
 
 - [ ] Download a backup with a password, and keep both in different places.
-- [ ] In Supabase, set the Site URL and the password length. The steps are in [Supabase sign-in settings](../production-readiness/supabase-auth-settings.md).
+- [ ] In Supabase, set the Site URL and the password length. The steps are in [Supabase and GitHub settings](../SUPABASE-AND-GITHUB-SETTINGS.md).
 - [ ] Choose one certification and write down the exam date, if there is one.
 
 ## Week by week
@@ -23,7 +23,7 @@
 |---|---|---|
 | 1. Safe | Ask for a password email and use it. Set up two-step sign-in with two apps. Sign out on all devices | The email arrives, both apps work, and the phone has to sign in again within about an hour |
 | 2. Phone | Study on a real phone, once without a connection. Finish a different lesson on each of two devices | Nothing is lost, and both lessons are done |
-| 3. Recovery | Do the [recovery exercise](../production-readiness/03-backup-and-disaster-recovery.md#recovery-exercise) in a new, separate project | Counts match, and a lesson and Practice open |
+| 3. Recovery | Do the [recovery exercise](../BACKUP-AND-RESTORE.md#recovery-exercise) in a new, separate project | Counts match, and a lesson and Practice open |
 | 4. Content | Compare the [statements to check first](../review/STATEMENTS-TO-CHECK.md) for your certification with the official guide. Try one lesson with a screen reader | Every statement has a result and a date |
 
 **Stop at once if** a finished lesson disappears, a page shows something that isn't yours, or a restore changes existing data. Download a backup and don't import anything until the cause is known.

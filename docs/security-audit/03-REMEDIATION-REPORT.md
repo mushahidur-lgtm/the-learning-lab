@@ -34,24 +34,7 @@
 
 ## 4. Order of work
 
-### Now, about 15 minutes, by the owner
-
-1. Choose **Sign out on all devices** once, if you haven't since 31 December. It ends sign-ins from before the fix.
-2. Turn on two-step sign-in for GitHub and Supabase.
-3. In Supabase, set the minimum password length to 12, and the Site URL.
-4. Download a backup with a password.
-
-### Next
-
-1. **Address of its own (SL-02).** Recommended: a free GitHub organisation only for this site. Send all changes and sign out at the old address first, then change the redirect address in Supabase.
-2. **Protect `main`.** On GitHub, require `checks` and `browsers`. Turn on Dependabot security updates.
-3. **File types (SL-12).** Run the prepared migration, or set the list by hand. The steps are in the [hardening report](../production-readiness/01-security-hardening.md).
-
-### Later
-
-1. The [recovery exercise](../production-readiness/03-backup-and-disaster-recovery.md) in a separate project, once a year.
-2. The [dashboard checklist](../production-readiness/05-supabase-dashboard-checklist.md), twice a year.
-3. Leaked password protection, if you ever have the paid plan.
+What is left for the owner is in one list, in [Known issues](../reviews/KNOWN-ISSUES.md#to-do-by-the-owner-in-this-order).
 
 ## 5. Checks after each change
 
@@ -62,3 +45,21 @@
 | File types | Import a course, read a lesson, open Practice |
 | Any database change | `npm test`, then the security advisor |
 | Any change to `frame.html` or messages | `npm run test:e2e`, in all three engines on GitHub |
+
+## 6. File names and types
+
+Allowed are the characters Supabase's file store itself accepts (checked in its source on 31 December), except `?`, which would cut the address short. Not allowed: `..`, `.`, empty parts, a leading `/`, and a leading `@`, which marks a course's later versions.
+
+The file store refuses names like `é.png`, which would have stopped the whole import. Such a file is left out and named, and the import goes on.
+
+Types: `md`, `html`, `json`, `css`, `js`, `svg`, `png`, `jpg`, `jpeg`, `webp`, `gif`, `pdf`. All 281 files in the live store were `md`, `json` or `html` on 31 December. Hidden files such as `.DS_Store` are passed over without a word.
+
+### Before running the file type migration
+
+`supabase/migrations/20261231200000_course_file_types.sql` changes one setting of the `courses` bucket. It touches no file.
+
+1. Publish the app that checks types first. The older app would show a plain "not saved" for other types.
+2. Run it, or set the same types by hand under Storage, Files, `courses`, Edit bucket. Supabase advises changing storage through its own screens or API, so by hand is the safer of the two.
+3. Check: import a course, then read a lesson.
+
+To undo it, clear the list of types.

@@ -63,7 +63,7 @@ This is a reading aid, not a certificate. The site wasn't measured against the f
 
 ## 5. Findings
 
-SL-01 to SL-17 are findings 1 to 17 of the [baseline](../production-readiness/00-baseline-assessment.md), where the details are.
+Details of the findings that need them are under the table.
 
 | ID | Finding | Severity | Evidence | Status |
 |---|---|---|---|---|
@@ -84,6 +84,49 @@ SL-01 to SL-17 are findings 1 to 17 of the [baseline](../production-readiness/00
 | SL-15 | Tests had no type checks | Low | Proven | **Fixed** |
 | SL-16 | A table made in the dashboard starts open | Low | Proven | **Accepted**, on the checklist |
 | SL-17 | Any website can show the app inside its own page | Low | Read | **Accepted**, the host can't prevent it |
+
+### Details, as written before the fixes
+
+31 December 2026, commit `55c8eff`. "Fix" is what was planned. What was done is in the [remediation report](03-REMEDIATION-REPORT.md).
+
+#### SL-01: `frame.html` trusts whoever embeds it
+
+`public/frame.html` writes the page it is sent into itself. The app loads it with `sandbox="allow-scripts"`, which gives it an address of its own. The file doesn't check for that. Any website can embed it without the sandbox and send it a page, and that page then runs as `mushahidur-lgtm.github.io`.
+
+Tried on a local copy, from a different site:
+
+| Browser | Reads the stored sign-in |
+|---|---|
+| WebKit, and Chromium as the test tool starts it | At once |
+| Chromium with separate storage for embedded sites, as in normal Chrome | After one click on the hostile page, through a window it opens |
+
+It needs the owner to visit a hostile page in the browser where they are signed in. A stolen sign-in opens the whole library, also with two-step sign-in on, because that step has been done already. The hole came with the last release, on 30 December. The earlier security review missed it: it tested what a course page can do, not who else can load the frame.
+
+**Fix:** `frame.html` refuses to do anything unless it is sandboxed (`self.origin === "null"`). One line, plus the attack as a test. **Until it is live:** sign out when not studying. **Afterwards:** end all older sign-ins. The app can only end the current one, so the fix adds a button for all devices. By Supabase's documentation, an access token that was already taken still works until it runs out, usually within an hour. There is no sign that anyone has used this, but nothing would show it either.
+
+#### SL-02: A shared address
+
+`arsenal-hub` and `carry-you` are published under the same `mushahidur-lgtm.github.io`. To a browser all three are one site. A fault in either, or in a script it loads, could read this app's sign-in. Code here can't prevent that. **Fix:** give the app an address of its own, either a custom domain (costs money) or a separate free GitHub account or organisation. The owner decides.
+
+#### SL-03: File names in packages and backups
+
+Lesson files are checked against a safe pattern, other files aren't. A path with `..` in a crafted backup passes the check, and the upload request then points at another folder of the same owner. The author would have to know the random id of one of the owner's courses, for example from an old backup. Supabase's library stops paths that leave the bucket, and the access rules stop other accounts. Names with `?` or `#` are cut short. **Fix:** refuse `..`, `.` and empty parts, a leading `/`, `\`, `?`, `#`, `%` and control characters, and list what was refused. Names like `image (1).png` or `é.png` go on working.
+
+#### SL-04: Notes from two devices
+
+Write a note offline on one device, then a longer one on another. When the first reconnects, its older text replaces the newer. Practice results and lessons are protected against this, notes aren't. **Fix:** when the saved note isn't the one the edit started from, keep both texts in the note, with a line between them. No database change.
+
+#### SL-07: Reading while saving
+
+The app reads the library again when you come back to its tab. If a note is sent while that read is on its way, the read brings back the older text, and the box shows it. The next key pressed then saves the older text over the new. In the test, a paragraph was lost for good. Finished lessons briefly look unfinished in the same way. **Fix:** throw away a read that began before something was sent, and read again. This has to come before SL-04, or it would look like a clash between devices.
+
+#### SL-08: Password links
+
+The app says the same for any address, except for "too many tries". Supabase documents a wait of 60 seconds between password emails. If only existing accounts reach it, the answer gives them away. **Fix in the app:** the same message then too, with "If nothing arrives, wait an hour and try again." The service's own reply can't be changed from here. With sign-up closed and one owner, this matters little.
+
+#### SL-17: Showing the app inside another page
+
+GitHub Pages can't send the header that forbids this, and browsers ignore it in the page itself. Normal browsers give an embedded site separate storage, so it would show the sign-in form, not the library. A hosting service that can send headers would solve it. Not worth moving for by itself.
 
 ## 6. Data and privacy
 

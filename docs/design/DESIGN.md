@@ -1,6 +1,6 @@
 # The Learning Lab: design direction
 
-Status: Premium Learning Platform, from the owner's brief of 29 December 2026. It replaces the Swiss style; [wireframes.html](wireframes.html) shows that earlier version. What changed and how it was tested: [redesign/REPORT.md](redesign/REPORT.md).
+Status: Premium Learning Platform, from the owner's brief of 29 December 2026. It replaces the Swiss style; [wireframes.html](wireframes.html) shows that earlier version.
 
 ## Idea
 A calm desk for one learner. Warm paper, white panels, one deep green. Green always means the same thing: the next action, finished work, or where you are.

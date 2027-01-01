@@ -33,6 +33,7 @@
 - `npm run course:build` and `npm run course:check`. Practice pages come from one template, `tools/practice.html`, and a `practice.json` in each course.
 - Prettier and ESLint, checked on GitHub. ESLint needs TypeScript 6, so that is installed beside TypeScript 7, which still checks the types.
 - `src/store.ts` and `src/Course.tsx` are split into smaller files in `src/store/` and `src/course/`.
+- Documents that repeated each other are merged or removed. The older ones are in the Git history.
 - The test site's build stops if the live database client is left in it.
 
 ## 31 December 2026: production readiness

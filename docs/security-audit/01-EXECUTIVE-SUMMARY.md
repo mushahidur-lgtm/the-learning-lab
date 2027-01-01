@@ -8,7 +8,7 @@
 | Method | AI-assisted reviews by Claude Code on 30 and 31 December 2026: reading the code, automated tests, and a read-only look at the live project |
 | Status | One High finding, fixed and checked on the live site. One Medium finding open |
 
-**This brings together the reviews that were already done. It isn't a new or independent audit**, and no outside expert has looked at the site. The sources are the [baseline](../production-readiness/00-baseline-assessment.md), the [hardening report](../production-readiness/01-security-hardening.md) and the [security review](../reviews/SECURITY-REVIEW.md).
+**This brings together the reviews that were already done. It isn't a new or independent audit**, and no outside expert has looked at the site. The sources were three documents of 30 and 31 December 2026: a baseline, a hardening report and a security review. What still matters in them is now part of this audit. The originals are in the Git history.
 
 ## 1. Summary
 
