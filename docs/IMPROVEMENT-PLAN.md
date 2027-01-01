@@ -136,5 +136,5 @@ Removed: the rest of `docs/production-readiness/`, `reviews/TEST-RESULTS.md`, `r
 ## Finish
 
 - [x] Every check again, a short summary, what couldn't be tested, and a five-minute list to try.
-- [ ] Ask about a pull request.
-- [ ] Reminders for the owner: two-step sign-in with two authenticator apps, protecting `main` and Dependabot security updates, and a domain of the app's own.
+- [x] Ask about a pull request.
+- [x] Reminders for the owner: two-step sign-in with two authenticator apps, protecting `main` and Dependabot security updates, and a domain of the app's own.
