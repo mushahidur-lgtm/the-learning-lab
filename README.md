@@ -23,7 +23,7 @@ The site is for one owner. It has no public sign-up, so you need an account in t
 
 ## Courses in this repo
 
-Ten certification courses with 193 lessons, and one package of Udemy courses. Only CCAO-F has its own practice page.
+Ten certification courses with 193 lessons, and one package of Udemy courses. CCAO-F and CCDV-F have their own practice page.
 
 | Folder | Courses |
 |---|---|
