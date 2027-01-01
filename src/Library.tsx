@@ -1,43 +1,11 @@
 import { useRef } from "react";
 import { Link, useSearchParams } from "react-router";
-import { EMPTY, filterCourses, stats, studied, type Course, type CourseProgress, type Sort } from "./model.ts";
+import { filterCourses, type Sort } from "./model.ts";
 import { useData } from "./store.ts";
 import { SubcategoryOptions } from "./forms.tsx";
-import { Icon, PageHead, WeightRule } from "./ui.tsx";
+import { Book } from "./Book.tsx";
+import { Icon, PageHead } from "./ui.tsx";
 import { useTitle } from "./App.tsx";
-
-/** Status in words, with a mark for a finished course. */
-export function Status({ course, p }: { course: Course; p: CourseProgress }) {
-  const s = stats(course, p);
-  return (
-    <span className={s.started ? "status" : "status soft"}>
-      {s.status === "Completed" && (
-        <span className="medal">
-          <Icon name="award" />
-        </span>
-      )}
-      <span>
-        {s.status}
-        {s.done > 0 && `, ${s.done} of ${s.total}`}
-        {s.started && p.last && <span className="soft when">Last studied {studied(p.last)}</span>}
-      </span>
-    </span>
-  );
-}
-
-export const CourseRow = ({ course: c, p, note }: { course: Course; p: CourseProgress; note?: string }) => (
-  <li>
-    <Link className="row" to={`/c/${c.id}`}>
-      <span className="code">{c.code}</span>
-      <span className="ttl">
-        <b>{c.title}</b>
-        <span className="soft">{note ?? c.description}</span>
-      </span>
-      <WeightRule course={c} progress={p} />
-      <Status course={c} p={p} />
-    </Link>
-  </li>
-);
 
 export function Library() {
   useTitle("Course Library");
@@ -97,7 +65,7 @@ export function Library() {
         }
       >
         {courses.length > 0 &&
-          "Each bar is one exam, split by how much each domain counts. It fills as you finish lessons."}
+          "Each band on a book is a part of its exam, as thick as it counts. Bands turn gold as you finish lessons."}
       </PageHead>
       {courses.length > 0 && (
         <div className="tools">
@@ -156,14 +124,9 @@ export function Library() {
               <h2>{name}</h2>
               <span className="soft">{count(list.length)}</span>
             </header>
-            <ul className="rows panel">
+            <ul className="shelf">
               {list.map(c => (
-                <CourseRow
-                  key={c.id}
-                  course={c}
-                  p={progress[c.id] ?? EMPTY}
-                  note={sort === "library" ? undefined : `${c.category} / ${c.subcategory}. ${c.description}`}
-                />
+                <Book key={c.id} course={c} when note={sort === "library" ? undefined : c.subcategory} />
               ))}
             </ul>
           </section>

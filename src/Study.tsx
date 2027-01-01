@@ -4,8 +4,10 @@ import { db } from "./db.ts";
 import { activity, EMPTY, finished, lastPosition, lessonsOf, moved, stats, studied, type Course } from "./model.ts";
 import { save, useData, type Path } from "./store.ts";
 import { Confirm, Field, Order, Pick, submit, useAction } from "./forms.tsx";
-import { Icon, PageHead, Tick, WeightChart } from "./ui.tsx";
-import { CourseRow } from "./Library.tsx";
+import { PageHead, Spark, Tick, WeightChart } from "./ui.tsx";
+import { Book, cloth } from "./Book.tsx";
+import { Mascot } from "./Mascot.tsx";
+import { PIP } from "./pip.ts";
 import { useTitle } from "./App.tsx";
 import { Today } from "./Revision.tsx";
 import { GetStarted } from "./Start.tsx";
@@ -30,53 +32,28 @@ export function Dashboard() {
       .find(c => stats(c, progress[c.id] ?? EMPTY).status !== "Completed");
     return c && !active.includes(c) ? [{ x, c }] : [];
   });
-  const code = (id: string) => courses.find(c => c.id === id)!,
-    recent = activity(courses, progress, 5),
+  const recent = activity(courses, progress, 5),
     won = finished(courses, progress);
   const lessons = courses.reduce((n, c) => n + stats(c, progress[c.id] ?? EMPTY).done, 0),
     hour = new Date().getHours();
   return (
     <div className="page">
-      <PageHead
-        title={hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"}
-        acts={
-          courses.length > 0 && (
-            <Link className="btn two" to="/plan">
-              Plan study time
-            </Link>
-          )
-        }
+      <section
+        className="hero"
+        aria-labelledby="next"
+        style={{ "--cloth": now && cloth(tree, now.categoryId) } as React.CSSProperties}
       >
-        {now
-          ? `You're on lesson ${lesson} of ${s.total} in ${now.code}.`
-          : courses.length
-            ? "Nothing in progress. Pick a course and its next lesson will be waiting here."
-            : "Your library is empty. Add a course, and its next lesson will be waiting here."}
-        {!now && (
-          <>
-            {" "}
-            <Link className="btn" to={courses.length ? "/library" : "/add"}>
-              {courses.length ? "Open the library" : "Add a course"}
-            </Link>
-          </>
-        )}
-      </PageHead>
-
-      {now && s.next && (
-        <section aria-labelledby="continue">
-          <header className="group">
-            <h2 id="continue">Continue learning</h2>
-            {p.last && <span className="soft">Last studied {studied(p.last)}</span>}
-          </header>
-          <div className="panel resume">
-            <div className="intro">
-              <div>
-                <h3>{s.next.title}</h3>
-                <p className="soft">
-                  <Link to={`/c/${now.id}`}>{now.code}</Link>, {now.title}
-                </p>
-              </div>
-              <div className="act">
+        <div className="say">
+          <h1 id="next">
+            {s?.next ? s.next.title : courses.length ? "Pick your next book" : "Welcome to your library"}
+          </h1>
+          <p className="lede">
+            {hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"}.{" "}
+            {now ? PIP.next(lesson as number, s.done, s.total, now.code) : courses.length ? PIP.idle : PIP.empty}
+          </p>
+          <div className="act">
+            {now && s.next ? (
+              <>
                 <Link className="btn" to={`/c/${now.id}/l/${s.next.id}`}>
                   Resume lesson {lesson}
                   <span className="sr"> of {now.code}</span>
@@ -86,25 +63,34 @@ export function Dashboard() {
                     {now.entryLabel ?? "Practice"}
                   </Link>
                 )}
-              </div>
-            </div>
-            <p className="tally">
-              {s.done} of {s.total} lessons done
-            </p>
-            <WeightChart course={now} progress={p} to={`/c/${now.id}`} />
+              </>
+            ) : (
+              <Link className="btn" to={courses.length ? "/library" : "/add"}>
+                {courses.length ? "Open the library" : "Add a course"}
+              </Link>
+            )}
+            {courses.length > 0 && (
+              <Link className="btn two" to="/plan">
+                Plan study time
+              </Link>
+            )}
           </div>
-        </section>
-      )}
-      <GetStarted />
-      {courses.length > 0 && <Today />}
+        </div>
+        <Mascot width={320} />
+        {now ? <WeightChart course={now} progress={p} to={`/c/${now.id}`} /> : <div className="board" />}
+      </section>
+      <div className="columns">
+        <GetStarted />
+        {courses.length > 0 && <Today />}
+      </div>
       {others.length > 0 && (
         <section>
           <header className="group">
             <h2>Also in progress</h2>
           </header>
-          <ul className="rows panel">
+          <ul className="shelf pile">
             {others.slice(0, 4).map(c => (
-              <CourseRow key={c.id} course={c} p={progress[c.id]} />
+              <Book key={c.id} course={c} when />
             ))}
           </ul>
         </section>
@@ -114,9 +100,9 @@ export function Dashboard() {
           <header className="group">
             <h2>Next in your paths</h2>
           </header>
-          <ul className="rows panel">
+          <ul className="shelf pile">
             {upcoming.map(({ x, c }) => (
-              <CourseRow key={x.id} course={c} p={progress[c.id] ?? EMPTY} note={x.title} />
+              <Book key={x.id} course={c} note={x.title} />
             ))}
           </ul>
         </section>
@@ -125,31 +111,20 @@ export function Dashboard() {
       {courses.length > 0 && (
         <section>
           <header className="group">
-            <h2>Your library</h2>
+            <h2>Your shelf</h2>
             <Link to="/library">All courses</Link>
           </header>
-          <div className="shelves">
+          <div className="case">
             {tree.flatMap(cat =>
               cat.children
                 .filter(x => x.courses.length)
                 .map(sub => (
-                  <div className="panel shelf" key={sub.id}>
+                  <div key={sub.id}>
                     <h3>{sub.title}</h3>
-                    <ul>
-                      {sub.courses.map(id => {
-                        const c = code(id),
-                          st = stats(c, progress[id] ?? EMPTY);
-                        return (
-                          <li key={id}>
-                            <Link to={`/c/${id}`}>
-                              <Tick on={st.status === "Completed"} now={st.started} />
-                              <b>{c.code}</b>
-                              <span className="soft clip1">{c.title}</span>
-                              <span className="soft num">{st.started ? `${st.done} of ${st.total}` : st.status}</span>
-                            </Link>
-                          </li>
-                        );
-                      })}
+                    <ul className="shelf">
+                      {sub.courses.map(id => (
+                        <Book key={id} course={courses.find(c => c.id === id)!} />
+                      ))}
                     </ul>
                   </div>
                 )),
@@ -194,7 +169,7 @@ export function Dashboard() {
                     <Tick on />
                   ) : (
                     <span className="medal">
-                      <Icon name="award" />
+                      <Spark />
                     </span>
                   )}
                   <div>

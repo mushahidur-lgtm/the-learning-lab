@@ -1,5 +1,6 @@
 import face from "./mascot/owl-face.webp";
 import full from "./mascot/owl-full.webp";
+import home from "./mascot/owl-library-scene.webp";
 import small from "./mascot/owl-small.webp";
 
 export type Mood = "hello" | "thinking" | "celebrate" | "sleepy";
@@ -32,3 +33,10 @@ export function Mascot({ mood = "hello", width }: { mood?: Mood; width: number }
 
 /** Pip's face, for the logo. */
 export const PipFace = () => <img className="face" src={face} width="36" height="36" alt="" />;
+
+/** Pip in the library. The left of the picture stays out of view: its poster says "Kids books", and this isn't a children's app. */
+export const PipAtHome = () => (
+  <div className="scene">
+    <img src={home} width="1344" height="756" alt="" />
+  </div>
+);

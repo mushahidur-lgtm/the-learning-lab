@@ -12,8 +12,10 @@ import {
   type CourseProgress,
 } from "../model.ts";
 import { UdemySection } from "../Udemy.tsx";
-import { Icon, PageHead, Tick, WeightChart } from "../ui.tsx";
+import { Icon, PageHead, Spark, Tick, WeightChart } from "../ui.tsx";
 import { useTitle } from "../App.tsx";
+import { cloth } from "../Book.tsx";
+import { useData } from "../store.ts";
 import { CourseMap } from "./CourseMap.tsx";
 
 export function Overview({ course, p }: { course: Course; p: CourseProgress }) {
@@ -21,9 +23,10 @@ export function Overview({ course, p }: { course: Course; p: CourseProgress }) {
   const s = stats(course, p),
     order = lessonsOf(course),
     notes = hasNotes(course),
+    { tree } = useData(),
     aims = course.objectives || course.prerequisites || course.source || course.review;
   return (
-    <div className="page overview">
+    <div className="page overview" style={{ "--cloth": cloth(tree, course.categoryId) } as React.CSSProperties}>
       <PageHead title={course.title}>{course.description}</PageHead>
       <p className="facts">
         <b className="chip">{course.code}</b>
@@ -40,7 +43,7 @@ export function Overview({ course, p }: { course: Course; p: CourseProgress }) {
         <h2 id="progress">
           {!s.next && s.total > 0 && (
             <span className="medal">
-              <Icon name="award" />
+              <Spark />
             </span>
           )}
           {s.next && s.started ? "Up next" : s.next ? "Start here" : s.total ? "Course finished" : "No lessons yet"}

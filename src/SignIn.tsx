@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { db } from "./db.ts";
 import { Field, submit, useAction } from "./forms.tsx";
+import { PIP } from "./pip.ts";
 import { Forgot, Gate, LinkFailed, why } from "./Security.tsx";
 
 export function SignIn() {
@@ -10,8 +11,8 @@ export function SignIn() {
     act = useAction();
   if (forgot) return <Forgot email={email} onBack={() => setForgot(false)} />;
   return (
-    <Gate title="Sign in">
-      <p className="soft">Your courses and progress are private to your account.</p>
+    <Gate title="Sign in" scene>
+      <p className="soft">{PIP.welcome}</p>
       <LinkFailed />
       <form
         className="form"

@@ -120,6 +120,67 @@ describe("layout", { concurrency: 3 }, () => {
       });
 });
 
+test("signed out: the sign-in page fits every size and has no accessibility faults", async () => {
+  for (const [width, height] of [
+    [1920, 1000],
+    [1440, 900],
+    [1024, 768],
+    [390, 844],
+    [360, 740],
+  ])
+    for (const colorScheme of ["light", "dark"] as const) {
+      const p = await s.device({ signedIn: false, viewport: { width, height } });
+      await p.addInitScript(t => localStorage.setItem("learning-lab-theme", t), colorScheme);
+      await p.goto("/");
+      await p.getByRole("heading", { name: "Sign in" }).waitFor();
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px fits`);
+      await p.evaluate(axe);
+      assert.deepEqual(
+        await p.evaluate(() =>
+          (globalThis as any).axe
+            .run({ runOnly: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"] })
+            .then((r: any) => r.violations.map((v: any) => v.id)),
+        ),
+        [],
+      );
+      assert.ok(
+        (await p.getByRole("button", { name: "Sign in" }).boundingBox())!.y < height,
+        `${width}px shows the button without scrolling`,
+      );
+      await p.close();
+    }
+});
+
+test("the shelf: every course once, its full name in view, upright when there is room and lying flat on a phone", async () => {
+  for (const [width, upright] of [
+    [1440, true],
+    [1024, true],
+    [768, true],
+    [390, false],
+    [360, false],
+  ] as const) {
+    const p = await s.device({ viewport: { width, height: 900 } });
+    await p.goto("/library");
+    const books = p.locator("a.book");
+    await books.first().waitFor();
+    assert.equal(await books.count(), (await s.rows("courses")).length);
+    const seen = await books.evaluateAll(all =>
+      all.map(e => {
+        const b = e.getBoundingClientRect(),
+          n = e.querySelector(".name")!;
+        return {
+          tall: b.height > b.width,
+          inside: b.left >= 0 && b.right <= innerWidth,
+          whole: n.scrollHeight <= n.clientHeight + 1 && e.scrollHeight <= e.clientHeight + 1,
+          name: n.textContent,
+        };
+      }),
+    );
+    for (const x of seen) assert.deepEqual([x.tall, x.inside, x.whole], [upright, true, true], `${width}px: ${x.name}`);
+    await p.close();
+  }
+});
+
 test("the course map shows what is done, what is next and what is due, and opens a lesson", async () => {
   const p = await s.device();
   await p.goto("/c/ccao-f");

@@ -46,6 +46,9 @@
   --book-6: #6d4079;
   --on-book: #ffffff;
   --groove: rgb(0 0 0 / 0.28);
+  --sheen: rgb(255 255 255 / 0.17);
+  --shade: rgb(0 0 0 / 0.17);
+  --nothing: rgb(0 0 0 / 0);
   --wood: #b97f49;
   --wood-light: #d9a56c;
   /* A scanner needs a white ground, also at night */

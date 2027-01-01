@@ -4,6 +4,7 @@ import { dismissUndo, proceed, useStore } from "./store.ts";
 import { RefusedChanges } from "./Refused.tsx";
 import { Drawer, Icon, PageHead, useDrawer, useMedia } from "./ui.tsx";
 import { Mascot } from "./Mascot.tsx";
+import { PIP } from "./pip.ts";
 import { Brand, Sidebar } from "./Sidebar.tsx";
 import { Library } from "./Library.tsx";
 import { SignIn } from "./SignIn.tsx";
@@ -199,7 +200,7 @@ export function App() {
                 path="*"
                 element={
                   <Notice title="Page not found" pip>
-                    This address doesn't match a page. <Link to="/library">Open the library</Link>
+                    {PIP.lost} <Link to="/library">Open the library</Link>
                   </Notice>
                 }
               />

@@ -103,7 +103,7 @@ test("from an empty library to a first course, a first lesson and a backup, each
   await p.getByText("bring it back in Settings").waitFor();
   assert.equal(await p.evaluate(() => document.activeElement?.id), "main");
   await p.reload();
-  await p.getByRole("heading", { name: "Your library" }).waitFor();
+  await p.getByRole("heading", { name: "Your shelf" }).waitFor();
   assert.equal(await card.count(), 0);
   await p.goto("/settings");
   await p.getByLabel("Show the Get started card").check();

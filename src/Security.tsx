@@ -3,6 +3,7 @@ import { db, linkFailed } from "./db.ts";
 import { proceed, recovered, useData, useStore } from "./store.ts";
 import { Confirm, Field, submit, useAction } from "./forms.tsx";
 import { useTitle } from "./App.tsx";
+import { PipAtHome } from "./Mascot.tsx";
 import { Brand } from "./Sidebar.tsx";
 
 type AuthError = { code?: string; status?: number; message: string };
@@ -25,9 +26,10 @@ export const why = (e: AuthError) =>
         : "Could not reach the sign-in service. Check your connection, then try again."),
   );
 
-export const Gate = ({ title, children }: { title: string; children: ReactNode }) => {
+/** `scene`: Pip's library beside the form. Only on sign-in itself, never where a password is changed. */
+export const Gate = ({ title, children, scene }: { title: string; children: ReactNode; scene?: boolean }) => {
   useTitle(title);
-  return (
+  const form = (
     <main className="signin" id="main">
       <p className="brand">
         <Brand />
@@ -35,6 +37,14 @@ export const Gate = ({ title, children }: { title: string; children: ReactNode }
       <h1>{title}</h1>
       {children}
     </main>
+  );
+  return scene ? (
+    <div className="welcome">
+      {form}
+      <PipAtHome />
+    </div>
+  ) : (
+    form
   );
 };
 const Leave = () => (
