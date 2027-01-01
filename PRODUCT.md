@@ -20,7 +20,7 @@ Every course is an independent, portable package that can bring its own interact
 
 ## Operating Context
 - Study sessions move between reading a lesson, practising and following links to outside sources such as Udemy.
-- CCAO-F (21 skills, 60 questions, a daily five, 4 sorting drills, 2 mock exam lengths with 60 questions of their own) is the one interactive course. The others are standard.
+- CCAO-F (21 lessons, 60 practice questions) and CCDV-F (24 lessons, 72 practice questions) are interactive. Each has a daily five, 4 sorting drills and a mock exam in 2 lengths with 60 questions of its own. The others are standard.
 
 ## Capabilities and Constraints
 - Global navigation: Dashboard, Course Library, Learning Paths, Revision, Tutor, Settings, Help.

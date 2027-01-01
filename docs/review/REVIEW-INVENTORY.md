@@ -39,6 +39,7 @@ The text and links of every lesson are in the [course catalogue](../knowledge-ba
 | Lesson text | `lessons/` of each course | Guides and product documentation, in our own words | Pending | Single facts have no link to their source |
 | CCAO-F questions, answers and explanations | `index.html` of CCAO-F, listed in the [question bank](../knowledge-base/QUESTION-BANK.md) | Original practice, says the course | Pending | Some answers are a matter of judgement, as in the exam. Nobody who holds the certificate has tried them |
 | CCAO-F drills | The same file | The same | Pending | The same |
+| CCDV-F questions, answers, explanations and drills | `practice.json` of CCDV-F | Original practice, says the course | Pending | The same. Not in the question bank |
 | Udemy list | `udemy-picks` | Udemy's public pages, 30 December 2026 | Pending | Courses can change or disappear |
 | Texts of the app | `src/` | Written for the site | Read during the work, not by a second person | Two names for the library page, see the [feature inventory](../user-guide/FEATURE_INVENTORY.md#gaps-and-inconsistencies-found) |
 

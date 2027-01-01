@@ -25,7 +25,7 @@ All 193 certification lessons have a rule, a trap and a task.
 |---|---|---|
 | Domains, weights, lesson titles | The official guide named in each course | Checked once, on 29 or 30 December 2026 |
 | Lesson text | Short summaries in our own words, from the guides and product documentation | Not checked by a second person. 172 lessons were added on 30 December 2026 |
-| CCAO-F questions | The course says that they are original practice, not real exam items | Not checked by Anthropic or by a certified person |
+| CCAO-F and CCDV-F questions | The courses say that they are original practice, not real exam items | Not checked by Anthropic or by a certified person |
 | Udemy courses | Chosen on 30 December 2026 | Links and prices can change. Nothing was copied from Udemy |
 
 ## Keeping it right

@@ -1,6 +1,6 @@
 # Supabase and GitHub settings
 
-31 December 2026. Go through it now, and then twice a year. Nothing here was changed. **Seen** means read today from the project's public settings or from Supabase's advisor. Everything else has to be looked up in the dashboard by you.
+31 December 2026. Go through it now, and then twice a year. Nothing here was changed. **Seen** means read today from the project's public settings or from Supabase's advisor. Everything else has to be looked up in the dashboard by you. Sign-up, anonymous sign-in, confirmed email, the bucket, the migrations and `main` were looked at again on 1 January 2027 and hadn't changed. See the [Supabase review](production-readiness/02-supabase-security-review.md).
 
 Open the [dashboard](https://supabase.com/dashboard/project/cnbrfkkputdyswryxntf), then **Authentication** in the left menu.
 

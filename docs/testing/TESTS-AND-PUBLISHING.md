@@ -6,6 +6,7 @@
 |---|---|---|
 | `npm run typecheck` | Types of the app and of the tests | Passed |
 | `npm run lint`, `npm run format:check` | Likely mistakes, and the layout of the code | Passed |
+| `npm run course:check` | `library.json` and every course package | Passed |
 | `npm test` | Unit tests, with a real Postgres in memory | 132 passed |
 | `npm run test:e2e` | The built site in browsers, with accessibility checks | 55 passed, 3 skipped (Firefox can't start here) |
 
@@ -24,7 +25,7 @@ No test reaches the live project. Each file makes its own database in memory fro
 | Offline and back, lessons on two devices, the course map | `app` |
 | First steps, adding a course, Help, the study plan and its calendar file | `start` |
 | Pip's reactions, the celebration, the setting, reduced motion | `pip` |
-| CCAO-F's practice page: older results, mock exam, daily five, reset | `practice` |
+| The practice page of CCAO-F and of a new course: older results, mock exam, daily five, reset | `practice` |
 | Learning paths, the tutor page. Notes and bookmarks have no screens, and saved ones stay | `study` |
 | A broken package, import, update, earlier versions | `study`, `manage` |
 | Backup, restore, a lost connection, a backup with a password | `study`, `manage` |
@@ -38,13 +39,26 @@ Checked that they can fail: the frame attack, sign-out, file names, notes and me
 
 | Job | Does | Rights |
 |---|---|---|
-| `checks` | Locked install, layout, lint, types, build, unit tests. On Mondays also `npm audit` | Read |
+| `checks` | Locked install, layout, lint, every course package, types, build, unit tests. On Mondays also `npm audit` | Read |
 | `browsers` | Chromium, Firefox and WebKit. A browser that can't start fails here | Read |
 | `publish` | Puts the site online. Only from `main`, only after both others passed, never on the Monday run or a pull request | Publish only. It installs no packages |
 
 If a browser test fails, its recordings are kept for 7 days under the run's Artifacts.
 
-**Last release, 31 December 2026:** the pull request ran `checks` and `browsers` and skipped `publish`. On `main`, [run 53026114933](https://github.com/mushahidur-lgtm/the-learning-lab/actions/runs/53026114933) passed 92 unit tests and 35 browser tests, Firefox included and none skipped, and then published. The Monday run hasn't come round yet.
+**Last release, 1 January 2027:** [run 53100516367](https://github.com/mushahidur-lgtm/the-learning-lab/actions/runs/53100516367) passed 132 unit tests and 58 browser tests, Firefox included and none skipped, and then published. The Monday run hasn't come round yet.
+
+## What the course check finds
+
+It reads `courses/library.json`, so a course you add there is checked without changing anything else. It names the course and the file.
+
+- Registered courses without a folder, folders that aren't registered, and ids used twice
+- Files that aren't valid JSON, a wrong `format` or `type`, missing titles, sources and modules, exam weights that don't add up
+- Missing lesson files, empty lessons, links and pictures that lead nowhere
+- Questions, drills and mock exams that are incomplete, point to a lesson that doesn't exist, or give the answer away by its length
+- A practice page older than its questions
+- File types and names that a course can't hold, and files over 20 MB. From 2 MB there is a remark
+
+A folder can be given to it, such as `npm run course:check -- courses/certifications/claude-cert/ccdv-f`, to see remarks as well.
 
 ## Limits
 
