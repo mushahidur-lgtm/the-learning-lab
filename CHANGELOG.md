@@ -1,6 +1,28 @@
 # Changelog
 
-## Next release
+## Next release: Pip the owl
+
+### Changed
+- **A new look.** Courses are books on a shelf, and their bands fill with gold as you finish lessons. New colours and typefaces, in light and dark.
+- The dashboard opens with your next lesson. Courses in progress take one line each.
+- Lesson text is larger, on a plain page.
+- Revision shows the day each lesson was due back, like a stamp in a library book. Its list is called **Due back**.
+- CCAO-F's practice page has the same look.
+- The library no longer shows a course's short description. It is on the course's own page.
+
+### Added
+- **Pip**, an owl who says what is next and is glad when you finish something. Choose **Lively**, **Quiet** or **Hidden** in Settings.
+- A reaction for a finished lesson and a finished module, and one celebration for a finished course. Nothing moves if your device asks for less motion.
+
+### After publishing
+- Import CCAO-F again for its new practice page. Progress stays. Until then it works as before.
+
+### For developers
+- `src/tokens.css` has one meaning for each colour. New tests check contrast in both themes, and that colours are typed nowhere else.
+- Corben and Atkinson Hyperlegible Next replace Inter. Older course pages that ask for Inter get Atkinson.
+- Everything Pip says is in `src/pip.ts`, and the pictures are in `src/mascot/`.
+
+## 31 December 2026: import preview
 
 ### Fixed
 - The import preview names every part that changes, also the practice page, the mock exams and a study guide you edited in the app. Its list could open empty.

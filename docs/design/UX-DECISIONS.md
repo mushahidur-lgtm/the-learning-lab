@@ -4,17 +4,21 @@ Sources: ui-ux-pro-max searches, frontend-design, Impeccable, and the owner's br
 
 | Decision | Reason |
 |---|---|
-| Rows, not cards, in the library | The task is comparing and finding, and the brief rules out card grids |
+| Books on shelves in the library | The owner's brief. Names are written across the spine and never cut, so finding a course stays easy |
+| All books the same height | Random heights looked like a chart and meant nothing |
+| Courses in progress take a line each on the dashboard | Their books stand on the shelf right below |
 | Breadcrumb inside courses | The hierarchy is three levels deep |
 | Outline separate from the sidebar | The library tree and one course's lessons answer different questions |
 | Text limited to about 70 characters a line | Reading comfort |
 | Undo for moves, named confirmation for permanent deletion | Routine "Are you sure?" prompts get clicked through |
 | Buttons instead of dragging | They work with keyboard and touch, and the lists are short |
 | Every view has its own address | Back works, and any lesson can be reopened |
-| Light by default; dark, or matching the device, in Settings | The brief fixes a light palette. The dark theme was approved earlier, so it stays as a choice, kept in this browser |
+| Light by default; dark, or matching the device, in Settings | The brief starts from moonlight. The dark theme is the same library at night, as a choice kept in this browser |
 | The app tells a course's own page which theme to use | The frame only sees the device's setting, so a dark device showed a dark page inside a light app |
 | No name in the dashboard greeting | The account has only an email address, and a name guessed from it could be wrong |
-| Finished modules get a tick, finished courses a gold medal | Gold is kept for the rarer achievement |
+| Finished modules get a tick, finished courses a gold spark | The book is gold from end to end by then, and the spark says so at a glance |
+| A course is celebrated once in each browser | The second time it would only be in the way |
+| Pip's lines stay when Pip is hidden | They say what the page is about |
 | Resume opens the lesson last opened, then what follows it | People continue where they stopped, not at the first gap |
 | Search, group and sort live in the address; an open drawer is a history entry | Back returns to the same view, and closes a drawer before leaving a page |
 | Courses without notes say "Outline only" and lead with the official guide | "Start" promised lessons that don't exist |
@@ -29,9 +33,9 @@ Sources: ui-ux-pro-max searches, frontend-design, Impeccable, and the owner's br
 | Resetting practice can be undone | The page's word alone shouldn't cost months of answers |
 
 ## Rejected suggestions
-- ui-ux-pro-max suggested claymorphism, Baloo 2 and a purple palette, then a Fira Code dashboard. Both conflict with the owner's palette.
-- Impeccable warns that Inter is overused. The brief names it, so it stays.
-- Its other warnings are followed: no uppercase labels, no stripe down one side of a box, no cards inside cards, no monospaced labels, no gradients.
+- Two other designs were made for the owl brief: an open book in lamplight, and a card catalogue. The dark theme and the stamped dates in Revision come from them.
+- Caprasimo for headings: its 3 looks like a 5, so AI-103 read as AI-105.
+- Warnings that are followed: no uppercase labels, no stripe down one side of a box, no cards inside cards, no monospaced labels.
 - Syntax colouring and copy buttons for code: the brief asks to keep them if they exist. They never did, so they weren't added.
 
 ## Technical consequences

@@ -42,9 +42,11 @@ Every course is an independent, portable package that can bring its own interact
 
 ## Brand Commitments
 - Name: The Learning Lab.
-- Binding visual direction from the owner, 29 December 2026: Premium Learning Platform. Minimalist, professional, calm and focused, with an identity of its own. It replaces the earlier Swiss style.
-- Binding palette: #FAFAF7, #FFFFFF, #252A2B, #66716E, #245C48, #DCE9DF, #F0F1ED, #E4E7E2, #D9B96E. Gold only for finished courses. No gradients.
-- Inter for the interface, JetBrains Mono for code.
+- Mascot: Pip, a cheerful owl. The pictures in `src/mascot/` are used as they are, never redrawn, recoloured or stretched.
+- Binding visual direction from the owner, 31 December 2026: a cosy, slightly magical library, and courses as books on a shelf. Playful and warm, not childish. It replaces the green Premium Learning Platform of 29 December.
+- Colours from Pip: Night #2B2F55 for text, Plum #5A3E8C for actions, Spark #FFC94D for highlights, Teal #1E7F78 for finished and correct, Moonlight #EEF0FB for the page. Each category has its own book colour.
+- Corben for headings, Atkinson Hyperlegible Next for everything else, JetBrains Mono for code.
+- Details: [docs/design/DESIGN.md](docs/design/DESIGN.md).
 
 ## Evidence on Hand
 - CCAO-F content: `courses/certifications/claude-cert/ccao-f/`.

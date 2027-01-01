@@ -10,7 +10,7 @@
 | [Password by email](USER_GUIDE.md#forgot-your-password) | Get back in | Sign in | Yes | `e2e/manage` |
 | [Two-step sign-in](USER_GUIDE.md#two-step-sign-in) | Protect against a stolen password | Settings | Yes | `e2e/manage`, `schema` |
 | Sign out on all devices | End a stolen or forgotten sign-in | Settings | Yes | `e2e/manage` |
-| [Continue learning](USER_GUIDE.md#dashboard) | Resume at once | Dashboard | No | `model` |
+| [Resume](USER_GUIDE.md#dashboard) | Resume at once | Dashboard | No | `model` |
 | Get started | First steps, ticked when done | Dashboard | No | `e2e/start` |
 | [Plan study time](USER_GUIDE.md#plan-study-time) | Put study sessions in a calendar | Plan, from a course or the dashboard | No | `plan`, `e2e/start` |
 | Help | Short instructions | Help | No | `e2e/start` |
@@ -34,7 +34,8 @@
 | [Backup and restore](USER_GUIDE.md#backup-and-restore) | Keep a copy | Settings | Yes | `backup`, `lock`, `zip`, `e2e/manage`, `e2e/study` |
 | Import earlier progress | Bring results from the old page | Settings | No | `model`, reading only |
 | Removed | Put back or delete for good | Settings | Yes | - |
-| Appearance | Light, dark or as the device | Settings | No | `theme`, `e2e/app` |
+| Appearance | Light, dark or as the device | Settings | No | `theme`, `e2e/app`, `tokens` |
+| [Pip](USER_GUIDE.md#pip) | Company, and a reaction when something is finished. Can be quiet or hidden | Most pages | No | `e2e/pip` |
 
 ## What leaves the site
 

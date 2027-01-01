@@ -38,10 +38,10 @@ Signed in
 ├─ Dashboard
 │  ├─ Get started → four first steps, Hide
 │  ├─ Plan study time
-│  ├─ Continue learning → Resume lesson, Practice
+│  ├─ Next lesson → Resume lesson, Practice
 │  ├─ Today → add, tick or remove an objective, lessons to revise
 │  ├─ Also in progress, Next in your paths → course
-│  ├─ Your library → course, All courses
+│  ├─ Your shelf → course, All courses
 │  └─ Recent activity, Finished so far
 ├─ Course Library
 │  ├─ Search, Category, Sort by
@@ -77,12 +77,12 @@ Signed in
 │        ├─ Drills → four exercises
 │        └─ Mock exam → short, full
 ├─ Learning Paths → New path, Add to path, move, Remove, Delete path
-├─ Revision → Due now, Needs more work, Study sessions
+├─ Revision → Due back, Needs more work, Study sessions
 ├─ Tutor → Copy instructions, Open Claude, See the text
 ├─ Help → a link to each page it explains
 └─ Settings
    ├─ Get started, when the card is hidden
-   ├─ Appearance
+   ├─ Appearance → Light, Dark, Match this device, and Pip
    ├─ Account → Sign out, Sign out on all devices
    ├─ Password and two-step sign-in → Change password, Set up two-step sign-in
    ├─ Your data → Download a backup, Restore a backup

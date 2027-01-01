@@ -9,8 +9,9 @@
 | Up to 640 | Drawer from Menu | Sheet from Contents | 16 px margins, fixed bar: Previous, Contents, Skip, Done |
 
 - Opening or folding the sidebar by hand is remembered and beats the table.
-- Rows and charts use container queries, because the sidebar changes how much room the page has. Below 720 px of content, library rows stack and the weight chart becomes a vertical list.
+- Shelves and the spine use container queries, because the sidebar changes how much room the page has. From 680 px of content books stand, below that they lie flat. Below 720 px the spine leaves out the words under it, which the lesson lists repeat.
 - The phone has no tab bar for the whole app: it would sit on top of the lesson bar and Practice's own tabs.
+- On a phone, Pip after a finished lesson stands on the bar with the lesson's buttons, and lets clicks through.
 - Drawers trap focus, close on Escape and Back, and return focus to the button that opened them.
 - Touch targets are at least 44 px, except links inside a sentence. Sticky bars reserve scroll space so they never cover focus.
 - Only code and wide tables scroll sideways, inside their own box.

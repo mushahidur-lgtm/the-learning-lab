@@ -43,7 +43,7 @@ Open a lesson
 | Open a lesson without text | Doesn't count it as studying |
 | **Mark done and continue** | Saves the time, opens the next lesson |
 | Finish the last lesson of a module | Says that the module is complete |
-| Finish the last lesson of the course | Returns to the overview. The course gets its gold mark when no lesson is left |
+| Finish the last lesson of the course | Returns to the overview. The book gets its spark when no lesson is left, and the first time there is a small celebration |
 | **Mark as not done** | Takes the mark away. The lesson leaves the revision list |
 
 **Which lesson comes next:** the one where you were, if it isn't finished, otherwise the next unfinished one after it. After the end, it goes back to lessons you skipped.

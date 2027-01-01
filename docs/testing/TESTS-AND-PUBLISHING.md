@@ -6,8 +6,8 @@
 |---|---|---|
 | `npm run typecheck` | Types of the app and of the tests | Passed |
 | `npm run lint`, `npm run format:check` | Likely mistakes, and the layout of the code | Passed |
-| `npm test` | Unit tests, with a real Postgres in memory | 128 passed |
-| `npm run test:e2e` | The built site in browsers, with accessibility checks | 46 passed, 3 skipped (Firefox can't start here) |
+| `npm test` | Unit tests, with a real Postgres in memory | 132 passed |
+| `npm run test:e2e` | The built site in browsers, with accessibility checks | 55 passed, 3 skipped (Firefox can't start here) |
 
 Browsers have to be installed once: `npx playwright install`. Set `E2E_TRACE=test-results` to keep a recording of every page. Open one at [trace.playwright.dev](https://trace.playwright.dev).
 
@@ -23,6 +23,7 @@ No test reaches the live project. Each file makes its own database in memory fro
 | Every page at three sizes, light and dark, keyboard, WCAG A and AA | `app` |
 | Offline and back, lessons on two devices, the course map | `app` |
 | First steps, adding a course, Help, the study plan and its calendar file | `start` |
+| Pip's reactions, the celebration, the setting, reduced motion | `pip` |
 | CCAO-F's practice page: older results, mock exam, daily five, reset | `practice` |
 | Learning paths, the tutor page. Notes and bookmarks have no screens, and saved ones stay | `study` |
 | A broken package, import, update, earlier versions | `study`, `manage` |
