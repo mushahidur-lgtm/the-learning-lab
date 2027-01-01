@@ -223,7 +223,7 @@ const A={
  dom(d){begin(shuf(byD(+d)),DOM[d][0])},skill(s){begin(shuf(byS(s)),SK.find(k=>k[0]===s)[2])},
  read(s){P.read[s]?delete P.read[s]:P.read[s]=Date.now();save();learn();document.querySelector(`#L${s} [data-a=read]`)?.focus()},
  ans(o){if(cur()==="mock"){const S=X.mk;S.ans[S.ids[S.i]]=+o;S.ask=S.quit=0;save();mock();$("nx")?.focus({preventScroll:true});return}
-  const S=X.pr,i=S.ids[S.i];if(i in S.ans)return;S.ans[i]=+o;if(S.day&&S.day===X.five?.day)X.five.ans[i]=+o;rec(i,+o===0);save();practice();$("nx")?.focus()},
+  const S=X.pr,i=S.ids[S.i];if(i in S.ans)return;S.ans[i]=+o;if(S.day&&S.day===X.five?.day&&X.five.ids.includes(i))X.five.ans[i]=+o;rec(i,+o===0);save();practice();$("nx")?.focus()},
  nx(){X.pr.i++;save();practice();scrollTo(0,0);($("fin")||$("qh"))?.focus()},endpr(){delete X.pr;save();draw()},
  dr(id){const d=DR.find(x=>x[0]===id);X.dr={id,i:0,r:0,p:null,ord:shuf(d[4].map((_,i)=>i))};save();draw()},
  dp(p){const S=X.dr,d=DR.find(x=>x[0]===S.id);if(S.p!=null)return;S.p=+p;if(+p===d[4][S.ord[S.i]][1])S.r++;save();drills();$("nx")?.focus()},
