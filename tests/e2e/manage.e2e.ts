@@ -165,7 +165,7 @@ test("a forgotten password: the same answer for any address, then a new password
   await p.getByRole("heading", { name: "Choose a new password" }).waitFor();
   await p.getByLabel("New password").fill("a brand new password");
   await p.getByRole("button", { name: "Save password" }).click();
-  await p.getByRole("heading", { name: /^Good / }).waitFor();
+  await p.getByText(/^Good (morning|afternoon|evening)\./).waitFor();
   assert.equal(s.user.password, "a brand new password");
   const q = await s.device({ signedIn: false });
   await q.goto("/#error=access_denied&error_code=otp_expired");

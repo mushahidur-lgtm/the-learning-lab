@@ -18,10 +18,12 @@ import { BackupSection } from "./Backup.tsx";
 import { SecuritySection } from "./Security.tsx";
 import { remember, remembered } from "./remembered.ts";
 import { PageHead } from "./ui.tsx";
-import { pickTheme, savedTheme, THEMES, type Theme } from "./theme.ts";
+import { usePip } from "./Mascot.tsx";
+import { pickTheme, savedTheme, THEMES, type Theme, PIPS, pickPip, type PipMode } from "./theme.ts";
 
 const OLD = "learning-lab-progress";
 export function Settings() {
+  const pip = usePip();
   useTitle("Settings");
   const { user } = useStore(),
     { removed, courses } = useData(),
@@ -103,6 +105,16 @@ export function Settings() {
             </label>
           ))}
         </fieldset>
+        <fieldset className="choices">
+          <legend>Pip</legend>
+          {(Object.keys(PIPS) as PipMode[]).map(v => (
+            <label key={v}>
+              <input type="radio" name="pip" checked={pip === v} onChange={() => pickPip(v)} />
+              {PIPS[v]}
+            </label>
+          ))}
+        </fieldset>
+        <p className="soft">Quiet stops Pip from moving. Hidden takes Pip off every page. Kept in this browser.</p>
         <label className="check">
           <input
             type="checkbox"

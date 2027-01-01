@@ -26,7 +26,7 @@ test("an empty library fits every size, with no accessibility faults", async () 
     ).map(async ([colorScheme, width]) => {
       const p = await s.device({ viewport: { width, height: 844 }, colorScheme });
       await p.addInitScript(t => localStorage.setItem("learning-lab-theme", t), colorScheme);
-      for (const path of ["/", "/library", "/add", "/help", "/plan"]) {
+      for (const path of ["/", "/library", "/add", "/help", "/plan", "/paths", "/tutor", "/revision"]) {
         await p.goto(path);
         await p.locator("main h1").waitFor();
         await p.locator(".wait, .loading").waitFor({ state: "detached" });
@@ -103,7 +103,7 @@ test("from an empty library to a first course, a first lesson and a backup, each
   await p.getByText("bring it back in Settings").waitFor();
   assert.equal(await p.evaluate(() => document.activeElement?.id), "main");
   await p.reload();
-  await p.getByRole("heading", { name: "Your library" }).waitFor();
+  await p.getByRole("heading", { name: "Your shelf" }).waitFor();
   assert.equal(await card.count(), 0);
   await p.goto("/settings");
   await p.getByLabel("Show the Get started card").check();
@@ -201,6 +201,23 @@ test("after an import, study time is planned, previewed and downloaded, and the 
   await p.getByText("Choose at least one day.").waitFor();
   await count(0);
   await s.d.pg.query("delete from public.courses where slug = 'plan'");
+});
+
+test("Pip keeps you company only when loading takes more than a second", async () => {
+  const p = await s.device();
+  let go = () => {};
+  const held = new Promise<void>(r => (go = r));
+  await p.route(/\/sql$/, async r => {
+    await held;
+    await r.continue();
+  });
+  await p.goto("/library");
+  await p.getByText("Loading the library").waitFor();
+  assert.equal(await p.locator(".perch .pip").count(), 0);
+  await p.locator(".perch .pip").waitFor({ timeout: 3000 });
+  go();
+  await p.locator("main h1").waitFor();
+  assert.equal(await p.locator(".perch").count(), 0);
 });
 
 test("a course started by hand in an empty library makes its category, once", async () => {

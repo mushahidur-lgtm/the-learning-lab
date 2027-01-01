@@ -1,4 +1,5 @@
 /** One lesson, with the course's contents beside it. */
+import type { Finished } from "./Cheer.tsx";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate, useParams } from "react-router";
 import {
@@ -104,11 +105,17 @@ export function LessonPage({ course, p }: { course: Course; p: CourseProgress })
     });
   const last = !done && moduleDone(mod, p) === mod.lessons.length - 1;
   const forward = () => {
+    const whole = !done && all.every(l => l === lesson || p.done[l.id]);
     if (!done) mark(true);
     go(next ? to(next.id) : `/c/${course.id}`, {
-      state: last
-        ? { finished: `${mod.title} complete${mod.weight ? `, ${weightText(mod.weight)} of the exam` : ""}.` }
-        : null,
+      state: done
+        ? null
+        : {
+            cheer: { lesson: i + 1, module: last, course: whole } satisfies Finished,
+            ...(last && {
+              finished: `${mod.title} complete${mod.weight ? `, ${weightText(mod.weight)} of the exam` : ""}.`,
+            }),
+          },
     });
   };
   const file = lesson.file ?? `lessons/${slugify(lesson.id) || i}.md`;

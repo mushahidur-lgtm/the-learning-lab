@@ -23,7 +23,6 @@ const PATHS = {
   plus: "M12 5v14M5 12h14",
   out: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
   list: "M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1",
-  award: "M17 9A5 5 0 117 9a5 5 0 0110 0zM9 13.5L7.5 21l4.5-2.5 4.5 2.5-1.5-7.5",
   edit: "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
   tip: "M9 18h6M10 21h4M8.5 14a6 6 0 117 0c-.5.5-.5 1-.5 1.5H9c0-.5 0-1-.5-1.5z",
   warning: "M12 4l9 16H3zM12 10v4.5M12 17.300v.2",
@@ -54,36 +53,14 @@ export const PageHead = ({ title, children, acts }: { title: ReactNode; children
   </header>
 );
 
-/** Thin bar for lists: one segment per module, as wide as its exam weight. */
-export function WeightRule({ course, progress }: { course: Course; progress: CourseProgress }) {
-  if (!course.modules.length) return <span className="soft">No modules yet</span>;
-  const s = stats(course, progress);
-  return (
-    <span
-      className="wrule"
-      role="img"
-      aria-label={[
-        `${s.done} of ${s.total} lessons done`,
-        ...course.modules.map(
-          m =>
-            `${m.title}, ${m.weight ? `${weightText(m.weight)}, ` : ""}${moduleDone(m, progress)} of ${m.lessons.length}`,
-        ),
-      ].join(". ")}
-    >
-      {course.modules.map(m => (
-        <i
-          key={m.id}
-          className={s.started && s.next && m.lessons.includes(s.next) ? "now" : undefined}
-          style={{ flexGrow: share(m) }}
-        >
-          <b style={{ width: `${(moduleDone(m, progress) / (m.lessons.length || 1)) * 100}%` }} />
-        </i>
-      ))}
-    </span>
-  );
-}
+/** Pip's spark: a finished book. */
+export const Spark = () => (
+  <svg className="spark" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 0c1.3 7.5 4.5 10.7 12 12-7.500 1.300-10.700 4.500-12 12-1.300-7.500-4.500-10.700-12-12 7.500-1.300 10.700-4.500 12-12z" />
+  </svg>
+);
 
-/** Large version for the course page: each domain labelled with its weight. */
+/** The signature: a book's spine lying flat, split by what the exam covers. It fills as lessons are finished. */
 export function WeightChart({ course, progress, to }: { course: Course; progress: CourseProgress; to?: string }) {
   const s = stats(course, progress),
     max = Math.max(...course.modules.map(share));
@@ -110,8 +87,10 @@ export function WeightChart({ course, progress, to }: { course: Course; progress
               <span className="track">
                 <b style={{ width: `${(d / (m.lessons.length || 1)) * 100}%` }} />
               </span>
-              {m.weight && <strong>{weightText(m.weight)}</strong>}
-              <span className="name">{m.title}</span>
+              <span className="label">
+                {m.weight && <strong>{weightText(m.weight)}</strong>}
+                <span className="name">{m.title}</span>
+              </span>
               <span className="sr">
                 , {d} of {m.lessons.length} lessons done
               </span>

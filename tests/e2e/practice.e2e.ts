@@ -34,8 +34,14 @@ test("it loads with the app's typeface and saved results in every engine", { con
         assert.equal(
           await f.evaluate(async () => {
             await document.fonts.ready;
-            await document.fonts.load("16px Inter");
-            return [...document.fonts].some(x => x.family.replace(/["']/g, "") === "Inter" && x.status === "loaded");
+            await Promise.all(
+              ["16px Atkinson Hyperlegible Next", "700 16px Corben", "16px Inter"].map(f =>
+                document.fonts.load(f.replace(/px (.*)/, 'px "$1"')),
+              ),
+            );
+            return ["Atkinson Hyperlegible Next", "Corben", "Inter"].every(n =>
+              [...document.fonts].some(x => x.family.replace(/["']/g, "") === n && x.status === "loaded"),
+            );
           }),
           true,
         );
@@ -191,6 +197,7 @@ test("the daily five: missed first, then unseen from other domains, the same all
   for (let i = 0; i < 3; i++) await answer(0);
   await f.getByText("4 of 5 right").waitFor();
   await f.getByText("The next five come tomorrow.").waitFor();
+  await f.getByText("More right than not, and now you know what to revisit.").waitFor(); // Pip, from src/pip.ts
   await until(async () => Object.keys((await five()).ans).length === 5, "all five are saved");
   assert.deepEqual((await five()).ids, ids);
   await f.getByRole("button", { name: "Choose another set" }).click();
@@ -255,6 +262,16 @@ test("an import that only changes the practice page says so", async () => {
     .filter({ hasText: /^Practice page$/ })
     .waitFor();
   await s.d.pg.query("delete from public.courses where slug = 'tiny'");
+});
+
+test("in a narrow window the domains are still sized by exam weight", async () => {
+  const p = await s.device({ viewport: { width: 700, height: 900 } });
+  await p.goto("/c/ccao-f/practice");
+  const bars = frameOf(p).locator("#map i");
+  await bars.first().waitFor();
+  const wide = await bars.evaluateAll((all: Element[]) => all.map(e => e.getBoundingClientRect().width)),
+    weights = [15, 20, 15, 18, 15, 17];
+  wide.forEach((x: number, i: number) => assert.ok(Math.abs(x / wide[1] - weights[i] / 20) < 0.02, `domain ${i + 1}`));
 });
 
 test("a reset clears the course, and Undo brings every result back", async () => {

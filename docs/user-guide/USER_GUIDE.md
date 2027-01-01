@@ -36,7 +36,7 @@ The dashboard has a **Get started** card with four steps: add a course, finish a
 
 ### Go on studying
 
-1. Open the site. The dashboard shows your last course under **Continue learning**.
+1. Open the site. The dashboard opens with your next lesson.
 2. Choose **Resume lesson**. The button names the lesson.
 3. Read, then choose **Mark done and continue**. The next lesson opens.
 4. To leave a lesson for later, choose **Skip for now**.
@@ -98,6 +98,10 @@ Enter your email and password. There is no button to create an account. If two-s
 
 Choose **Forgot your password?**, enter your email and choose **Email me a link**. The answer is the same for every address, so nobody can find out who has an account. Open the link in the same browser and choose a new password of at least 12 characters.
 
+## Pip
+
+Pip is the owl who keeps you company. Pip says what is next, how many lessons are due back, and something kind when you finish a lesson, a module or a course. Everything Pip says about your progress is real. Pip isn't an AI and doesn't read anything. If you want less of Pip, choose **Quiet** or **Hidden** in **Settings**.
+
 ## Every day
 
 ### Dashboard
@@ -107,11 +111,11 @@ Choose **Forgot your password?**, enter your email and choose **Email me a link*
 | Part | What it shows |
 |---|---|
 | **Get started** | Four first steps, until you hide the card |
-| **Continue learning** | The course you studied last, once you have finished a lesson or answered a practice question in it, its next lesson, and a bar for each exam area. CCAO-F also has a **Practice** button |
+| **The top** | Your next lesson, **Resume lesson**, and Pip on the book it is in. The book's bands are the parts of the exam. They fill with gold as you finish lessons. **Practice** is there for CCAO-F, and **Plan study time** |
 | **Today** | Your own list for the day. Type what you want to get done and choose **Add**. What you don't tick stays on the list |
 | **Also in progress** | Up to four other courses you have started |
 | **Next in your paths** | The first unfinished course of each path that you haven't started |
-| **Your library** | Every course with its progress |
+| **Your shelf** | Every course as a book |
 | **Recent activity**, **Finished so far** | The newest few of each |
 
 A part with nothing in it isn't shown. There are no points, streaks or targets.
@@ -120,7 +124,7 @@ A part with nothing in it isn't shown. There are no points, streaks or targets.
 
 ![Revision page with lessons that are due](screenshots/08-revision.jpg)
 
-**Due now** lists finished lessons whose day has come, longest waiting first. It shows ten, and a button shows the rest. **Needs more work** lists weak topics with the reason. **Study sessions** shows when you studied and for how long. The exact rules are in the [study flow](STUDY_FLOW.md).
+**Due back** lists finished lessons whose day has come, longest waiting first, each stamped with the day it was due. It shows ten, and a button shows the rest. **Needs more work** lists weak topics with the reason. **Study sessions** shows when you studied and for how long. The exact rules are in the [study flow](STUDY_FLOW.md).
 
 ### Tutor
 
@@ -140,7 +144,7 @@ The text holds the tutor's rules and the names of the lessons. Lesson texts and 
 
 ![The library, grouped by category](screenshots/04-library.jpg)
 
-All courses by category. Search by code or title, choose a category, or sort by **Last studied** or **Progress**. Each bar is one exam, split by how much each area counts. It fills as you finish lessons. A gold mark means the course is finished.
+All courses by category. Search by code or title, choose a category, or sort by **Last studied** or **Progress**. Every course is a book. Each band is a part of its exam, as thick as it counts, and turns gold as you finish lessons. A thicker book has more lessons, a spark means finished, and each category has its own colour.
 
 ### Course overview
 
@@ -256,6 +260,7 @@ Change the code, title, category, objectives, modules, exam weights and lessons.
 |---|---|
 | **Get started** | Shows the card with the first steps again, if you hid it |
 | **Appearance** | **Light**, **Dark** or **Match this device**, for this browser |
+| **Pip** | **Lively**, **Quiet**, which stops Pip from moving, or **Hidden**, which takes Pip off every page |
 | **Account** | **Sign out** here, or **Sign out on all devices**. Others can stay signed in for up to an hour |
 | **Password and two-step sign-in** | Change your password, or add an authenticator app |
 | **Your data** | **Download a backup** and **Restore a backup** |

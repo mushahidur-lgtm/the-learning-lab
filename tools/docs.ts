@@ -131,7 +131,7 @@ const PDFS: Record<string, string[]> = {
   ],
   "pilot/Learning-Lab-Trial-Plan": ["pilot/TRIAL-PLAN.md"],
 };
-const CSS = `body{font:10.5pt/1.5 "Segoe UI",Inter,Arial,sans-serif;color:#252A2B}h1{color:#245C48;font-size:22pt;break-before:page}h1:first-child{break-before:auto}h2{color:#245C48;font-size:15pt;margin-top:22pt}h3{font-size:12pt}h1,h2,h3{break-after:avoid}table{border-collapse:collapse;width:100%;font-size:9pt}th,td{border:1px solid #E4E7E2;padding:4pt 6pt;text-align:left;vertical-align:top;overflow-wrap:break-word}td:first-child{min-width:13mm}thead:not(:has(th:not(:empty))){display:none}.contains-task-list{list-style:none;padding-left:0}th{background:#DCE9DF}tr,img{break-inside:avoid}img{max-width:100%;max-height:88mm;border:1px solid #E4E7E2}pre{background:#F0F1ED;padding:8pt;font-size:8pt;white-space:pre-wrap;line-height:1.35}code{font-family:Consolas,monospace}blockquote{margin:0;padding:4pt 12pt;background:#DCE9DF}a{color:#245C48}`;
+const CSS = `body{font:10.5pt/1.5 "Segoe UI",Inter,Arial,sans-serif;color:#2B2F55}h1{color:#5A3E8C;font-size:22pt;break-before:page}h1:first-child{break-before:auto}h2{color:#5A3E8C;font-size:15pt;margin-top:22pt}h3{font-size:12pt}h1,h2,h3{break-after:avoid}table{border-collapse:collapse;width:100%;font-size:9pt}th,td{border:1px solid #D5D9EE;padding:4pt 6pt;text-align:left;vertical-align:top;overflow-wrap:break-word}td:first-child{min-width:13mm}thead:not(:has(th:not(:empty))){display:none}.contains-task-list{list-style:none;padding-left:0}th{background:#E5DEF5}tr,img{break-inside:avoid}img{max-width:100%;max-height:88mm;border:1px solid #D5D9EE}pre{background:#E2E6F7;padding:8pt;font-size:8pt;white-space:pre-wrap;line-height:1.35}code{font-family:Consolas,monospace}blockquote{margin:0;padding:4pt 12pt;background:#E5DEF5}a{color:#5A3E8C}`;
 const tmp = mkdtempSync(join(tmpdir(), "lab-docs-")),
   b = await chromium.launch();
 await Promise.all(
@@ -181,7 +181,7 @@ await Promise.all(
       displayHeaderFooter: true,
       headerTemplate: "<span></span>",
       footerTemplate:
-        '<div style="font:8px sans-serif;color:#66716E;width:100%;text-align:center"><span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+        '<div style="font:8px sans-serif;color:#575C82;width:100%;text-align:center"><span class="pageNumber"></span> / <span class="totalPages"></span></div>',
     });
   }),
 );

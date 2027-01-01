@@ -3,6 +3,8 @@ import { Link, Route, Routes, useLocation } from "react-router";
 import { dismissUndo, proceed, useStore } from "./store.ts";
 import { RefusedChanges } from "./Refused.tsx";
 import { Drawer, Icon, PageHead, useDrawer, useMedia } from "./ui.tsx";
+import { Perch, Waiting } from "./Mascot.tsx";
+import { PIP } from "./pip.ts";
 import { Brand, Sidebar } from "./Sidebar.tsx";
 import { Library } from "./Library.tsx";
 import { SignIn } from "./SignIn.tsx";
@@ -76,12 +78,7 @@ export function App() {
     }
   };
 
-  if (user === undefined)
-    return (
-      <p className="wait soft" role="status">
-        Loading
-      </p>
-    );
+  if (user === undefined) return <Waiting>Loading</Waiting>;
   if (user === null) return <SignIn />;
   if (step) return <NextStep />;
   const takeBack = async () => {
@@ -171,17 +168,9 @@ export function App() {
             </button>
           </Notice>
         ) : !data ? (
-          <p className="page soft" role="status">
-            Loading the library
-          </p>
+          <Waiting>Loading the library</Waiting>
         ) : (
-          <Suspense
-            fallback={
-              <p className="page soft" role="status">
-                Loading
-              </p>
-            }
-          >
+          <Suspense fallback={<Waiting>Loading</Waiting>}>
             <Routes>
               <Route path="/library" element={<Library />} />
               <Route path="/c/:id/*" element={<CourseWorkspace />} />
@@ -197,8 +186,8 @@ export function App() {
               <Route
                 path="*"
                 element={
-                  <Notice title="Page not found">
-                    This address doesn't match a page. <Link to="/library">Open the library</Link>
+                  <Notice title="Page not found" pip>
+                    {PIP.lost} <Link to="/library">Open the library</Link>
                   </Notice>
                 }
               />
@@ -215,11 +204,12 @@ export function useTitle(t: string) {
     document.title = `${t} | The Learning Lab`;
   }, [t]);
 }
-export function Notice({ title, children }: { title: string; children: React.ReactNode }) {
+export function Notice({ title, children, pip }: { title: string; children: React.ReactNode; pip?: boolean }) {
   useTitle(title);
   return (
     <div className="page">
       <PageHead title={title}>{children}</PageHead>
+      {pip && <Perch mood="thinking" width={260} />}
     </div>
   );
 }

@@ -4,6 +4,8 @@ import skill from "../.claude/skills/socratic-tutor/SKILL.md?raw";
 import { weightText, type Course, type Module } from "./model.ts";
 import { useData } from "./store.ts";
 import { copyText, Field, Pick, submit, useAction } from "./forms.tsx";
+import { Desk } from "./Mascot.tsx";
+import { PIP } from "./pip.ts";
 import { Icon, PageHead } from "./ui.tsx";
 import { useTitle } from "./App.tsx";
 
@@ -31,9 +33,11 @@ export function Tutor() {
   if (!course)
     return (
       <div className="page">
-        <PageHead title="Tutor">
-          Add a course with lessons first. <Link to="/library">Open the library</Link>
-        </PageHead>
+        <Desk title="Tutor" says={PIP.noTutor}>
+          <Link className="btn" to="/add">
+            Add a course
+          </Link>
+        </Desk>
       </div>
     );
   const text = instructions(course, part);

@@ -5,6 +5,8 @@ import { lastPosition, studied, type Course, type Lesson } from "./model.ts";
 import { save, setReview, useData, type Objective, type Session } from "./store.ts";
 import { dayOf, dueLessons, rate, weakTopics } from "./revise.ts";
 import { Field, submit, useAction } from "./forms.tsx";
+import { Desk } from "./Mascot.tsx";
+import { PIP } from "./pip.ts";
 import { Icon, PageHead } from "./ui.tsx";
 import { useTitle } from "./App.tsx";
 
@@ -37,6 +39,11 @@ export function useDue() {
   return upgraded ? dueLessons(courses, progress, reviews, dayOf(Date.now())) : [];
 }
 
+/** Like a stamp in a library book: 25 Dec */
+const stampDay = (day: string) => {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+};
 const minutes = (s: Session) => Math.round((s.to - s.from) / 60e3);
 const long = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`);
 export function Revision() {
@@ -55,8 +62,14 @@ export function Revision() {
         <PageHead title="Revision">Revision needs the database update described in the README.</PageHead>
       </div>
     );
-  const row = (c: Course, l: Lesson, note: string, rated: boolean) => (
+  const row = (c: Course, l: Lesson, note: string, back?: string) => (
     <li key={c.id + l.id} className="line">
+      {back && (
+        <span className="stamp">
+          <span className="sr">Due </span>
+          {stampDay(back)}
+        </span>
+      )}
       <div>
         <Link to={`/c/${c.id}/l/${l.id}`}>{l.title}</Link>
         <p className="soft">
@@ -64,20 +77,20 @@ export function Revision() {
           {note && `, ${note}`}
         </p>
       </div>
-      {rated && <Rate course={c} lesson={l} />}
+      {back && <Rate course={c} lesson={l} />}
     </li>
   );
   return (
     <div className="page">
-      <PageHead title="Revision">
-        {due.length
-          ? "Try to recall each lesson before you open it, then say how it went."
-          : "Nothing is due today. A lesson comes back three days after you finish it, then at longer gaps each time you know it."}
-      </PageHead>
+      <Desk
+        title="Revision"
+        says={due.length ? PIP.due(due.length) : PIP.notDue}
+        mood={due.length ? "hello" : "sleepy"}
+      />
       {due.length > 0 && (
         <section aria-labelledby="due">
           <header className="group">
-            <h2 id="due">Due now</h2>
+            <h2 id="due">Due back</h2>
             <span className="soft" role="status">
               {due.length} {due.length === 1 ? "lesson" : "lessons"}
             </span>
@@ -90,7 +103,7 @@ export function Revision() {
                 d.review
                   ? `last revised ${studied(d.review.at)}`
                   : `finished ${studied(progress[d.course.id].done[d.lesson.id])}`,
-                true,
+                d.due,
               ),
             )}
           </ul>
@@ -118,7 +131,7 @@ export function Revision() {
             <h2 id="weak">Needs more work</h2>
           </header>
           <ul className="lines panel">
-            {weak.map(w => row(w.course, w.lesson, w.why[0].toLowerCase() + w.why.slice(1), false))}
+            {weak.map(w => row(w.course, w.lesson, w.why[0].toLowerCase() + w.why.slice(1)))}
           </ul>
         </section>
       )}

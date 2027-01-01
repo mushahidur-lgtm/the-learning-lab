@@ -298,7 +298,7 @@ test("a course that was only opened isn't in progress, and the dashboard leads w
   assert.equal(await c.getByRole("heading", { name: "Also in progress" }).count(), 0);
   await c.getByText("Opened today, LOOK").waitFor();
   await c.goto("/library");
-  const row = c.locator("a.row", { hasText: "LOOK" });
+  const row = c.locator("a.book", { hasText: "LOOK" });
   await row.getByText("Not started").waitFor();
   assert.equal(await row.getByText("Last studied").count(), 0);
   await row.click();

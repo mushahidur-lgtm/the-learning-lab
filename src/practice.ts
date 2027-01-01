@@ -73,9 +73,9 @@ export const practised = (s: unknown) =>
 /** Whether a save throws away every result there was. That is what a reset looks like, so the app then offers Undo. */
 export const emptied = (before: unknown, after: unknown) => results(before) > 0 && results(after) === 0;
 
-/** The page as it goes into the frame. Nothing outside may load there, so its links to web fonts are taken out and the app's own copy of Inter goes in. */
-export function framed(html: string, font: string) {
+/** The page as it goes into the frame. Nothing outside may load there, so its links to web fonts are taken out and the app's own go in (`faces`, as CSS). */
+export function framed(html: string, faces: string) {
   const own = html.replace(/<link\b[^>]*\bhref\s*=\s*["']?(?:https?:)?\/\/[^>]*>/gi, ""),
-    face = font && `<style>@font-face{font-family:Inter;font-weight:100 900;src:url(${font}) format("woff2")}</style>`;
+    face = faces && `<style>${faces}</style>`;
   return /<head\b[^>]*>/i.test(own) ? own.replace(/<head\b[^>]*>/i, h => h + face) : face + own;
 }
