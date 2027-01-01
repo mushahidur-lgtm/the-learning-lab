@@ -7,7 +7,7 @@ Every course, module and lesson in this repository, with the source of each outl
 | Course | Title | Modules | Lessons | Outline from | Checked |
 |---|---|---|---|---|---|
 | [CCAO-F](#ccao-f) | Claude Certified Associate, Foundations | 6 | 21 | [CCAO-F exam guide 1.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) | 2026-12-29 |
-| [CCDV-F](#ccdv-f) | Claude Certified Developer, Foundations | 8 | 24 | [CCDV-F exam guide 1.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) | 2026-12-30 |
+| [CCDV-F](#ccdv-f) | Claude Certified Developer, Foundations | 8 | 24 | [CCDV-F exam guide 1.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) | 2027-01-01 |
 | [CCAR-F](#ccar-f) | Claude Certified Architect, Foundations | 5 | 30 | [CCAR-F exam guide 1.2](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf) | 2026-12-30 |
 | [CCDV-P](#ccdv-p) | Claude Certified Developer, Professional | 8 | 25 | [CCDV-P exam guide 1.0](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf) | 2026-12-30 |
 | [CCAR-P](#ccar-p) | Claude Certified Architect, Professional | 7 | 39 | [CCAR-P exam guide 1.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) | 2026-12-30 |
@@ -65,7 +65,7 @@ Every course, module and lesson in this repository, with the source of each outl
 
 ### CCDV-F
 
-**Claude Certified Developer, Foundations.** Building applications and agents with the Claude APIs, tools and Claude Code.
+**Claude Certified Developer, Foundations.** Building applications and agents with the Claude APIs, tools and Claude Code. It has its own practice page.
 
 **Agents and Workflows**, 17% of the exam
 

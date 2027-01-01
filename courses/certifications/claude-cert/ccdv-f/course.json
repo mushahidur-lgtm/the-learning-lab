@@ -4,12 +4,37 @@
   "code": "CCDV-F",
   "title": "Claude Certified Developer, Foundations",
   "description": "Building applications and agents with the Claude APIs, tools and Claude Code.",
-  "type": "standard",
+  "type": "interactive",
+  "entry": "index.html",
+  "entryLabel": "Practice",
+  "mock": [
+    {
+      "name": "Short mock",
+      "minutes": 34
+    },
+    {
+      "name": "Full mock",
+      "minutes": 103
+    }
+  ],
+  "objectives": [
+    "Choose between a workflow and an agent, and build either one with the right limits",
+    "Use the Messages API correctly, and handle its errors, streams and stop reasons",
+    "Set up and extend Claude Code for a team",
+    "Measure quality, find the cause of a failure, and lower cost",
+    "Protect an application against prompt injection, and keep its keys safe",
+    "Design tools and MCP servers, and choose the right mechanism for each need"
+  ],
+  "prerequisites": [
+    "Everyday programming in Python or TypeScript",
+    "Working knowledge of REST APIs, JSON and the command line",
+    "Some hands-on time with Claude. The exam guide suggests six months"
+  ],
   "source": {
     "label": "CCDV-F exam guide 1.1",
     "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "official": true,
-    "checked": "2026-12-30"
+    "checked": "2027-01-01"
   },
   "modules": [
     {
