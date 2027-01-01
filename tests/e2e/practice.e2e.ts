@@ -264,6 +264,16 @@ test("an import that only changes the practice page says so", async () => {
   await s.d.pg.query("delete from public.courses where slug = 'tiny'");
 });
 
+test("in a narrow window the domains are still sized by exam weight", async () => {
+  const p = await s.device({ viewport: { width: 700, height: 900 } });
+  await p.goto("/c/ccao-f/practice");
+  const bars = frameOf(p).locator("#map i");
+  await bars.first().waitFor();
+  const wide = await bars.evaluateAll((all: Element[]) => all.map(e => e.getBoundingClientRect().width)),
+    weights = [15, 20, 15, 18, 15, 17];
+  wide.forEach((x: number, i: number) => assert.ok(Math.abs(x / wide[1] - weights[i] / 20) < 0.02, `domain ${i + 1}`));
+});
+
 test("a reset clears the course, and Undo brings every result back", async () => {
   const id = s.uuids["ccao-f"];
   await s.d.as(s.me, async q => {

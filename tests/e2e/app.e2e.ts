@@ -152,6 +152,19 @@ test("signed out: the sign-in page fits every size and has no accessibility faul
 });
 
 test("the shelf: every course once, its full name in view, upright when there is room and lying flat on a phone", async () => {
+  // The longest names there are, all studied, so each book also says when
+  const long = await site({ courses: ["ai-300", "ai-103", "ab-100", "ccar-p"] });
+  await long.d.as(long.me, async q => {
+    for (const id of Object.values(long.uuids)) {
+      const [c] = await q("select manifest from public.courses where id = $1", [id]);
+      await q("insert into public.lesson_progress (course_id, lesson_id, done_at) values ($1, $2, $3)", [
+        id,
+        c.manifest.modules[0].lessons[0].id,
+        day(6),
+      ]);
+      await q("insert into public.course_state (course_id, last_studied) values ($1, $2)", [id, day(6)]);
+    }
+  });
   for (const [width, upright] of [
     [1440, true],
     [1024, true],
@@ -159,19 +172,27 @@ test("the shelf: every course once, its full name in view, upright when there is
     [390, false],
     [360, false],
   ] as const) {
-    const p = await s.device({ viewport: { width, height: 900 } });
-    await p.goto("/library");
+    const p = await long.device({ viewport: { width, height: 900 } });
+    await p.goto("/library?sort=recent"); // with the category and the last day on each book
     const books = p.locator("a.book");
     await books.first().waitFor();
-    assert.equal(await books.count(), (await s.rows("courses")).length);
+    assert.equal(await books.count(), (await long.rows("courses")).length);
     const seen = await books.evaluateAll(all =>
       all.map(e => {
         const b = e.getBoundingClientRect(),
           n = e.querySelector(".name")!;
+        // A word broken over two lines has two boxes
+        const words = document.createRange(),
+          text = n.firstChild!;
+        const broken = [...n.textContent!.matchAll(/\S+/g)].some(x => {
+          words.setStart(text, x.index);
+          words.setEnd(text, x.index + x[0].length);
+          return words.getClientRects().length > 1;
+        });
         return {
           tall: b.height > b.width,
           inside: b.left >= 0 && b.right <= innerWidth,
-          whole: n.scrollHeight <= n.clientHeight + 1 && e.scrollHeight <= e.clientHeight + 1,
+          whole: !broken && n.scrollHeight <= n.clientHeight + 1 && e.scrollHeight <= e.clientHeight + 1,
           name: n.textContent,
         };
       }),
@@ -179,6 +200,7 @@ test("the shelf: every course once, its full name in view, upright when there is
     for (const x of seen) assert.deepEqual([x.tall, x.inside, x.whole], [upright, true, true], `${width}px: ${x.name}`);
     await p.close();
   }
+  await long.close();
 });
 
 test("the course map shows what is done, what is next and what is due, and opens a lesson", async () => {

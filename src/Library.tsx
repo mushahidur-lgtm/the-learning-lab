@@ -31,24 +31,19 @@ export function Library() {
     );
   const found = filterCourses(courses, progress, q, sub, sort);
   const count = (n: number) => `${n} ${n === 1 ? "course" : "courses"}`;
-  // Sorting ranks courses against each other, so groups only make sense in library order
+  // Sorting ranks courses against each other, so shelves by category only make sense in library order
   const groups =
     sort === "library"
       ? tree
-          .flatMap(t =>
-            t.children.map(
-              s =>
-                [
-                  s.id,
-                  <>
-                    <span className="soft">{t.title} /</span> {s.title}
-                  </>,
-                  found.filter(c => c.categoryId === s.id),
-                ] as const,
-            ),
-          )
-          .filter(g => g[2].length)
-      : [["", "All courses", found] as const];
+          .map(t => ({
+            id: t.id,
+            title: t.title,
+            shelves: t.children
+              .map(s => ({ id: s.id, title: s.title, list: found.filter(c => c.categoryId === s.id) }))
+              .filter(s => s.list.length),
+          }))
+          .filter(g => g.shelves.length)
+      : [{ id: "", title: "All courses", shelves: [{ id: "", title: "", list: found }] }];
 
   if (!courses.length)
     return (
@@ -126,17 +121,29 @@ export function Library() {
         </p>
       )}
       {found.length > 0 &&
-        groups.map(([id, name, list]) => (
-          <section key={id}>
+        groups.map(g => (
+          <section key={g.id}>
             <header className="group">
-              <h2>{name}</h2>
-              <span className="soft">{count(list.length)}</span>
+              <h2>{g.title}</h2>
+              <span className="soft">{count(g.shelves.reduce((n, s) => n + s.list.length, 0))}</span>
             </header>
-            <ul className="shelf">
-              {list.map(c => (
-                <Book key={c.id} course={c} when note={sort === "library" ? undefined : c.subcategory} />
+            <div className="case">
+              {g.shelves.map(s => (
+                <div key={s.id}>
+                  {s.title && (
+                    <h3>
+                      {s.title}
+                      <span className="soft">{count(s.list.length)}</span>
+                    </h3>
+                  )}
+                  <ul className="shelf">
+                    {s.list.map(c => (
+                      <Book key={c.id} course={c} when note={sort === "library" ? undefined : c.subcategory} />
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </section>
         ))}
     </div>

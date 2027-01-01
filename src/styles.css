@@ -970,7 +970,7 @@ li.mod {
   max-width: 100%;
 }
 /* ---------- The book ---------- */
-/* Its bands are grooves in the cloth that fill with gold. On a shelf it stands, in a pile it lies flat */
+/* Its bands are grooves in the cloth that fill with gold. On a shelf it stands, on a phone it lies flat */
 .spark {
   width: 16px;
   height: 16px;
@@ -993,10 +993,6 @@ li.mod {
   overflow-wrap: anywhere;
 }
 .book .name {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
-  overflow: hidden;
   font-size: 15px;
   line-height: 1.27;
 }
@@ -1032,7 +1028,7 @@ li.mod {
   background: var(--spark);
 }
 
-/* Lying flat: one under the other, not quite in line */
+/* Lying flat, when there is no room to stand: one under the other, not quite in line */
 .shelf .book {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -1043,11 +1039,13 @@ li.mod {
     inset 0 7px 0 -4px var(--sheen),
     inset 0 -8px 0 -3px var(--shade);
 }
-.shelf li:nth-child(even) {
-  margin-right: 12px;
-}
-.shelf li:nth-child(3n) {
-  margin-left: 10px;
+@container (max-width: 679px) {
+  .shelf li:nth-child(even) {
+    margin-right: 12px;
+  }
+  .shelf li:nth-child(3n) {
+    margin-left: 10px;
+  }
 }
 .shelf .n {
   grid-area: 1 / 2;
@@ -1076,70 +1074,70 @@ li.mod {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.pile {
-  max-width: 640px;
-}
 
 /* Standing. Every row of books has a board under it, however many rows there are */
 @container (min-width: 680px) {
-  .shelf:not(.pile) {
-    --row: 340px;
+  .shelf {
+    --row: 366px;
     margin-bottom: -16px;
     display: flex;
     flex-wrap: wrap;
     column-gap: 3px;
     padding-right: var(--s8);
     background: repeating-linear-gradient(
-      var(--nothing) 0 300px,
-      var(--wood-light) 300px 305px,
-      var(--wood) 305px 314px,
-      var(--nothing) 314px var(--row)
+      var(--nothing) 0 322px,
+      var(--wood-light) 322px 327px,
+      var(--wood) 327px 336px,
+      var(--nothing) 336px var(--row)
     );
   }
-  .shelf:not(.pile) li {
+  .shelf li {
     display: flex;
     align-items: flex-end;
     width: var(--thick);
-    height: 300px;
-    margin: 0 0 calc(var(--row) - 300px);
+    min-width: min-content; /* the longest word stays whole */
+    height: 322px;
+    margin: 0 0 calc(var(--row) - 322px);
   }
-  .shelf:not(.pile) .book {
+  .shelf .book {
     display: flex;
     flex-direction: column;
     gap: 6px;
     width: 100%;
-    height: var(--tall);
+    min-height: 300px;
     padding: 17px 17px 14px;
     border-radius: 7px 7px 2px 2px;
     box-shadow:
       inset 9px 0 0 -4px var(--sheen),
       inset -10px 0 0 -3px var(--shade);
   }
-  .shelf:not(.pile) .book:is(:hover, :focus-visible) {
+  .shelf .book:is(:hover, :focus-visible) {
     transform: translateY(-9px);
   }
-  .shelf:not(.pile) .bands {
+  .shelf .bands {
+    flex: 1 0 74px;
     flex-direction: column;
-    height: 70px;
+    height: auto;
+    max-height: 118px;
     margin: auto 0 4px;
   }
-  .shelf:not(.pile) .bands b {
+  .shelf .bands b {
     width: 100%;
     height: var(--full);
   }
-  .shelf:not(.pile) .n {
+  .shelf .n {
     text-align: start;
     align-self: stretch;
   }
 }
 @container (min-width: 680px) and (max-width: 940px) {
-  .shelf:not(.pile) li {
+  .shelf li {
     width: calc(var(--thick) * 0.82);
   }
-  .shelf:not(.pile) .book {
+  .shelf .book {
     padding-inline: 13px;
   }
-  .shelf:not(.pile) .code {
+  .shelf .code {
     font-size: 18px;
   }
 }
@@ -1308,6 +1306,16 @@ li.mod {
 }
 .case h3 {
   margin-bottom: var(--s3);
+}
+.case h3 .soft {
+  margin-left: 6px;
+  font-size: 14px;
+}
+.also .line:has(.step) {
+  flex-wrap: nowrap;
+}
+.also .num {
+  flex: none;
 }
 @container (max-width: 679px) {
   .case > div {

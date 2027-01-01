@@ -12,6 +12,37 @@ import { useTitle } from "./App.tsx";
 import { Today } from "./Revision.tsx";
 import { GetStarted } from "./Start.tsx";
 
+/** Courses in a line each. Their books stand on the shelf below. */
+const Short = ({ title, list }: { title: string; list: { c: Course; note: string }[] }) => {
+  const { progress } = useData();
+  return (
+    <section>
+      <header className="group">
+        <h2>{title}</h2>
+      </header>
+      <ul className="lines panel also">
+        {list.map(({ c, note }) => {
+          const s = stats(c, progress[c.id] ?? EMPTY);
+          return (
+            <li key={c.id + note} className="line">
+              <span className="step">
+                <Cloth of={c.categoryId} />
+                <span>
+                  <Link to={`/c/${c.id}`}>
+                    <b>{c.code}</b>
+                  </Link>{" "}
+                  <span className="soft">{note}</span>
+                </span>
+              </span>
+              <span className="soft num">{s.started ? `${s.done} of ${s.total}` : s.status}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+};
+
 let greeted = false;
 export function Dashboard() {
   // One welcome for each time the app is opened
@@ -88,32 +119,13 @@ export function Dashboard() {
       <div className="columns">
         <GetStarted />
         {courses.length > 0 && <Today />}
+        {others.length > 0 && (
+          <Short title="Also in progress" list={others.slice(0, 4).map(c => ({ c, note: c.title }))} />
+        )}
+        {upcoming.length > 0 && (
+          <Short title="Next in your paths" list={upcoming.map(({ x, c }) => ({ c, note: x.title }))} />
+        )}
       </div>
-      {others.length > 0 && (
-        <section>
-          <header className="group">
-            <h2>Also in progress</h2>
-          </header>
-          <ul className="shelf pile">
-            {others.slice(0, 4).map(c => (
-              <Book key={c.id} course={c} when />
-            ))}
-          </ul>
-        </section>
-      )}
-      {upcoming.length > 0 && (
-        <section>
-          <header className="group">
-            <h2>Next in your paths</h2>
-          </header>
-          <ul className="shelf pile">
-            {upcoming.map(({ x, c }) => (
-              <Book key={x.id} course={c} note={x.title} />
-            ))}
-          </ul>
-        </section>
-      )}
-
       {courses.length > 0 && (
         <section>
           <header className="group">

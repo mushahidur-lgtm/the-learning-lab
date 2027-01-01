@@ -28,9 +28,8 @@ export function Book({ course: c, note, when }: { course: Course; note?: string;
     whole = s.status === "Completed";
   const style = {
     "--cloth": cloth(tree, c.categoryId),
-    // Thicker with more lessons. The height only varies, so that a shelf looks like a shelf
+    // Thicker with more lessons
     "--thick": `${Math.min(190, 138 + s.total * 1.15)}px`,
-    "--tall": `${254 + ([...c.id].reduce((n, x) => n + x.charCodeAt(0), 0) % 5) * 9}px`,
   } as React.CSSProperties;
   return (
     <li style={style}>

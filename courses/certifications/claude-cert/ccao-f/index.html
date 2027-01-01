@@ -110,7 +110,7 @@ summary em{font-style:normal;font-weight:400;color:var(--soft);font-size:16px;ma
 .grid button{padding:0;text-align:center}.grid .a{background:var(--hi);color:var(--ink);border-color:var(--plum)}.grid .f{border:2px dashed var(--ink);background-clip:padding-box}.grid .c{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--plum)}
 
 @media(max-width:900px){
-#map{flex-direction:column;gap:14px;padding:0}#map::before{display:none}#map button{flex:none!important;width:100%;padding-right:0}#map i{width:100%;height:20px;margin-bottom:4px;border:5px solid var(--cloth);border-radius:5px 2px 2px 5px;background:color-mix(in srgb,var(--cloth) 72%,#000)}#map .num{font-size:18px}
+#map{flex-direction:column;gap:14px;padding:0}#map::before{display:none}#map button{flex:none!important;width:100%;padding-right:0}#map i{width:calc(var(--w)*100%);height:20px;margin-bottom:4px;border:5px solid var(--cloth);border-radius:5px 2px 2px 5px;background:color-mix(in srgb,var(--cloth) 72%,#000)}#map .num{font-size:18px}
 .dom,.exam{grid-template-columns:1fr}.les{grid-template-columns:1fr;padding-inline:20px}
 }
 @media(max-width:640px){
@@ -343,7 +343,7 @@ const pc=x=>Math.round(x*100)+"%";
 let AT;const nx=()=>{const f=Math.max(0,SK.findIndex(k=>k[0]===AT));return[...SK.slice(f),...SK.slice(0,f)].find(k=>!P.read[k[0]])};
 function today(){
  $("pct").textContent=pc(DOM.reduce((a,d,i)=>a+d[1]*mast(byD(i)),0)/100);
- $("map").innerHTML=DOM.map((d,i)=>`<button data-a="dom" data-v="${i}" style="flex:${d[1]} 1 0;--m:${mast(byD(i))*100}%"><i></i>${d[2]?`<b class="num">${d[2]}</b>`:""}<span>${d[0]}<small>${mc(byD(i))} of ${byD(i).length} mastered</small></span></button>`).join("");
+ $("map").innerHTML=DOM.map((d,i)=>`<button data-a="dom" data-v="${i}" style="flex:${d[1]} 1 0;--w:${d[1]/Math.max(...DOM.map(x=>x[1]))};--m:${mast(byD(i))*100}%"><i></i>${d[2]?`<b class="num">${d[2]}</b>`:""}<span>${d[0]}<small>${mc(byD(i))} of ${byD(i).length} mastered</small></span></button>`).join("");
  $("pctbar").style.width=$("pct").textContent;
  const n=nx(),left=SK.filter(k=>!P.read[k[0]]).length;
  $("nextb").innerHTML=n?(left===SK.length?"Start with ":"Next: ")+n[2]:"Take a mock exam";
