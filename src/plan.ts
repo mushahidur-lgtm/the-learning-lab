@@ -75,7 +75,7 @@ function place(list: Item[], s: Settings, now: Date): Session[] {
 export type Plan = { sessions: Session[]; /** What comes too late for the exam and is left out, in words */ late: string; fix?: { text: string; change: Partial<Settings> } };
 
 export function plan(c: Course, done: Record<string, number>, s: Settings, now: Date, base: string): Plan {
-  if (Object.keys(problems({ ...s, start: s.start && s.start < isoDay(now) ? isoDay(now) : s.start }, now)).length) return { sessions: [], late: "" };
+  if (Object.keys(problems(s, now)).length) return { sessions: [], late: "" };
   const list = items(c, done, s, base), all = place(list, s, now), e = s.exam && parts(s.exam), limit = e ? new Date(e[0], e[1] - 1, e[2]) : undefined;
   const sessions = limit ? all.filter(x => x.end <= limit) : all;
   if (sessions.length === all.length) return { sessions, late: "" };

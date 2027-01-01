@@ -58,7 +58,7 @@ test("a course without lessons has no plan, and a finished one is revised", () =
 
 test("a session that has already begun is skipped, and a plan without days or dates makes nothing", () => {
   const now = new Date(2027, 0, 4, 19, 1); assert.equal(make(course(2), set(), {}, now).sessions[0].start.getDate(), 6);
-  for (const bad of [{ days: [] }, { start: "" }, { time: "" }, { start: "2027-02-31" }, { exam: "2027-01-04" }, { exam: "2027-02-30" }]) { assert.deepEqual(make(course(2), set(bad)).sessions, []); assert.equal(Object.keys(problems(set(bad), NOW)).length, 1, JSON.stringify(bad)); }
+  for (const bad of [{ days: [] }, { start: "" }, { start: "2026-12-31" }, { start: "0202-01-04" }, { time: "" }, { start: "2027-02-31" }, { exam: "2027-01-04" }, { exam: "2027-02-30" }]) { assert.deepEqual(make(course(2), set(bad)).sessions, []); assert.equal(Object.keys(problems(set(bad), NOW)).length, 1, JSON.stringify(bad)); }
   assert.deepEqual(problems(set(), NOW), {}); assert.ok(problems(set({ start: "2026-12-31" }), NOW).start);
 });
 
