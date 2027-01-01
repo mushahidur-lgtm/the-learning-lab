@@ -1345,9 +1345,9 @@ li.mod {
   right: -2px;
   width: 14px;
   height: 14px;
-  border: 2px solid var(--on-gold);
+  border: 2px solid var(--paper);
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--ink);
 }
 .map > li > p {
   width: 0;

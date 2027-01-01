@@ -56,7 +56,7 @@ export function CourseMap({ course, p }: { course: Course; p: CourseProgress }) 
       <p className="soft legend" aria-hidden="true">
         {at
           ? `${order.indexOf(at) + 1}. ${at.title}`
-          : `Filled stops are done.${next ? " The ring is your next lesson." : ""}${due.size ? " A gold dot means due for revision." : ""}`}
+          : `Filled stops are done.${next ? " The ring is your next lesson." : ""}${due.size ? " A dot means due for revision." : ""}`}
       </p>
     </section>
   );
