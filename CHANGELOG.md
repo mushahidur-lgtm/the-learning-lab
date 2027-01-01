@@ -2,6 +2,11 @@
 
 ## Next release
 
+### Fixed
+- The import preview names every part that changes, also the practice page, the mock exams and a study guide you edited in the app. Its list could open empty.
+
+## 31 December 2026: a study plan, and courses made with Claude Code
+
 ### Added
 - **Tutor page:** pick a course or one part of it, and copy instructions that make Claude teach it to you with questions. The session runs in Claude, not in this site.
 

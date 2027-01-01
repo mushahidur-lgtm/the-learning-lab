@@ -61,7 +61,7 @@ export type Change = {
   is: "new" | "update" | "same";
   back?: boolean;
   /** Neither the library nor library.json says where it goes */ homeless: boolean;
-  details: boolean;
+  /** What else changes, in words: the practice page, the study guide, the title and so on */ details: string[];
   added: string[];
   changed: string[];
   /** Changed in the app since the last import, so this import would replace the owner's own words */ edited: string[];
@@ -85,7 +85,7 @@ export async function previewImport(list: Found[]): Promise<Change[]> {
         found,
         is: "new",
         homeless: !found.place && !(old && live(rows.categories, old.category_id)),
-        details: false,
+        details: [],
         added: lessonsOf(found.manifest).map(l => l.title),
         changed: [],
         edited: [],
@@ -98,7 +98,6 @@ export async function previewImport(list: Found[]): Promise<Change[]> {
     }
     const was = lessonsOf(old.manifest),
       now = lessonsOf(found.manifest),
-      files = new Map(found.files.map(f => [f.path, f.blob])),
       has = new Set(await listFiles(old.id));
     const differs = new Set<string>(),
       edited = new Set<string>();
@@ -145,12 +144,27 @@ export async function previewImport(list: Found[]): Promise<Change[]> {
             .join(", "),
         });
       }
-    // Anything else the package says: titles, weights, aims, the study guide, the interactive page
-    const parts = (x: any) =>
-      canon({ code: x.code, title: x.title, description: x.description, type: x.type, manifest: x.manifest });
-    c.details = parts(old) !== parts(found) || [...differs].some(p => !now.some(l => l.file === p) && files.has(p));
+    // Anything else the package says. Lessons that are new or gone are named above, so the outline is compared without them
+    const both = new Set(now.filter(l => was.some(x => x.id === l.id)).map(l => l.id)),
+      outline = (x: Found["manifest"]) =>
+        x.modules.map(m => [m.id, m.title, m.weight, m.lessons.map(l => l.id).filter(id => both.has(id))]),
+      other = (pick: (x: any) => unknown) => canon(pick(old)) !== canon(pick(found));
+    const page = (p: string) => p === found.manifest.entry || p === "practice.json",
+      rest = [...differs].filter(p => !now.some(l => l.file === p)),
+      extra = rest.filter(p => !page(p) && p !== "README.md");
+    c.details = [
+      (rest.some(page) || other(x => [x.type, x.manifest.entry, x.manifest.entryLabel])) && "Practice page",
+      rest.includes("README.md") && `Study guide${edited.has("README.md") ? ", which you edited in the app" : ""}`,
+      other(x => x.manifest.mock) && "Mock exams in the study plan",
+      other(x => [x.code, x.title, x.description]) && "Title, code or description",
+      other(x => outline(x.manifest)) && "Modules, exam weights or the order of lessons",
+      other(x => [x.manifest.objectives, x.manifest.prerequisites]) && "Objectives or prerequisites",
+      other(x => [x.manifest.source, x.manifest.review]) && "Outline source or text check",
+      extra.length > 0 && `Other files: ${extra.join(", ")}`,
+    ].filter(x => x !== false);
     c.is =
-      c.details || c.back || c.added.length + c.changed.length + c.edited.length + c.removed.length + c.textLost.length
+      c.back ||
+      c.details.length + c.added.length + c.changed.length + c.edited.length + c.removed.length + c.textLost.length
         ? "update"
         : "same";
     out.push(c);
