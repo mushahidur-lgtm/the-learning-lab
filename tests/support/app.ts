@@ -86,7 +86,7 @@ Object.defineProperty(globalThis, "localStorage", {
 });
 registerHooks({
   resolve: (name, context, next) =>
-    name === "./db.ts"
+    /^\.\.?\/db\.ts$/.test(name)
       ? { url: "data:text/javascript,export const db = globalThis.appDb", shortCircuit: true }
       : next(name, context),
 });

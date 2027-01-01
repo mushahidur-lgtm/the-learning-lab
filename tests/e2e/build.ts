@@ -16,7 +16,12 @@ if (import.meta.main)
         name: "test-db",
         enforce: "pre",
         resolveId: (id, from) =>
-          id === "./db.ts" && from?.replaceAll("\\", "/").includes("/src/") ? at("./db.ts") : undefined,
+          /^\.\.?\/db\.ts$/.test(id) && from?.replaceAll("\\", "/").includes("/src/") ? at("./db.ts") : undefined,
+        // The live database must never end up in the test site
+        load: id => {
+          if (id.replaceAll("\\", "/").endsWith("/src/db.ts"))
+            throw new Error("src/db.ts was not swapped for the test one.");
+        },
       },
     ],
   });
