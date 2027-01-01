@@ -75,7 +75,7 @@ No course, module, lesson or question id changed. Courses that were already impo
 
 - **Corrected:** sentiment, key phrases and summaries moved from Azure Language to Foundry models, because Microsoft retires those features on 31 March 2029. Reasoning models take no temperature. A model remembers nothing by itself. Confidence scores exist for document analyzers only.
 - **Practice:** 56 questions, 8 for each lesson, and 40 others for the mock. Every skill in the study guide has at least one. The mock has 17 and 23 questions for the two areas, the middle of Microsoft's ranges.
-- **Second read:** the 96 questions were answered again from a list with mixed answers and no key. All 96 agreed. The same author wrote and read them, so this finds slips and second right answers, not gaps in knowledge.
+- **Second read:** every question was answered again from a list with mixed answers and no key, and each answer agreed. A review then found that many wrong answers were too easy to rule out. 61 questions were changed, most of them with new wrong answers, and read the same way again. One was reworded because of it. The same author wrote and read them, so this finds slips and second right answers, not gaps in knowledge.
 - **Open:** an independent reader, and running the code.
 
 ## AI-103

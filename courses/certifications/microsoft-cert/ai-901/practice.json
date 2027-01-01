@@ -103,9 +103,9 @@
       "question": "What does a generative language model do at each step while it writes an answer?",
       "answers": [
         "It predicts the next token from the tokens before it",
-        "It fetches a stored sentence that matches",
-        "It chooses one of the answers that its makers wrote for it",
-        "It turns the prompt into code"
+        "It looks up a stored sentence that matches the prompt",
+        "It searches the web for the words that come next",
+        "It plans the whole answer first, then splits it into tokens"
       ],
       "why": "The model builds the answer token by token. No finished sentences are stored for it to fetch."
     },
@@ -115,9 +115,9 @@
       "question": "What are embeddings?",
       "answers": [
         "Lists of numbers that capture the meaning of text",
-        "Short labels that people give to each document",
-        "Rules that tell the model what it may not say",
-        "Saved copies of the prompt"
+        "The pieces that a text is split into",
+        "The settings that a model learns during its long training",
+        "Examples that are added to a prompt"
       ],
       "why": "Texts with related meanings get numbers that lie close together. That makes embeddings useful for search by meaning."
     },
@@ -139,9 +139,9 @@
       "question": "Answers in an app stop in the middle of a sentence. What is the most likely cause?",
       "answers": [
         "The limit on output tokens is too low",
+        "The context window is too large",
         "The temperature is set too low",
-        "The prompt is too strict",
-        "The deployment type is Global Standard"
+        "The top-p value is set too low"
       ],
       "why": "The limit is a hard stop. To get shorter answers that are complete, ask for them in the prompt."
     },
@@ -187,8 +187,8 @@
       "question": "A small and a large model both pass a team's tests for a simple sorting task. Which one should they choose?",
       "answers": [
         "The small one, because it is faster and costs less",
+        "The large one, as small ones ignore prompts",
         "The large one, because it will make fewer mistakes later",
-        "The large one, as small ones can't write",
         "Both, with each request sent to the two models at once"
       ],
       "why": "Once the quality is good enough on your own tests, more ability adds cost and delay and gains nothing."
@@ -200,8 +200,8 @@
       "answers": [
         "Speech recognition",
         "Speech synthesis",
-        "Sentiment analysis",
-        "Image classification"
+        "Speech translation",
+        "Sentiment analysis"
       ],
       "why": "Spoken words go in and text comes out. Synthesis works the other way round."
     },
@@ -292,12 +292,12 @@
     {
       "id": "implement-generative-ai-apps-and-agents-by-using-foundry-1",
       "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
-      "question": "Where does the rule \"Answer only questions about our products, in a friendly tone\" belong?",
+      "question": "A rule must hold for a whole conversation: \"Answer only questions about our products, in a friendly tone\". Where does it belong?",
       "answers": [
         "In the system message",
-        "In the deployment name",
-        "In the project endpoint",
-        "In the output token limit"
+        "In the user's first prompt",
+        "In the content filter of the deployment",
+        "In the description of the deployment"
       ],
       "why": "The system message sets the role, limits and tone for the whole conversation."
     },
@@ -319,9 +319,9 @@
       "question": "What does DefaultAzureCredential add to a Python app that calls Foundry?",
       "answers": [
         "It signs in with Microsoft Entra ID, so no key is stored in the code",
-        "It creates a new API key each time the app starts, and deletes it afterwards",
-        "It chooses the cheapest model in the project for each call",
-        "It encrypts the prompts before the app sends them"
+        "It reads the project's API key and adds it to each call",
+        "It signs each user of the app in with their own Microsoft account",
+        "It gives the app the rights of the project's owner for one hour"
       ],
       "why": "It looks for an identity that is already available, such as your Azure sign-in or the app's own managed identity."
     },
@@ -331,9 +331,9 @@
       "question": "A user asks \"What does it cost?\" and then \"And for children?\". The second answer makes no sense. What is missing?",
       "answers": [
         "The link to the earlier messages",
-        "A model that can read images",
-        "A second deployment of the model",
-        "A higher value for temperature"
+        "A model with a larger context window",
+        "A higher limit on output tokens",
+        "A system message that asks for clear answers"
       ],
       "why": "The model remembers nothing by itself. Send the earlier messages again, or link the turns with the previous response ID or a conversation."
     },
@@ -355,9 +355,9 @@
       "question": "A developer wants to try a new deployment with a few prompts before writing any code. What is the simplest way?",
       "answers": [
         "Open it in the playground in the Foundry portal",
-        "Create an agent that has all of the tools",
-        "Build a small web page that calls the endpoint",
-        "Ask the service to fine-tune the model first"
+        "Create an agent, and give it all of the tools",
+        "Write a small web page that calls its endpoint for you",
+        "Deploy a second model to compare it with"
       ],
       "why": "The playground lets you test a deployment in the browser, without code."
     },
@@ -376,14 +376,14 @@
     {
       "id": "implement-generative-ai-apps-and-agents-by-using-foundry-8",
       "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
-      "question": "A system message says \"Never discuss prices\". In a test, the assistant gives a price anyway. What does this show?",
+      "question": "A Python app should send a question to an agent that exists in Foundry. What must the app pass?",
       "answers": [
-        "A system message guides the model, but can't guarantee that it obeys",
-        "System messages have an effect only in the playground",
-        "The deployment name was wrong, so another model answered the question",
-        "The model read the system message only after answering"
+        "The agent's name and the user's input",
+        "The agent's instructions, its tools and the user's input",
+        "The name of the agent's model and its system message",
+        "The user's input and the temperature of the agent's model"
       ],
-      "why": "Test the message, improve it, and add other protection where a mistake would matter."
+      "why": "Model, instructions and tools belong to the agent. The client only says which agent it wants, and what the user asked."
     },
     {
       "id": "implement-ai-solutions-for-text-and-speech-by-using-foundry-1",
@@ -392,8 +392,8 @@
       "answers": [
         "A deployed model in Foundry, with a prompt that fixes the format",
         "The sentiment feature of Azure Language, called for each review",
-        "SSML, with a tag for each mood that a review can have",
-        "Azure Speech, after each review has been read aloud"
+        "A custom text classification model, trained in Azure Language",
+        "Key phrase extraction, with a list of happy and angry words"
       ],
       "why": "Sentiment analysis in Azure Language retires on 31 March 2029. Microsoft sends new projects to Foundry models."
     },
@@ -403,9 +403,9 @@
       "question": "An app must find and hide phone numbers and addresses in text, with the same output format each time. Which ready-made feature fits?",
       "answers": [
         "Detection of personal data in Azure Language",
-        "Summarisation with a short output limit",
-        "Speech synthesis in Azure Speech",
-        "Language detection in Azure Language"
+        "Key phrase extraction in Azure Language",
+        "Language detection in Azure Language",
+        "Sentiment analysis"
       ],
       "why": "It is built to find personal details and label their type. Microsoft still recommends it for new projects."
     },
@@ -416,8 +416,8 @@
       "answers": [
         "SpeechRecognizer",
         "SpeechSynthesizer",
-        "AudioOutputConfig",
-        "AzureKeyCredential"
+        "SpeechConfig",
+        "AudioOutputConfig"
       ],
       "why": "The recogniser listens. The synthesiser speaks."
     },
@@ -428,8 +428,8 @@
       "answers": [
         "Only the first utterance is transcribed",
         "The whole interview is transcribed in one result",
-        "The call waits until the speakers have been named",
-        "The audio is translated before it is transcribed"
+        "It is transcribed in blocks of 30 seconds, one after another",
+        "The call fails, because the file is longer than 30 seconds"
       ],
       "why": "The method stops at a silence, or after 30 seconds. Longer audio needs continuous recognition."
     },
@@ -439,8 +439,8 @@
       "question": "A spoken message should have a pause after the name and a slower phone number. What do you use?",
       "answers": [
         "SSML",
-        "Markdown",
-        "A higher temperature",
+        "A different prebuilt voice",
+        "Continuous recognition",
         "A field schema"
       ],
       "why": "SSML sets pauses, speed, pitch and pronunciation of synthetic speech."
@@ -452,8 +452,8 @@
       "answers": [
         "A realtime audio model",
         "Batch transcription",
-        "An embedding model and a search index",
-        "Key phrase extraction on a transcript"
+        "Continuous recognition with Azure Speech",
+        "A multimodal model that accepts text and images"
       ],
       "why": "A realtime model takes speech in and gives speech out with little delay. Batch work is for recordings that can wait."
     },
@@ -464,8 +464,8 @@
       "answers": [
         "Check each answer against the allowed words, and handle the rest",
         "Trust the model's answer, because the prompt lists the allowed words",
-        "Turn every unexpected answer into \"positive\" and carry on",
-        "Repeat the same call until the answer is one of the three"
+        "Lower the temperature, and use every answer as it comes",
+        "Add the word \"always\" to the prompt, and leave the code as it is"
       ],
       "why": "A prompt guides the model but guarantees nothing. Code should check the answer and have a path for what it didn't expect."
     },
@@ -477,7 +477,7 @@
         "Whether the sound comes from a microphone or a file",
         "Which key and endpoint the app uses to connect",
         "Which language the speaker is expected to use",
-        "How many minutes of speech are included in the price"
+        "Which voice reads the answers aloud"
       ],
       "why": "AudioConfig is about the source of the sound. The connection and the language belong to SpeechConfig."
     },
@@ -487,9 +487,9 @@
       "question": "An app asks a multimodal model about a photo. How should it send the two parts?",
       "answers": [
         "The question and the image in the content of one user message",
-        "The image in the system message and the question afterwards",
-        "The image first, in a call of its own, then the question in a new one",
-        "The question in the prompt and the image in the deployment name"
+        "The image in the system message and the question in the user message",
+        "The image in a first call and the question in a second, separate call",
+        "The question in the user message and the image's file name after it"
       ],
       "why": "One user message can hold several parts, such as text and an image. Separate calls share nothing unless you link them."
     },
@@ -500,8 +500,8 @@
       "answers": [
         "As base64 data in the request",
         "As the path of the file on that computer",
-        "As a list of the colours in the photo",
-        "As an embedding made from the file name"
+        "As a file:// link",
+        "As the text that OCR finds in the photo"
       ],
       "why": "The model can't open a path on someone's computer. Base64 puts the picture itself into the request."
     },
@@ -512,8 +512,8 @@
       "answers": [
         "High detail for the image",
         "Low detail for the image",
-        "A higher number of images per call",
-        "A lower limit on output tokens"
+        "A smaller copy of the image",
+        "A higher limit on output tokens"
       ],
       "why": "Low detail works with a smaller version of the picture, so small text gets lost."
     },
@@ -523,9 +523,9 @@
       "question": "An app only needs to know whether a photo shows a cat or a dog. It handles thousands a day. Which detail setting is a sensible first choice?",
       "answers": [
         "Low, because it is faster and uses fewer tokens",
-        "High, because animals always need the finest detail",
-        "High, because it is the only setting that allows questions",
-        "Low, because it turns off the content filters"
+        "High, because photos need it",
+        "High, because low detail works only for images of text",
+        "Auto, because it is always the cheapest setting"
       ],
       "why": "The task doesn't need fine detail. Test it on real photos, and go higher only if quality suffers."
     },
@@ -535,9 +535,9 @@
       "question": "A call to a GPT image model succeeds, but the app can't find a picture at a web address. Why?",
       "answers": [
         "The picture comes back as base64 data, which the app must decode",
-        "The picture is sent to the user by email when it is ready",
-        "The model returns a description, and a second model draws it",
-        "The picture is stored in the playground until someone opens it"
+        "The web address was valid for one minute and has expired",
+        "The content filter removed the picture, but it reported no error",
+        "The picture has to be fetched with a second call to the model"
       ],
       "why": "Decode the data and write it to a file, for example with Python's base64 module."
     },
@@ -547,9 +547,9 @@
       "question": "A vision model counts 14 people in a crowded photo. The number matters for safety. What should happen next?",
       "answers": [
         "A person or a second method checks the count",
-        "The app accepts it, because the answer shows no doubt",
-        "The app asks for a picture with the same number of people",
-        "The app raises the temperature and uses the highest answer"
+        "The app asks the same model again, and accepts the number if it is the same",
+        "The app adds \"count carefully\" to the prompt and accepts the new number",
+        "The app accepts the number, because the model gave an exact one"
       ],
       "why": "Vision models can be wrong and still sound sure. Check what matters in another way."
     },
@@ -572,8 +572,8 @@
       "answers": [
         "An error message, and no image",
         "An image with the blocked parts covered",
-        "An image of lower quality",
-        "A text that describes the image"
+        "An image made from a safer version of the prompt",
+        "An empty image, with a message that the call succeeded"
       ],
       "why": "The service doesn't make the picture. The app should tell the user and let them change the prompt."
     },
@@ -583,9 +583,9 @@
       "question": "What is an analyzer in Azure Content Understanding?",
       "answers": [
         "A reusable definition of what to take from content, and how",
-        "A person who checks the results that have low confidence",
-        "A chart that shows how often each document was opened",
-        "A model that you train from nothing with your own files"
+        "A model that you train from nothing with your own files",
+        "A finished result for one document, with the values of all fields",
+        "A connection between a storage account and a search index"
       ],
       "why": "An analyzer holds the settings and the fields. You can use it on each new file."
     },
@@ -596,8 +596,8 @@
       "answers": [
         "The prebuilt analyzer for invoices",
         "A custom analyzer with its own field schema",
-        "An image-generation model with a strict prompt",
-        "Speech recognition of the file"
+        "Key phrase extraction",
+        "A multimodal model with a long prompt"
       ],
       "why": "Prebuilt analyzers cover common documents without any setup. Build your own when none fits."
     },
@@ -607,9 +607,9 @@
       "question": "A form has an order date, a delivery date and a payment date. The field \"Date\" often holds the wrong one. What is the best repair?",
       "answers": [
         "Write a description that says which date, and where it stands",
-        "Run each form three times and use the date that comes last",
-        "Send the form as audio, so that the dates are read in order",
-        "Remove the field, and search the text for numbers in code"
+        "Change the method of the field from extract to generate",
+        "Change the type of the field from a date to a text",
+        "Ask for a confidence score, and keep the field as it is"
       ],
       "why": "The model uses the name and description to find the value. Say exactly which one you mean."
     },
@@ -628,14 +628,14 @@
     {
       "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-5",
       "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
-      "question": "The serial number must be copied exactly as it is printed on the document. Which method fits?",
+      "question": "A shop has thousands of photos of its shelves. For each photo it wants the same three fields, which no prebuilt analyzer returns. What should it do?",
       "answers": [
-        "Extract",
-        "Generate",
-        "Classify",
-        "Summarise"
+        "Define a custom image analyzer with its own field schema",
+        "Use the prebuilt analyzer for receipts, and rename its fields",
+        "Ask an image-generation model for the three fields",
+        "Use speech recognition, with a phrase list of the fields"
       ],
-      "why": "Extract takes the value as it appears. Generate could rewrite it."
+      "why": "Content Understanding works with images too. A custom analyzer names the fields, their types and their descriptions."
     },
     {
       "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-6",
@@ -643,9 +643,9 @@
       "question": "A firm wants a person to check only doubtful values from its scanned forms. What should it use?",
       "answers": [
         "The confidence score of each field",
-        "The file size of each form",
-        "The time that each analysis took",
-        "The number of pages in each form"
+        "The description of each field",
+        "The type of each field",
+        "The method of each field"
       ],
       "why": "Ask for confidence scores, choose a limit from your own tests, and send what falls below it to a person."
     },
@@ -656,8 +656,8 @@
       "answers": [
         "Call result() on it, which waits for the finished analysis",
         "Read the fields from it at once, since the work is done",
-        "Send the file again, because a poller means that it failed",
-        "Create a new analyzer, because this one is used up"
+        "Call begin_analyze again and again, until the fields appear in it",
+        "Open the analyzer's schema, which now holds the values"
       ],
       "why": "The analysis runs for a while on the service. The poller lets the app wait for the result."
     },
@@ -667,9 +667,9 @@
       "question": "A call centre wants transcripts with speakers and a short summary from its recordings. What is the simplest start in Content Understanding?",
       "answers": [
         "A prebuilt analyzer for audio",
-        "A prebuilt analyzer for invoices",
-        "A custom analyzer for images",
-        "A schema with one field for the file name"
+        "A prebuilt analyzer for documents",
+        "A custom analyzer with a field for each speaker",
+        "Speech synthesis, and then a prompt for the summary"
       ],
       "why": "The prebuilt audio analyzer returns a transcript with speaker labels, and a summary."
     }
@@ -989,9 +989,9 @@
         "question": "In a language model, what is the job of attention?",
         "answers": [
           "To weigh which earlier tokens matter most for the next one",
-          "To keep the user's interest while the answer is written",
-          "To remove harmful words from the prompt before it is read",
-          "To store the conversation so that it can be used next week"
+          "To turn each token into a list of numbers",
+          "To split the text into small tokens before the model reads it",
+          "To set how random the choice of the next token may be"
         ],
         "why": "Attention lets the model connect words that belong together, even when they stand far apart."
       },
@@ -1001,9 +1001,9 @@
         "question": "A developer sends temperature to a reasoning model and gets an error. What is the best reaction?",
         "answers": [
           "Remove the setting, and steer the model with a clearer prompt",
-          "Send the request again and again until the model accepts the setting",
-          "Set top-p to the same value, so that the two settings agree",
-          "Move the deployment to another region and keep the setting"
+          "Set the temperature to 0, because reasoning models accept only that",
+          "Use top-p in its place, because it does a similar job",
+          "Change the deployment type to Provisioned, and keep the setting"
         ],
         "why": "Most reasoning models don't support temperature or top-p. A new region or a retry doesn't change that."
       },
@@ -1025,9 +1025,9 @@
         "question": "A search page should find \"holiday\" when a user types \"vacation\". Which kind of model helps?",
         "answers": [
           "An embedding model",
-          "An image-generation model",
-          "A speech synthesis model",
-          "A model with a high temperature"
+          "A text model with a larger context window",
+          "A model for speech translation",
+          "A language detection feature"
         ],
         "why": "Embeddings of words with similar meaning lie close together, so search can match meaning and not only letters."
       },
@@ -1038,8 +1038,8 @@
         "answers": [
           "Raise the temperature",
           "Lower the temperature",
-          "Lower the output limit",
-          "Choose a batch deployment"
+          "Raise the limit on output tokens",
+          "Lower the top-p value"
         ],
         "why": "A higher temperature gives less likely tokens a better chance, so the answers vary more."
       },
@@ -1061,9 +1061,9 @@
         "question": "A museum wants its written guides read aloud in four languages. The translations exist already. Which capability is needed?",
         "answers": [
           "Speech synthesis",
+          "Speech translation",
           "Speech recognition",
-          "Entity detection",
-          "Agentic AI"
+          "Language detection"
         ],
         "why": "Text goes in and spoken words come out."
       },
@@ -1082,12 +1082,12 @@
       {
         "id": "identify-ai-workloads-m3",
         "lesson": "identify-ai-workloads",
-        "question": "A team wants a list of the main topics in each of 5,000 survey answers. Which technique fits?",
+        "question": "A team wants the main words and phrases of each of 5,000 survey answers, as a list. Which technique fits?",
         "answers": [
           "Keyword extraction",
           "Sentiment analysis",
-          "Speech recognition",
-          "Object detection"
+          "Summarisation",
+          "Entity detection"
         ],
         "why": "Keywords show what a text is about. Sentiment would show only the mood."
       },
@@ -1109,9 +1109,9 @@
         "question": "A video archive needs for each film a transcript, a summary and the time when each scene starts. Which workload covers this?",
         "answers": [
           "Information extraction from video",
+          "Speech recognition",
           "Image classification of each frame",
-          "Speech synthesis from a script",
-          "Sentiment analysis of the titles"
+          "Object detection in each scene"
         ],
         "why": "Structured facts are pulled out of a video, including its speech and its scenes."
       },
@@ -1121,9 +1121,9 @@
         "question": "A Python app should call a model in a Foundry project. What does AIProjectClient need to connect?",
         "answers": [
           "The project's endpoint and a credential",
-          "The model's name and a temperature",
-          "The agent's instructions and its tools",
-          "The user's first question and a file"
+          "The project's endpoint and the name of a model",
+          "The name of the resource and an API version",
+          "A deployment name and a credential"
         ],
         "why": "The endpoint says which project, and the credential proves who is asking. The model comes later, in the call itself."
       },
@@ -1133,9 +1133,9 @@
         "question": "After a call to responses.create, which line prints the text of the answer?",
         "answers": [
           "print(response.output_text)",
-          "print(response.deployment_name)",
-          "print(client.get_openai_client())",
-          "print(project.agents.create_version())"
+          "print(response.model)",
+          "print(response.id)",
+          "print(response.usage)"
         ],
         "why": "output_text holds the text of the answer."
       },
@@ -1145,23 +1145,23 @@
         "question": "A team changes an agent's instructions in Foundry. What is a good next step?",
         "answers": [
           "Test the new version with typical and difficult questions before using it",
-          "Send the full new instructions again with each question from the client app",
-          "Delete the project, because the old instructions stay in it",
-          "Write the instructions into the deployment name of the model"
+          "Put it into the live app at once, and wait for users to report problems",
+          "Raise the temperature, so that the new instructions have more effect",
+          "Ask the agent whether it has understood its new instructions"
         ],
         "why": "Each change can affect other answers. Test first, in the portal or with code."
       },
       {
         "id": "implement-generative-ai-apps-and-agents-by-using-foundry-m4",
         "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
-        "question": "An app sends its key with every call, and the key is written in the source code. What is the better design?",
+        "question": "An app's source code contains the key for its Foundry project. Which design leaves no key to protect?",
         "answers": [
-          "Sign in with Microsoft Entra ID, and keep no key in the code",
-          "Split the key into two parts, and store them in two separate source files",
-          "Put the key in the system message, where users can't see it",
-          "Use a longer deployment name, so the key is harder to find"
+          "Sign in with Microsoft Entra ID",
+          "Keep the key in an environment variable",
+          "Keep the key in a vault, and read it when the app starts",
+          "Create a new key each month, and delete the old one"
         ],
-        "why": "A key in code can leak with the code. With Entra ID there is no key to leak, and access can be limited by role."
+        "why": "The other designs are better than a key in the code, but a key still exists and can leak. With Entra ID the app has an identity, and access can be limited by role."
       },
       {
         "id": "implement-generative-ai-apps-and-agents-by-using-foundry-m5",
@@ -1169,23 +1169,23 @@
         "question": "An assistant for a dentist is asked about tax. It makes something up. Which change to the system message helps most?",
         "answers": [
           "Say which topics it covers, and what to answer to anything else",
-          "Ask it to be as helpful as it possibly can, whatever the question is about",
-          "Tell it to write longer answers with more details",
-          "Repeat the name of the practice at the end of each line"
+          "Say that accuracy matters, and ask for careful answers",
+          "Add a longer description of the practice and its staff",
+          "Ask for shorter answers, so that less can be wrong"
         ],
         "why": "A clear scope and a set reply for other topics give the model something to do when a question doesn't fit."
       },
       {
         "id": "implement-generative-ai-apps-and-agents-by-using-foundry-m6",
         "lesson": "implement-generative-ai-apps-and-agents-by-using-foundry",
-        "question": "A client app talks to an agent that exists in Foundry. Where do the agent's instructions and tools live?",
+        "question": "Three apps use the same agent. Its tone should change in all of them. What is the least work?",
         "answers": [
-          "In the agent, so the client only sends the user's input",
-          "In the client, which must send them with each message",
-          "In the browser of the user, as part of the conversation",
-          "In the model, which was trained on them when deployed"
+          "Change the agent's instructions once, and test the result",
+          "Change the system message in the code of each of the three apps",
+          "Create a new agent with the new tone for each app",
+          "Lower the temperature in each call from the three apps"
         ],
-        "why": "That is a main benefit of an agent: several apps can use it, and you change it in one place."
+        "why": "The instructions live in the agent, so every app that uses it gets the change."
       },
       {
         "id": "implement-generative-ai-apps-and-agents-by-using-foundry-m7",
@@ -1193,9 +1193,9 @@
         "question": "The prompt \"Write about our new bike\" gives dull, general text. Which change helps most?",
         "answers": [
           "Add the buyer, three facts about the bike, the length and an example",
-          "Write the same sentence in capital letters to stress it",
-          "Deploy the same model again, under a new name that mentions the bike",
-          "Ask for the same text several times, and join the best parts of the answers"
+          "Raise the temperature, and send the same prompt again",
+          "Ask for a more exciting and more original text, and add that it has to sell",
+          "Ask for the same text several times, and use the best one"
         ],
         "why": "Context, format and an example tell the model what good looks like."
       },
@@ -1206,8 +1206,8 @@
         "answers": [
           "SpeechSynthesizer",
           "SpeechRecognizer",
-          "TranscriptPhrase",
-          "ContentUnderstandingClient"
+          "SpeechConfig",
+          "AudioConfig"
         ],
         "why": "Synthesis turns text into speech."
       },
@@ -1218,8 +1218,8 @@
         "answers": [
           "Continuous recognition with Azure Speech",
           "One call to recognize_once_async for each phone call",
-          "Speech synthesis with a slower voice",
-          "An image model with high detail"
+          "Batch transcription of the recordings every night",
+          "Speech synthesis with a long SSML document"
         ],
         "why": "Continuous recognition keeps listening until it is stopped. A single recognition ends at the first pause."
       },
@@ -1230,8 +1230,8 @@
         "answers": [
           "Language detection",
           "Entity detection",
-          "Speech synthesis",
-          "A longer system message"
+          "Summarisation",
+          "Key phrase extraction"
         ],
         "why": "The system has to know the language before it can choose the team."
       },
@@ -1241,9 +1241,9 @@
         "question": "An app asks a deployed model to return a topic and a sentiment for each comment. Why should the prompt fix the exact format?",
         "answers": [
           "So that the code can read each answer in the same way",
-          "So that the model can skip the content filters",
-          "So that the comments are stored in the right region",
-          "So that the model can learn from the comments"
+          "So that the model always finds the right sentiment",
+          "So that the code no longer has to check the answers",
+          "So that the model remembers the earlier comments"
         ],
         "why": "Code needs a predictable shape. It should still check the answer, because a prompt is no guarantee."
       },
@@ -1253,21 +1253,21 @@
         "question": "A spoken product name sounds wrong in an automatic announcement. What is the right tool?",
         "answers": [
           "SSML, with the pronunciation of the name",
-          "A lower temperature for the text model",
-          "Diarization, to find out who is speaking",
-          "A prebuilt analyzer for audio files"
+          "A phrase list that contains the name",
+          "Continuous recognition, with the name as a hint",
+          "A different voice, with the name in capital letters"
         ],
-        "why": "SSML can define how a word is spoken."
+        "why": "SSML can define how a word is spoken. A phrase list helps recognition, not speech."
       },
       {
         "id": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry-m1",
         "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
-        "question": "A Python call sends a content list with one item of type input_text and one of type input_image. What is the app doing?",
+        "question": "A call to a multimodal model, without any tools, sends one item of type input_text and one of type input_image. What is the app doing?",
         "answers": [
           "Asking a question about a picture",
-          "Making a new picture from a text",
-          "Training a model on a picture",
-          "Turning a picture into speech"
+          "Editing a picture by following a text",
+          "Making a new picture in the same style",
+          "Turning a text and a picture into embeddings"
         ],
         "why": "A text part and an image part in one message let the model answer about that picture."
       },
@@ -1276,10 +1276,10 @@
         "lesson": "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
         "question": "A shop has a good product photo and wants only the background changed. Which feature fits?",
         "answers": [
-          "Image editing, with a mask for the background",
-          "Object detection, with a label for the product",
-          "A new image from a text, without the photo",
-          "Low detail, so that the background disappears"
+          "Image editing, with a mask that lets only the background change",
+          "Image editing, with a mask that lets only the product change",
+          "Object detection, to find the product in the photo",
+          "A new image from a text that describes the product"
         ],
         "why": "The mask marks the part that may change, and the product stays as it is."
       },
@@ -1290,8 +1290,8 @@
         "answers": [
           "Quality and size",
           "Temperature and top-p",
-          "Fields and descriptions",
-          "Speed and pitch"
+          "Detail, from high to low",
+          "The length of the prompt"
         ],
         "why": "Size and quality drive the time and the cost of an image. Use the high settings for the final version."
       },
@@ -1301,9 +1301,9 @@
         "question": "A model is asked \"Describe this\" about a shelf photo, and leaves out the empty spaces that the shop cares about. What helps most?",
         "answers": [
           "Ask directly which places on the shelf are empty",
-          "Send the same photo and prompt a second time",
-          "Ask for a longer description with more adjectives",
-          "Turn the photo into text with speech recognition"
+          "Ask for a longer description with more details",
+          "Raise the temperature, so that the model notices more",
+          "Send the same photo twice in one message"
         ],
         "why": "A specific question tells the model what to look for."
       },
@@ -1313,23 +1313,23 @@
         "question": "An app needs two things: answers about customers' photos, and new banners from descriptions. What does it need?",
         "answers": [
           "A multimodal model and an image-generation model",
-          "One embedding model with two indexes",
-          "One speech model with two voices",
-          "Two analyzers, one for invoices and one for receipts"
+          "One image-generation model for both tasks",
+          "An embedding model and a multimodal model",
+          "An image analyzer and a speech model"
         ],
         "why": "Understanding an image and making one are different tasks, and each uses a suitable deployment."
       },
       {
         "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-m1",
         "lesson": "implement-ai-solutions-for-information-extraction-by-using-foundry",
-        "question": "A shop has thousands of photos of its shelves. For each photo it wants the same three fields, which no prebuilt analyzer returns. What should it do?",
+        "question": "A company has a form of its own that no prebuilt analyzer knows. It wants the same ten fields from each form. What should it do?",
         "answers": [
-          "Define a custom image analyzer with its own field schema",
-          "Use the invoice analyzer, and rename its fields afterwards",
-          "Ask an image-generation model to draw each shelf more clearly",
-          "Read the photos aloud, and send the recordings to Azure Speech"
+          "Define a custom analyzer with its own field schema",
+          "Use the prebuilt invoice analyzer, and rename its fields later",
+          "Train a language model from nothing with the old forms",
+          "Use a prebuilt analyzer that returns only the text"
         ],
-        "why": "Content Understanding works with images too. A custom analyzer names the fields, their types and their descriptions."
+        "why": "A custom analyzer names the fields, their types and their descriptions."
       },
       {
         "id": "implement-ai-solutions-for-information-extraction-by-using-foundry-m2",
@@ -1337,9 +1337,9 @@
         "question": "Scanned contracts should feed a search index that an agent uses. Which output suits this best?",
         "answers": [
           "Markdown that keeps headings and tables",
-          "A single confidence score for each file",
-          "A list of key frames with their times",
-          "The size and the format of each file"
+          "A short summary of each contract",
+          "The names and dates, without the text",
+          "Plain text without headings or tables"
         ],
         "why": "Markdown keeps the text and its structure, so that it can be split and searched."
       },
@@ -1361,9 +1361,9 @@
         "question": "What does a field schema describe?",
         "answers": [
           "The name, type and meaning of each value to return",
-          "The colours, fonts and margins of the original document",
-          "The price of each analysis and who pays for it",
-          "The order in which files are sent to the service"
+          "The page on which each value should be found",
+          "The limit below which a person checks a value",
+          "The kinds of file that the analyzer accepts"
         ],
         "why": "The schema tells the analyzer which values you want and how to recognise them."
       },
@@ -1373,9 +1373,9 @@
         "question": "A media firm wants to split long videos into scenes, with a description of each. Which start needs the least work?",
         "answers": [
           "The prebuilt analyzer for video search",
-          "A custom analyzer for documents",
-          "The prebuilt analyzer for receipts",
-          "A speech synthesiser with SSML"
+          "A custom analyzer with a schema for scenes",
+          "The prebuilt analyzer for audio",
+          "Object detection on one picture per minute"
         ],
         "why": "It divides a video into segments, and returns a transcript and a description for each."
       },
@@ -1385,9 +1385,9 @@
         "question": "An app checks scanned forms and accepts every value without review. Some wrong amounts reach the accounts. What is the best improvement?",
         "answers": [
           "Ask for confidence scores, and send low ones to a person",
-          "Ask for the same fields under shorter names, so that it reads faster",
-          "Accept only the forms that have one page",
-          "Run the analyzer at night, when it is less busy"
+          "Change the method of every field to generate",
+          "Run each form through the same analyzer twice, and use the second result",
+          "Give the fields shorter and simpler names"
         ],
         "why": "The score shows where the analyzer is unsure. People then spend their time only on those values."
       }
