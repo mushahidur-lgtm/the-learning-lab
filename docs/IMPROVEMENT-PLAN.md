@@ -127,7 +127,7 @@ A proposal. Nothing has been deleted or merged, and nothing will be before a yes
 |---|---|---|
 | `docs/BACKUP-AND-RESTORE.md` | `production-readiness/03-backup-and-disaster-recovery.md` | Both explain the backup, its password and its limits. Only the "When something goes wrong" table and the recovery exercise are new, and move over |
 | `production-readiness/supabase-auth-settings.md`, renamed to cover the whole dashboard | `production-readiness/05-supabase-dashboard-checklist.md` | Five settings are in both |
-| `security-audit/` (four files) | `reviews/SECURITY-REVIEW.md`, `production-readiness/01-security-hardening.md` | The audit says that it joins the earlier reviews. The steps for the file type migration move over |
+| `security-audit/` (four files) | `reviews/SECURITY-REVIEW.md`, `production-readiness/01-security-hardening.md` | The audit joins the earlier reviews, and covers the risks that remain and the message checks. The steps for the file type migration and the rules for file names move over |
 | `reviews/KNOWN-ISSUES.md` | The to-do lists in `production-readiness/07-final-production-readiness-report.md` and `security-audit/03-REMEDIATION-REPORT.md` | The owner's tasks are in three places |
 | `README.md`, Publishing and the commands | `production-readiness/02-testing-and-ci.md`, which could move to `docs/testing/` | Commands and the GitHub jobs are in both |
 
@@ -135,10 +135,11 @@ A proposal. Nothing has been deleted or merged, and nothing will be before a yes
 |---|---|
 | `reviews/TEST-RESULTS.md` | It says itself that a later report replaces it |
 | `production-readiness/00-baseline-assessment.md`, `06-implementation-log.md`, `07-final-production-readiness-report.md` and `prompts/` | Records of work that is finished. The audit and the known issues hold what still matters |
+| `production-readiness/04-performance-and-maintainability.md` | It measured screens that are gone, and this step reversed two of its decisions: not to split `store.ts` and not to reformat. Its note to keep the three unused indexes moves to the known issues |
 | `reviews/COMPREHENSIVE-ENGINEERING-REVIEW.md` | Findings of 30 December, all dealt with or listed in the known issues |
 | `design/redesign/` and `design/DESIGN-REVIEW.md` | Records of the redesign. `DESIGN.md` and the guidelines hold the rules |
 
-Links to these files would be corrected in the same change. The user guide, requirements, knowledge base, review pack, trial plan and the other design files don't repeat each other enough to change.
+Links to these files would be corrected in the same change. The two dated reports in `docs/testing/` stay, as the record of the last release. The user guide, requirements, knowledge base, review pack, trial plan and the other design files don't repeat each other enough to change.
 
 ## Finish
 
