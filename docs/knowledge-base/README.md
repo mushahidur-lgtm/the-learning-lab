@@ -25,7 +25,7 @@ All 193 certification lessons have a rule, a trap and a task.
 |---|---|---|
 | Domains, weights, lesson titles | The official guide named in each course | Checked on 29 or 30 December 2026, and again on 1 January 2027 |
 | Lesson text | Short summaries in our own words, from the guides and product documentation | Key facts were compared with official sources on 1 January 2027, see the [audit](../content-quality/CONTENT-AUDIT.md). Not checked by a second person |
-| CCAO-F, CCDV-F and AI-901 questions | The courses say that they are original practice, not real exam items | Not checked by Anthropic, Microsoft or a certified person |
+| CCAO-F, CCDV-F, AI-901 and AI-103 questions | The courses say that they are original practice, not real exam items | Not checked by Anthropic, Microsoft or a certified person |
 | Udemy courses | Chosen on 30 December 2026 | Links and prices can change. Nothing was copied from Udemy |
 
 ## Keeping it right

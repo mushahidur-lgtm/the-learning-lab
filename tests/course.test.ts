@@ -59,26 +59,44 @@ test("CCAO-F's mock exam has 60 questions of its own, spread like the exam", () 
   );
 });
 
-test("AI-901's mock exams follow the exam weights, and its practice has enough for every lesson", () => {
-  const dir = fileURLToPath(new URL("../courses/certifications/microsoft-cert/ai-901", import.meta.url)),
-    page = buildPage(dir),
-    { QB, MQ, SK, DOM, MOCK } = data(page);
-  assert.equal(text(dir, "index.html"), page);
-  assert.deepEqual(
-    DOM.map((_: any, d: number) => MQ.filter((q: any) => SK.find((k: any) => k[0] === q[0])[1] === d).length),
-    [17, 23],
-  );
-  assert.deepEqual(
-    MOCK.map((m: any) => m.slice(0, 4)),
-    [
+for (const { slug, each, split, mocks } of [
+  {
+    slug: "ai-901",
+    each: 8,
+    split: [17, 23],
+    mocks: [
       [20, 22, "Short mock", [9, 11]],
       [40, 45, "Full mock", null],
     ],
-  );
-  assert.ok(SK.every((k: any) => QB.filter((q: any) => q[0] === k[0]).length === 8));
-  const said = new Set(QB.flatMap((q: any) => [q[1], q[4]]));
-  assert.ok(MQ.every((q: any) => !said.has(q[1]) && !said.has(q[4])));
-});
+  },
+  {
+    slug: "ai-103",
+    each: 6,
+    split: [14, 17, 7, 6, 6],
+    mocks: [
+      [25, 50, "Short mock", [7, 9, 3, 3, 3]],
+      [50, 100, "Full mock", null],
+    ],
+  },
+])
+  test(`${slug}: the mock exams follow the exam weights with their own questions, and every lesson has enough practice`, () => {
+    const dir = fileURLToPath(new URL(`../courses/certifications/microsoft-cert/${slug}`, import.meta.url)),
+      page = buildPage(dir),
+      { QB, MQ, SK, DOM, MOCK } = data(page),
+      count = (qs: any[], lesson: string) => qs.filter(q => q[0] === lesson).length;
+    assert.equal(text(dir, "index.html"), page);
+    assert.deepEqual(
+      DOM.map((_: any, d: number) => MQ.filter((q: any) => SK.find((k: any) => k[0] === q[0])[1] === d).length),
+      split,
+    );
+    assert.deepEqual(
+      MOCK.map((m: any) => m.slice(0, 4)),
+      mocks,
+    );
+    assert.ok(SK.every((k: any) => count(QB, k[0]) >= each && count(MQ, k[0]) >= 2));
+    const said = new Set(QB.flatMap((q: any) => [q[1], q[4]]));
+    assert.ok(MQ.every((q: any) => !said.has(q[1]) && !said.has(q[4])));
+  });
 
 test("in CCAO-F the length of an answer doesn't give it away, neither the longest nor the shortest", () => {
   const { questions: bank, mock } = JSON.parse(text(CCAO, "practice.json")),

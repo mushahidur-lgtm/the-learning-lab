@@ -1,6 +1,18 @@
 # Changelog
 
-## Not published yet: practice for AI-901
+## Not published yet: practice for AI-103
+
+### Added
+- **AI-103 has a practice page:** 87 questions, a daily five, 4 sorting drills, and a mock exam with 50 questions of its own.
+- Its 14 lessons are longer, each with a worked example. Four show Python or a pipeline file.
+
+### Changed
+- AI-103 uses today's names and advice. Azure AI Search is now Foundry IQ, Foundry's visual workflows are retired, and Image Analysis shuts down in 2028.
+
+### After publishing
+- Import the courses again to get it. Progress, notes and review dates stay.
+
+## 1 January 2027: practice for AI-901
 
 ### Added
 - **AI-901 has a practice page:** 56 questions, a daily five, 4 sorting drills, and a mock exam with 40 questions of its own.

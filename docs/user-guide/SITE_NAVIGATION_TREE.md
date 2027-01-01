@@ -19,7 +19,7 @@ flowchart TB
   LIB --> C[Course overview]
   C --> G[Study guide]
   C --> L[Lesson]
-  C --> P[Practice, CCAO-F, CCDV-F and AI-901]
+  C --> P[Practice, CCAO-F, CCDV-F, AI-901 and AI-103]
   C --> E[Edit course]
   C --> PL
 ```
@@ -67,11 +67,11 @@ Signed in
 │     ├─ Study guide → Edit text, or Write one
 │     ├─ Lesson
 │     │  ├─ Edit text or Write this lesson
-│     │  ├─ Practise this lesson (CCAO-F, CCDV-F and AI-901)
+│     │  ├─ Practise this lesson (CCAO-F, CCDV-F, AI-901 and AI-103)
 │     │  ├─ On Udemy
 │     │  ├─ Mark as not done, Knew it, Need more work (when they apply)
 │     │  └─ Previous, Skip for now, Mark done and continue
-│     └─ Practice (CCAO-F, CCDV-F and AI-901)
+│     └─ Practice (CCAO-F, CCDV-F, AI-901 and AI-103)
 │        ├─ Today → next lesson, Daily five, exam date, domains, Reset progress
 │        ├─ Questions → weakest first, Daily five, missed, by domain
 │        ├─ Drills → four exercises
