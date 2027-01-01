@@ -233,6 +233,13 @@ li.mod { margin-left: var(--s6); }
 .upnext { font: var(--t-card); margin-top: 2px; } .now .meter { margin: var(--s4) 0 var(--s2); } .now.panel > .soft { font-size: 14px; }
 .now .act { margin-top: var(--s4); } .now .act .btn { flex: 1 1 auto; } .now .act + .soft { margin-top: var(--s3); }
 .body-main > section:first-child .group { margin-top: var(--s8); }
+/* The line is drawn stop by stop, so it goes on when a long module wraps */
+.map { display: flex; flex-wrap: wrap; row-gap: var(--s4); } .map > li { flex: 1 1 auto; max-width: 100%; } .map > li:last-child { flex-grow: 0; } .map ol { display: flex; flex-wrap: wrap; row-gap: var(--s2); }
+.map ol li { position: relative; padding-right: var(--s3); } .map ol li:last-child { flex-grow: 1; } .map ol li::before { content: ""; position: absolute; inset: 20px 0 auto; height: 4px; background: var(--track); } .map ol .done::before { background: var(--green); } .map > li:last-child li:last-child::before { right: 50%; }
+.stop { position: relative; display: grid; place-content: center; width: var(--hit); height: var(--hit); border: 1.5px solid var(--control); border-radius: 50%; background: var(--surface); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; }
+.stop:hover { background: var(--wash); } .done .stop { border-color: var(--green); background: var(--green); color: var(--on-green); } .done .stop:hover { background: var(--green-hover); } .stop.next { border: 5px solid var(--green); }
+.stop i { position: absolute; top: -2px; right: -2px; width: 14px; height: 14px; border: 2px solid var(--on-gold); border-radius: 50%; background: var(--gold); }
+.map > li > p { width: 0; min-width: 100%; padding: var(--s1) var(--s3) 0 0; font-size: 13px; line-height: 1.4; color: var(--grey); } .legend { min-height: 21px; margin-top: var(--s3); font-size: 14px; }
 .aims { margin-top: var(--s8); font-size: 14px; } .aims section + section { margin-top: var(--s8); } .aims h2 { font-size: 16px; }
 .aims ul { margin-top: var(--s2); } .aims li { position: relative; padding: 6px 0 6px 18px; } .aims li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: var(--green); } .aims h2 + p { margin-top: var(--s2); }
 .lessons { overflow: hidden; } .lessons li + li { border-top: 1px solid var(--rule); }
@@ -337,6 +344,7 @@ main:has(> .frame) { display: flex; flex-direction: column; height: 100dvh; } .s
   .wrule i, .track, .meter { border: 1px solid CanvasText; } .wrule b, .track b, .meter b, .tick.on, .tick.now { forced-color-adjust: none; background: Highlight; }
   nav a.active { outline: 1px solid Highlight; outline-offset: -2px; } .wrule .now { outline: 2px solid Highlight; }
 }
+@media (forced-colors: active) { .map ol li::before { background: CanvasText; } .done .stop { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
 
 /* Backup, import and study */

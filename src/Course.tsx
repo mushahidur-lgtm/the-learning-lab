@@ -3,7 +3,7 @@ import Markdown from "react-markdown";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { savedTheme, withTheme } from "./theme.ts";
 import { headingsOf, plugins } from "./headings.ts";
-import { canon, EMPTY, hasNotes, lessonsOf, longDay, moduleDone, slugify, manifestFields, stats, studied, weightText, type Course, type CourseProgress, type Manifest } from "./model.ts";
+import { canon, EMPTY, hasNotes, lessonsOf, longDay, moduleDone, slugify, manifestFields, stats, studied, weightText, type Course, type CourseProgress, type Lesson, type Manifest } from "./model.ts";
 import { db } from "./db.ts";
 import { afterSave, bothNotes, unseen, type Lessons } from "./sync.ts";
 import { emptied, framed, readMessage, type Practice } from "./practice.ts";
@@ -68,6 +68,7 @@ function Overview({ course, p }: { course: Course; p: CourseProgress }) {
       </section>
       <div className="body-main">
         {course.modules.length > 0 && <section><header className="group"><h2>{course.modules.some(m => m.weight) ? "What the exam covers" : "Modules"}</h2></header><WeightChart course={course} progress={p} /></section>}
+        {s.total > 0 && <CourseMap course={course} p={p} />}
         {course.modules.map(m => {
           const d = moduleDone(m, p), whole = d > 0 && d === m.lessons.length;
           return <section key={m.id}>
@@ -90,6 +91,21 @@ function Overview({ course, p }: { course: Course; p: CourseProgress }) {
         {course.review && <section><h2>Text checked</h2><p className="soft">{longDay(course.review.on)}{course.review.note && `. ${course.review.note}`}</p></section>}
       </div>}
     </div>
+  );
+}
+
+/** The whole course as one path: a stretch for each module, a stop for each lesson. */
+function CourseMap({ course, p }: { course: Course; p: CourseProgress }) {
+  const order = lessonsOf(course), { next } = stats(course, p), due = new Set(useDue().filter(d => d.course === course).map(d => d.lesson)), [at, look] = useState<Lesson>();
+  return (
+    <section aria-labelledby="map" onMouseLeave={() => look(undefined)} onBlur={() => look(undefined)}>
+      <header className="group"><h2 id="map">Course map</h2></header>
+      <ol className="map">{course.modules.filter(m => m.lessons.length).map(m => <li key={m.id}>
+        <ol aria-label={m.title}>{m.lessons.map(l => { const n = order.indexOf(l) + 1, done = !!p.done[l.id]; return <li key={l.id} className={done ? "done" : undefined}>
+          <Link className={l === next ? "stop next" : "stop"} to={`/c/${course.id}/l/${l.id}`} onMouseEnter={() => look(l)} onFocus={() => look(l)}><span aria-hidden="true">{n}</span><span className="sr">Lesson {n}: {l.title}{done && ", done"}{l === next && ", up next"}{due.has(l) && ", due for revision"}</span>{due.has(l) && <i />}</Link></li>; })}</ol>
+        <p>{m.title}</p></li>)}</ol>
+      <p className="soft legend" aria-hidden="true">{at ? `${order.indexOf(at) + 1}. ${at.title}` : `Filled stops are done.${next ? " The ring is your next lesson." : ""}${due.size ? " A gold dot means due for revision." : ""}`}</p>
+    </section>
   );
 }
 

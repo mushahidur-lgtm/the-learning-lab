@@ -35,6 +35,15 @@ describe("layout", { concurrency: 3 }, () => { for (const [name, size] of Object
     assert.deepEqual(bad, []); assert.deepEqual(errors, []);
   }); });
 
+test("the course map shows what is done, what is next and what is due, and opens a lesson", async () => {
+  const p = await s.device(); await p.goto("/c/ccao-f"); const map = p.getByRole("region", { name: "Course map" }), stops = map.getByRole("link"); await stops.first().waitFor(); assert.equal(await stops.count(), 21);
+  const said = await stops.locator(".sr").allTextContents(), name = (t: string) => t.replace(/\s+/g, " ").trim(); assert.equal(name(said[0]), "Lesson 1: Prompt construction, done, due for revision"); assert.equal(name(said[2]), "Lesson 3: Prompt diagnosis and iteration, done"); assert.equal(name(said[3]), "Lesson 4: Output evaluation and fitness for purpose, up next"); assert.equal(said.filter(t => t.includes("done")).length, 3); assert.equal(said.filter(t => t.includes("up next")).length, 1);
+  await stops.nth(8).focus(); await map.getByText("9. Model and effort selection", { exact: true }).waitFor(); await p.keyboard.press("Enter"); await p.waitForURL("**/c/ccao-f/l/s9");
+  const phone = await s.device({ viewport: { width: 390, height: 844 }, hasTouch: true }); await phone.goto("/c/ccao-f"); const parts = phone.getByRole("region", { name: "Course map" }).locator("ol > li > ol"); await parts.first().waitFor();
+  const tops = await parts.evaluateAll(all => all.map(e => e.getBoundingClientRect().top)); assert.equal(tops.length, 6); assert.ok(tops.every((t, i) => !i || t > tops[i - 1]), "on a phone the path runs down");
+  const ai = await s.device(); await ai.goto("/c/ccao-f/edit"); await ai.goto("/c/ai-901"); await ai.getByRole("region", { name: "Course map" }).getByRole("link").first().waitFor(); // a course without exam weights or a practice page has one too
+});
+
 test("by keyboard alone: add an objective, tick it, revise a lesson, mark a lesson done", async () => {
   const p = await s.device(); await p.goto("/"); await p.getByRole("heading", { name: "Today" }).waitFor();
   await tabTo(p, /^What do you want/); await p.keyboard.type("Do it by keyboard"); await p.keyboard.press("Enter");
@@ -68,5 +77,5 @@ test("two devices: finished lessons from both are kept, and each sees the other'
   await phone.goto("/c/ccao-f/l/s7"); await phone.getByRole("heading", { level: 1 }).waitFor();
   await Promise.all([laptop.getByRole("button", { name: /^Mark done/ }).click(), phone.getByRole("button", { name: /^Mark done/ }).click()]);
   await until(async () => (await s.rows("lesson_progress")).filter(l => ["s6", "s7"].includes(l.lesson_id)).length === 2, "both lessons are saved");
-  for (const p of [laptop, phone]) { await p.goto("/c/ccao-f"); await until(async () => await p.locator('a[href$="/l/s6"] >> text=Done').count() === 1 && await p.locator('a[href$="/l/s7"] >> text=Done').count() === 1, "each device shows both"); }
+  for (const p of [laptop, phone]) { await p.goto("/c/ccao-f"); await until(async () => await p.locator('.lessons a[href$="/l/s6"] >> text=Done').count() === 1 && await p.locator('.lessons a[href$="/l/s7"] >> text=Done').count() === 1, "each device shows both"); }
 });

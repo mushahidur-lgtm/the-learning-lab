@@ -100,9 +100,13 @@ Notes:
 
 ## Step 7. More fun to use
 
-- [ ] Suggest three small ideas. Build only the chosen ones.
+- [x] Suggest three small ideas. Build only the chosen ones: the course map and the daily five.
+- [x] Course map on each course overview: done, next and due for revision, with a link to every lesson.
+- [x] Daily five on the practice page: missed questions first, then unseen ones, the same all day, never from the mock exam.
 
-Note: `PRODUCT.md` and `docs/design/DESIGN.md` rule out streaks. Choosing one means changing that rule.
+Notes:
+- "Your week" was not chosen. Streaks stay ruled out by `PRODUCT.md` and `docs/design/DESIGN.md`.
+- The day's set is kept with the other open sets (`X.five`), so no migration. A course imported earlier has no daily five until it is imported again.
 
 ## Step 8. Tidy up
 

@@ -18,7 +18,7 @@ export function Help() {
         <p>Open a course and choose its next lesson. At the end, <b>Mark done</b> takes you on. The dashboard remembers where you were.</p>
         <p>A course is in progress once you have finished a lesson or answered a practice question in it.</p></Part>
       <Part title="Practise" to="/tutor" go="Tutor">
-        <p>Some courses have a <b>Practice</b> page with questions, drills and a mock exam. Your results are saved. Questions inside a lesson show the answer at once and aren't scored.</p>
+        <p>Some courses have a <b>Practice</b> page with questions, drills and a mock exam. Your results are saved. Short of time? <b>Daily five</b> there gives you five questions a day, the ones you missed first. Questions inside a lesson show the answer at once and aren't scored.</p>
         <p>For any course, <b>Tutor</b> gives you instructions to paste into Claude, which then asks you questions.</p></Part>
       <Part title="Revise" to="/revision" go="Revision">
         <p>A finished lesson comes back when it is time to look at it again. Say <b>Knew it</b> or <b>Need more work</b>, and that sets the next date.</p></Part>

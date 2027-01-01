@@ -54,6 +54,19 @@ test("a new course's page works in the app, and its mock questions never reach P
   await until(async () => Object.keys((await st()).P.q).length === 6, "the answers are saved"); await s.d.pg.query("delete from public.courses where slug = 'tiny'");
 });
 
+test("the daily five: missed first, then unseen from other domains, the same all day and never from the mock", async () => {
+  const t = 1764583200000, old = { q: { "s1-1": [0, 1, 0, t], "s9-1": [1, 2, 0, t], "s2-1": [1, 0, 1, t], "s5-1": [1, 0, 1, t] }, read: {}, drill: {}, mocks: [] }; await s.d.as(s.me, q => q("update public.course_state set state = $1", [JSON.stringify({ P: old })]));
+  const course = JSON.parse(readFileSync("courses/certifications/claude-cert/ccao-f/course.json", "utf8")), bank = JSON.parse(readFileSync("courses/certifications/claude-cert/ccao-f/practice.json", "utf8")).questions, part = (id: string) => course.modules.findIndex((m: any) => m.lessons.some((l: any) => l.id === id.split("-")[0]));
+  const p = await s.device(), open = async (day: string) => { await p.clock.setFixedTime(new Date(day + "T12:00:00")); await p.goto("/c/ccao-f/practice"); await frameOf(p).locator("#map button").first().waitFor(); await p.locator(".wait").waitFor({ state: "detached" }); }, f = frameOf(p), five = async () => (await state()).X?.five;
+  const answer = async (o: number) => { await f.locator(`#v-practice [data-a="ans"][data-v="${o}"]`).click(); await f.locator("#v-practice #nx").click(); };
+  await open("2027-01-05"); await f.getByRole("button", { name: "Daily five" }).click(); await f.getByText("Question 1 of 5").waitFor(); await until(async () => (await five())?.day === "2027-01-05", "the set is saved"); const { ids } = await five();
+  assert.deepEqual(ids.slice(0, 2).sort(), ["s1-1", "s9-1"]); assert.equal(new Set(ids.map(part)).size, 5, "five domains"); assert.ok(ids.every((i: string) => bank.some((q: any) => q.id === i) && !["s2-1", "s5-1"].includes(i)));
+  await answer(0); await answer(1); await f.getByRole("button", { name: "End set" }).click(); await until(async () => !(await state()).X.pr, "the set is closed"); await open("2027-01-05"); await f.getByRole("button", { name: "Continue today's five" }).click(); await f.getByText("Question 3 of 5").waitFor();
+  for (let i = 0; i < 3; i++) await answer(0); await f.getByText("4 of 5 right").waitFor(); await f.getByText("The next five come tomorrow.").waitFor(); await until(async () => Object.keys((await five()).ans).length === 5, "all five are saved"); assert.deepEqual((await five()).ids, ids);
+  await f.getByRole("button", { name: "Choose another set" }).click(); await f.getByText("Today's five: 4 of 5 right.").waitFor(); await open("2027-01-06"); await f.getByRole("button", { name: "Daily five" }).click(); await until(async () => (await five()).day === "2027-01-06", "a new day has a new set");
+  const next = (await five()).ids; assert.equal(next[0], ids[1], "the one missed yesterday comes first"); assert.ok(next.slice(1).every((i: string) => !ids.includes(i)));
+});
+
 test("a reset clears the course, and Undo brings every result back", async () => {
   const id = s.uuids["ccao-f"]; await s.d.as(s.me, async q => { await q("update public.course_state set state = $1", [JSON.stringify(PAST)]); await q("insert into public.lesson_progress (course_id, lesson_id) values ($1, 's1') on conflict do nothing", [id]); });
   const p = await s.device(); p.on("dialog", d => d.accept()); await p.goto("/c/ccao-f/practice"); await frameOf(p).locator("button").first().waitFor(); await p.locator(".wait").waitFor({ state: "detached" });

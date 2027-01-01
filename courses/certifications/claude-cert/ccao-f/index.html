@@ -122,7 +122,7 @@ summary{display:grid;grid-template-columns:20px minmax(0,1fr)}summary em{grid-co
 <section id="v-today">
 <div id="top"><div class="stack"><h1>CCAO-F study desk</h1>
 <p class="lede">Claude Certified Associate – Foundations tests judgement: what should you do next, and why. Learn a skill, answer questions on it, then watch its domain fill in.</p>
-<div class="row"><button class="go" data-a="next" id="nextb">Start with Prompt construction</button><button data-a="weak">Practise 10 questions</button></div></div>
+<div class="row"><button class="go" data-a="next" id="nextb">Start with Prompt construction</button><button data-a="five" id="fiveb">Daily five</button><button data-a="weak">Practise 10 questions</button></div></div>
 <div class="plan"><div><div class="num" id="pct">0%</div><p>of the question bank mastered, weighted like the exam</p></div>
 <div class="bar" aria-hidden="true"><i id="pctbar"></i></div>
 <div class="row"><label for="date">Exam date</label><input type="date" id="date"></div><p id="plan" class="soft">Set your exam date to get a weekly pace.</p></div></div>
@@ -339,6 +339,7 @@ function today(){
  $("pctbar").style.width=$("pct").textContent;
  const n=nx(),left=SK.filter(k=>!P.read[k[0]]).length;
  $("nextb").innerHTML=n?(left===SK.length?"Start with ":"Next: ")+n[2]:"Take a mock exam";
+ $("fiveb").textContent=fiveName();$("fiveb").hidden=IDS.length<5;
  if(document.activeElement!==$("date"))$("date").value=P.date;
  let t="Set your exam date to get a weekly pace.";
  if(P.date){const[y,m,d]=P.date.split("-").map(Number),now=new Date(),days=Math.round((new Date(y,m-1,d)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
@@ -351,11 +352,15 @@ function learn(open){const was=[...document.querySelectorAll("#v-learn details[o
  $("v-learn").innerHTML=`<div class="stack"><h1>${SK.length} skills, one decision rule each</h1><p>${nl} of ${SK.length} learned. Try each hands-on task${TRY} before you mark a skill learned.</p><div class="bar" aria-hidden="true"><i style="width:${nl/SK.length*100}%"></i></div></div>`+DOM.map((d,i)=>`<div class="dom"><header><h2 class="label">${d[0]}</h2>${d[2]?`<p class="soft">${d[2]} of the exam</p>`:""}</header><div>`+SK.filter(k=>k[1]===i).map(k=>`<details id="L${k[0]}" ${was.includes("L"+k[0])?"open":""}><summary>${CHV}${k[2]} <em>${P.read[k[0]]?CHK+" Learned, ":""}${mc(byS(k[0]))}/${byS(k[0]).length} mastered</em></summary><div class="les"><div class="stack">${k[3]}</div><div class="stack">${k[4]}<div class="row"><button class="go" data-a="skill" data-v="${k[0]}">Quiz me on this</button><button data-a="read" data-v="${k[0]}">${P.read[k[0]]?"Mark as not learned":"Mark as learned"}</button></div></div></div></details>`).join("")+`</div></div>`).join("")}
 const ses=(ids,label)=>({ids,label,ord:Object.fromEntries(ids.map(i=>[i,shuf([0,1,2,3])])),ans:{},flag:{},i:0});
 const opts=(S,q,reveal)=>`<div class="opts">${S.ord[q.id].map((o,n)=>{const a=S.ans[q.id],c=reveal?(o===0?"ok":a===o?"no":""):a===o?"sel":"";return`<button data-a="ans" data-v="${o}" class="${c}" ${reveal?"disabled":`aria-pressed="${a===o}"`}><b class="k">${c==="ok"?CHK:c==="no"?CRS:"ABCD"[n]}</b><span>${q.o[o]}${reveal&&o===0?" (correct)":reveal&&a===o?" (your answer)":""}</span></button>`}).join("")}</div>`;
-const weak=n=>shuf(IDS).sort((a,b)=>{const w=i=>!P.q[i]?1:P.q[i][2]?2:0;return w(a)-w(b)}).slice(0,n);
+const rank=i=>!P.q[i]?1:P.q[i][2]?2:0,weak=n=>shuf(IDS).sort((a,b)=>rank(a)-rank(b)).slice(0,n);
+// The daily five is chosen once a day and kept with the open sets: missed first, then unseen, each time from the domain with the fewest so far
+const day=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,"0")).join("-")},todays=()=>X.five?.day===day()?X.five:null,answered=v=>v?Object.keys(v.ans).length:0;
+const pickFive=()=>{const n=DOM.map(()=>0),left=shuf(IDS),r=[];while(r.length<5){left.sort((a,b)=>rank(a)-rank(b)||n[Q[a].d]-n[Q[b].d]);r.push(left.shift());n[Q[r.at(-1)].d]++}return r};
+const fiveName=()=>["Daily five","Continue today's five","Do today's five again"][Math.ceil(answered(todays())/5)+(answered(todays())===5)];
 function practice(){const S=X.pr,v=$("v-practice");
- if(!S){const miss=IDS.filter(i=>P.q[i]&&!P.q[i][2]).length;v.innerHTML=`<div class="stack"><h1>Practice with explanations</h1><p>You see why after every answer. A question counts as mastered when your latest answer to it is right.</p><div class="row"><button class="go" data-a="weak">10 questions, weakest first</button><button data-a="miss" ${miss?"":"disabled"}>Missed questions (${miss})</button></div></div><h2 class="gap">Practise one domain</h2><div class="pick">${DOM.map((d,i)=>`<button data-a="dom" data-v="${i}"><span>${d[0]}</span><small>${mc(byD(i))} of ${byD(i).length} mastered</small><div class="bar" aria-hidden="true"><i style="width:${mast(byD(i))*100}%"></i></div></button>`).join("")}</div>`;return}
+ if(!S){const miss=IDS.filter(i=>P.q[i]&&!P.q[i][2]).length;v.innerHTML=`<div class="stack"><h1>Practice with explanations</h1><p>You see why after every answer. A question counts as mastered when your latest answer to it is right.</p><div class="row"><button class="go" data-a="weak">10 questions, weakest first</button>${IDS.length<5?"":`<button data-a="five">${fiveName()}</button>`}<button data-a="miss" ${miss?"":"disabled"}>Missed questions (${miss})</button></div>${answered(todays())===5?`<p class="soft">Today's five: ${Object.values(X.five.ans).filter(a=>a===0).length} of 5 right.</p>`:""}</div><h2 class="gap">Practise one domain</h2><div class="pick">${DOM.map((d,i)=>`<button data-a="dom" data-v="${i}"><span>${d[0]}</span><small>${mc(byD(i))} of ${byD(i).length} mastered</small><div class="bar" aria-hidden="true"><i style="width:${mast(byD(i))*100}%"></i></div></button>`).join("")}</div>`;return}
  if(S.i>=S.ids.length){const r=S.ids.filter(i=>S.ans[i]===0).length,m=S.ids.filter(i=>S.ans[i]!==0);
-  v.innerHTML=`<div class="stack"><h1>${r} of ${S.ids.length} right</h1><p>${m.length?"Skills to revisit:":"Clean sheet. Try another domain or a mock."}</p><div class="row">${[...new Set(m.map(i=>Q[i].s))].map(s=>`<button data-a="open" data-v="${s}">${SK.find(k=>k[0]===s)[2]}</button>`).join("")}</div><div class="row"><button class="go" data-a="endpr" id="fin">Choose another set</button></div></div>`;return}
+  v.innerHTML=`<div class="stack"><h1>${r} of ${S.ids.length} right</h1><p>${m.length?"Skills to revisit:":"Clean sheet. Try another domain or a mock."}</p>${S.day?`<p class="soft">The next five come tomorrow.</p>`:""}<div class="row">${[...new Set(m.map(i=>Q[i].s))].map(s=>`<button data-a="open" data-v="${s}">${SK.find(k=>k[0]===s)[2]}</button>`).join("")}</div><div class="row"><button class="go" data-a="endpr" id="fin">Choose another set</button></div></div>`;return}
  const q=Q[S.ids[S.i]],done=q.id in S.ans,ok=S.ans[q.id]===0;
  v.innerHTML=`<div class="q"><div class="row split"><h1 class="label">${S.label}</h1><button data-a="endpr">End set</button></div><div class="stack"><div class="bar step" aria-hidden="true"><i style="width:${(S.i+done)/S.ids.length*100}%"></i></div><span class="soft">Question ${S.i+1} of ${S.ids.length}</span></div><h2 id="qh" tabindex="-1">${q.t}</h2>${opts(S,q,done)}${done?`<div class="why ${ok?"y":"n"}" role="status"><p><b>${ok?"Right.":"Not this one."}</b> ${q.w}</p><p class="soft">Skill: ${SK.find(k=>k[0]===q.s)[2]}</p><div class="row"><button class="go" data-a="nx" id="nx">${S.i+1<S.ids.length?"Next question":"See results"}</button></div></div>`:""}</div>`}
 function drills(){const S=X.dr,v=$("v-drills");
@@ -381,11 +386,12 @@ const begin=(ids,l)=>{X.pr=ses(ids,l);save();go("practice")};
 const A={
  next(){const n=nx();n?A.open(n[0]):go("mock")},
  open(s){if(shell)return tell({type:"course:open",lesson:s});go("learn");setTimeout(()=>{const e=$("L"+s);if(e){e.open=true;e.scrollIntoView({block:"start"});e.firstElementChild.focus({preventScroll:true})}},60)},
+ five(){let v=todays();if(!v||answered(v)===5)v=X.five={day:day(),ids:v?v.ids:pickFive(),ans:{}};X.pr={...ses(v.ids,"Daily five"),ans:{...v.ans},i:answered(v),day:v.day};save();go("practice")},
  weak(){begin(weak(10),"Weakest first")},miss(){const k=X.mk?.done?X.mk:null,lack=new Set(k&&cur()==="mock"?k.ids.filter(i=>!IDS.includes(i)&&k.ans[i]!==0).map(i=>Q[i].s):[]),m=IDS.filter(i=>lack.size?lack.has(Q[i].s):P.q[i]&&!P.q[i][2]||k&&k.ids.includes(i)&&!(i in k.ans));X.mk?.done&&delete X.mk;m.length?begin(shuf(m),lack.size?"Skills to revisit":"Missed questions"):go("practice")},
  dom(d){begin(shuf(byD(+d)),DOM[d][0])},skill(s){begin(shuf(byS(s)),SK.find(k=>k[0]===s)[2])},
  read(s){P.read[s]?delete P.read[s]:P.read[s]=Date.now();save();learn();document.querySelector(`#L${s} [data-a=read]`)?.focus()},
  ans(o){if(cur()==="mock"){const S=X.mk;S.ans[S.ids[S.i]]=+o;S.ask=S.quit=0;save();mock();$("nx")?.focus({preventScroll:true});return}
-  const S=X.pr,i=S.ids[S.i];if(i in S.ans)return;S.ans[i]=+o;rec(i,+o===0);save();practice();$("nx")?.focus()},
+  const S=X.pr,i=S.ids[S.i];if(i in S.ans)return;S.ans[i]=+o;if(S.day&&S.day===X.five?.day)X.five.ans[i]=+o;rec(i,+o===0);save();practice();$("nx")?.focus()},
  nx(){X.pr.i++;save();practice();scrollTo(0,0);($("fin")||$("qh"))?.focus()},endpr(){delete X.pr;save();draw()},
  dr(id){const d=DR.find(x=>x[0]===id);X.dr={id,i:0,r:0,p:null,ord:shuf(d[4].map((_,i)=>i))};save();draw()},
  dp(p){const S=X.dr,d=DR.find(x=>x[0]===S.id);if(S.p!=null)return;S.p=+p;if(+p===d[4][S.ord[S.i]][1])S.r++;save();drills();$("nx")?.focus()},
@@ -402,11 +408,11 @@ document.addEventListener("click",e=>{const l=shell&&e.target.closest('a[href^="
 $("date").addEventListener("change",e=>{P.date=e.target.value;P.dt=Date.now();save();today()});
 addEventListener("hashchange",()=>{draw();scrollTo(0,0)});
 setInterval(()=>{const S=X.mk;if(!S||S.done)return;const s=Math.round((S.end-Date.now())/1000);if(s<=0)finish();else if($("clock"))$("clock").textContent=fmt(s)},1000);
-function okSes(x){const r={},s=S=>S&&Array.isArray(S.ids)&&S.ids.every(i=>Q[i]&&Array.isArray(S.ord?.[i]))&&S.ans&&S.flag;if(s(x?.pr))r.pr=x.pr;if(s(x?.mk))r.mk=x.mk;if(x?.dr&&DR.some(d=>d[0]===x.dr.id&&d[4].length===x.dr.ord?.length))r.dr=x.dr;return r}
+function okSes(x){const r={},s=S=>S&&Array.isArray(S.ids)&&S.ids.every(i=>Q[i]&&Array.isArray(S.ord?.[i]))&&S.ans&&S.flag;if(s(x?.pr))r.pr=x.pr;if(s(x?.mk))r.mk=x.mk;const v=x?.five;if(typeof v?.day=="string"&&Array.isArray(v.ids)&&v.ids.length===5&&v.ids.every(i=>IDS.includes(i))&&v.ans&&typeof v.ans=="object")r.five=v;if(x?.dr&&DR.some(d=>d[0]===x.dr.id&&d[4].length===x.dr.ord?.length))r.dr=x.dr;return r}
 function start(d){P=merge(LS.g(KEY+"-progress"),d?.P);X=okSes(d?.X||LS.g(KEY+"-session"));draw()}
 start();
 if(shell){$("sync").textContent="Progress is saved with this course in The Learning Lab.";
- addEventListener("message",e=>{if(e.source===parent&&e.data?.type==="course:load"){const d=e.data.data;if(e.data.merge){P=merge(P,d?.P);X=okSes({...d?.X,...X});save();draw();return}AT=e.data.at;start(d);if(cnt[e.data.lesson])A.skill(e.data.lesson)}});
+ addEventListener("message",e=>{if(e.source===parent&&e.data?.type==="course:load"){const d=e.data.data;if(e.data.merge){const a=X.five,b=okSes(d?.X).five;P=merge(P,d?.P);X=okSes({...d?.X,...X,five:b&&!(a&&a.day>=b.day)?b:a});save();draw();return}AT=e.data.at;start(d);if(cnt[e.data.lesson])A.skill(e.data.lesson)}});
  parent.postMessage({type:"course:ready"},"*")}
 }</script>
 </body></html>
