@@ -16,6 +16,9 @@ export default defineConfig(globalIgnores(["dist", "courses", "test-results"]), 
     "no-control-regex": "off",
     // Course files, backups and database rows are checked when they are read, not by their type
     "@typescript-eslint/no-explicit-any": "off",
-    "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", ignoreRestSiblings: true }],
+    "@typescript-eslint/no-unused-vars": [
+      "error",
+      { argsIgnorePattern: "^_", varsIgnorePattern: "^_", ignoreRestSiblings: true },
+    ],
   },
 });
