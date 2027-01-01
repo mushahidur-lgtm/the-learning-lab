@@ -3,6 +3,7 @@ import { Link, Route, Routes, useLocation } from "react-router";
 import { dismissUndo, proceed, useStore } from "./store.ts";
 import { RefusedChanges } from "./Refused.tsx";
 import { Drawer, Icon, PageHead, useDrawer, useMedia } from "./ui.tsx";
+import { Mascot } from "./Mascot.tsx";
 import { Brand, Sidebar } from "./Sidebar.tsx";
 import { Library } from "./Library.tsx";
 import { SignIn } from "./SignIn.tsx";
@@ -197,7 +198,7 @@ export function App() {
               <Route
                 path="*"
                 element={
-                  <Notice title="Page not found">
+                  <Notice title="Page not found" pip>
                     This address doesn't match a page. <Link to="/library">Open the library</Link>
                   </Notice>
                 }
@@ -215,11 +216,16 @@ export function useTitle(t: string) {
     document.title = `${t} | The Learning Lab`;
   }, [t]);
 }
-export function Notice({ title, children }: { title: string; children: React.ReactNode }) {
+export function Notice({ title, children, pip }: { title: string; children: React.ReactNode; pip?: boolean }) {
   useTitle(title);
   return (
     <div className="page">
       <PageHead title={title}>{children}</PageHead>
+      {pip && (
+        <div className="perch">
+          <Mascot mood="thinking" width={260} />
+        </div>
+      )}
     </div>
   );
 }

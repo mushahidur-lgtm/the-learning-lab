@@ -97,7 +97,7 @@ describe("layout", { concurrency: 3 }, () => {
           await p.waitForTimeout(150);
           if (
             colorScheme === "dark" &&
-            !(await p.evaluate(() => getComputedStyle(document.body).backgroundColor.startsWith("rgb(23,")))
+            !(await p.evaluate(() => getComputedStyle(document.body).backgroundColor.startsWith("rgb(29, 32, 68")))
           )
             bad.push(`${path}: not dark`);
           const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);

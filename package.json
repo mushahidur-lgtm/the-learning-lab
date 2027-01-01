@@ -18,8 +18,10 @@
     "docs": "node tests/e2e/build.ts && node tools/pictures.ts && node tools/docs.ts"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.1",
     "@fontsource-variable/inter": "^6.0.1",
     "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource/corben": "^6.0.1",
     "@supabase/supabase-js": "2.121.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

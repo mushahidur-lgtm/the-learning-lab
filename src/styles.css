@@ -19,7 +19,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 ::selection {
-  background: var(--sage);
+  background: var(--pick);
   color: var(--ink);
 }
 h1,
@@ -37,12 +37,12 @@ ol {
 }
 h1 {
   font: var(--t-title);
-  letter-spacing: -0.022em;
+  word-spacing: 0.08em;
   text-wrap: balance;
 }
 h2 {
   font: var(--t-section);
-  letter-spacing: -0.012em;
+  word-spacing: 0.08em;
   text-wrap: balance;
 }
 h3 {
@@ -71,7 +71,7 @@ select,
 textarea {
   font: inherit;
   color: inherit;
-  caret-color: var(--green);
+  caret-color: var(--plum);
 }
 button {
   cursor: pointer;
@@ -82,7 +82,7 @@ code {
   font-variant-ligatures: none;
 }
 :focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--plum);
   outline-offset: 2px;
   border-radius: var(--r-small);
 }
@@ -129,8 +129,8 @@ code {
   left: var(--s2);
   top: -80px;
   z-index: 9;
-  background: var(--green);
-  color: var(--on-green);
+  background: var(--plum);
+  color: var(--on-plum);
   padding: var(--s3) var(--s4);
   border-radius: var(--r);
 }
@@ -145,12 +145,12 @@ code {
   justify-content: center;
   gap: var(--s2);
   min-height: var(--hit);
-  padding: 10px 18px;
-  border: 1px solid var(--green);
+  padding: 9px 18px;
+  border: 2px solid var(--plum);
   border-radius: var(--r);
-  background: var(--green);
-  color: var(--on-green);
-  font-weight: 550;
+  background: var(--plum);
+  color: var(--on-plum);
+  font-weight: 650;
   line-height: 1.3;
   text-align: center;
   text-decoration: none;
@@ -160,8 +160,8 @@ code {
     color var(--quick);
 }
 .btn:hover {
-  background: var(--green-hover);
-  border-color: var(--green-hover);
+  background: var(--plum-hover);
+  border-color: var(--plum-hover);
 }
 .btn:active {
   transform: translateY(1px);
@@ -171,12 +171,11 @@ code {
 }
 .btn.two {
   background: var(--surface);
-  border-color: var(--control);
-  color: var(--ink);
+  color: var(--plum);
 }
 .btn.two:hover {
-  background: var(--wash);
-  border-color: var(--grey);
+  background: var(--pick);
+  border-color: var(--plum);
 }
 .btn:disabled {
   opacity: 0.55;
@@ -200,7 +199,7 @@ code {
 }
 .bare:hover {
   background: var(--wash);
-  color: var(--green);
+  color: var(--plum);
 }
 .buttons,
 .acts,
@@ -221,7 +220,7 @@ code {
   cursor: pointer;
 }
 .file:focus-within {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--plum);
   outline-offset: 2px;
 }
 .order {
@@ -263,12 +262,12 @@ code {
   stroke-width: 3;
 }
 .tick.on {
-  background: var(--green);
-  border-color: var(--green);
-  color: var(--on-green);
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--on-teal);
 }
 .tick.now {
-  border: 5px solid var(--green);
+  border: 5px solid var(--plum);
 }
 .medal {
   display: inline-grid;
@@ -277,8 +276,8 @@ code {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--gold);
-  color: var(--on-gold);
+  background: var(--spark);
+  color: var(--on-spark);
 }
 .medal .icon {
   width: 15px;
@@ -288,8 +287,8 @@ code {
   display: inline-block;
   padding: 3px 9px;
   border-radius: var(--r-small);
-  background: var(--sage);
-  color: var(--green);
+  background: var(--pick);
+  color: var(--plum);
   font-size: 13px;
   font-weight: 600;
 }
@@ -303,7 +302,7 @@ code {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--green);
+  background: var(--teal);
   transition: width var(--quick);
 }
 
@@ -326,7 +325,7 @@ main > .alert[role="status"] {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: var(--sage);
+  background: var(--pick);
 }
 .topbar ~ main > .alert[role="status"] {
   top: calc(var(--bar) - 1px);
@@ -341,7 +340,6 @@ main > .alert[role="status"] {
 .form > .notice {
   margin-bottom: 0;
 }
-.finished,
 .notice {
   display: flex;
   align-items: center;
@@ -349,7 +347,7 @@ main > .alert[role="status"] {
   margin-bottom: var(--s6);
   padding: var(--s3) var(--s4);
   border-radius: var(--r);
-  background: var(--sage);
+  background: var(--pick);
   font-weight: 500;
 }
 .error {
@@ -396,7 +394,6 @@ main > .alert[role="status"] {
   top: 0;
   height: 100dvh;
   overflow-y: auto;
-  border-right: 1px solid var(--rule);
   padding: var(--s4) var(--s3) var(--s8);
   scrollbar-width: thin;
 }
@@ -423,19 +420,32 @@ main > .alert[role="status"] {
   align-items: center;
   gap: 10px;
   min-height: 36px;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font: 700 16px/1.15 var(--head);
   text-decoration: none;
 }
-.logo {
-  width: 26px;
-  height: 10px;
+.face {
   flex: none;
-  fill: var(--green);
+  border-radius: 50%;
+}
+.pip {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+/* Something for Pip to stand on */
+.perch {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: var(--s8);
+  padding-inline: var(--s8);
+  border-bottom: 14px solid var(--wood);
+  box-shadow: inset 0 -5px 0 var(--wood-light);
+  border-radius: 0 0 3px 3px;
 }
 .side .brand {
+  gap: 8px;
   padding-left: 10px;
+  font-size: 14px;
   margin-bottom: 20px;
 }
 .topbar {
@@ -463,8 +473,8 @@ nav[aria-label="Main"] a,
   border: 0;
   border-radius: var(--r);
   background: none;
-  color: var(--grey);
-  font-size: 14px;
+  color: var(--ink);
+  font-size: 15px;
   font-weight: 500;
   text-align: start;
   text-decoration: none;
@@ -483,9 +493,9 @@ nav[aria-label="Main"] a:hover,
 }
 nav[aria-label="Main"] a.active,
 .tree a.active {
-  background: var(--sage);
-  color: var(--green);
-  font-weight: 600;
+  background: var(--surface);
+  color: var(--plum);
+  font-weight: 700;
 }
 .rail nav[aria-label="Main"] a {
   justify-content: center;
@@ -516,7 +526,7 @@ nav[aria-label="Library tree"] {
   font-size: 13px;
 }
 .treehead a.active {
-  color: var(--green);
+  color: var(--plum);
   font-weight: 600;
 }
 .branch .icon {
@@ -558,7 +568,7 @@ nav[aria-label="Library tree"] {
   box-shadow: var(--float);
 }
 .drawer::backdrop {
-  background: rgb(20 26 24 / 0.45);
+  background: var(--veil);
 }
 .drawer[open] {
   animation: from-left var(--quick);
@@ -658,7 +668,7 @@ nav[aria-label="Library tree"] {
   font-size: 14px;
 }
 .group > a {
-  color: var(--green);
+  color: var(--plum);
   font-weight: 500;
 }
 .group .soft .icon {
@@ -666,7 +676,7 @@ nav[aria-label="Library tree"] {
   height: 15px;
   vertical-align: -3px;
   margin-right: 3px;
-  color: var(--green);
+  color: var(--teal-ink);
 }
 .panel {
   background: var(--surface);
@@ -687,8 +697,8 @@ nav[aria-label="Library tree"] {
 .field textarea {
   width: 100%;
   min-height: var(--hit);
-  padding: 9px 12px;
-  border: 1px solid var(--control);
+  padding: 8px 12px;
+  border: 2px solid var(--control);
   border-radius: var(--r);
   background: var(--surface);
   font-size: 16px;
@@ -707,9 +717,9 @@ nav[aria-label="Library tree"] {
   border-color: var(--grey);
 }
 .field :is(input, select, textarea):focus {
-  outline: 2px solid var(--green);
-  outline-offset: -1px;
-  border-color: var(--green);
+  outline: 2px solid var(--plum);
+  outline-offset: 0;
+  border-color: var(--plum);
   border-radius: var(--r);
 }
 .field [aria-invalid] {
@@ -803,18 +813,18 @@ li.mod {
   gap: var(--s2);
   min-height: var(--hit);
   padding: 0 var(--s4);
-  border: 1px solid var(--control);
+  border: 2px solid var(--control);
   border-radius: var(--r);
   background: var(--surface);
   font-weight: 500;
   cursor: pointer;
 }
 .choices label:has(:checked) {
-  border-color: var(--green);
-  background: var(--sage);
+  border-color: var(--plum);
+  background: var(--pick);
 }
 .choices label:has(:focus-visible) {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--plum);
   outline-offset: 2px;
 }
 .choices input,
@@ -824,7 +834,7 @@ li.mod {
   width: 18px;
   height: 18px;
   margin: 0;
-  accent-color: var(--green);
+  accent-color: var(--plum);
 }
 .check {
   display: inline-flex;
@@ -974,7 +984,7 @@ li.mod {
   color: var(--grey-strong);
 }
 .row:hover .ttl b {
-  color: var(--green);
+  color: var(--plum);
 }
 .row:focus-visible {
   outline-offset: -3px;
@@ -1023,13 +1033,13 @@ li.mod {
 .track b {
   display: block;
   height: 100%;
-  background: var(--green);
+  background: var(--teal);
   transition: width var(--quick);
 }
 .wrule .now {
   box-shadow:
     0 0 0 1.5px var(--surface),
-    0 0 0 3px var(--green);
+    0 0 0 3px var(--plum);
 }
 .wchart {
   display: flex;
@@ -1068,7 +1078,7 @@ li.mod {
 }
 .wchart .now strong,
 .wchart .now .name {
-  color: var(--green);
+  color: var(--plum);
 }
 .wchart .now .name {
   font-weight: 600;
@@ -1205,8 +1215,8 @@ li.mod {
   border-color: var(--control);
 }
 .tabs a.active {
-  color: var(--green);
-  border-color: var(--green);
+  color: var(--plum);
+  border-color: var(--plum);
   font-weight: 600;
 }
 
@@ -1306,7 +1316,7 @@ li.mod {
   background: var(--track);
 }
 .map ol .done::before {
-  background: var(--green);
+  background: var(--teal);
 }
 .map > li:last-child li:last-child::before {
   right: 50%;
@@ -1329,15 +1339,15 @@ li.mod {
   background: var(--wash);
 }
 .done .stop {
-  border-color: var(--green);
-  background: var(--green);
-  color: var(--on-green);
+  border-color: var(--teal);
+  background: var(--teal);
+  color: var(--on-teal);
 }
 .done .stop:hover {
-  background: var(--green-hover);
+  background: var(--teal-ink);
 }
 .stop.next {
-  border: 5px solid var(--green);
+  border: 5px solid var(--plum);
 }
 .stop i {
   position: absolute;
@@ -1387,7 +1397,7 @@ li.mod {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--green);
+  background: var(--plum);
 }
 .aims h2 + p {
   margin-top: var(--s2);
@@ -1426,11 +1436,11 @@ li.mod {
   font-size: 14px;
 }
 .here {
-  color: var(--green);
+  color: var(--plum);
   font-weight: 600;
 }
 .lessons .next-up {
-  background: var(--sage);
+  background: var(--pick);
 }
 .next-up .n {
   color: var(--grey-strong);
@@ -1529,8 +1539,8 @@ summary:hover,
   color: var(--ink);
 }
 .outline a.active {
-  background: var(--sage);
-  color: var(--green);
+  background: var(--pick);
+  color: var(--plum);
   font-weight: 600;
 }
 .outline .tick {
@@ -1569,7 +1579,7 @@ summary:hover,
   margin-left: calc(-1 * var(--s2));
 }
 .actions .bare:hover {
-  color: var(--green);
+  color: var(--plum);
 }
 .prose {
   font: var(--t-reading);
@@ -1602,14 +1612,14 @@ summary:hover,
   color: var(--grey);
 }
 .prose a {
-  color: var(--green);
+  color: var(--plum);
 }
 /* The rule worth remembering */
 .prose blockquote {
   margin-inline: 0;
   padding: 20px var(--s6);
   border-radius: var(--r-card);
-  background: var(--sage);
+  background: var(--glow);
   font-size: 18px;
   font-weight: 550;
   line-height: 1.5;
@@ -1625,7 +1635,7 @@ summary:hover,
   margin-top: var(--s2);
 }
 .callout.tip {
-  background: var(--sage);
+  background: var(--right);
   border-color: transparent;
 }
 .callout.warning {
@@ -1642,7 +1652,7 @@ summary:hover,
   gap: var(--s2);
   font-size: 14px;
   font-weight: 600;
-  color: var(--green);
+  color: var(--plum);
 }
 .warning .kind {
   color: var(--danger);
@@ -1716,7 +1726,7 @@ td:first-child {
   text-decoration: none;
 }
 .toc a:hover {
-  color: var(--green);
+  color: var(--plum);
 }
 .drill {
   margin-top: var(--s8);
@@ -1742,7 +1752,7 @@ td:first-child {
   margin-top: var(--s8);
   padding: var(--s3) var(--s3) var(--s3) var(--s4);
   border-radius: var(--r-card);
-  background: var(--sage);
+  background: var(--right);
   font-weight: 600;
 }
 .isdone .soft {
@@ -1766,7 +1776,7 @@ td:first-child {
   text-decoration: none;
 }
 .prev:hover .way {
-  color: var(--green);
+  color: var(--plum);
 }
 .way {
   display: flex;
@@ -1830,8 +1840,8 @@ td:first-child {
   border-color: var(--grey);
 }
 .opt.right {
-  background: var(--sage);
-  border-color: var(--green);
+  background: var(--right);
+  border-color: var(--teal);
   font-weight: 500;
 }
 .opt.picked {
@@ -1845,7 +1855,7 @@ td:first-child {
   flex: none;
   font-size: 14px;
   font-weight: 600;
-  color: var(--green);
+  color: var(--teal-ink);
 }
 .picked .verdict {
   color: var(--danger);
@@ -2031,15 +2041,15 @@ main:has(> .frame) {
   }
   .study .pn .btn,
   .study .pn .btn:hover {
-    background: var(--green);
-    color: var(--on-green);
+    background: var(--plum);
+    color: var(--on-plum);
     font-weight: 600;
   }
   .study .pn > :focus-visible {
     outline-offset: -5px;
   }
   .study .pn .btn:focus-visible {
-    outline-color: var(--on-green);
+    outline-color: var(--on-plum);
   }
 }
 @media (max-width: 640px) {
@@ -2229,7 +2239,7 @@ main:has(> .frame) {
   list-style: disc;
 }
 .qr {
-  background: #fff;
+  background: var(--qr);
   border-radius: var(--r);
   padding: var(--s2);
   box-sizing: content-box;

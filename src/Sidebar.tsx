@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { NavLink } from "react-router";
 import type { Category, Course } from "./model.ts";
+import { PipFace } from "./Mascot.tsx";
 import { Icon } from "./ui.tsx";
 
 const GLOBAL = [
@@ -14,10 +15,7 @@ const GLOBAL = [
 ] as const;
 export const Brand = () => (
   <>
-    <svg className="logo" viewBox="0 0 26 10" aria-hidden="true">
-      <path d="M0 0h12v10H0z" />
-      <path d="M14 0h7v10h-7zM23 0h3v10h-3z" opacity=".4" />
-    </svg>
+    <PipFace />
     <span>The Learning Lab</span>
   </>
 );
