@@ -8,7 +8,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { badFile, isObj, lessonsOf, longDay, readPackage, slugify, weightText, type Module } from "../src/model.ts";
+import { badFile, canon, isObj, lessonsOf, longDay, readPackage, slugify, weightText, type Module } from "../src/model.ts";
 
 export type Question = { id: string; lesson: string; question: string; /** The right one first. The page mixes them */ answers: string[]; why: string };
 export type Practice = {
@@ -132,6 +132,8 @@ function look(dir: string): Loaded {
   }
   const exams = list(practice.mock?.exams), pool = own.length ? own : bank, share = shares(mods);
   if (!exams.length) stop("There is no mock exam. Add one under \"mock\", \"exams\".");
+  const named = exams.map(e => ({ name: e.name, minutes: e.minutes }));
+  if (canon(named) !== canon(list(raw.mock).map(e => ({ name: e.name, minutes: e.minutes })))) errors.push(`course.json should name the same mock exams as practice.json, so that a study plan can make time for them. Write: "mock": ${JSON.stringify(named)}`);
   if (!own.length) soft("The mock exam has no questions of its own, so it asks the ones from Practice.");
   if (new Set(exams.map(e => e.questions)).size < exams.length) stop("Two mock exams have the same number of questions. Give each its own size.");
   for (const e of exams) {

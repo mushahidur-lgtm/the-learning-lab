@@ -14,7 +14,7 @@ for (const x of [s, hand]) await x.d.pg.query("delete from public.categories"); 
 test("an empty library fits every size, with no accessibility faults", async () => {
   await Promise.all(([["light", 1280], ["dark", 390]] as const).map(async ([colorScheme, width]) => {
     const p = await s.device({ viewport: { width, height: 844 }, colorScheme }); await p.addInitScript(t => localStorage.setItem("learning-lab-theme", t), colorScheme);
-    for (const path of ["/", "/library", "/add", "/help"]) {
+    for (const path of ["/", "/library", "/add", "/help", "/plan"]) {
       await p.goto(path); await p.locator("main h1").waitFor(); await p.locator(".wait, .loading").waitFor({ state: "detached" });
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} is too wide`); await p.evaluate(axe);
       assert.deepEqual(await p.evaluate(() => (globalThis as any).axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"] }).then((r: any) => r.violations.flatMap((v: any) => v.nodes.map((n: any) => `${v.id}: ${n.html.slice(0, 120)}`)))), [], path);
@@ -32,11 +32,27 @@ test("from an empty library to a first course, a first lesson and a backup, each
   assert.deepEqual((await s.rows("categories")).map(c => c.title).sort(), ["Certifications", "Knots"]);
   await p.getByRole("link", { name: "Open course" }).click(); await p.waitForURL("**/c/one"); await p.goto("/"); await ticked(1);
   await card.getByRole("link", { name: "Finish a first lesson" }).click(); await p.getByRole("button", { name: /^Mark done/ }).click(); await p.goto("/"); await ticked(2);
+  await card.getByRole("link", { name: "Plan study time" }).click(); const plan = p.waitForEvent("download"); await p.getByRole("button", { name: "Download calendar file" }).click(); await plan; await p.goto("/"); await ticked(3);
   await card.getByRole("link", { name: "Download a backup" }).click(); const got = p.waitForEvent("download"); await p.getByRole("button", { name: "Download a backup" }).click(); await got;
-  await p.goto("/"); await ticked(3);
+  await p.goto("/"); await ticked(4);
   await card.getByRole("button", { name: "Hide" }).click(); await card.waitFor({ state: "detached" }); await p.getByText("bring it back in Settings").waitFor(); assert.equal(await p.evaluate(() => document.activeElement?.id), "main");
   await p.reload(); await p.getByRole("heading", { name: "Your library" }).waitFor(); assert.equal(await card.count(), 0);
-  await p.goto("/settings"); await p.getByLabel("Show the Get started card").check(); await p.goto("/"); await ticked(3);
+  await p.goto("/settings"); await p.getByLabel("Show the Get started card").check(); await p.goto("/"); await ticked(4);
+});
+
+test("after an import, study time is planned, previewed and downloaded, and the choices are kept", async () => {
+  mkdirSync(join(dir, "plan")); writeFileSync(join(dir, "plan", "course.json"), JSON.stringify({ format: 1, id: "plan", code: "AI-1", title: "Plan", mock: [{ name: "Full mock", minutes: 103 }], modules: [{ id: "m", title: "M", lessons: Array.from({ length: 8 }, (_, i) => ({ id: "l" + (i + 1), title: i ? "Lesson " + (i + 1) : "Été, start; go" })) }] }));
+  const p = await s.device({ timezoneId: "America/New_York" }); await p.clock.setFixedTime(new Date("2027-03-01T15:00:00Z")); await p.goto("/add"); await p.getByLabel("Choose folder").setInputFiles(join(dir, "plan")); await p.getByRole("button", { name: "Import 1 course" }).click();
+  await p.getByRole("link", { name: "Plan study time" }).click(); await p.waitForURL("**/plan?course=plan"); const rows = p.locator(".plan li"), count = (n: number) => until(async () => await rows.count() === n, `${n} sessions`);
+  await count(6); assert.match(await rows.first().innerText(), /Wed, March 3, 2027, 7:00.PM to 7:45.PM\s+Study AI-1: lessons 1-2\s+1\. Été, start; go, 2\. Lesson 2/); assert.match(await rows.last().innerText(), /7:00.PM to 8:43.PM\s+Mock exam AI-1: Full mock/);
+  const google = new URL((await rows.first().getByRole("link", { name: /^Add to Google Calendar/ }).getAttribute("href"))!); assert.deepEqual([google.host, google.searchParams.get("dates")], ["calendar.google.com", "20270304T000000Z/20270304T004500Z"]);
+  await p.getByLabel("Exam date").fill("2027-03-10"); await p.getByText(/^3 sessions don't fit/).waitFor(); await count(3); await p.getByRole("button", { name: "Change the plan" }).focus(); await p.keyboard.press("Enter"); await count(6); assert.equal(await p.getByText(/don't fit/).count(), 0);
+  await p.getByLabel("Exam date").fill(""); await p.getByRole("checkbox", { name: "Sunday" }).check(); await p.getByLabel("Reminder").selectOption("60"); await p.reload(); await rows.first().waitFor(); assert.ok(await p.getByRole("checkbox", { name: "Sunday" }).isChecked()); assert.equal(await p.getByLabel("Reminder").inputValue(), "60");
+  const wait = p.waitForEvent("download"), shown = await rows.count(); await p.getByRole("button", { name: "Download calendar file" }).click(); const got = await wait, file = readFileSync(await got.path(), "utf8"); assert.equal(got.suggestedFilename(), "plan-study-plan.ics");
+  assert.equal(file.split("BEGIN:VEVENT\r\n").length - 1, shown); assert.match(file, /SUMMARY:Study AI-1: lessons 1-2\r\n/); assert.match(file, /TRIGGER:-PT60M/); assert.match(file.replaceAll("\r\n ", ""), /1\. Été\\, start\\; go/); const link = file.replaceAll("\r\n ", "").match(/URL:(\S+)/)![1];
+  await p.goto(link); await p.getByRole("heading", { name: "Été, start; go" }).waitFor(); await p.goto("/plan?course=plan");
+  for (const d of ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]) await p.getByRole("checkbox", { name: d }).uncheck(); await p.getByText("Choose at least one day.").waitFor(); await count(0);
+  await s.d.pg.query("delete from public.courses where slug = 'plan'");
 });
 
 test("a course started by hand in an empty library makes its category, once", async () => {
@@ -49,7 +65,7 @@ test("a course started by hand in an empty library makes its category, once", as
 
 test("the Claude Code choice copies a prompt with the topic, and Help is in the menu", async () => {
   const p = await hand.device({ permissions: ["clipboard-read", "clipboard-write"] }); await p.goto("/help"); await p.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Help" }).waitFor();
-  for (const h of ["Add a course", "Study", "Practise", "Revise", "Back up"]) await p.getByRole("heading", { name: h, exact: true }).waitFor();
+  for (const h of ["Add a course", "Study", "Practise", "Revise", "Plan in a calendar", "Back up"]) await p.getByRole("heading", { name: h, exact: true }).waitFor();
   await p.goto("/add"); const copy = p.getByRole("button", { name: "Copy prompt" }); assert.equal(await p.getByLabel("Prompt").count(), 0);
   await p.getByLabel("Exam code or topic").fill("AZ-900"); await p.getByLabel("Official link").fill("https://example.test/az"); await copy.click(); await p.getByText("Copied").waitFor();
   const text = (await p.evaluate(() => navigator.clipboard.readText())).replaceAll("\r\n", "\n"); assert.equal(text, await p.getByLabel("Prompt").inputValue()); assert.match(text, /AZ-900\nOfficial outline: https:\/\/example\.test\/az/);

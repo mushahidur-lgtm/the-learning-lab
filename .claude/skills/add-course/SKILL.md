@@ -56,6 +56,7 @@ az-900/
     "official": true,
     "checked": "2026-12-31"
   },
+  "mock": [{ "name": "Full mock", "minutes": 60 }],
   "objectives": ["What the learner can do afterwards"],
   "prerequisites": ["What the learner should know first"],
   "modules": [
@@ -129,6 +130,7 @@ az-900/
 - Write at least three questions for every lesson, with four answers each. Put the right answer first: the page mixes them.
 - Keep the four answers about the same length. The check fails if the right one is the single longest in more than 35% of the questions, in Practice or in the mock exam.
 - Give every question an `id` that no other has. If you update a course, keep the ids and the order of the answers, because results are saved against them.
+- Name each mock exam and its minutes in `course.json` too, under `mock`, so that a study plan can make time for it.
 - The mock exam has questions of its own, never the ones from Practice. Write as many as its largest size asks, with the share of each module equal to its exam weight. Aim for the length of the real exam, up to 60.
 - Give the course two to four sorting drills with six to ten items each.
 - Everything here is plain text, without Markdown or HTML. Put in `facts` only what the official source says, or leave `about` out.

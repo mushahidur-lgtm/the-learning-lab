@@ -43,7 +43,7 @@ export function Import({ group }: { group?: string }) {
         {go.error}
         <p className="sr" role="status">{go.busy ? step.replace(/\d+ of /, "") : ""}</p>
         {done.length ? <div><p role="status">{n(done.length, "course")} imported.</p>
-            <div className="buttons">{done.map(id => <Link key={id} className="btn two" to={`/c/${id}`}>{done.length === 1 ? "Open course" : `Open ${courses.find(c => c.id === id)?.code ?? id}`}</Link>)}</div></div>
+            <div className="buttons">{done.map(id => <Link key={id} className="btn two" to={`/c/${id}`}>{done.length === 1 ? "Open course" : `Open ${courses.find(c => c.id === id)?.code ?? id}`}</Link>)}<Link className="btn two" to={`/plan?course=${done[0]}`}>Plan study time</Link></div></div>
           : todo.length === 0 ? <p role="status">Your library already has all of this.</p>
           : <div className="buttons"><button className="btn" disabled={go.busy || !chosen.length || (homeless && !at.named)} onClick={() => go.run(async () => setDone(await importPackages(chosen.map(c => c.found), at.place, setStep)))}>{go.busy ? step || "Importing" : `Import ${n(chosen.length, "course")}`}</button>
             <button className="btn two" disabled={go.busy} onClick={() => setList(undefined)}>Cancel</button></div>}

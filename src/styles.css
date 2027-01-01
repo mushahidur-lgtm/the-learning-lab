@@ -351,3 +351,10 @@ main:has(> .frame) { display: flex; flex-direction: column; height: 100dvh; } .s
 .line .step .tick + a:not(.bare) { text-decoration: underline; }
 .form > .form { width: 100%; margin-top: 0; }
 .form [role="status"] + .buttons { margin-top: var(--s4); }
+
+/* ---------- Plan study time ---------- */
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--s6) var(--s4); align-items: start; width: 100%; }
+.choices legend:not(.sr) { margin-bottom: 6px; padding: 0; font-size: 14px; font-weight: 500; } .choices .error { flex-basis: 100%; font-size: 14px; }
+.plan .line { padding-block: var(--s3); } .plan .line > div { flex: 1 1 320px; } .buttons + .plan, .notice + .buttons, p + .notice { margin-top: var(--s4); } .plan .bare { margin: 0; }
+.notice > div > p + p { margin-top: var(--s1); } .notice > div > .btn { margin-top: var(--s3); }
+.help h3 { margin-top: var(--s6); } .help h3 + p { margin-top: var(--s1); }

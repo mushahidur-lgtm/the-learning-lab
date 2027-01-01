@@ -22,6 +22,9 @@ export function Help() {
         <p>For any course, <b>Tutor</b> gives you instructions to paste into Claude, which then asks you questions.</p></Part>
       <Part title="Revise" to="/revision" go="Revision">
         <p>A finished lesson comes back when it is time to look at it again. Say <b>Knew it</b> or <b>Need more work</b>, and that sets the next date.</p></Part>
+      <Part title="Plan in a calendar" to="/plan" go="Plan study time">
+        <p>Choose your days and times, and see each session with its lessons before anything is made. Add your exam date, and the plan says whether it all fits.</p>
+        <p>Then download one file for Google Calendar, Outlook or Apple Calendar, or add single sessions to Google Calendar. The page explains how to import the file.</p></Part>
       <Part title="Back up" to="/settings" go="Settings">
         <p>In Settings, under <b>Your data</b>, choose <b>Download a backup</b> now and then. The free database plan keeps no backups of its own.</p>
         <p><b>Restore a backup</b> only adds what is missing. It never replaces what you have.</p></Part>

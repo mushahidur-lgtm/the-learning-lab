@@ -21,7 +21,7 @@ export function Dashboard() {
   const lessons = courses.reduce((n, c) => n + stats(c, progress[c.id] ?? EMPTY).done, 0), hour = new Date().getHours();
   return (
     <div className="page">
-      <PageHead title={hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"}>
+      <PageHead title={hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"} acts={courses.length > 0 && <Link className="btn two" to="/plan">Plan study time</Link>}>
         {now ? `You're on lesson ${lesson} of ${s.total} in ${now.code}.` : courses.length ? "Nothing in progress. Pick a course and its next lesson will be waiting here." : "Your library is empty. Add a course, and its next lesson will be waiting here."}
         {!now && <> <Link className="btn" to={courses.length ? "/library" : "/add"}>{courses.length ? "Open the library" : "Add a course"}</Link></>}
       </PageHead>

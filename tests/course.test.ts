@@ -69,7 +69,7 @@ test("each mistake is found and explained in plain words", () => {
     [/longest.*Practice.*3 of 6/, (_c, p) => { for (const q of p.questions.slice(0, 3)) q.answers[0] = "a right answer that is longest"; }],
     [/longest.*mock.*2 of 4/, (_c, p) => { for (const q of p.mock.questions.slice(0, 2)) q.answers[0] = "a right answer that is longest"; }],
     [/mock.*its own/, (_c, p) => { delete p.mock.questions; }], [/also in Practice/, (_c, p) => { p.mock.questions[0].question = p.questions[1].question; }], [/"Mock" asks 9/, (_c, p) => { p.mock.exams[0].questions = 9; }],
-    [/drill/, (_c, p) => { p.drills.sets = []; }], [/Sort.*"Maybe"/, (_c, p) => { p.drills.sets[0].items[0].answer = "Maybe"; }],
+    [/course\.json.*"mock"/, c => { c.mock[0].minutes = 9; }], [/course\.json.*"mock"/, c => { delete c.mock; }], [/drill/, (_c, p) => { p.drills.sets = []; }], [/Sort.*"Maybe"/, (_c, p) => { p.drills.sets[0].items[0].answer = "Maybe"; }],
     [/Worked example/, (_c, _p, f) => { f["lessons/a.md"] = f["lessons/a.md"].replace("## Worked example", "Example"); }],
   ];
   for (const [why, spoil] of cases) { const { errors } = checked(spoil); assert.ok(errors.some(e => why.test(e)), `${why} isn't in ${JSON.stringify(errors)}`); }

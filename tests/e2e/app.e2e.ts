@@ -16,7 +16,7 @@ await s.d.as(s.me, async q => {
   await q("insert into public.study_sessions (course_id, started_at, ended_at) values ($1, now() - interval '80 minutes', now() - interval '40 minutes')", [A]);
   await q("insert into public.paths (title) values ('Path')");
 });
-const PAGES = ["/", "/library", "/revision", "/tutor", "/paths", "/settings", "/organise", "/add", "/help", "/c/ccao-f", "/c/ccao-f/guide", "/c/ccao-f/l/s1", "/c/ccao-f/edit", "/c/ccao-f/practice"];
+const PAGES = ["/", "/library", "/revision", "/tutor", "/paths", "/settings", "/organise", "/add", "/help", "/plan?course=ccao-f", "/c/ccao-f", "/c/ccao-f/guide", "/c/ccao-f/l/s1", "/c/ccao-f/edit", "/c/ccao-f/practice"];
 /** Presses a key until something matching has the focus. */
 const tabTo = async (p: Page, name: RegExp, key = "Tab") => { for (let i = 0; i < 80; i++) { await p.keyboard.press(key); if (name.test(await p.evaluate(() => document.activeElement === document.body ? "" : (document.activeElement as HTMLElement | null)?.getAttribute("aria-label") ?? (document.activeElement as any)?.labels?.[0]?.textContent ?? document.activeElement?.textContent ?? ""))) return; } throw new Error(`Tab never reached ${name}`); };
 

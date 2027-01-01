@@ -6,11 +6,13 @@ export type Module = { id: string; title: string; weight?: [number, number]; les
 export type Manifest = {
   modules: Module[]; entry?: string; entryLabel?: string; objectives?: string[]; prerequisites?: string[];
   source?: { label: string; url?: string; official: boolean; checked: string };
+  /** The mock exams on its practice page, so that a study plan can make time for them */
+  mock?: { name: string; minutes: number }[];
   /** When the owner last checked the lesson text against the source, and what they found */
   review?: { on: string; note?: string };
 };
 /** What of a course is kept in its manifest. An edit starts from this, so fields it doesn't know about survive. */
-export const manifestFields = ({ modules, entry, entryLabel, objectives, prerequisites, source, review }: Manifest): Manifest => ({ modules, entry, entryLabel, objectives, prerequisites, source, review });
+export const manifestFields = ({ modules, entry, entryLabel, objectives, prerequisites, source, review, mock }: Manifest): Manifest => ({ modules, entry, entryLabel, objectives, prerequisites, source, review, mock });
 /** `id` is the short name in addresses and never changes; `uuid` is the database key. */
 export type Course = Manifest & {
   id: string; uuid: string; code: string; title: string; description: string; type: "standard" | "interactive";
@@ -135,8 +137,9 @@ export function readPackage(raw: unknown, files: Set<string>) {
     };
   });
   const s = raw.source, type: Course["type"] = raw.type === "interactive" ? "interactive" : "standard";
+  const mock = (Array.isArray(raw.mock) ? raw.mock : []).filter(m => typeof m?.name === "string" && m.name.trim() && m.minutes > 0 && m.minutes <= 600).slice(0, 10).map(m => ({ name: m.name.trim().slice(0, 120), minutes: Number(m.minutes) }));
   const manifest: Manifest = {
-    modules, ...(type === "interactive" && { entry: file(raw.entry) }), ...(typeof raw.entryLabel === "string" && { entryLabel: raw.entryLabel }),
+    modules, ...(mock.length > 0 && { mock }), ...(type === "interactive" && { entry: file(raw.entry) }), ...(typeof raw.entryLabel === "string" && { entryLabel: raw.entryLabel }),
     ...(list(raw.objectives) && { objectives: list(raw.objectives) }), ...(list(raw.prerequisites) && { prerequisites: list(raw.prerequisites) }),
     ...(isObj(s) && typeof s.label === "string" && { source: { label: s.label, ...(typeof s.url === "string" && /^https:\/\//.test(s.url) && { url: s.url }), official: s.official === true, checked: String(s.checked ?? "") } }),
     ...(isObj(raw.review) && longDay(String(raw.review.on)) && { review: { on: String(raw.review.on), ...(typeof raw.review.note === "string" && raw.review.note.trim() && { note: raw.review.note.trim().slice(0, 500) }) } }),

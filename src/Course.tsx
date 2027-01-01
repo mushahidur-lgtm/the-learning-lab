@@ -61,6 +61,7 @@ function Overview({ course, p }: { course: Course; p: CourseProgress }) {
           {!s.next && s.total > 0 && (course.entry
             ? <Link className="btn" to={`/c/${course.id}/practice`}>Go to {(course.entryLabel ?? "practice").toLowerCase()}</Link>
             : <Link className="btn" to={`/c/${course.id}/l/${order[0].id}`}>Review from lesson 1</Link>)}
+          {s.total > 0 && <Link className="btn two" to={`/plan?course=${course.id}`}>Plan study time</Link>}
           {!s.total && <Link className="btn" to={`/c/${course.id}/edit`}>Add modules and lessons</Link>}
         </div>
         {s.total > 0 && !notes && <p className="soft">Outline only. There are no lesson notes yet.</p>}

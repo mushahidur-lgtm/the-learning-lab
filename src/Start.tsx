@@ -5,7 +5,7 @@ import { useData, useStore } from "./store.ts";
 import { remember, remembered } from "./remembered.ts";
 import { Tick } from "./ui.tsx";
 
-/** First steps on the dashboard. Ticks come from the library; only the backup is remembered by this browser. */
+/** First steps on the dashboard. Ticks come from the library; the plan and the backup are remembered by this browser. */
 export function GetStarted() {
   const { courses, progress } = useData(), user = useStore().user?.id, [hidden, hide] = useState(() => remembered(user, "no-start")), [said, say] = useState(false);
   const empty = !courses.length, all = courses.map(c => ({ c, s: stats(c, progress[c.id] ?? EMPTY) })), first = all.find(x => x.s.started && x.s.next) ?? all.find(x => x.s.next);
@@ -13,6 +13,7 @@ export function GetStarted() {
   const steps = [
     { name: "Add a course", done: !empty, to: "/add" },
     { name: "Finish a first lesson", done: all.some(x => x.s.done > 0), to: first ? `/c/${first.c.id}/l/${first.s.next!.id}` : "/library" },
+    { name: "Plan study time", done: remembered(user, "plan"), to: "/plan" },
     { name: "Download a backup", done: remembered(user, "backup"), to: "/settings" },
   ];
   return (

@@ -12,6 +12,7 @@ const page = <K extends string>(get: () => Promise<Record<K, ComponentType>>, na
 const manage = () => import("./Manage.tsx"), study = () => import("./Study.tsx"), account = () => import("./Account.tsx");
 const Revision = lazy(page(() => import("./Revision.tsx"), "Revision"));
 const Tutor = lazy(page(() => import("./Tutor.tsx"), "Tutor"));
+const PlanTime = lazy(page(() => import("./Plan.tsx"), "PlanTime"));
 const Help = lazy(page(() => import("./Help.tsx"), "Help"));
 const Organise = lazy(page(manage, "Organise")), AddCourse = lazy(page(manage, "AddCourse"));
 const Dashboard = lazy(page(study, "Dashboard")), Paths = lazy(page(study, "Paths")), Settings = lazy(page(account, "Settings"));
@@ -80,6 +81,7 @@ export function App() {
               <Route path="/settings" element={<Settings />} />
               <Route path="/organise" element={<Organise />} />
               <Route path="/add" element={<AddCourse />} />
+              <Route path="/plan" element={<PlanTime />} />
               <Route path="/help" element={<Help />} />
               <Route path="*" element={<Notice title="Page not found">This address doesn't match a page. <Link to="/library">Open the library</Link></Notice>} />
             </Routes></Suspense>}

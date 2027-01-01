@@ -82,20 +82,21 @@ Notes:
 
 ## Step 6. Add study time to the calendar
 
-- [ ] a) "Plan study time" on the course overview, the dashboard and the page after an import.
-- [ ] b) The form, with sensible defaults.
-- [ ] c) A preview: lessons in order, then revision, then mocks. It says when the plan doesn't fit, and what would.
-- [ ] d) "Download calendar file", and "Add to Google Calendar" beside each session. Short import instructions.
-- [ ] e) Clear titles, lesson names, a link to the first lesson, and the reminder.
-- [ ] f) An `.ics` file that follows RFC 5545, made in the browser, with times in UTC.
-- [ ] g) A stable UID for each session, and a line on deleting old events first.
-- [ ] h) Settings kept in this browser only.
-- [ ] i) Tests: clock changes, commas and accents, long titles, a plan that doesn't fit, no lessons, a finished course.
-- [ ] j) Left from step 3: "Plan study time" on the Get started card and after an import, and the calendar part of Help.
+- [x] a) "Plan study time" on the course overview, the dashboard and the page after an import.
+- [x] b) The form, with sensible defaults.
+- [x] c) A preview: lessons in order, then revision, then mocks. It says when the plan doesn't fit, and what would.
+- [x] d) "Download calendar file", and "Add to Google Calendar" beside each session. Short import instructions.
+- [x] e) Clear titles, lesson names, a link to the first lesson, and the reminder.
+- [x] f) An `.ics` file that follows RFC 5545, made in the browser, with times in UTC.
+- [x] g) A stable UID for each session, and a line on deleting old events first.
+- [x] h) Settings kept in this browser only.
+- [x] i) Tests: clock changes, commas and accents, long titles, a plan that doesn't fit, no lessons, a finished course.
+- [x] j) Left from step 3: "Plan study time" on the Get started card and after an import, and the calendar part of Help.
 
 Notes:
-- To check in Google's documentation first: whether its filled-in event page can carry a reminder, and whether importing a file keeps reminders. If not, the screen says so.
-- Nothing in a course says whether it has a mock exam. `course.json` needs a new optional field. No migration.
+- Google's filled-in event page has no dependable way to carry a reminder, and Google says nothing official about reminders in an imported file. The screen says both.
+- `course.json` has a new optional field, `mock`, with the name and minutes of each mock exam. `course:check` compares it with `practice.json`. No migration. A course imported earlier has no mock sessions until it is imported again.
+- Not tested: a real import into Google Calendar, Outlook or Apple Calendar.
 
 ## Step 7. More fun to use
 

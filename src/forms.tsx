@@ -14,7 +14,7 @@ export function useAction() {
   return { busy, run, error: error && <p className="error" role="alert">{error}</p> };
 }
 
-type FieldProps = { label: string; value: string; onChange: (v: string) => void; hint?: string; error?: string; area?: number; required?: boolean; type?: string; autoComplete?: string; maxLength?: number; minLength?: number; inputMode?: "numeric"; placeholder?: string; readOnly?: boolean };
+type FieldProps = { label: string; value: string; onChange: (v: string) => void; hint?: string; error?: string; area?: number; required?: boolean; type?: string; autoComplete?: string; maxLength?: number; minLength?: number; min?: string; inputMode?: "numeric"; placeholder?: string; readOnly?: boolean };
 export function Field({ label, value, onChange, hint, error, area, ...rest }: FieldProps) {
   const id = useId(), about = hint || error ? id + "h" : undefined;
   const props = { ...rest, id, value, "aria-describedby": about, "aria-invalid": error ? true : undefined, onChange: (e: { target: { value: string } }) => onChange(e.target.value) };
