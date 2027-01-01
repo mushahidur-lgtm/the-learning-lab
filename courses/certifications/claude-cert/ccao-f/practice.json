@@ -1,0 +1,1693 @@
+{
+  "intro": "Claude Certified Associate – Foundations tests judgement: what should you do next, and why. Learn a skill, answer questions on it, then watch its domain fill in.",
+  "questions": [
+    {
+      "id": "s1-1",
+      "lesson": "s1",
+      "question": "Priya asks Claude to “write a launch plan for our new app.” The result is generic. Which change would help most?",
+      "answers": [
+        "Add the audience, budget, date and the director's format",
+        "Ask for the plan to be longer and to cover more marketing channels",
+        "Tell Claude to act as a world-class expert and think creatively",
+        "Send the same prompt again in a new chat and keep the better version"
+      ],
+      "why": "The gap is situational information that only Priya has. Role, length and retries don't supply it."
+    },
+    {
+      "id": "s1-2",
+      "lesson": "s1",
+      "question": "You want product descriptions that match your brand's style, which is hard to put into words. What's the most effective addition to the prompt?",
+      "answers": [
+        "Two or three existing descriptions you consider on-brand, labelled as examples",
+        "A longer list of adjectives such as warm, confident, playful and modern",
+        "A request that Claude review its own tone before it gives you the answer",
+        "The brand's website address, with a note to follow the style there"
+      ],
+      "why": "Examples show a pattern that adjectives only gesture at. Asking for a self-check doesn't help if Claude never saw the standard."
+    },
+    {
+      "id": "s1-3",
+      "lesson": "s1",
+      "question": "A manager's prompt gives role, context and task, but the output can't be pasted into the team's template. What was missing?",
+      "answers": [
+        "The output format: the sections and length the template needs",
+        "A more senior role, so that Claude would know how templates work",
+        "More background on the company's history and its main competitors",
+        "A higher effort level, so that Claude would infer the right layout"
+      ],
+      "why": "Role, context and task were there. Format wasn't. Effort can't recover a template Claude was never shown."
+    },
+    {
+      "id": "s2-1",
+      "lesson": "s2",
+      "question": "You need a 30-page quarterly review built from raw notes. Which approach is best?",
+      "answers": [
+        "Extract the key facts, check them, agree an outline, then draft section by section",
+        "Paste all the notes and ask for the complete review in one detailed prompt",
+        "Ask for all the sections in separate chats at once, then join them together",
+        "Draft the executive summary first, then ask Claude to fill in the evidence"
+      ],
+      "why": "Checking the facts and outline first stops an early error reaching every section. Drafting the summary first puts conclusions ahead of evidence."
+    },
+    {
+      "id": "s2-2",
+      "lesson": "s2",
+      "question": "In a staged workflow, Claude pulls figures from ten reports and then analyses them. Where is a human checkpoint most valuable?",
+      "answers": [
+        "After extraction, before the analysis uses the figures",
+        "After the analysis, once all of the conclusions are written",
+        "At the very end, when the report is fully formatted",
+        "Before extraction, while the ten reports are being chosen"
+      ],
+      "why": "An extraction error would flow into every conclusion. Caught later, it means redoing the analysis."
+    },
+    {
+      "id": "s2-3",
+      "lesson": "s2",
+      "question": "A colleague splits a two-paragraph email reply into six prompts with a review after each. What's the best feedback?",
+      "answers": [
+        "Decomposition suits large or error-prone work; a short reply can be one prompt",
+        "This is right, because every task benefits from being split into smaller stages",
+        "He should go further and give each of the prompts a separate chat of its own",
+        "He should keep the six prompts but drop the reviews to save himself some time"
+      ],
+      "why": "Staging has a cost. It pays off when errors would spread or the work is large, and neither applies here."
+    },
+    {
+      "id": "s3-1",
+      "lesson": "s3",
+      "question": "Claude's summary is accurate but far too technical for the board. What should you do next?",
+      "answers": [
+        "Say the readers are non-technical directors and ask for a revision",
+        "Start a new chat and rewrite the entire prompt from the beginning",
+        "Switch to a more capable model and send the same request again",
+        "Edit the summary by hand, because Claude can't adjust technical depth"
+      ],
+      "why": "The output is close and the gap is one thing: audience. A targeted iteration fixes it."
+    },
+    {
+      "id": "s3-2",
+      "lesson": "s3",
+      "question": "After twelve rounds of corrections, Claude keeps returning to ideas you rejected. What's the best move?",
+      "answers": [
+        "Start a new chat with a clean prompt that includes what you've learned",
+        "Write a thirteenth correction that lists every one of the rejected ideas",
+        "Ask Claude to forget all of the earlier messages and then carry on",
+        "Accept the closest version, since more rounds are unlikely to change it"
+      ],
+      "why": "The chat is full of rejected material that keeps influencing answers. A fresh start with a better prompt keeps the learning and drops the clutter."
+    },
+    {
+      "id": "s3-3",
+      "lesson": "s3",
+      "question": "A prompt gives poor results. Dana changes the role, context, format and examples together, and the output improves. What's the drawback?",
+      "answers": [
+        "She can't tell which change worked, so she can't reuse the lesson",
+        "Changing the role partway through makes later answers less accurate",
+        "Prompts with more than three elements are usually cut short by Claude",
+        "The improvement is only down to chance, because outputs always vary"
+      ],
+      "why": "Diagnose, then change one thing. Otherwise you get a better result with no insight."
+    },
+    {
+      "id": "s4-1",
+      "lesson": "s4",
+      "question": "Claude's proposal is well written and on brand, but the client asked for three pricing options and it has two. How do you classify it?",
+      "answers": [
+        "Needs revision, because it misses a stated requirement",
+        "Ready, because the quality of the writing makes up for it",
+        "Ready, provided the third option is mentioned on the call",
+        "Unusable, so the whole proposal should be started again"
+      ],
+      "why": "Fitness is judged against requirements. One clear, fixable gap means revision, not a restart."
+    },
+    {
+      "id": "s4-2",
+      "lesson": "s4",
+      "question": "Claude drafted a project retrospective. It's complete, but it misreads why the team missed a deadline, for reasons that were never written down. What does it need?",
+      "answers": [
+        "Human correction, since only someone who was there knows the reason",
+        "Another prompt that asks Claude to think harder about the cause",
+        "A more capable model that can infer the reason from the timeline",
+        "No change, since the account is plausible and reads quite well"
+      ],
+      "why": "Claude can't recover undocumented knowledge. More reasoning would only give a more convincing guess."
+    },
+    {
+      "id": "s4-3",
+      "lesson": "s4",
+      "question": "What should you do before asking Claude for an important deliverable, so that evaluating it is easier?",
+      "answers": [
+        "Write down the criteria that the output has to meet",
+        "Decide which model you'd switch to if it isn't good",
+        "Ask Claude to promise that it will be fully accurate",
+        "Plan to compare it with a second answer from Claude"
+      ],
+      "why": "Criteria set in advance stop polish from swaying you. Comparing two outputs still leaves you without a standard."
+    },
+    {
+      "id": "s5-1",
+      "lesson": "s5",
+      "question": "A client brief from Claude includes market-share figures, two analyst citations and a CEO quote. It's due in an hour. What should you do?",
+      "answers": [
+        "Check each one at its source, and cut or flag whatever you can't confirm",
+        "Ask Claude whether the figures and quotes are accurate, then send the brief",
+        "Remove every number, citation and quote so that nothing can be wrong",
+        "Send it with a footnote saying that parts of it were produced by an AI tool"
+      ],
+      "why": "Verify at the source. Self-confirmation isn't evidence, deleting everything guts the brief, and a disclaimer doesn't correct errors."
+    },
+    {
+      "id": "s5-2",
+      "lesson": "s5",
+      "question": "Which detail in a Claude-written article is the strongest warning sign of a fabrication?",
+      "answers": [
+        "A precise statistic credited to a study you can't find anywhere",
+        "A general statement that customer habits have been changing over time",
+        "A paragraph that restates the point made in the introduction",
+        "A sentence that says the evidence on this question is mixed"
+      ],
+      "why": "Specific, checkable claims with no traceable source are the classic pattern. Repetition is a style problem."
+    },
+    {
+      "id": "s5-3",
+      "lesson": "s5",
+      "question": "Claude gives you a real, published report as a citation. What still needs checking?",
+      "answers": [
+        "That the report actually says what the text claims it says",
+        "That the report is less than twelve months old at this time",
+        "That the report is cited by at least two other publications",
+        "Nothing more, since a real source confirms the statement"
+      ],
+      "why": "A genuine source can still be misquoted or not support the claim. Existence is only the first check."
+    },
+    {
+      "id": "s6-1",
+      "lesson": "s6",
+      "question": "Which output needs the deepest review?",
+      "answers": [
+        "A contract clause that will be sent to a customer for signature",
+        "A list of name ideas for an internal team planning day",
+        "A summary of a public article for your own background reading",
+        "A first outline for a presentation that you'll rewrite anyway"
+      ],
+      "why": "It's legal, external and hard to reverse. That calls for qualified sign-off."
+    },
+    {
+      "id": "s6-2",
+      "lesson": "s6",
+      "question": "Claude drafts patient information for a clinic, and you've checked it carefully against the source. You aren't a clinician. What next?",
+      "answers": [
+        "Have a qualified clinician review and approve it before it's used",
+        "Publish it, because it was checked line by line against the source",
+        "Publish it with a note asking patients to report any mistakes",
+        "Ask Claude to review the text as if it were an experienced doctor"
+      ],
+      "why": "High-stakes content needs someone qualified to judge it. A role prompt isn't a qualification."
+    },
+    {
+      "id": "s6-3",
+      "lesson": "s6",
+      "question": "A team gives every Claude output the same 45-minute review, including brainstorm notes. What's the best advice?",
+      "answers": [
+        "Set review by the cost of an error and where the output goes",
+        "Keep it, since a consistent review is the safest option for any team",
+        "Stop reviewing internal outputs, because only external ones matter",
+        "Replace the review with a second Claude chat that checks the first"
+      ],
+      "why": "Review should be proportionate. Some internal outputs still matter a lot, so “internal” alone isn't the test."
+    },
+    {
+      "id": "s7-1",
+      "lesson": "s7",
+      "question": "Finance wants quarterly totals from a 4,000-row spreadsheet, and they must be exact. What should you ask for?",
+      "answers": [
+        "That Claude calculate them by running code on the file, then spot-check",
+        "That Claude read through all the rows and state each total in its summary",
+        "That Claude give the totals together with how confident it is in each one",
+        "That Claude calculate them twice in prose, and use them if they match"
+      ],
+      "why": "Exact figures should be computed. Matching prose answers can both be wrong."
+    },
+    {
+      "id": "s7-2",
+      "lesson": "s7",
+      "question": "You and Claude will revise a policy document over several rounds, then share it. Which form fits best?",
+      "answers": [
+        "An artifact that can be edited, versioned and shared",
+        "A long inline reply, with each new version sent in chat",
+        "Structured data, so each clause has a field of its own",
+        "A Skill, so Claude can load the policy when relevant"
+      ],
+      "why": "It's something to keep, revise and share. A Skill holds a procedure for Claude, not a document for people."
+    },
+    {
+      "id": "s7-3",
+      "lesson": "s7",
+      "question": "Claude's survey themes will be loaded into another system that expects fixed fields. What output should you request?",
+      "answers": [
+        "Structured data that matches the field names the system expects",
+        "A well-written narrative with every theme set in bold type",
+        "A slide for each theme, with the main quotes underneath it",
+        "A chat reply that someone can retype into the other system"
+      ],
+      "why": "The next step decides the format. A system import needs structure, not prose."
+    },
+    {
+      "id": "s8-1",
+      "lesson": "s8",
+      "question": "You need a competitor overview with current facts and sources, then a formatted report to share. Which combination fits?",
+      "answers": [
+        "Research for cited facts, then an artifact for the report",
+        "Memory for the facts, then a Skill to store and share the report",
+        "A connector to your email, then code analysis of the results",
+        "Chat on its own, since Claude already knows the market"
+      ],
+      "why": "Match each need to one capability: current and cited means research, and shareable means an artifact."
+    },
+    {
+      "id": "s8-2",
+      "lesson": "s8",
+      "question": "A team wants Claude to always follow its nine-step method for writing incident reports, in any chat. What suits this best?",
+      "answers": [
+        "A Skill that holds the method and loads when it's relevant",
+        "Memory, with each of the nine steps saved as its own entry",
+        "Research, so Claude can look up good practice every time",
+        "A Project for every incident, with the steps typed in again"
+      ],
+      "why": "A repeatable procedure that's useful across chats is what a Skill is for."
+    },
+    {
+      "id": "s8-3",
+      "lesson": "s8",
+      "question": "For a simple rewrite of one paragraph, a colleague turns on research, three connectors and a large Project. What's the main problem?",
+      "answers": [
+        "Unneeded sources add noise and exposure without helping the task",
+        "Claude can't rewrite text while there are connectors turned on",
+        "Research always replaces the original wording with web content",
+        "Nothing, as more context reliably leads to better quality work overall"
+      ],
+      "why": "Use what the task needs and leave out the rest. Everything required is already in the paragraph."
+    },
+    {
+      "id": "s9-1",
+      "lesson": "s9",
+      "question": "You summarise short, similar meeting notes forty times a week. Which setup makes the most sense?",
+      "answers": [
+        "A faster model or lower effort, with occasional quality checks",
+        "The most capable model at top effort, to be safe every time",
+        "A different model each day, so that results can be compared",
+        "The most capable model, but with the notes cut down in length"
+      ],
+      "why": "The work is bounded, frequent and low risk. Top settings add time and cost for little gain."
+    },
+    {
+      "id": "s9-2",
+      "lesson": "s9",
+      "question": "You're stress-testing a market-entry strategy with conflicting evidence and large consequences. Which setup fits?",
+      "answers": [
+        "A more capable model with higher effort, plus human judgement",
+        "The fastest model, so you can get through many more versions",
+        "Any model at all, since the prompt alone decides the quality",
+        "The fastest model first, using its answer if it looks sensible"
+      ],
+      "why": "Ambiguity and high stakes are where capability and effort earn their cost, and a person still decides."
+    },
+    {
+      "id": "s9-3",
+      "lesson": "s9",
+      "question": "Your default model gives a slightly shallow analysis. The prompt is clear and complete. What's a sensible first adjustment?",
+      "answers": [
+        "Raise the effort level, then try a stronger model if it's still short",
+        "Shorten the prompt so that the model has less information to consider first",
+        "Add several unrelated documents to give the model more context",
+        "Move to a faster model, since it can make more attempts at this"
+      ],
+      "why": "Effort is the smaller lever, so it's a sensible first move. Changing model comes next if that isn't enough."
+    },
+    {
+      "id": "s10-1",
+      "lesson": "s10",
+      "question": "A very long chat has started ignoring constraints you set at the beginning. What's the best fix?",
+      "answers": [
+        "Ask for a summary of decisions and constraints, then start fresh with it",
+        "Repeat the constraints in capital letters at the end of every message you send",
+        "Carry on, because the model will pick up the constraints again after a while",
+        "Upload the original documents again, so they're the most recent items"
+      ],
+      "why": "A clean chat with a tight summary restores focus. Re-uploading adds to an already crowded context."
+    },
+    {
+      "id": "s10-2",
+      "lesson": "s10",
+      "question": "A colleague pastes confidential customer data into an incognito chat “because nothing is kept.” What's wrong with this?",
+      "answers": [
+        "Incognito limits what is saved to history and memory, but the data was still shared",
+        "Incognito chats are visible to the whole team, so customers could be identified",
+        "Incognito chats are used for training, whereas ordinary chats never can be",
+        "Nothing is wrong, as long as the chat is closed when the work is finished"
+      ],
+      "why": "Incognito affects history and memory. It doesn't undo the disclosure, and the chat is still retained for a period."
+    },
+    {
+      "id": "s10-3",
+      "lesson": "s10",
+      "question": "Claude keeps mentioning a role you left months ago. What should you do?",
+      "answers": [
+        "Update or remove the outdated detail in memory",
+        "Mention your new role at the start of every chat",
+        "Use only incognito chats from this point onwards",
+        "Choose a stronger model that will ignore old facts"
+      ],
+      "why": "The cause is a stale memory entry, so fix it there. The others work around it forever."
+    },
+    {
+      "id": "s11-1",
+      "lesson": "s11",
+      "question": "A director says, “Use Claude to look into expansion.” What should happen first?",
+      "answers": [
+        "Clarify the decision, scope, quality bar and deadline",
+        "Run broad research, then see which themes come out of it",
+        "Draft a report, so that the director has something to react to",
+        "Ask Claude which expansion questions matter most to directors"
+      ],
+      "why": "Research without a defined decision produces volume, not value. Claude can't know what this director needs."
+    },
+    {
+      "id": "s11-2",
+      "lesson": "s11",
+      "question": "Which order best suits a cited planning deliverable?",
+      "answers": [
+        "Requirements, research with sources, analysis, synthesis, review",
+        "Research with sources, requirements, synthesis, analysis, review",
+        "Synthesis, research with sources, requirements, review, analysis",
+        "Requirements, synthesis, research with sources, review, analysis"
+      ],
+      "why": "Requirements shape the research, and synthesis rests on analysis. Writing conclusions first invites cherry-picking."
+    },
+    {
+      "id": "s11-3",
+      "lesson": "s11",
+      "question": "Two of Claude's research sources disagree on market size. How should the deliverable handle this?",
+      "answers": [
+        "Show both figures, explain the difference and say which you used",
+        "Use the larger figure, because it makes the business case clearer",
+        "Average the two figures and present the result as the market size",
+        "Leave out market size, so the disagreement never comes up at all"
+      ],
+      "why": "Decision-makers need to see material uncertainty. An unexplained average hides it."
+    },
+    {
+      "id": "s12-1",
+      "lesson": "s12",
+      "question": "A weekly status report has five steps. Which one should a person keep entirely?",
+      "answers": [
+        "Telling an upset client why their milestone was missed",
+        "Collecting the updates that were posted in the tracker",
+        "Putting the updates into the standard report format",
+        "Drafting a neutral summary of all the completed work"
+      ],
+      "why": "It depends on a relationship, empathy and accountability. The rest are low-stakes and easy to check."
+    },
+    {
+      "id": "s12-2",
+      "lesson": "s12",
+      "question": "Claude drafts replies to routine customer questions. A manager wants them sent automatically. What's the best response?",
+      "answers": [
+        "Keep a person approving; widen autonomy only where errors are cheap",
+        "Agree, because drafts that read well have already shown they can be trusted",
+        "Refuse to use Claude for any customer messages, whatever the subject is",
+        "Agree, provided a line at the end says that the message came from an AI"
+      ],
+      "why": "Sent messages are hard to take back. Human review with careful widening sits between over-delegation and refusal."
+    },
+    {
+      "id": "s12-3",
+      "lesson": "s12",
+      "question": "Which factor most strongly suggests a step should be human-reviewed instead of fully AI-executed?",
+      "answers": [
+        "A mistake would be costly and difficult to reverse",
+        "The step takes a person more than one hour to finish",
+        "The step uses information from more than one source file",
+        "The step has to be repeated on a regular weekly schedule"
+      ],
+      "why": "Stakes and reversibility drive oversight. Length and repetition are reasons to delegate, not to hold back."
+    },
+    {
+      "id": "s13-1",
+      "lesson": "s13",
+      "question": "Sam's prompt gives excellent reports, but colleagues get uneven results with it. What's the most likely fix?",
+      "answers": [
+        "Package the inputs, instructions, format and checks in a shared setup",
+        "Ask Sam to run the report for all of his colleagues from now on",
+        "Tell colleagues to try the prompt several times and pick the best",
+        "Move everyone to the most capable model at its highest effort level"
+      ],
+      "why": "The results depended on things in Sam's head. Building them into a shared setup makes the workflow repeatable."
+    },
+    {
+      "id": "s13-2",
+      "lesson": "s13",
+      "question": "A monthly report needs live sales data, exact calculations and a house format. Which design is most repeatable?",
+      "answers": [
+        "A connector for data, code for calculations and a Skill for the format",
+        "A fresh chat each month, with the data pasted in and the format described",
+        "A long chat reused every month, so that Claude recalls how it was done",
+        "A Project holding last month's report, which Claude is told to imitate"
+      ],
+      "why": "Each need gets a dependable part. Imitating last month's report risks copying old numbers."
+    },
+    {
+      "id": "s13-3",
+      "lesson": "s13",
+      "question": "You're handing a Claude workflow to another team. Beyond the setup itself, what matters most?",
+      "answers": [
+        "Clear inputs, checks, known limits and a named owner",
+        "A recording of the first time that the workflow ran well",
+        "A promise that the outputs won't need to be reviewed",
+        "The complete chat history from when it was developed"
+      ],
+      "why": "They need to run it, check it and know who maintains it. Raw history buries that."
+    },
+    {
+      "id": "s14-1",
+      "lesson": "s14",
+      "question": "A manager expects Claude to produce error-free financial commentary with no review. What should you say?",
+      "answers": [
+        "It speeds up drafting, can misstate figures, and finance should still check them",
+        "It'll be error-free once the team has refined the prompt over a couple of months",
+        "It shouldn't be used in finance at all, because it sometimes gets the figures wrong",
+        "It's accurate enough that checking one report in every ten would be plenty"
+      ],
+      "why": "Honest framing pairs the benefit with the limit and the control. The others oversell or dismiss."
+    },
+    {
+      "id": "s14-2",
+      "lesson": "s14",
+      "question": "A colleague tried Claude once, got a wrong date and calls it useless. What's the most constructive reply?",
+      "answers": [
+        "Agree that it can get specifics wrong, and show a task where checked drafts save time",
+        "Explain that the error must have come from a badly written prompt on their part",
+        "Say the latest models no longer make mistakes with dates, so it's worth a retry",
+        "Agree, and suggest the team waits until the tool is completely reliable to use"
+      ],
+      "why": "Acknowledge the real limit and show value with oversight. Blame and overclaiming both cost trust."
+    },
+    {
+      "id": "s15-1",
+      "lesson": "s15",
+      "question": "A marketing Project needs the rule “always use British spelling.” Where does it belong?",
+      "answers": [
+        "Project instructions, since it applies to every chat there",
+        "Project knowledge, in a separate file about the spelling rules",
+        "A Skill, so that it loads whenever spelling is being discussed",
+        "Each prompt, so that people remember to think about it"
+      ],
+      "why": "It's an always-on behaviour rule, so it goes in instructions. Knowledge is for reference material."
+    },
+    {
+      "id": "s15-2",
+      "lesson": "s15",
+      "question": "An agency runs one Project for four clients, and Claude mixes up their terminology. What's the best fix?",
+      "answers": [
+        "Give each client a separate Project with its own knowledge",
+        "Add an instruction telling Claude not to confuse the clients",
+        "Rename the files so that each begins with the client's name",
+        "Ask staff to mention the client's name in all their prompts"
+      ],
+      "why": "Separating work streams removes the cause. Instructions and file names only reduce the odds."
+    },
+    {
+      "id": "s16-1",
+      "lesson": "s16",
+      "question": "A price list changes every week, and a Project uses an uploaded copy. What's the best change?",
+      "answers": [
+        "Connect to the live source, so that Claude reads the current list",
+        "Upload every new version and keep the old ones for comparison",
+        "Add an instruction saying that the prices could be out of date",
+        "Ask Claude to estimate this week's prices from earlier trends"
+      ],
+      "why": "Frequently changing data suits a connector. Several uploaded versions side by side invite mix-ups."
+    },
+    {
+      "id": "s16-2",
+      "lesson": "s16",
+      "question": "When is an uploaded file a better choice than a connector?",
+      "answers": [
+        "When everyone must work from one approved, fixed version",
+        "When the content is updated several times during each day",
+        "When you want Claude to search a whole shared drive for you",
+        "When nobody has the time to keep the content up to date"
+      ],
+      "why": "A snapshot is a strength when the version must not move, such as an approved policy."
+    },
+    {
+      "id": "s17-1",
+      "lesson": "s17",
+      "question": "Team members add “our readers are nurses, avoid jargon” to nearly every request. What should you do?",
+      "answers": [
+        "Move it into the Project's standing instructions",
+        "Save it in a shared document that people can copy from",
+        "Remind the team to include it without any exception",
+        "Leave it, since repeating it makes the rule stronger"
+      ],
+      "why": "Repeated constraints belong in standing instructions. Copy-paste depends on everyone remembering."
+    },
+    {
+      "id": "s17-2",
+      "lesson": "s17",
+      "question": "Which item does not belong in a Project's standing instructions?",
+      "answers": [
+        "The deadline and word count for this Friday's article",
+        "The tone of voice that all of the articles should follow",
+        "The terms that the team has agreed that it won't use",
+        "The audience that every one of the articles is for"
+      ],
+      "why": "It's specific to one request. Left in place, it would mislead every later chat."
+    },
+    {
+      "id": "s18-1",
+      "lesson": "s18",
+      "question": "A six-month-old Project starts quoting a retired pricing schedule. Nobody has edited its instructions. Where do you look first?",
+      "answers": [
+        "The knowledge files, for an outdated pricing document",
+        "The instructions, which probably need to be rewritten by now",
+        "The model, which may have become weaker at pricing questions",
+        "The prompts, which staff may be writing too quickly"
+      ],
+      "why": "Wrong facts point to knowledge. The instructions haven't changed, so rewriting them treats the wrong layer."
+    },
+    {
+      "id": "s18-2",
+      "lesson": "s18",
+      "question": "After a team Skill is updated, reports start missing their risk section. What's the best first step?",
+      "answers": [
+        "Compare the new version of the Skill with the previous one",
+        "Add the risk section by hand to each of the reports for now",
+        "Switch to a more capable model and run the reports again",
+        "Clear everyone's memory, in case an old preference is there"
+      ],
+      "why": "The timing and the symptom both point at the Skill. Find what changed before you fix it."
+    },
+    {
+      "id": "s18-3",
+      "lesson": "s18",
+      "question": "What best prevents a shared Project from slowly getting worse?",
+      "answers": [
+        "A named owner who reviews files and instructions on a schedule",
+        "A rule that no one may change the Project once it has been set up",
+        "A habit of adding new files without ever removing the older ones",
+        "A plan to rebuild it from nothing whenever someone complains"
+      ],
+      "why": "Configurations decay as the world changes. Ownership and regular review catch that. Freezing it guarantees staleness."
+    },
+    {
+      "id": "s19-1",
+      "lesson": "s19",
+      "question": "HR suggests three uses for Claude. Which is inappropriate even with a good prompt?",
+      "answers": [
+        "Rejecting applicants automatically, with no human review",
+        "Drafting a job advert that a recruiter will then edit",
+        "Summarising the company's published leave policy",
+        "Suggesting interview questions for a hiring panel"
+      ],
+      "why": "It's a consequential decision about people with nobody accountable. The topic isn't the problem. The missing human is."
+    },
+    {
+      "id": "s19-2",
+      "lesson": "s19",
+      "question": "A colleague wants to install a third-party Skill found online to process client files. What should happen first?",
+      "answers": [
+        "Review its source, contents and data access against policy",
+        "Install it and test it on a small batch of real client files",
+        "Check that it has good ratings and plenty of downloads",
+        "Ask Claude whether the Skill's description sounds safe"
+      ],
+      "why": "Vet it before it touches client data. Popularity isn't a security review, and testing on real files is already exposure."
+    },
+    {
+      "id": "s19-3",
+      "lesson": "s19",
+      "question": "The legal team wants Claude to summarise contracts for lawyers, who read the originals before advising. How do you classify this?",
+      "answers": [
+        "Appropriate with safeguards, with the review step documented",
+        "Inappropriate, because contracts are a kind of legal content",
+        "Appropriate with no conditions, as it's only summarising them",
+        "Inappropriate, until Claude can be shown to make no mistakes"
+      ],
+      "why": "Expert review keeps the judgement with the lawyers. Record that safeguard as part of the classification."
+    },
+    {
+      "id": "s20-1",
+      "lesson": "s20",
+      "question": "Policy allows only de-identified analysis of employee data. You have an export with names and salaries. What do you do?",
+      "answers": [
+        "Remove or replace the identifiers, then upload what's needed",
+        "Upload it to a Project that only the HR team is able to open",
+        "Upload it in an incognito chat and close it when you're done",
+        "Upload it and ask Claude to anonymise it before analysing it"
+      ],
+      "why": "De-identify first. In every other option the identifiable data has already been shared, against policy."
+    },
+    {
+      "id": "s20-2",
+      "lesson": "s20",
+      "question": "Names are gone from a dataset, but it still has job title, office and birth date for a team of nine. What's the concern?",
+      "answers": [
+        "People could still be identified by combining those fields",
+        "Claude can't analyse a dataset once names are removed",
+        "Birth dates have to be written in a standard date format",
+        "There's no real concern, because names are the only identifiers"
+      ],
+      "why": "In small groups, a few ordinary fields can single someone out. Drop or generalise them."
+    },
+    {
+      "id": "s20-3",
+      "lesson": "s20",
+      "question": "Before you upload a partner company's document, which question matters most?",
+      "answers": [
+        "Do our agreement and policy allow us to share it this way?",
+        "Is the document short enough for Claude to read all of it?",
+        "Would the partner be impressed by the analysis we'd make?",
+        "Has the document been saved in a format Claude can open?"
+      ],
+      "why": "It isn't your data, so ownership and permission come first. The rest is logistics."
+    },
+    {
+      "id": "s20-4",
+      "lesson": "s20",
+      "question": "You need Claude's help wording a reply to a customer complaint that includes their address and account number. What's the best approach?",
+      "answers": [
+        "Describe the issue and leave out the personal details",
+        "Paste the complaint as it is, since it's only one customer",
+        "Paste it, then delete the chat when the reply has been sent",
+        "Paste it, and tell Claude to ignore the personal details"
+      ],
+      "why": "Claude doesn't need the address or account number to help with wording. Share the least that does the job."
+    },
+    {
+      "id": "s21-1",
+      "lesson": "s21",
+      "question": "Staff paste client data into Claude although a clear policy forbids it. Most say they'd never heard of the rule. What kind of gap is this?",
+      "answers": [
+        "A training gap: the rule exists, but people don't know it",
+        "A policy gap: a new and stricter rule needs to be written",
+        "A technology gap: the tool should be taken away from staff",
+        "A capability gap: staff need access to a more capable model"
+      ],
+      "why": "The rule is there and clear. Awareness is what failed, so training is the fix."
+    },
+    {
+      "id": "s21-2",
+      "lesson": "s21",
+      "question": "A team starts using Claude to draft performance reviews. The AI policy doesn't mention this at all. What should you do?",
+      "answers": [
+        "Raise it as a policy gap and get guidance before going further",
+        "Go ahead, because anything not mentioned must be permitted",
+        "Send the whole team for training on the policy as it's written now",
+        "Go ahead quietly, and mention it if somebody asks about it"
+      ],
+      "why": "No rule covers it, so training on the current policy can't help. Silence isn't permission for sensitive uses."
+    },
+    {
+      "id": "s21-3",
+      "lesson": "s21",
+      "question": "Claude's shortlist of award nominees favours one department. What's the most responsible next step?",
+      "answers": [
+        "Check the criteria and inputs for bias, and have people decide",
+        "Use the list, because an AI doesn't have any personal favourites at all",
+        "Swap a few names so that every department is represented",
+        "Ask Claude to confirm that the shortlist it made was a fair one"
+      ],
+      "why": "Skew can come from the inputs or the criteria. Investigate and keep the decision with people. Swapping names hides the cause."
+    }
+  ],
+  "drills": {
+    "intro": "Much of the exam is classification. These train the calls until they're quick.",
+    "sets": [
+      {
+        "id": "delegate",
+        "title": "Who does this step?",
+        "about": "Label each workflow step.",
+        "groups": [
+          "Claude does it",
+          "Claude drafts, a person reviews",
+          "A person keeps it"
+        ],
+        "items": [
+          {
+            "text": "Sort 200 internal feedback comments into themes for a planning chat",
+            "answer": "Claude does it",
+            "why": "Low stakes and easy to redo."
+          },
+          {
+            "text": "Tell an employee their role is being cut",
+            "answer": "A person keeps it",
+            "why": "It needs empathy, and a person must be accountable."
+          },
+          {
+            "text": "Write a press release about a product recall",
+            "answer": "Claude drafts, a person reviews",
+            "why": "Claude can draft it, but it's public and hard to take back."
+          },
+          {
+            "text": "Reformat meeting notes into the team template",
+            "answer": "Claude does it",
+            "why": "It's mechanical and simple to check."
+          },
+          {
+            "text": "Decide which supplier wins a major contract",
+            "answer": "A person keeps it",
+            "why": "A consequential judgement someone must own. Claude can help compare."
+          },
+          {
+            "text": "Prepare a proposal for a key client",
+            "answer": "Claude drafts, a person reviews",
+            "why": "A good draft saves hours, but a person approves what the client sees."
+          },
+          {
+            "text": "Suggest ten titles for an internal workshop",
+            "answer": "Claude does it",
+            "why": "A weak idea costs nothing."
+          },
+          {
+            "text": "Summarise a contract for the legal team",
+            "answer": "Claude drafts, a person reviews",
+            "why": "Useful as a draft, checked by someone qualified."
+          }
+        ]
+      },
+      {
+        "id": "layer",
+        "title": "Where does it belong?",
+        "about": "Put each requirement in the right layer.",
+        "groups": [
+          "Instructions",
+          "Knowledge",
+          "Skill",
+          "Connector",
+          "This prompt"
+        ],
+        "items": [
+          {
+            "text": "“Always write for a non-technical reader”",
+            "answer": "Instructions",
+            "why": "A rule for every chat in the Project."
+          },
+          {
+            "text": "The approved 2026 brand guide",
+            "answer": "Knowledge",
+            "why": "Fixed reference material."
+          },
+          {
+            "text": "The team's seven-step method for writing case studies",
+            "answer": "Skill",
+            "why": "A procedure to load when that task comes up."
+          },
+          {
+            "text": "The sales pipeline, updated through the day",
+            "answer": "Connector",
+            "why": "It changes constantly, so read the live source."
+          },
+          {
+            "text": "“Make this one 300 words, for Friday”",
+            "answer": "This prompt",
+            "why": "It's true only for this request."
+          },
+          {
+            "text": "Words the company never uses",
+            "answer": "Instructions",
+            "why": "A standing behaviour rule."
+          },
+          {
+            "text": "A signed policy that must not change",
+            "answer": "Knowledge",
+            "why": "You want a fixed snapshot."
+          },
+          {
+            "text": "Files your team edits daily in a shared drive",
+            "answer": "Connector",
+            "why": "An upload would be stale by tomorrow."
+          }
+        ]
+      },
+      {
+        "id": "triage",
+        "title": "Is this use appropriate?",
+        "about": "Classify each proposed use.",
+        "groups": [
+          "Appropriate",
+          "With safeguards",
+          "Inappropriate"
+        ],
+        "items": [
+          {
+            "text": "Brainstorm themes for a team offsite",
+            "answer": "Appropriate",
+            "why": "Low stakes, with no sensitive data."
+          },
+          {
+            "text": "Reject loan applications automatically",
+            "answer": "Inappropriate",
+            "why": "A consequential decision about people with no human review."
+          },
+          {
+            "text": "Draft client emails that staff approve before sending",
+            "answer": "With safeguards",
+            "why": "Fine while the approval step stays."
+          },
+          {
+            "text": "Analyse de-identified survey results, as policy allows",
+            "answer": "With safeguards",
+            "why": "De-identification is the safeguard, and it has to happen first."
+          },
+          {
+            "text": "Give patients a final diagnosis",
+            "answer": "Inappropriate",
+            "why": "Final medical answers belong to qualified clinicians."
+          },
+          {
+            "text": "Rewrite a public blog post in plainer language",
+            "answer": "Appropriate",
+            "why": "Public content that's easy to check."
+          },
+          {
+            "text": "Score employees for dismissal from their chat messages",
+            "answer": "Inappropriate",
+            "why": "Consequential, intrusive and open to bias."
+          },
+          {
+            "text": "Summarise case law for a lawyer who reads the originals",
+            "answer": "With safeguards",
+            "why": "Expert review is the safeguard."
+          }
+        ]
+      },
+      {
+        "id": "layerfix",
+        "title": "What went wrong?",
+        "about": "A setup that used to work has got worse. Find the layer to check first.",
+        "groups": [
+          "Instructions",
+          "Knowledge",
+          "Skill",
+          "Memory"
+        ],
+        "items": [
+          {
+            "text": "It quotes last year's price list",
+            "answer": "Knowledge",
+            "why": "Wrong facts point to a stale file."
+          },
+          {
+            "text": "Every reply is suddenly formal, right after someone edited the Project rules",
+            "answer": "Instructions",
+            "why": "The behaviour changed when the rules did."
+          },
+          {
+            "text": "The monthly report lost a section after its method was updated",
+            "answer": "Skill",
+            "why": "The procedure changed, so compare versions."
+          },
+          {
+            "text": "It assumes you still work in your old department",
+            "answer": "Memory",
+            "why": "An outdated personal detail is being carried over."
+          },
+          {
+            "text": "Two answers cite two versions of the same handbook",
+            "answer": "Knowledge",
+            "why": "Duplicate documents are competing."
+          },
+          {
+            "text": "It follows two standing rules that contradict each other",
+            "answer": "Instructions",
+            "why": "The instructions have piled up and need pruning."
+          }
+        ]
+      }
+    ]
+  },
+  "mock": {
+    "note": "The short mock uses some of the full mock's questions, so save the full one for your final week. The real pass mark is a scaled 720, which isn't the same as 72% correct. As a rule of thumb, aim for 80% or more here on questions you haven't seen.",
+    "exams": [
+      {
+        "name": "Short mock",
+        "questions": 20,
+        "minutes": 34
+      },
+      {
+        "name": "Full mock",
+        "questions": 60,
+        "minutes": 103
+      }
+    ],
+    "questions": [
+      {
+        "id": "s1-m1",
+        "lesson": "s1",
+        "question": "Tomás asks Claude for a briefing on a new travel-expense rule. He pastes in the rule, names the format and sets a word limit. The briefing is accurate, but managers still ask what they have to do. What was missing from his prompt?",
+        "answers": [
+          "Who will read it, and what they need to do after reading it",
+          "A senior role for Claude, such as finance director for the group",
+          "A request to explain each clause of the rule in more detail",
+          "Two related policies, so that Claude can compare the wording"
+        ],
+        "why": "Claude had the source, the format and the length. It couldn't know the readers or what the briefing was for, so it explained the rule and left out the action."
+      },
+      {
+        "id": "s1-m2",
+        "lesson": "s1",
+        "question": "You want Claude to draft interview questions for a warehouse supervisor. The first try is full of questions for office jobs. What's the most useful thing to add?",
+        "answers": [
+          "The duties, shift pattern and problems this supervisor will face",
+          "A reminder that the questions must be relevant and well written",
+          "A request for thirty questions, so that you can pick the best ones",
+          "A line saying that Claude is an award-winning recruitment expert"
+        ],
+        "why": "Claude can't know what this job involves. Once it has the facts, relevance follows. Asking for relevance, volume or expertise doesn't supply them."
+      },
+      {
+        "id": "s1-m3",
+        "lesson": "s1",
+        "question": "A charity asks Claude for five fundraising ideas. All five need a paid event manager, which the charity can't afford. What should the prompt have said?",
+        "answers": [
+          "That there's no money for staff, and only volunteers can help",
+          "That the ideas should be as original and exciting as possible",
+          "That Claude should think for longer before it writes its answer",
+          "That the charity does important work and deserves good ideas"
+        ],
+        "why": "A constraint was missing. Claude can only respect limits that it has been told about, however long it thinks."
+      },
+      {
+        "id": "s2-m1",
+        "lesson": "s2",
+        "question": "Ines needs a tender response with eight sections that all rely on the same prices and commitments. Which plan best prevents sections from contradicting each other?",
+        "answers": [
+          "Agree a one-page fact sheet first, then draft each section from it",
+          "Draft each section in its own chat, then fix any conflicts at the end",
+          "Ask for all eight sections at once, and tell Claude to be consistent",
+          "Draft the pricing section last, when the other seven are settled"
+        ],
+        "why": "The shared facts are checked once, before they are copied into eight places. Fixing conflicts at the end means finding every one of them first."
+      },
+      {
+        "id": "s2-m2",
+        "lesson": "s2",
+        "question": "Claude will sort 900 customer comments into themes, then write a report on them. You want to catch a bad set of themes early. What should you do?",
+        "answers": [
+          "Try the themes on a small sample and correct them before the full run",
+          "Read the finished report closely to see whether the themes make sense",
+          "Ask for twice as many themes, so that fewer comments are left out",
+          "Run all 900 comments twice and keep the themes that appear both times"
+        ],
+        "why": "The themes shape everything after them, so check them while they're cheap to change. A bad theme can turn up in both full runs."
+      },
+      {
+        "id": "s2-m3",
+        "lesson": "s2",
+        "question": "You have two jobs for Claude: reformat a contact list, and work out why a pilot project failed. How should your prompts differ?",
+        "answers": [
+          "Give exact rules for the list, and work through the pilot in stages",
+          "Give exact rules for the pilot, and work through the list in stages",
+          "Use one detailed style for both, so that you can compare the results",
+          "Keep both very short, because Claude does better with more freedom"
+        ],
+        "why": "The list has one correct result, so precise rules are enough. The pilot needs exploring: evidence first, then causes, with a check in between."
+      },
+      {
+        "id": "s3-m1",
+        "lesson": "s3",
+        "question": "You ask for “a short summary” and get two pages. Which diagnosis is the most useful?",
+        "answers": [
+          "“Short” was unclear, so give Claude a length, such as 120 words",
+          "Claude ignores length, so cut the text down by hand instead",
+          "The document was too long, so upload only the first half of it",
+          "The model is too weak, so move to a more capable one for this"
+        ],
+        "why": "The instruction could mean many things. A number removes the doubt, and it's one small change that you can reuse."
+      },
+      {
+        "id": "s3-m2",
+        "lesson": "s3",
+        "question": "Your prompt for a sales forecast is clear, and you've revised it carefully three times. Claude still writes plausible figures that don't add up. What should change?",
+        "answers": [
+          "The approach: have the forecast calculated with code from the data",
+          "The wording: say more firmly that all of the figures must add up",
+          "The chat: send the same prompt again in a completely new chat",
+          "The role: tell Claude that it's a forecaster with long experience"
+        ],
+        "why": "When a good prompt keeps failing, the method is wrong for the task. Exact arithmetic needs code, not firmer words."
+      },
+      {
+        "id": "s3-m3",
+        "lesson": "s3",
+        "question": "Claude's draft job advert is nearly right, but it calls the post permanent. It's a one-year contract, which your prompt didn't mention. What's the most efficient next step?",
+        "answers": [
+          "Tell Claude it's a one-year contract, and ask it to fix only that",
+          "Start again in a new chat, with a longer and more detailed prompt",
+          "Ask Claude to read the advert again and find the mistake for itself",
+          "Raise the effort level, so that Claude works out the contract type"
+        ],
+        "why": "One fact was missing and the rest is good, so supply the fact and iterate. Claude can't find or work out something it was never told."
+      },
+      {
+        "id": "s4-m1",
+        "lesson": "s4",
+        "question": "You asked for a comparison of three training providers based only on their brochures. Claude's neat table also gives each one a customer rating, which isn't in any brochure. How do you classify the table?",
+        "answers": [
+          "Needs revision, because it goes beyond the sources you allowed",
+          "Ready to use, because the extra ratings make it more helpful",
+          "Ready to use, once you've told readers that Claude made the table",
+          "Beyond repair, because one extra column makes all of it unreliable"
+        ],
+        "why": "The brief said brochures only. The ratings break that rule and have no source, but removing them is a simple revision."
+      },
+      {
+        "id": "s4-m2",
+        "lesson": "s4",
+        "question": "Claude's guide for volunteers is accurate, complete and within the word limit. It's written for experienced staff, but its readers will be volunteers on their first day. Which requirement does it fail?",
+        "answers": [
+          "Audience fit, because new volunteers won't be able to follow it",
+          "Accuracy, because the facts are different for new volunteers",
+          "Completeness, because every guide has to include a glossary",
+          "None, because it's correct and it has the right number of words"
+        ],
+        "why": "Correct isn't the same as fit for purpose. The guide has to work for the people who will use it."
+      },
+      {
+        "id": "s4-m3",
+        "lesson": "s4",
+        "question": "Two colleagues disagree about whether Claude's event plan is good. What would settle it best?",
+        "answers": [
+          "Check the plan against the goals and limits set in the brief",
+          "Ask Claude which of the two colleagues has the better argument",
+          "Go with the colleague who has been using Claude for longer",
+          "Ask for a second plan, and use whichever one reads more smoothly"
+        ],
+        "why": "“Good” only means something against the requirements. Experience, opinion and smooth writing aren't the standard."
+      },
+      {
+        "id": "s5-m1",
+        "lesson": "s5",
+        "question": "Claude compares two suppliers from the PDFs you uploaded. One row says that Supplier B offers support around the clock, but you can't find that in its PDF. How should you treat the row?",
+        "answers": [
+          "As unsupported, so confirm it with the supplier or take it out",
+          "As proof that the whole comparison is wrong and must be discarded",
+          "As likely to be true, since most suppliers of this size offer it",
+          "As correct, since Claude had both of the PDFs when it wrote the row"
+        ],
+        "why": "Having the source doesn't mean that every line comes from it. One claim you can't trace needs checking. It doesn't make the rows you can trace wrong."
+      },
+      {
+        "id": "s5-m2",
+        "lesson": "s5",
+        "question": "Claude's summary of a staff survey says that “most people” want flexible hours. The survey report says that 31% do. What's the problem, and what should you do?",
+        "answers": [
+          "The claim is overstated, so correct it to match the report's figure",
+          "It's a matter of style, so leave it, as summaries simplify",
+          "The source is invented, so remove all mention of the survey",
+          "It's a rounding issue, so write “roughly most people” instead"
+        ],
+        "why": "The survey is real, but the summary doesn't say what it says. 31% is not most people, so the wording has to change."
+      },
+      {
+        "id": "s5-m3",
+        "lesson": "s5",
+        "question": "You need to confirm a date that Claude gave for a change in the tax rules. Which check is the strongest?",
+        "answers": [
+          "Look the rule up on the tax authority's own website",
+          "Ask Claude for the date again in a completely new chat",
+          "See whether a different AI tool gives the same date",
+          "Check that the date fits in with the rest of the text"
+        ],
+        "why": "Only the first goes to an independent, authoritative source. Two AI tools can repeat the same mistake, and a wrong date can fit the text well."
+      },
+      {
+        "id": "s6-m1",
+        "lesson": "s6",
+        "question": "You had Claude summarise a grant agreement for your own notes and gave it a quick check. Now your director wants to send the summary to the funder as your organisation's position. What has to change?",
+        "answers": [
+          "The review: whoever answers for the agreement should check and approve it",
+          "The model: a document for outsiders should come from the most capable one",
+          "The tone: it should become more formal, but the facts were checked already",
+          "Nothing: the text is the same one that you already read and were happy with"
+        ],
+        "why": "The words are the same, but the use isn't. An external commitment costs more to get wrong, so it needs a deeper review by the person who is accountable."
+      },
+      {
+        "id": "s6-m2",
+        "lesson": "s6",
+        "question": "Claude notes that a clause in a supplier's contract “may not be enforceable.” You're a project manager. What should you do with this?",
+        "answers": [
+          "Pass the clause and the comment to your legal team to decide",
+          "Tell the supplier that the clause doesn't apply, and ignore it",
+          "Ask Claude to confirm its view, and act on it if it says yes",
+          "Delete the comment, because Claude shouldn't mention legal points"
+        ],
+        "why": "The point may matter, but judging it takes legal expertise. Escalate it. Don't act on it alone, and don't hide it."
+      },
+      {
+        "id": "s6-m3",
+        "lesson": "s6",
+        "question": "A colleague approves safety instructions drafted by Claude after reading them for typing errors. What's wrong with this review?",
+        "answers": [
+          "It covered the wording, but nobody checked that the steps are safe",
+          "It covered typing errors, which two people should always look for",
+          "It came too late, because typing errors are easier to fix early on",
+          "Nothing, because a person has now read and approved the document"
+        ],
+        "why": "A review has to match the risk. Here the risk is an unsafe step, so someone who knows the work has to check the steps."
+      },
+      {
+        "id": "s7-m1",
+        "lesson": "s7",
+        "question": "Claude has written a detailed project update. The team will read it on their phones, in a chat channel. What should you ask for?",
+        "answers": [
+          "A few short lines: what changed, what's next and who now has to act",
+          "The full update, divided over several messages and sent in order",
+          "The same text, with more headings, tables and levels of bullets",
+          "A slide deck, with a link to it posted in the team's chat channel"
+        ],
+        "why": "The channel sets the form. On a phone, people need the point and their action at a glance."
+      },
+      {
+        "id": "s7-m2",
+        "lesson": "s7",
+        "question": "Each month your team needs the same letter as a Word file in the company's layout. Copying Claude's replies into Word takes a long time. What would help most?",
+        "answers": [
+          "An approved Skill that produces the file in the company's layout",
+          "A reply with the key parts in bold, so that it's easier to copy",
+          "Structured data, which the team can type into the letter by hand",
+          "Code-executed analysis, to work out how long the letter should be"
+        ],
+        "why": "The output has to be a finished document in a fixed layout, every month. A Skill can produce that. The others still leave the copying to people."
+      },
+      {
+        "id": "s7-m3",
+        "lesson": "s7",
+        "question": "A technical report by Claude has to become a one-page note for customers. What does adapting it well involve?",
+        "answers": [
+          "Choosing what customers need and putting it in their terms",
+          "Cutting every second paragraph until the report fits on a page",
+          "Keeping all of the content, but with smaller type and margins",
+          "Replacing each technical term with a longer, formal definition"
+        ],
+        "why": "Adapting is selecting and rewording for the reader. Cutting blindly or shrinking the type changes the size, not the fit."
+      },
+      {
+        "id": "s8-m1",
+        "lesson": "s8",
+        "question": "To answer a question you need this week's messages in your work mailbox, and nothing else. Your company allows Claude to use it. Which capability fits?",
+        "answers": [
+          "A connector that can read the mailbox",
+          "Research across a wide range of websites",
+          "A Skill that explains how to write email",
+          "An artifact with a list of your contacts"
+        ],
+        "why": "The facts are in a live company source, and a connector reaches it. Research looks outside, and a Skill holds a method, not your messages."
+      },
+      {
+        "id": "s8-m2",
+        "lesson": "s8",
+        "question": "You're making a small cost calculator that colleagues will open, use and ask you to improve. What suits it best?",
+        "answers": [
+          "An artifact, which you can share and go on improving",
+          "A memory entry, which recalls how the costs are added",
+          "A long chat reply, which colleagues can scroll back to",
+          "A research report, which lists several similar tools"
+        ],
+        "why": "It's a thing that people use and that changes over time, which is what an artifact is for."
+      },
+      {
+        "id": "s8-m3",
+        "lesson": "s8",
+        "question": "A consultant starts a six-month job for one client, with a set of background papers, several kinds of output and many chats. A colleague suggests putting all the papers in a Skill. What's the better choice?",
+        "answers": [
+          "A Project for the papers, with Skills used only for repeated procedures",
+          "A Skill for each paper, so that Claude can load them one at a time",
+          "Research, so that Claude can look for the client's papers each time",
+          "Memory, so that the papers follow the consultant into other work too"
+        ],
+        "why": "Shared background for one stream of work belongs in a Project. Skills hold procedures, and memory would carry one client's facts into other work."
+      },
+      {
+        "id": "s9-m1",
+        "lesson": "s9",
+        "question": "A colleague picks the most capable model, at the highest effort, to put 200 product names in title case. What would you say?",
+        "answers": [
+          "Use the faster model: the rule is simple and easy to check",
+          "Good choice: a stronger model is better whenever you have one",
+          "Good choice, as long as every name is sent in a chat of its own",
+          "Use both models: do the whole list twice, then compare the two"
+        ],
+        "why": "The task is bounded and errors are easy to spot. The stronger setup costs more time and money without a better result."
+      },
+      {
+        "id": "s9-m2",
+        "lesson": "s9",
+        "question": "You have to defend using a slower, more costly setup for one task. Which reason is the strongest?",
+        "answers": [
+          "When we tried real cases, the faster setup missed key conflicts",
+          "The most capable model is always the most professional choice",
+          "The director cares about this task and wants the best model for it",
+          "The slower setup writes longer answers, so it must be more careful"
+        ],
+        "why": "A choice of model is defended with evidence about the task. Prestige and length say nothing about whether the result is better."
+      },
+      {
+        "id": "s9-m3",
+        "lesson": "s9",
+        "question": "Claude answers staff questions about a policy wrongly, because nobody ever gave it the policy. A teammate wants a stronger model. What do you say?",
+        "answers": [
+          "Supply the policy first, as no model knows what it wasn't given",
+          "Agree, as a stronger model can work out what the policy must say",
+          "Keep this model but raise the effort, so that it recalls the policy",
+          "Move to the faster model, as its wrong answers will cost us less"
+        ],
+        "why": "The gap is context, not capability. A stronger model would only make a more convincing guess."
+      },
+      {
+        "id": "s10-m1",
+        "lesson": "s10",
+        "question": "Over three months you plan a conference with Claude in many separate chats. Each time, you explain the budget, the venue and the latest decisions again. What fits best?",
+        "answers": [
+          "A Project that holds the brief and a decision log that you keep current",
+          "One chat for the whole three months, so that every detail stays in one place",
+          "An incognito chat each time, so that old decisions can't get in the way",
+          "Memory on its own, so that Claude notes each decision whenever it changes"
+        ],
+        "why": "It's recurring work with shared context, which is what a Project is for. One endless chat drifts, and memory suits lasting facts about you, not a record of decisions."
+      },
+      {
+        "id": "s10-m2",
+        "lesson": "s10",
+        "question": "You use Claude for work every day. You want to ask one personal health question and keep it out of Claude's memory. What should you do?",
+        "answers": [
+          "Use an incognito chat, and share only the details it needs",
+          "Use a work Project, so that it's stored with your other chats",
+          "Use a normal chat, and ask Claude at the end to keep it secret",
+          "Use a long existing chat, where the question will stand out less"
+        ],
+        "why": "Incognito keeps a chat out of your history and memory. What you type is still sent, so share only what the question needs."
+      },
+      {
+        "id": "s10-m3",
+        "lesson": "s10",
+        "question": "You're about to continue the work of a long chat in a new one. Which handover note is the most useful?",
+        "answers": [
+          "The goal, the decisions, the limits that apply and the open questions",
+          "The full text of the old chat, so that nothing that was said gets lost",
+          "The last answer only, because it already builds on all of the others",
+          "The prompts that you used, in the same order in which you sent them"
+        ],
+        "why": "The new chat needs what still matters. The full text brings the clutter along, and the last answer leaves out the reasons and limits."
+      },
+      {
+        "id": "s11-m1",
+        "lesson": "s11",
+        "question": "Claude has produced cited research and a sound analysis of moving a support team to a four-day rota. The leadership team says, “Give us something we can act on.” What should the last stage deliver?",
+        "answers": [
+          "A recommendation with owners, dates and risks, linked to its evidence",
+          "A longer version of the research, with every source that Claude looked at",
+          "A one-line verdict, without the evidence that would slow the reader down",
+          "A neutral list of all the options, with the same weight given to each one"
+        ],
+        "why": "Synthesis turns the analysis into a plan. Leaders need to see what to do, who does it and why. More material, or a bare verdict, leaves that work to them."
+      },
+      {
+        "id": "s11-m2",
+        "lesson": "s11",
+        "question": "You're planning a move to new offices. You've agreed what the plan has to decide and by when. What should Claude help with next?",
+        "answers": [
+          "Gathering the facts the decision needs, with a source for each",
+          "Writing the final plan, with facts to support it added later on",
+          "Designing the slides, so that the findings have a place to go",
+          "Listing every known fact about office moves, needed or not"
+        ],
+        "why": "With the requirements clear, targeted research comes next. Writing first and finding support later turns the work upside down."
+      },
+      {
+        "id": "s11-m3",
+        "lesson": "s11",
+        "question": "Claude's plan says that sign-ups will double by June. The research behind it has no figures on growth. What should happen before you share the plan?",
+        "answers": [
+          "Mark it as an assumption and explain what it rests on, or take it out",
+          "Keep it, because plans are about the future and can't have sources",
+          "Move it to the summary, so that readers see the main target first",
+          "Change it to “grow strongly,” so that nobody can check the number"
+        ],
+        "why": "Readers must be able to tell findings from assumptions. Vaguer words hide the problem without solving it."
+      },
+      {
+        "id": "s12-m1",
+        "lesson": "s12",
+        "question": "A school office uses Claude to draft letters about pupils' absences. Most are routine reminders, but about one in twenty concerns a family in serious difficulty. How should the work be divided?",
+        "answers": [
+          "Staff sort the cases, check routine drafts and write the sensitive letters",
+          "Claude drafts and sends every letter, because nearly all of them are routine",
+          "Staff go back to writing all the letters, since one mistake is one too many",
+          "Claude drafts them all, with an instruction to sound kind in every letter"
+        ],
+        "why": "Decide by step, not for the whole job. Routine letters can be drafted and checked. The few that need empathy and judgement stay with a person, who also does the sorting."
+      },
+      {
+        "id": "s12-m2",
+        "lesson": "s12",
+        "question": "A manager is deciding which steps of the invoice process Claude could take over. Which question helps most?",
+        "answers": [
+          "What happens if this step goes wrong, and who answers for it?",
+          "How many other companies already use Claude for this step?",
+          "Would the people who do this step today prefer other work?",
+          "Is this step described in a document of more than one page?"
+        ],
+        "why": "Stakes, reversibility and accountability decide who should do a step. What other companies do doesn't tell you what an error costs here."
+      },
+      {
+        "id": "s12-m3",
+        "lesson": "s12",
+        "question": "After three good months, a team lets Claude send refund decisions without a review. Complaints rise, and nobody can say who approved what. What went wrong?",
+        "answers": [
+          "Over-delegation: money decisions went out with nobody accountable",
+          "Under-delegation: Claude should have answered the complaints as well",
+          "Poor prompting: a longer prompt would have made every refund correct",
+          "Bad timing: after six good months, the review could safely have ended"
+        ],
+        "why": "A good record doesn't remove the need for someone who answers for consequential decisions. The review step was that person."
+      },
+      {
+        "id": "s13-m1",
+        "lesson": "s13",
+        "question": "A colleague will take over your weekly newsletter workflow. What's the best test of whether it's really repeatable?",
+        "answers": [
+          "Let them run it alone from the guide, and note where they get stuck",
+          "Run it once more yourself, and check that the result is still good",
+          "Let them read the guide, and ask whether it all seems clear enough",
+          "Ask Claude whether the guide has everything that a person would need"
+        ],
+        "why": "Only a run without you shows what's still in your head. A guide can seem clear until someone has to use it."
+      },
+      {
+        "id": "s13-m2",
+        "lesson": "s13",
+        "question": "Your team wants to turn one of its tasks into a repeatable Claude workflow. Which task is the best place to start?",
+        "answers": [
+          "A monthly client report that follows the same steps every time",
+          "A farewell speech for a colleague who is leaving on Friday",
+          "A decision about whether the regional office should be closed",
+          "A first round of ideas for a product that nobody has defined"
+        ],
+        "why": "Building a workflow pays off when the task comes back and its steps hold still. The other three happen once, or have no fixed steps yet."
+      },
+      {
+        "id": "s13-m3",
+        "lesson": "s13",
+        "question": "A monthly workflow turns a data file into a report. One month a column is missing, and Claude fills the gap with estimates that nobody notices. What should be added?",
+        "answers": [
+          "A check on the inputs that stops the run if anything is missing",
+          "An instruction to make any estimates as realistic as possible",
+          "A second run every month, so that the estimates can be averaged",
+          "A line in each report saying that the data may be incomplete"
+        ],
+        "why": "A dependable workflow fails loudly. Better estimates or a standing disclaimer would still let made-up figures through."
+      },
+      {
+        "id": "s14-m1",
+        "lesson": "s14",
+        "question": "A nervous team asks what will happen to their checks once Claude drafts their reports. What's the most honest answer?",
+        "answers": [
+          "Claude writes a first draft, and you still check and sign each report",
+          "Nothing will change for you, and you won't notice that Claude is there",
+          "The checks will soon end, because Claude will learn what you look for",
+          "It's too early to say, so it's better not to talk about the checks yet"
+        ],
+        "why": "Say what changes, what doesn't and who stays responsible. The others play it down, promise too much or avoid the question."
+      },
+      {
+        "id": "s14-m2",
+        "lesson": "s14",
+        "question": "You're proposing Claude for meeting summaries. Which expected result is the most credible one to give a director?",
+        "answers": [
+          "In our trial it saved an hour a week, and one summary in ten needed a fix",
+          "It'll save each team a whole day per week from the very first month",
+          "It'll be somewhat better than today, though we can't say in what way",
+          "It'll make minutes unnecessary, because the summaries are always right"
+        ],
+        "why": "It gives a measured benefit together with the error rate. The others overstate, stay vague or promise perfection."
+      },
+      {
+        "id": "s15-m1",
+        "lesson": "s15",
+        "question": "A help-desk Project needs a polite tone in every reply, the current returns policy, and a set eight-step procedure for refunds. Where should each one go?",
+        "answers": [
+          "Tone in the instructions, policy in knowledge, procedure in a Skill",
+          "Tone in a Skill, policy in the instructions, procedure in knowledge",
+          "All three in the instructions, so that Claude sees them in every chat",
+          "All three in knowledge, as separate files that each have a clear name"
+        ],
+        "why": "How to behave belongs in the instructions, what to know in knowledge, and how to do a task in a Skill that loads when it's relevant."
+      },
+      {
+        "id": "s15-m2",
+        "lesson": "s15",
+        "question": "A training team's Project works well. HR wants to add confidential grievance files to the same Project. Policy lets HR use Claude for these files. What's the best answer?",
+        "answers": [
+          "Set up a separate Project, with only the people and files it needs",
+          "Add the files, and tell Claude not to mention them to the trainers",
+          "Add the files, but give each one a name that hides what's inside",
+          "Add the files, with a Skill that asks people whether they work in HR"
+        ],
+        "why": "Unrelated and sensitive work needs its own space. An instruction, a file name or a question doesn't keep people away from the content."
+      },
+      {
+        "id": "s16-m1",
+        "lesson": "s16",
+        "question": "A team gives a Project everything on its shared drive. Answers now quote old drafts and files from other departments. What should they do?",
+        "answers": [
+          "Give it only the files that matter, and leave the old drafts out",
+          "Give it a second drive, so that there's more good material to find",
+          "Tell Claude in each prompt to use only files that are up to date",
+          "Move to a more capable model that can tell old drafts from new ones"
+        ],
+        "why": "The source is noisy, so clean the source. A prompt or a stronger model still has to guess which draft counts."
+      },
+      {
+        "id": "s16-m2",
+        "lesson": "s16",
+        "question": "A Project's knowledge holds two versions of the expenses policy, and the answers switch between them. What's the right fix?",
+        "answers": [
+          "Remove the old version, and agree who replaces it next time",
+          "Keep both, and have Claude say which version it has used",
+          "Keep both, and ask people to check each answer themselves",
+          "Merge them into one file, so that no detail is left out"
+        ],
+        "why": "Only one version is in force, so only one should be there. Naming an owner stops it from happening again."
+      },
+      {
+        "id": "s17-m1",
+        "lesson": "s17",
+        "question": "A Project's instructions say “Always write formally” and, further down, “Keep a friendly, casual tone.” The results vary. What should the owner do?",
+        "answers": [
+          "Decide which tone applies, and replace both lines with one rule",
+          "Keep both lines, because Claude will pick the better one each time",
+          "Add a third line that asks Claude to balance the two tones",
+          "Move both lines into the prompts, so that people pick for themselves"
+        ],
+        "why": "The instructions contradict each other, so the output does too. Only the owner can decide, and one clear rule makes it consistent."
+      },
+      {
+        "id": "s17-m2",
+        "lesson": "s17",
+        "question": "A Project answers staff questions about leave. Which standing instruction would do the most to keep its answers consistent?",
+        "answers": [
+          "If the policy doesn't cover a question, say so and refer to HR",
+          "If the policy doesn't cover a question, use your own judgement",
+          "Be helpful, accurate and professional in everything you write",
+          "Answer the question about Friday's cover before all the others"
+        ],
+        "why": "It settles in advance a case that will come up. “Use your judgement” invites different answers, and Friday's cover is a one-off."
+      },
+      {
+        "id": "s18-m1",
+        "lesson": "s18",
+        "question": "The brand rules changed last month, and the new rules file is in the Project's knowledge. Articles still follow the old rules. A writing Skill made last year is also in use. Where do you look first?",
+        "answers": [
+          "The Skill, which may still have the old brand rules written into it",
+          "The new rules file, which Claude may need several months to learn",
+          "The model, which may be too weak to follow brand rules of any kind",
+          "The prompts, which may be too short for Claude to notice the rules"
+        ],
+        "why": "The new facts are in place, so something else must carry the old rules. A Skill from before the change is the likely source. Files don't need time to be learned."
+      },
+      {
+        "id": "s18-m2",
+        "lesson": "s18",
+        "question": "Since Monday, a Project's answers leave out the legal notice that they always had. The files haven't changed. What do you check first?",
+        "answers": [
+          "Whether someone has edited the instructions that ask for the notice",
+          "Whether the files should be uploaded again, but in a different order",
+          "Whether the notice is still a good idea for this kind of answer at all",
+          "Whether a more capable model would add the notice without being asked"
+        ],
+        "why": "A change in behaviour with unchanged files points to the instructions. Find out what changed on Monday before you fix anything."
+      },
+      {
+        "id": "s18-m3",
+        "lesson": "s18",
+        "question": "You've replaced an outdated file that caused wrong answers in a Project. What should you do before you tell the team it's solved?",
+        "answers": [
+          "Ask the questions that failed before, and check the new answers",
+          "Rewrite the instructions too, in case they were part of the cause",
+          "Wait a week, and take it as solved if nobody complains about it",
+          "Ask Claude whether the problem with the Project is now solved"
+        ],
+        "why": "Repeating the failed cases shows whether the fix worked. Changing a second layer would hide which one was at fault."
+      },
+      {
+        "id": "s19-m1",
+        "lesson": "s19",
+        "question": "A clinic wants Claude to tell patients directly which dose of a medicine to take, without a clinician. How do you classify this?",
+        "answers": [
+          "Inappropriate: a harmful error could reach patients unchecked",
+          "Appropriate: most of this information is in public sources",
+          "Appropriate with safeguards: patients are asked to double-check",
+          "Appropriate with safeguards: patients are told that an AI wrote it"
+        ],
+        "why": "It's an unreviewed medical decision. A notice, or a check by the patient, doesn't replace a qualified person."
+      },
+      {
+        "id": "s19-m2",
+        "lesson": "s19",
+        "question": "A sales team wants Claude to write reviews and post them as if real customers had written them. What's the right response?",
+        "answers": [
+          "Refuse: it deceives customers, however well it's done",
+          "Allow it, if a manager reads each of the reviews first",
+          "Allow it, if the reviews mention only features that are true",
+          "Refuse for now, until Claude can write in a more natural way"
+        ],
+        "why": "The purpose is to mislead, so no safeguard makes it acceptable. True details in a fake review are still a deception."
+      },
+      {
+        "id": "s19-m3",
+        "lesson": "s19",
+        "question": "A connector from an outside company would be useful, but it asks for access to all your team's documents. You need one folder. What do you do?",
+        "answers": [
+          "Vet the provider, and allow access to that one folder only",
+          "Accept, because connectors only read files when they're asked",
+          "Accept, and disconnect it again once the work is finished",
+          "Reject it, because outside connectors are never safe to use"
+        ],
+        "why": "Check who you're trusting, and give the least access that does the job. If it can't be limited, look for another way."
+      },
+      {
+        "id": "s20-m1",
+        "lesson": "s20",
+        "question": "Your policy allows “internal” documents in Claude, but not “restricted” ones. The file you need has no label. What should you do?",
+        "answers": [
+          "Find out from its owner how it's classified before you upload anything",
+          "Treat it as internal, because a restricted file would have had a label",
+          "Upload it to a chat that is kept out of memory, then delete it afterwards",
+          "Upload only the first half, which lowers the risk if it is restricted"
+        ],
+        "why": "No label means that you don't know, not that it's allowed. The owner can classify it. Memory settings and smaller uploads don't undo sharing something you shouldn't have."
+      },
+      {
+        "id": "s20-m2",
+        "lesson": "s20",
+        "question": "Claude should find the busiest hours at a clinic. The export has names, phone numbers, postcodes and appointment times. Policy allows de-identified data. What should you upload?",
+        "answers": [
+          "Only the appointment times, as the question needs nothing else",
+          "Everything but the names, as those are what identify people",
+          "Everything, as Claude needs the full picture to find a pattern",
+          "The names and the times, so that repeat visits can be counted"
+        ],
+        "why": "Share the least that answers the question. Phone numbers and postcodes can identify people too."
+      },
+      {
+        "id": "s20-m3",
+        "lesson": "s20",
+        "question": "You notice that you've just uploaded a file with customers' bank details to a chat, against policy. What should you do first?",
+        "answers": [
+          "Report it through your company's process, and stop using the file",
+          "Delete the chat, and leave it at that because the file is now gone",
+          "Carry on with the work, because the harm has been done in any case",
+          "Ask Claude to forget the bank details, and then finish the work"
+        ],
+        "why": "It's a disclosure, and the people responsible need to know so that they can act. Deleting the chat quietly doesn't undo it."
+      },
+      {
+        "id": "s20-m4",
+        "lesson": "s20",
+        "question": "A freelancer asks for the chat in which you analysed a client's data, to learn how you did it. What's the best way to help?",
+        "answers": [
+          "Write up the method, with made-up data in place of the client's own",
+          "Share the chat, but ask them to keep what they see confidential",
+          "Share the chat for one day only, and withdraw it in the evening",
+          "Send pictures of the chat, because those can't easily be searched"
+        ],
+        "why": "They need the method, not the data. The other three all disclose the client's information to an outsider."
+      },
+      {
+        "id": "s21-m1",
+        "lesson": "s21",
+        "question": "A newsletter team's policy says that articles drafted with Claude must carry a note. Everyone has been trained and can explain the rule, yet the note is often missing. What would best close the gap?",
+        "answers": [
+          "Make the note a step in the publishing checklist, with a named checker",
+          "Write a second policy that states the same rule in much stronger words",
+          "Give the whole team the same training again before the next newsletter",
+          "Drop the rule, since most readers can tell when an article used AI"
+        ],
+        "why": "The rule exists and people know it, so this is neither a policy gap nor a training gap. It's skipped in practice, so build the check into the work and make someone responsible."
+      },
+      {
+        "id": "s21-m2",
+        "lesson": "s21",
+        "question": "A check shows that Claude's draft rejection letters are warmer to applicants from some schools than from others. The fairness policy is clear. What should the team do first?",
+        "answers": [
+          "Pause the letters, find the cause and correct the unsent drafts",
+          "Keep going, because each letter is polite when you read it alone",
+          "Take the names of the schools out of the letters already sent",
+          "Write a new fairness policy, because the present one has failed"
+        ],
+        "why": "Stop the unfair treatment, then deal with its cause. The policy already covers this. What's needed is to act on it."
+      },
+      {
+        "id": "s21-m3",
+        "lesson": "s21",
+        "question": "A manager gives the board an analysis by Claude and says that the team has checked it. Nobody has. What's the main failing?",
+        "answers": [
+          "Diligence: it wasn't verified, and the board was misled about that",
+          "Description: the prompt should have said that it was for the board",
+          "Delegation: no part of a board paper should ever be drafted by an AI",
+          "Discernment: a stronger model would have made the check unnecessary"
+        ],
+        "why": "Diligence means taking responsibility for AI-assisted work and being open about it. Using Claude was fine. Claiming a check that never happened wasn't."
+      }
+    ]
+  },
+  "about": {
+    "title": "The exam since December 7, 2026",
+    "facts": [
+      [
+        "70",
+        "questions, of which 60 are scored"
+      ],
+      [
+        "120 min",
+        "about 1 min 43 s per question"
+      ],
+      [
+        "720",
+        "to pass, on a 100–1,000 scale"
+      ],
+      [
+        "6",
+        "domains, down from 7"
+      ]
+    ],
+    "notes": [
+      "Materials that list seven domains, or a separate Troubleshooting domain, follow the old version 1.0 guide. Most of the ideas still apply, but the weights don't."
+    ],
+    "smallPrint": "Independent study aid, not from Anthropic. The domains, weights and skill names match official exam guide 1.1, checked 29 December 2026. All questions here are original practice, not real exam items."
+  }
+}

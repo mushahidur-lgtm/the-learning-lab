@@ -1,6 +1,6 @@
 # Study flow
 
-31 December 2026. The exact rules behind lessons, practice and revision, read from `src/revise.ts`, `src/model.ts`, `src/Course.tsx` and the CCAO-F page.
+31 December 2026. The exact rules behind lessons, practice and revision, read from `src/revise.ts`, `src/model.ts`, `src/course/` and the CCAO-F page.
 
 ## Rules that always apply
 
@@ -76,6 +76,7 @@ Practice answers exist only in CCAO-F. In other courses, only your own ratings c
 |---|---|
 | Mastered | Your latest answer to the question was right. One wrong answer takes it away again |
 | **10 questions, weakest first** | Questions last answered wrong come first, then new ones, then ones you had right |
+| **Daily five** | Five questions in the same order of need, each from the domain with the fewest so far. Chosen once a day. Never from the mock exam |
 | Percentage on **Today** | The mastered share of each domain, weighted like the exam |
 | Weekly pace | From your exam date: unread skills divided by the weeks left, keeping the last week free for mock exams |
 | **Drills** | Four exercises. The best score of each is kept |
@@ -85,15 +86,15 @@ Practice answers exist only in CCAO-F. In other courses, only your own ratings c
 ```text
 Mock exam
 ├─ Short mock: 20 questions, 34 minutes
-└─ Full mock: 60 questions, 103 minutes, the whole bank
+└─ Full mock: 60 questions, 103 minutes, every mock question
    ├─ Leave .... asks again, then ends without a score
    └─ Submit ... asks again if questions are unanswered
       ├─ score, and result per domain
       ├─ every question with its explanation
-      └─ Practise missed questions: all last answered wrong, and those left open here
+      └─ Practise the skills you missed: Practice questions on the same lessons
 ```
 
-The clock starts at once, and the exam ends by itself when the time is up. An unanswered question lowers the score, but doesn't count as a wrong answer in your practice results. The page itself says that the real pass mark, a scaled 720, isn't the same as 72% correct.
+The mock has 60 questions of its own, which Practice never shows. The clock starts at once, and the exam ends by itself when the time is up. An unanswered question lowers the score. Mock answers don't change your practice results. The page itself says that the real pass mark, a scaled 720, isn't the same as 72% correct.
 
 ## 6. Study sessions
 

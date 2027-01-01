@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<!--NOTE-->
+<html lang="en"><head><meta charset="utf-8"><title>{{code}} study desk</title>
+<meta name="description" content="{{description}}">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* The Learning Lab's look (src/tokens.css). Green = action, picked, correct and where you are. Red = wrong. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fafaf7,#171b1a);--card:light-dark(#fff,#1f2423);--ink:light-dark(#252a2b,#e9ece8);--soft:light-dark(#66716e,#a3ada8);
+--line:light-dark(#e4e7e2,#343b38);--edge:light-dark(#84908b,#7a8681);
+--blue:light-dark(#245c48,#8fc7ae);--onblue:light-dark(#fff,#12211b);--tint:light-dark(#f0f1ed,#272d2b);
+--hi:light-dark(#dce9df,#2a3b33);--onhi:var(--ink);--hiedge:var(--blue);
+--ok:var(--blue);--okbg:var(--hi);--fill:var(--blue);--red:var(--blue);--track:light-dark(#dfe3dd,#3a423f);
+--bad:light-dark(#a13a2c,#f0a092);--badbg:light-dark(#f8ece9,#3a2623);
+--pad:max(16px,calc(50vw - 590px));--head:Inter,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(28px,3vw,32px);letter-spacing:-.022em}h2{font-size:22px;letter-spacing:-.012em}h3{font-size:17px}
+p{margin:0;max-width:66ch}small,.small{font-size:14px}.soft,small{color:var(--soft)}
+.num,.time{font-family:var(--head);font-weight:600;font-variant-numeric:tabular-nums}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+button,input,summary{font:inherit;color:inherit}
+button{min-height:46px;padding:9px 18px;border:1px solid var(--edge);border-radius:8px;background:var(--card);cursor:pointer;text-align:start;font-weight:600;transition:background-color .18s,border-color .18s}
+button:hover:not(:disabled){border-color:var(--blue);background:var(--tint)}
+button.go{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+button.go:hover:not(:disabled){background:color-mix(in srgb,var(--blue) 86%,var(--ink));border-color:transparent}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:5px}[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+.band{padding:clamp(28px,4vw,52px) var(--pad) clamp(40px,6vw,80px)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.split{justify-content:space-between}
+.stack{display:grid;gap:16px;align-content:start}.gap{margin-top:36px}
+.bar{height:8px;border-radius:3px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;background:var(--fill);}.bar.step i{background:var(--blue)}
+
+/* Inside The Learning Lab the app has the lessons, so this page follows its margins and drops its own copy */
+.shell{--pad:48px}.shell main>section{max-width:1240px}.shell nav a[href="#learn"],.shell #fileb{display:none}
+@media(max-width:1100px){.shell{--pad:32px}}@media(max-width:640px){.shell{--pad:16px}}
+@media(forced-colors:active){.bar,#map i{border:1px solid CanvasText}.bar i,#map i::before,.grid .a,.opts .sel{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+
+/* Navigation: top bar, or a bottom tab bar on phones */
+nav{display:flex;gap:4px;padding:8px var(--pad);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:3}
+nav a{display:flex;align-items:center;gap:8px;color:var(--soft);text-decoration:none;padding:8px 14px;min-height:44px;font-size:15px;font-weight:500;border-radius:8px}
+nav a:first-child{margin-inline-start:-14px}
+nav a:hover{color:var(--ink);background:var(--tint)}nav a[aria-current=page]{color:var(--blue);background:var(--hi);font-weight:600}
+
+/* Today */
+#top{display:grid;grid-template-columns:3fr 2fr;gap:28px clamp(28px,5vw,72px);align-items:center;padding:clamp(28px,4.5vw,60px) var(--pad)}
+#top .lede{font-size:17px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;display:grid;gap:14px}
+.plan .num{font-size:36px;line-height:1.1}
+.plan .row{border-top:1px solid var(--line);padding-top:16px;justify-content:space-between}.plan label{font-weight:600}
+#date{border:1px solid var(--edge);border-radius:8px;background:var(--bg);padding:8px 12px;min-height:46px}
+#domains{padding:0 var(--pad) clamp(36px,5vw,64px)}#domains>p{margin:6px 0 18px}
+#map{display:flex;gap:8px}
+#map button{display:flex;flex-direction:column;gap:6px;min-height:0;padding:0 8px 12px 0;border:0;background:none;font-weight:400}
+#map button:hover span{text-decoration:underline;text-underline-offset:3px}#map button:hover{background:none}
+#map i{display:block;width:calc(100% + 8px);height:12px;border-radius:3px;overflow:hidden;margin-bottom:6px;background:var(--track)}#map i::before{content:"";display:block;width:var(--m);height:100%;background:var(--fill)}
+#map .num{position:relative;font-size:18px;line-height:1.2}#map span{position:relative;font-size:15px;font-weight:500;line-height:1.3;overflow-wrap:break-word}#map small{display:block;margin-top:4px;font-weight:400;color:var(--soft)}
+#about{background:var(--card);border-top:1px solid var(--line)}
+#facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:22px 0}#facts .num{display:block;font-size:22px;line-height:1.25}
+
+/* Learn */
+.dom{display:grid;grid-template-columns:1fr 3fr;gap:12px clamp(24px,4vw,56px);margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.dom header{display:grid;gap:8px;align-content:start}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:clip;margin-bottom:8px;scroll-margin-top:78px}
+summary{cursor:pointer;padding:13px 18px;font-weight:600;min-height:50px;display:flex;align-items:center;gap:12px;list-style:none;}
+summary::-webkit-details-marker{display:none}summary:hover{background:var(--tint)}
+summary>.ic:first-child{color:var(--soft);transition:transform .18s}details[open]>summary>.ic:first-child{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:400;color:var(--soft);font-size:16px;margin-inline-start:auto;text-align:end;flex:none}summary em .ic{color:var(--ok)}
+.les{display:grid;grid-template-columns:3fr 2fr;gap:20px 32px;padding:6px 20px 24px 50px}.les b{display:block}.les .stack>div:not(.row)>:not(b){margin:6px 0 0}.les ul,.les ol{padding-inline-start:22px}.les pre{overflow-x:auto}
+.les mark{background:none;color:inherit;font:600 19px/1.4 var(--head)}
+.try{background:var(--hi);border-radius:8px;padding:16px;}
+
+/* Questions */
+.q{max-width:780px;display:grid;gap:18px}.q h2{font-size:clamp(20px,2.2vw,24px);line-height:1.4;font-weight:500;text-wrap:pretty}
+.label{font-size:20px;letter-spacing:0}
+.opts{display:grid;gap:10px}
+.opts button{display:flex;gap:14px;align-items:flex-start;width:100%;line-height:1.45;padding:13px 16px;font-weight:400;border-color:var(--edge)}
+.opts .k{flex:none;width:28px;height:28px;margin:-1px 0;display:grid;place-items:center;border-radius:5px;background:var(--tint);font:600 14px/1 var(--head)}
+.opts button:disabled{opacity:1;color:var(--soft);border-color:var(--line)}
+.opts button.sel{background:var(--hi);color:var(--onhi);border-color:var(--hiedge)}.opts .sel .k{background:var(--bg);color:var(--ink)}
+.opts button.ok{background:var(--hi);border-color:var(--ok);color:var(--ink);font-weight:600}.opts .ok .k{background:var(--ok);color:var(--card)}
+.opts button.no{background:var(--badbg);border-color:var(--bad);color:var(--ink)}.opts .no .k{background:var(--bad);color:var(--card)}
+.opts.chips{display:flex;flex-wrap:wrap}.opts.chips button{width:auto;align-items:center;font-weight:600}
+.why{border-radius:10px;background:var(--tint);padding:16px 20px;display:grid;gap:12px}.why.y{background:var(--hi)}.why.n{background:var(--badbg)}
+
+/* Pickers and results */
+.pick{margin-top:18px;border-bottom:1px solid var(--line)}
+.pick button{display:grid;grid-template-columns:2fr 3fr 2fr;gap:8px 24px;align-items:center;width:100%;padding:14px 0;border:0;background:none;border-top:1px solid var(--line);text-align:left}
+.pick b,.pick span{font-weight:600}.pick small{font-weight:400}.pick .num{font-size:20px;line-height:1.2}
+.rev .q{padding:4px 20px 22px}.rev small{font-weight:400}
+.res{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) 64px;gap:12px 18px;align-items:center;margin:22px 0;max-width:860px}.res b{text-align:end}
+
+/* Mock exam */
+.clock{position:sticky;top:63px;z-index:2;background:var(--bg);padding:12px 0;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.time{font-size:28px;line-height:1.2}
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px 48px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin:10px 0}
+.grid button{padding:0;text-align:center}.grid .a{background:var(--hi);color:var(--onhi);border-color:var(--hiedge)}.grid .f{border:2px dashed var(--ink);background-clip:padding-box}.grid .c{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--red)}
+
+@media(max-width:900px){
+#map{flex-direction:column;gap:14px}#map button{flex:none!important;width:100%;padding-right:0}#map i{width:100%}#map .num{font-size:18px}
+.dom,.exam{grid-template-columns:1fr}.les{grid-template-columns:1fr;padding-inline:20px}
+}
+@media(max-width:640px){
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+nav{position:fixed;inset:auto 0 0 0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-bottom:0;border-top:1px solid var(--line);gap:2px}
+nav a,nav a:first-child{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;margin:0;font-size:14px;line-height:1.2;min-height:56px;white-space:nowrap}
+#top{grid-template-columns:1fr}#top .row .go{width:100%}#facts{grid-template-columns:1fr 1fr}
+.pick button{grid-template-columns:1fr}.clock{top:0}details{scroll-margin-top:12px}
+summary{display:grid;grid-template-columns:20px minmax(0,1fr)}summary em{grid-column:2;margin:0;text-align:start}
+.res{grid-template-columns:minmax(0,1fr) 64px}.res .bar{grid-column:1/-1;grid-row:auto;order:0}.res span{grid-column:1}.res .bar{margin-top:-6px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav aria-label="Sections"><a href="#today"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg>Today</a><a href="#learn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Learn</a><a href="#practice"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/></svg>Questions</a><a href="#drills"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg>Drills</a><a href="#mock"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"/></svg>Mock exam</a></nav>
+<main>
+<section id="v-today">
+<div id="top"><div class="stack"><h1>{{code}} study desk</h1>
+<p class="lede">{{intro}}</p>
+<div class="row"><button class="go" data-a="next" id="nextb">Start with {{first}}</button><button data-a="five" id="fiveb">Daily five</button><button data-a="weak">Practise 10 questions</button></div></div>
+<div class="plan"><div><div class="num" id="pct">0%</div><p>of the question bank mastered{{like}}</p></div>
+<div class="bar" aria-hidden="true"><i id="pctbar"></i></div>
+<div class="row"><label for="date">Exam date</label><input type="date" id="date"></div><p id="plan" class="soft">Set your exam date to get a weekly pace.</p></div></div>
+<div id="domains"><h2>{{domains}}</h2><p class="soft">Each one fills in as you master its questions. Pick one to practise it.</p>
+<div id="map" role="group" aria-label="{{map}}"></div></div>
+<div class="band" id="about">{{about}}<p id="sync" class="soft small">Progress is saved in this browser only. Clearing site data erases it.</p>
+<div class="row">{{file}}<button data-a="reset" id="resetb">Reset progress</button></div></div></div>
+</section>
+<section id="v-learn" class="band" hidden></section>
+<section id="v-practice" class="band" hidden></section>
+<section id="v-drills" class="band" hidden></section>
+<section id="v-mock" class="band" hidden></section>
+</main>
+<script>
+/*DATA*/
+</script>
+<script>{
+const $=i=>document.getElementById(i),LS={g(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const Q={},cnt={};const put=([s,t,o,w,id])=>Q[id]={id,s,t,o,w,d:SK.find(k=>k[0]===s)[1]};for(const q of QB){cnt[q[0]]=(cnt[q[0]]||0)+1;put(q)}
+// Practice only ever uses IDS. A mock exam uses BANK: its own questions, or the practice ones in a course that has none
+const IDS=Object.keys(Q);MQ.forEach(put);const BANK=MQ.length?MQ.map(q=>q[4]):IDS,blank=()=>({q:{},read:{},drill:{},mocks:[],date:"",dt:0,reset:0});
+let P=blank(),X={},confirmReset=0;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const num=v=>Number(v)||0;
+function clean(p){const o=blank();if(!p||typeof p!="object")return o;o.reset=num(p.reset);
+ for(const i of IDS){const v=p.q?.[i];if(Array.isArray(v)&&num(v[3])>o.reset)o.q[i]=v.slice(0,4).map(num)}
+ for(const k of SK){const t=num(p.read?.[k[0]]);if(t>o.reset)o.read[k[0]]=t}
+ for(const d of DR){const v=p.drill?.[d[0]];if(Array.isArray(v)&&num(v[1])>o.reset)o.drill[d[0]]=[num(v[0]),num(v[1])]}
+ for(const m of Array.isArray(p.mocks)?p.mocks:[])if(num(m?.t)>o.reset)o.mocks.push({t:num(m.t),n:num(m.n),r:num(m.r)});
+ if(/^\d{4}-\d\d-\d\d$/.test(p.date))o.date=p.date;o.dt=num(p.dt);return o}
+function merge(a,b){const r=Math.max(num(a?.reset),num(b?.reset));a=clean({...a,reset:r});b=clean({...b,reset:r});
+ for(const i in b.q)if(!a.q[i]||b.q[i][3]>a.q[i][3])a.q[i]=b.q[i];Object.assign(a.read,b.read);
+ for(const i in b.drill)if(!a.drill[i]||b.drill[i][0]>a.drill[i][0])a.drill[i]=b.drill[i];
+ for(const m of b.mocks)if(!a.mocks.some(x=>x.t===m.t))a.mocks.push(m);a.mocks.sort((x,y)=>x.t-y.t);a.mocks=a.mocks.slice(-30);
+ if(b.dt>a.dt){a.dt=b.dt;a.date=b.date}return a}
+const shell=parent!==window;
+const tell=m=>shell&&parent.postMessage(m,"*");if(shell)document.documentElement.classList.add("shell");
+function save(){LS.s(KEY+"-progress",P);LS.s(KEY+"-session",X);tell({type:"course:save",data:{P,X}})}
+const mast=ids=>ids.length?ids.filter(i=>P.q[i]?.[2]).length/ids.length:0,byD=d=>IDS.filter(i=>Q[i].d===d),byS=s=>IDS.filter(i=>Q[i].s===s);
+const rec=(i,ok)=>{const v=P.q[i]||[0,0,0,0];P.q[i]=[v[0]+(ok?1:0),v[1]+(ok?0:1),ok?1:0,Date.now()]};
+const pc=x=>Math.round(x*100)+"%";
+let AT;const nx=()=>{const f=Math.max(0,SK.findIndex(k=>k[0]===AT));return[...SK.slice(f),...SK.slice(0,f)].find(k=>!P.read[k[0]])};
+function today(){
+ $("pct").textContent=pc(DOM.reduce((a,d,i)=>a+d[1]*mast(byD(i)),0)/100);
+ $("map").innerHTML=DOM.map((d,i)=>`<button data-a="dom" data-v="${i}" style="flex:${d[1]} 1 0;--m:${mast(byD(i))*100}%"><i></i>${d[2]?`<b class="num">${d[2]}</b>`:""}<span>${d[0]}<small>${mc(byD(i))} of ${byD(i).length} mastered</small></span></button>`).join("");
+ $("pctbar").style.width=$("pct").textContent;
+ const n=nx(),left=SK.filter(k=>!P.read[k[0]]).length;
+ $("nextb").innerHTML=n?(left===SK.length?"Start with ":"Next: ")+n[2]:"Take a mock exam";
+ $("fiveb").textContent=fiveName();$("fiveb").hidden=IDS.length<5;
+ if(document.activeElement!==$("date"))$("date").value=P.date;
+ let t="Set your exam date to get a weekly pace.";
+ if(P.date){const[y,m,d]=P.date.split("-").map(Number),now=new Date(),days=Math.round((new Date(y,m-1,d)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  const wk=Math.max(1,(days-7)/7);
+  t=days<0?"That date has passed. Set a new one if you're sitting it again.":days===0?"It's exam day. Read the scenario, find what's missing, pick the proportionate answer.":left&&days>7?`${days} days left. Learn ${Math.ceil(left/wk)} skills a week and you'll keep the final week for mock exams.`:left?`${days} days left with ${left} skills to go. ${WEIGHED?"Start with the heaviest domains.":"Start with what you know least."}`:`${days} days left and every skill learned. Work on missed questions and mocks.`}
+ $("plan").textContent=t}
+const I=(p)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`,CHK=I("M5 12.500l4.500 4.500L19 7.500"),CRS=I("M6 6l12 12M18 6L6 18"),CHV=I("M9 6l6 6-6 6");
+const mc=ids=>ids.filter(x=>P.q[x]?.[2]).length;
+function learn(open){const was=[...document.querySelectorAll("#v-learn details[open]")].map(e=>e.id),nl=Object.keys(P.read).length;if(open)was.push("L"+open);
+ $("v-learn").innerHTML=`<div class="stack"><h1>${SK.length} skills, one decision rule each</h1><p>${nl} of ${SK.length} learned. Try each hands-on task${TRY} before you mark a skill learned.</p><div class="bar" aria-hidden="true"><i style="width:${nl/SK.length*100}%"></i></div></div>`+DOM.map((d,i)=>`<div class="dom"><header><h2 class="label">${d[0]}</h2>${d[2]?`<p class="soft">${d[2]} of the exam</p>`:""}</header><div>`+SK.filter(k=>k[1]===i).map(k=>`<details id="L${k[0]}" ${was.includes("L"+k[0])?"open":""}><summary>${CHV}${k[2]} <em>${P.read[k[0]]?CHK+" Learned, ":""}${mc(byS(k[0]))}/${byS(k[0]).length} mastered</em></summary><div class="les"><div class="stack">${k[3]}</div><div class="stack">${k[4]}<div class="row"><button class="go" data-a="skill" data-v="${k[0]}">Quiz me on this</button><button data-a="read" data-v="${k[0]}">${P.read[k[0]]?"Mark as not learned":"Mark as learned"}</button></div></div></div></details>`).join("")+`</div></div>`).join("")}
+const ses=(ids,label)=>({ids,label,ord:Object.fromEntries(ids.map(i=>[i,shuf([0,1,2,3])])),ans:{},flag:{},i:0});
+const opts=(S,q,reveal)=>`<div class="opts">${S.ord[q.id].map((o,n)=>{const a=S.ans[q.id],c=reveal?(o===0?"ok":a===o?"no":""):a===o?"sel":"";return`<button data-a="ans" data-v="${o}" class="${c}" ${reveal?"disabled":`aria-pressed="${a===o}"`}><b class="k">${c==="ok"?CHK:c==="no"?CRS:"ABCD"[n]}</b><span>${q.o[o]}${reveal&&o===0?" (correct)":reveal&&a===o?" (your answer)":""}</span></button>`}).join("")}</div>`;
+const rank=i=>!P.q[i]?1:P.q[i][2]?2:0,weak=n=>shuf(IDS).sort((a,b)=>rank(a)-rank(b)).slice(0,n);
+// The daily five is chosen once a day and kept with the open sets: missed first, then unseen, each time from the domain with the fewest so far
+const day=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,"0")).join("-")},todays=()=>X.five?.day===day()?X.five:null,answered=v=>v?Object.keys(v.ans).length:0;
+const pickFive=()=>{const n=DOM.map(()=>0),left=shuf(IDS),r=[];while(r.length<5){left.sort((a,b)=>rank(a)-rank(b)||n[Q[a].d]-n[Q[b].d]);r.push(left.shift());n[Q[r.at(-1)].d]++}return r};
+const fiveName=()=>["Daily five","Continue today's five","Do today's five again"][Math.ceil(answered(todays())/5)+(answered(todays())===5)];
+function practice(){const S=X.pr,v=$("v-practice");
+ if(!S){const miss=IDS.filter(i=>P.q[i]&&!P.q[i][2]).length;v.innerHTML=`<div class="stack"><h1>Practice with explanations</h1><p>You see why after every answer. A question counts as mastered when your latest answer to it is right.</p><div class="row"><button class="go" data-a="weak">10 questions, weakest first</button>${IDS.length<5?"":`<button data-a="five">${fiveName()}</button>`}<button data-a="miss" ${miss?"":"disabled"}>Missed questions (${miss})</button></div>${answered(todays())===5?`<p class="soft">Today's five: ${Object.values(X.five.ans).filter(a=>a===0).length} of 5 right.</p>`:""}</div><h2 class="gap">Practise one domain</h2><div class="pick">${DOM.map((d,i)=>`<button data-a="dom" data-v="${i}"><span>${d[0]}</span><small>${mc(byD(i))} of ${byD(i).length} mastered</small><div class="bar" aria-hidden="true"><i style="width:${mast(byD(i))*100}%"></i></div></button>`).join("")}</div>`;return}
+ if(S.i>=S.ids.length){const r=S.ids.filter(i=>S.ans[i]===0).length,m=S.ids.filter(i=>S.ans[i]!==0);
+  v.innerHTML=`<div class="stack"><h1>${r} of ${S.ids.length} right</h1><p>${m.length?"Skills to revisit:":"Clean sheet. Try another domain or a mock."}</p>${S.day?`<p class="soft">The next five come tomorrow.</p>`:""}<div class="row">${[...new Set(m.map(i=>Q[i].s))].map(s=>`<button data-a="open" data-v="${s}">${SK.find(k=>k[0]===s)[2]}</button>`).join("")}</div><div class="row"><button class="go" data-a="endpr" id="fin">Choose another set</button></div></div>`;return}
+ const q=Q[S.ids[S.i]],done=q.id in S.ans,ok=S.ans[q.id]===0;
+ v.innerHTML=`<div class="q"><div class="row split"><h1 class="label">${S.label}</h1><button data-a="endpr">End set</button></div><div class="stack"><div class="bar step" aria-hidden="true"><i style="width:${(S.i+done)/S.ids.length*100}%"></i></div><span class="soft">Question ${S.i+1} of ${S.ids.length}</span></div><h2 id="qh" tabindex="-1">${q.t}</h2>${opts(S,q,done)}${done?`<div class="why ${ok?"y":"n"}" role="status"><p><b>${ok?"Right.":"Not this one."}</b> ${q.w}</p><p class="soft">Skill: ${SK.find(k=>k[0]===q.s)[2]}</p><div class="row"><button class="go" data-a="nx" id="nx">${S.i+1<S.ids.length?"Next question":"See results"}</button></div></div>`:""}</div>`}
+function drills(){const S=X.dr,v=$("v-drills");
+ if(!S){v.innerHTML=`<div class="stack"><h1>Sorting drills</h1><p>${DRI}</p></div><div class="pick">${DR.map(d=>`<button data-a="dr" data-v="${d[0]}"><b>${d[1]}</b><small>${d[2]}</small><small>${P.drill[d[0]]?"Best: "+P.drill[d[0]][0]+" of "+d[4].length:d[4].length+" items"}</small></button>`).join("")}</div>`;return}
+ const d=DR.find(x=>x[0]===S.id),n=d[4].length;
+ if(S.i>=n){v.innerHTML=`<div class="stack"><h1>${S.r} of ${n} right</h1><p>${S.r===n?"All correct.":"Run it again and aim for a full score."}</p><div class="row"><button class="go" data-a="dr" data-v="${S.id}" id="fin">Run it again</button><button data-a="enddr">All drills</button></div></div>`;return}
+ const it=d[4][S.ord[S.i]],p=S.p,done=p!=null;
+ v.innerHTML=`<div class="q"><div class="row split"><h1 class="label">${d[1]}</h1><button data-a="enddr">End drill</button></div><div class="stack"><div class="bar step" aria-hidden="true"><i style="width:${(S.i+done)/n*100}%"></i></div><span class="soft">${S.i+1} of ${n}</span></div><h2 id="qh" tabindex="-1">${it[0]}</h2><div class="opts chips">${d[3].map((b,i)=>{const c=!done?"":i===it[1]?"ok":i===p?"no":"";return`<button data-a="dp" data-v="${i}" class="${c}" ${done?"disabled":""}>${c==="ok"?CHK:c==="no"?CRS:""}${b}</button>`}).join("")}</div>${done?`<div class="why ${p===it[1]?"y":"n"}" role="status"><p><b>${p===it[1]?"Right.":"It's “"+d[3][it[1]]+"”."}</b> ${it[2]}</p><div class="row"><button class="go" data-a="dn" id="nx">Next</button></div></div>`:""}</div>`}
+const fmt=s=>{s=Math.max(0,s);return(s/60|0)+":"+String(s%60).padStart(2,"0")};
+function mock(){const S=X.mk,v=$("v-mock");
+ if(!S){v.innerHTML=`<div class="stack"><h1>Mock exam</h1><p>The clock starts at once and you can leave without a score. No feedback until you submit, and ${WEIGHED?"questions spread by domain weight":"questions from every module"}. ${MQ.length?"Its questions aren't in Practice.":"The full mock uses the whole bank, so save it for your final week."}</p></div><div class="pick">${MOCK.map(([n,min,name])=>`<button data-a="mk" data-v="${n}"><span>${name}</span><b class="num">${n} questions</b><small>${min} minutes</small></button>`).join("")}</div>${P.mocks.length?`<h2 class="gap">Past mocks</h2><div class="res">${P.mocks.slice(-8).reverse().map(m=>`<span>${new Date(m.t).toLocaleDateString()}, ${m.n} questions</span><div class="bar" aria-hidden="true"><i style="width:${m.r/m.n*100}%"></i></div><b class="num">${pc(m.r/m.n)}</b>`).join("")}</div>`:""}${MNOTE?`<p class="soft gap">${MNOTE}</p>`:""}`;return}
+ if(S.done){const r=S.ids.filter(i=>S.ans[i]===0).length;
+  v.innerHTML=`<h1>${r} of ${S.ids.length} right, ${pc(r/S.ids.length)}</h1><div class="res">${DOM.map((d,i)=>{const a=S.ids.filter(x=>Q[x].d===i),k=a.filter(x=>S.ans[x]===0).length;return a.length?`<span>${d[0]}</span><div class="bar" aria-hidden="true"><i style="width:${k/a.length*100}%"></i></div><b class="num">${k}/${a.length}</b>`:""}).join("")}</div><div class="row"><button class="go" data-a="endmk" id="fin">Done</button><button data-a="miss">${MQ.length?"Practise the skills you missed":"Practise missed questions"}</button></div><h2 class="gap" style="margin-bottom:14px">Review</h2>${S.ids.map((i,n)=>`<details class="rev"><summary>${CHV}<span>${n+1}. ${S.ans[i]===0?"Right":i in S.ans?"Wrong":"Not answered"}<small> ${Q[i].t}</small></span></summary><div class="q">${opts(S,Q[i],true)}<p>${Q[i].w}</p></div></details>`).join("")}`;return}
+ const q=Q[S.ids[S.i]],un=S.ids.length-Object.keys(S.ans).length;
+ v.innerHTML=`<h1 class="label">Mock exam</h1><div class="clock row split"><span class="time" id="clock" role="timer" aria-label="Time left">${fmt(Math.round((S.end-Date.now())/1000))}</span><div class="row"><button data-a="quit" id="quit">${S.quit?`Leave and lose ${S.ids.length-un} answer${S.ids.length-un===1?"":"s"}?`:"Leave"}</button><button data-a="sub" id="subb">${S.ask?`Submit with ${un} unanswered?`:"Submit"}</button></div></div><div class="exam"><div class="q"><span class="soft">Question ${S.i+1} of ${S.ids.length}</span><h2 id="qh" tabindex="-1">${q.t}</h2>${opts(S,q,false)}<div class="row"><button data-a="mv" data-v="-1" ${S.i?"":"disabled"}>Previous</button><button class="go" id="nx" data-a="mv" data-v="1" ${S.i+1<S.ids.length?"":"disabled"}>Next</button><button data-a="flag" aria-pressed="${!!S.flag[q.id]}">${S.flag[q.id]?"Remove flag":"Flag for review"}</button></div></div><aside aria-label="Question list"><h2 class="label">${S.ids.length-un} of ${S.ids.length} answered</h2><div class="grid">${S.ids.map((i,n)=>`<button data-a="jump" data-v="${n}" class="${i in S.ans?"a ":""}${S.flag[i]?"f ":""}${n===S.i?"c":""}" ${n===S.i?`aria-current="true"`:""} aria-label="Question ${n+1}${i in S.ans?", answered":""}${S.flag[i]?", flagged":""}">${n+1}</button>`).join("")}</div><small>Solid is answered. A dashed border is flagged.</small></aside></div>`}
+function finish(){const S=X.mk;if(!S||S.done)return;S.done=1;for(const i of S.ids)if(i in S.ans&&IDS.includes(i))rec(i,S.ans[i]===0);P.mocks.push({t:Date.now(),n:S.ids.length,r:S.ids.filter(i=>S.ans[i]===0).length});save();draw()}
+const V={today,learn,practice,drills,mock};
+/* Inside the app the page is a local copy, and some browsers block address changes there */
+let at="";const cur=()=>{const h=shell?at:location.hash.slice(1);return V[h]&&!(shell&&h==="learn")?h:"today"};
+function draw(){const c=cur();for(const k in V)$("v-"+k).hidden=k!==c;for(const a of document.querySelectorAll("nav a"))a.hash==="#"+c?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");V[c]()}
+const go=h=>{if(shell)at=h;if(shell||cur()===h)draw();else location.hash=h;scrollTo(0,0)};
+const begin=(ids,l)=>{X.pr=ses(ids,l);save();go("practice")};
+const A={
+ next(){const n=nx();n?A.open(n[0]):go("mock")},
+ open(s){if(shell)return tell({type:"course:open",lesson:s});go("learn");setTimeout(()=>{const e=$("L"+s);if(e){e.open=true;e.scrollIntoView({block:"start"});e.firstElementChild.focus({preventScroll:true})}},60)},
+ five(){let v=todays();if(!v||answered(v)===5)v=X.five={day:day(),ids:v?v.ids:pickFive(),ans:{}};X.pr={...ses(v.ids,"Daily five"),ans:{...v.ans},i:answered(v),day:v.day};save();go("practice")},
+ weak(){begin(weak(10),"Weakest first")},miss(){const k=X.mk?.done?X.mk:null,lack=new Set(k&&cur()==="mock"?k.ids.filter(i=>!IDS.includes(i)&&k.ans[i]!==0).map(i=>Q[i].s):[]),m=IDS.filter(i=>lack.size?lack.has(Q[i].s):P.q[i]&&!P.q[i][2]||k&&k.ids.includes(i)&&!(i in k.ans));X.mk?.done&&delete X.mk;m.length?begin(shuf(m),lack.size?"Skills to revisit":"Missed questions"):go("practice")},
+ dom(d){begin(shuf(byD(+d)),DOM[d][0])},skill(s){begin(shuf(byS(s)),SK.find(k=>k[0]===s)[2])},
+ read(s){P.read[s]?delete P.read[s]:P.read[s]=Date.now();save();learn();document.querySelector(`#L${s} [data-a=read]`)?.focus()},
+ ans(o){if(cur()==="mock"){const S=X.mk;S.ans[S.ids[S.i]]=+o;S.ask=S.quit=0;save();mock();$("nx")?.focus({preventScroll:true});return}
+  const S=X.pr,i=S.ids[S.i];if(i in S.ans)return;S.ans[i]=+o;if(S.day&&S.day===X.five?.day&&X.five.ids.includes(i))X.five.ans[i]=+o;rec(i,+o===0);save();practice();$("nx")?.focus()},
+ nx(){X.pr.i++;save();practice();scrollTo(0,0);($("fin")||$("qh"))?.focus()},endpr(){delete X.pr;save();draw()},
+ dr(id){const d=DR.find(x=>x[0]===id);X.dr={id,i:0,r:0,p:null,ord:shuf(d[4].map((_,i)=>i))};save();draw()},
+ dp(p){const S=X.dr,d=DR.find(x=>x[0]===S.id);if(S.p!=null)return;S.p=+p;if(+p===d[4][S.ord[S.i]][1])S.r++;save();drills();$("nx")?.focus()},
+ dn(){const S=X.dr,n=S.ord.length;S.i++;S.p=null;if(S.i>=n){const b=P.drill[S.id];if(!b||S.r>b[0])P.drill[S.id]=[S.r,Date.now()]}save();drills();($("fin")||$("qh"))?.focus()},enddr(){delete X.dr;save();draw()},
+ mk(n){n=+n;const[,min,,k]=MOCK.find(m=>m[0]===n),ids=shuf(k?DOM.flatMap((_,d)=>shuf(BANK.filter(i=>Q[i].d===d)).slice(0,k[d])):BANK);X.mk=ses(ids,"Mock");X.mk.end=Date.now()+min*6e4;save();draw();scrollTo(0,0);$("qh")?.focus({preventScroll:true})},
+ mv(d){X.mk.i=Math.min(X.mk.ids.length-1,Math.max(0,X.mk.i+ +d));save();mock();scrollTo(0,0);$("qh")?.focus({preventScroll:true})},jump(n){X.mk.i=+n;save();mock();scrollTo(0,0);$("qh")?.focus({preventScroll:true})},
+ flag(){const S=X.mk,i=S.ids[S.i];S.flag[i]?delete S.flag[i]:S.flag[i]=1;save();mock();document.querySelector("#v-mock [data-a=flag]").focus()},
+ sub(){const S=X.mk;if(Object.keys(S.ans).length<S.ids.length&&!S.ask){S.ask=1;S.quit=0;mock();$("subb").focus();return}finish();scrollTo(0,0)},
+ quit(){const S=X.mk;if(Object.keys(S.ans).length&&!S.quit){S.quit=1;S.ask=0;mock();$("quit").focus();return}delete X.mk;save();draw();scrollTo(0,0)},
+ endmk(){delete X.mk;save();draw()},
+ file(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({P,X})],{type:"application/json"}));a.download=ID+"-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},
+ reset(){if(Date.now()-confirmReset>6000){confirmReset=Date.now();const n=Object.keys(P.read).length;$("resetb").textContent=`Erase ${n} finished lesson${n===1?"":"s"}, all answers and mock results?`;setTimeout(()=>{$("resetb").textContent="Reset progress"},6000);return}confirmReset=0;const{date,dt}=P;P=blank();P.reset=Date.now();P.date=date;P.dt=dt;X={};$("resetb").textContent="Reset progress";save();tell({type:"course:reset",data:{P,X}});draw()}};
+document.addEventListener("click",e=>{const l=shell&&e.target.closest('a[href^="#"]');if(l&&V[l.hash.slice(1)]){e.preventDefault();go(l.hash.slice(1));return}const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+$("date").addEventListener("change",e=>{P.date=e.target.value;P.dt=Date.now();save();today()});
+addEventListener("hashchange",()=>{draw();scrollTo(0,0)});
+setInterval(()=>{const S=X.mk;if(!S||S.done)return;const s=Math.round((S.end-Date.now())/1000);if(s<=0)finish();else if($("clock"))$("clock").textContent=fmt(s)},1000);
+function okSes(x){const r={},s=S=>S&&Array.isArray(S.ids)&&S.ids.every(i=>Q[i]&&Array.isArray(S.ord?.[i]))&&S.ans&&S.flag;if(s(x?.pr))r.pr=x.pr;if(s(x?.mk))r.mk=x.mk;const v=x?.five;if(typeof v?.day=="string"&&Array.isArray(v.ids)&&v.ids.length===5&&v.ids.every(i=>IDS.includes(i))&&v.ans&&typeof v.ans=="object")r.five=v;if(x?.dr&&DR.some(d=>d[0]===x.dr.id&&d[4].length===x.dr.ord?.length))r.dr=x.dr;return r}
+function start(d){P=merge(LS.g(KEY+"-progress"),d?.P);X=okSes(d?.X||LS.g(KEY+"-session"));draw()}
+start();
+if(shell){$("sync").textContent="Progress is saved with this course in The Learning Lab.";
+ addEventListener("message",e=>{if(e.source===parent&&e.data?.type==="course:load"){const d=e.data.data;if(e.data.merge){const a=X.five,b=okSes(d?.X).five;P=merge(P,d?.P);X=okSes({...d?.X,...X,five:b&&!(a&&a.day>=b.day)?b:a});save();draw();return}AT=e.data.at;start(d);if(cnt[e.data.lesson])A.skill(e.data.lesson)}});
+ parent.postMessage({type:"course:ready"},"*")}
+}</script>
+</body></html>

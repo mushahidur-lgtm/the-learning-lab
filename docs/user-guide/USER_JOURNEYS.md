@@ -35,14 +35,14 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  A[Practice] --> B[Set the exam date] --> C[10 questions, weakest first] --> D[Drills] --> E[Full mock] --> F[Missed questions]
+  A[Practice] --> B[Set the exam date] --> C[10 questions, weakest first] --> D[Drills] --> E[Full mock] --> F[Skills you missed]
 ```
 
 1. In **Practice**, the owner sets the exam date and reads how many skills a week are needed.
 2. Each evening they do **10 questions, weakest first** and read the explanations.
 3. They repeat a drill until every item is right.
 4. In the final week they take the **Full mock**: 60 questions in 103 minutes.
-5. The result shows each domain. **Practise missed questions** starts a set with every question last answered wrong, and those left open in this mock.
+5. The result shows each domain. **Practise the skills you missed** starts a set of Practice questions on the same lessons.
 
 ![The two mock exams and past results](screenshots/23-mock-exam.jpg)
 

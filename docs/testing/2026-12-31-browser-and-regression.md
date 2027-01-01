@@ -47,4 +47,4 @@ npm test
 npm run test:e2e
 ```
 
-No test reaches the live project or needs a password. Details are in [Tests and publishing](../production-readiness/02-testing-and-ci.md).
+No test reaches the live project or needs a password. Details are in [Tests and publishing](TESTS-AND-PUBLISHING.md).

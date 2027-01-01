@@ -3,7 +3,7 @@
 31 December 2026. What the library teaches, and where it comes from.
 
 - [Course catalogue](COURSE-CATALOGUE.md): every course, module and lesson, with links to the text and the source.
-- [CCAO-F question bank](QUESTION-BANK.md): all 60 questions and 4 sorting drills, **with the answers**.
+- [CCAO-F question bank](QUESTION-BANK.md): the 60 Practice questions and 4 sorting drills, **with the answers**. The 60 mock exam questions aren't in it, so the mock stays a surprise.
 - [PDF of all three](Learning-Lab-Knowledge-Base.pdf)
 
 The catalogue and the question bank are made from the course packages by `npm run docs`. The live library is a separate copy: text edited in the app isn't here, and a change here reaches the site only when the package is imported again.

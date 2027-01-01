@@ -21,12 +21,18 @@ flowchart LR
   C --> P[Practice]
   X --> P
   X --> R
-  D --> O[Learning Paths, Tutor, Settings]
+  D --> O[Learning Paths, Tutor, Settings, Help]
+  D --> T[Plan study time]
+  C --> T
 ```
 
-In words: you sign in and land on the dashboard. From there you open the library or your revision. A course has an overview, a study guide and lessons, and CCAO-F also has practice. Finished lessons come back on the Revision page. Learning Paths, Tutor and Settings are always in the menu.
+In words: you sign in and land on the dashboard. From there you open the library or your revision. A course has an overview, a study guide and lessons, and CCAO-F also has practice. Finished lessons come back on the Revision page. Learning Paths, Tutor, Settings and Help are always in the menu. **Plan study time** puts your sessions in your calendar.
 
 ## Step by step
+
+### The first time
+
+The dashboard has a **Get started** card with four steps: add a course, finish a first lesson, plan study time, download a backup. Each one is ticked when you have done it. **Hide** puts the card away, and **Settings** brings it back.
 
 ### Go on studying
 
@@ -44,15 +50,25 @@ In words: you sign in and land on the dashboard. From there you open the library
 ### Practise for CCAO-F
 
 1. Open the course and choose **Practice**.
-2. Choose **10 questions, weakest first**, or one domain.
+2. Short of time? Choose **Daily five**. Otherwise choose **10 questions, weakest first**, or one domain.
 3. Read why after each answer.
 4. Try **Drills** and, near the exam, **Mock exam**.
 
 ### Add a course
 
 1. Open **Course Library** and choose **Add course**.
-2. For one you write yourself, fill in the short code and title and choose **Add course**.
-3. For a package from the project's `courses` folder, choose **Choose folder**. Check the list, then choose **Import**.
+2. Choose one of the three ways:
+   - **Make it with Claude Code:** give the exam code or topic and an official link. Copy the prompt, paste it into Claude Code, wait for its check to pass, then import the folder it made.
+   - **Import a course folder I already have:** choose the folder, check the list, then choose **Import**.
+   - **Start by hand:** fill in the short code and title, then add modules and lessons yourself.
+3. After an import, choose **Open course** or **Plan study time**.
+
+### Plan study time in your calendar
+
+1. Choose **Plan study time** on the dashboard or a course overview.
+2. Check the days, time, minutes and lessons per session. Add your exam date if you have one.
+3. Look at the sessions. If they don't all fit before the exam, the page says what is left out and offers a change that fits.
+4. Choose **Download calendar file** and import it, as the page explains. Or choose **Add to Google Calendar** beside one session.
 
 ### Make a backup
 
@@ -90,7 +106,8 @@ Choose **Forgot your password?**, enter your email and choose **Email me a link*
 
 | Part | What it shows |
 |---|---|
-| **Continue learning** | The course you studied last, its next lesson, and a bar for each exam area. CCAO-F also has a **Practice** button |
+| **Get started** | Four first steps, until you hide the card |
+| **Continue learning** | The course you studied last, once you have finished a lesson or answered a practice question in it, its next lesson, and a bar for each exam area. CCAO-F also has a **Practice** button |
 | **Today** | Your own list for the day. Type what you want to get done and choose **Add**. What you don't tick stays on the list |
 | **Also in progress** | Up to four other courses you have started |
 | **Next in your paths** | The first unfinished course of each path that you haven't started |
@@ -129,7 +146,11 @@ All courses by category. Search by code or title, choose a category, or sort by 
 
 ![Overview of CCAO-F](screenshots/05-course-overview.jpg)
 
-The next lesson, what the exam covers, and every lesson with its state. Beside them are the objectives and prerequisites, if the course has any, the **Outline source** with the day it was checked, and **Text checked** if you recorded a check. **Edit course** is under the title.
+The next lesson, what the exam covers, the course map, and every lesson with its state.
+
+In the **Course map** each lesson is a numbered stop. Filled stops are done, the ring is your next lesson, and a dot means the lesson is due for revision. Choose a stop to open its lesson.
+
+Beside them are the objectives and prerequisites, if the course has any, the **Outline source** with the day it was checked, and **Text checked** if you recorded a check. **Edit course** is under the title.
 
 ### Study guide
 
@@ -141,7 +162,7 @@ One page about the whole course: exam facts where the package gives them, how to
 
 ![A lesson](screenshots/06-lesson.jpg)
 
-Each lesson in the packages has a decision rule under **How to decide**, a **Common trap** and something to try. On a computer, the course contents are on the left. **Edit text** opens the lesson as Markdown. A draft you haven't saved is kept in that browser.
+Each lesson in the packages has a decision rule under **How to decide**, a **Common trap** and something to try. On a computer, the course contents are on the left. **Edit text** opens the lesson as Markdown. A draft you haven't saved is kept in that browser. If the text was changed on another device since you started, nothing is saved yet: you see both versions, and keep yours, keep the other, or edit one from both.
 
 Further down are your own things:
 
@@ -160,6 +181,8 @@ Only CCAO-F has this. It runs in a closed frame that can't load or send anything
 
 ![The first page of Practice](screenshots/19-practice-today.jpg)
 
+**Daily five** gives you five questions a day: the ones you missed first, then ones you haven't seen, from different domains. They stay the same all day, and you can stop and go on later.
+
 **Today** shows how much of the question bank you have mastered. Set your exam date there to see how many skills a week you need.
 
 ![Questions, by weakness or by domain](screenshots/20-practice-questions.jpg)
@@ -172,11 +195,22 @@ Only CCAO-F has this. It runs in a closed frame that can't load or send anything
 
 ![The four sorting drills](screenshots/22-drills.jpg)
 
-**Mock exam** has two lengths: 20 questions in 34 minutes, or 60 in 103 minutes. You see no results until you submit.
+**Mock exam** has two lengths: 20 questions in 34 minutes, or 60 in 103 minutes. Its questions aren't in Practice. You see no results until you submit.
 
 ![The two mock exams](screenshots/23-mock-exam.jpg)
 
 **Reset progress** on the first page clears the results and finished lessons of this course. The app then offers **Undo**. It is gone once you close it or load the page again.
+
+### Plan study time
+
+![Plan study time, with the form and the sessions](screenshots/27-plan-study-time.jpg)
+
+Unfinished lessons come first, in course order, then revision, then the mock exams if the course has any. Nothing is made until you download the file or open a Google link, and the site has no access to your calendar.
+
+- Import into a calendar of its own, named Study for example. If the plan changes, delete the old events first, then import the new file.
+- Google Calendar imports files only in a computer's browser, not in its phone app.
+- Reminders are in the file, but a calendar may use its own setting instead. The Google link can't carry a reminder.
+- Your choices are kept in that browser only.
 
 ### Udemy links
 
@@ -204,6 +238,8 @@ Opened with **Edit** beside **Library** in the menu, or **Organise library** on 
 
 ![Import preview: two new courses, three unchanged](screenshots/14-import-preview.jpg)
 
+The page offers three ways: with Claude Code, from a folder, or by hand.
+
 An import shows first what would change. Untick what you don't want. Importing a course again replaces its text, also what you edited in the app, and keeps your progress. The version before it stays under **Earlier versions**.
 
 ### Edit course
@@ -218,6 +254,7 @@ Change the code, title, category, objectives, modules, exam weights and lessons.
 
 | Part | What it does |
 |---|---|
+| **Get started** | Shows the card with the first steps again, if you hid it |
 | **Appearance** | **Light**, **Dark** or **Match this device**, for this browser |
 | **Account** | **Sign out** here, or **Sign out on all devices**. Others can stay signed in for up to an hour |
 | **Password and two-step sign-in** | Change your password, or add an authenticator app |
@@ -252,6 +289,7 @@ Nobody can reset a backup password. A restore only adds what is missing and neve
 | What you see | What to do |
 |---|---|
 | "Your latest changes aren't saved online yet" | Go on. They are kept in this browser and sent when the connection is back |
+| A change "couldn't be saved", with the reason | The database refused it for good. If it was a text, it is kept in this browser: **Copy** it, then **Discard** it |
 | "The library did not load" | Check the connection. If you haven't used the site for a week, Supabase may have paused the project. Open its dashboard and restore it |
 | Everything is gone after signing in | Don't restore anything yet. Check that you used the right account |
 | An older version of the site | Close all its tabs and open it again. The host can keep a page for up to ten minutes |

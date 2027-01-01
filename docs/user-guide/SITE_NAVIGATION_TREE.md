@@ -1,6 +1,6 @@
 # Site navigation tree
 
-31 December 2026. Every page, its main buttons and its address, read from `src/App.tsx`, `src/Course.tsx` and the pages themselves. Addresses are relative to `https://mushahidur-lgtm.github.io/the-learning-lab`.
+31 December 2026. Every page, its main buttons and its address, read from `src/App.tsx`, `src/Course.tsx`, `src/course/` and the pages themselves. Addresses are relative to `https://mushahidur-lgtm.github.io/the-learning-lab`.
 
 ## Overview
 
@@ -12,6 +12,8 @@ flowchart TB
   H --> RE[Revision]
   H --> TU[Tutor]
   H --> SE[Settings]
+  H --> HE[Help]
+  H --> PL[Plan study time]
   LIB --> ORG[Organise library]
   LIB --> ADD[Add a course]
   LIB --> C[Course overview]
@@ -19,6 +21,7 @@ flowchart TB
   C --> L[Lesson]
   C --> P[Practice, CCAO-F only]
   C --> E[Edit course]
+  C --> PL
 ```
 
 The complete tree below says the same in text.
@@ -33,6 +36,8 @@ Before signing in
 
 Signed in
 ├─ Dashboard
+│  ├─ Get started → four first steps, Hide
+│  ├─ Plan study time
 │  ├─ Continue learning → Resume lesson, Practice
 │  ├─ Today → add, tick or remove an objective, lessons to revise
 │  ├─ Also in progress, Next in your paths → course
@@ -45,11 +50,14 @@ Signed in
 │  │  ├─ Subcategory → move, Edit (rename, Inside, Remove), Add course
 │  │  └─ Course → move, Edit
 │  ├─ Add course
-│  │  ├─ By hand → Edit course
-│  │  └─ Choose folder → preview → Import
+│  │  ├─ Make it with Claude Code → copy the prompt
+│  │  ├─ Import a course folder → preview → Import → Open course, Plan study time
+│  │  └─ Start by hand → Edit course
 │  └─ Course
 │     ├─ Overview
 │     │  ├─ Start or Resume lesson
+│     │  ├─ Plan study time → download a calendar file, Add to Google Calendar
+│     │  ├─ Course map → lesson
 │     │  ├─ Modules → lesson
 │     │  ├─ On Udemy → Add Udemy course, Open on Udemy, Add lesson link, Done, Edit
 │     │  └─ Edit course
@@ -64,14 +72,16 @@ Signed in
 │     │  ├─ Mark as not done, Knew it, Need more work (when they apply)
 │     │  └─ Previous, Skip for now, Mark done and continue
 │     └─ Practice (CCAO-F only)
-│        ├─ Today → next lesson, exam date, domains, Reset progress
-│        ├─ Questions → weakest first, missed, by domain
+│        ├─ Today → next lesson, Daily five, exam date, domains, Reset progress
+│        ├─ Questions → weakest first, Daily five, missed, by domain
 │        ├─ Drills → four exercises
 │        └─ Mock exam → short, full
 ├─ Learning Paths → New path, Add to path, move, Remove, Delete path
 ├─ Revision → Due now, Needs more work, Study sessions
 ├─ Tutor → Copy instructions, Open Claude, See the text
+├─ Help → a link to each page it explains
 └─ Settings
+   ├─ Get started, when the card is hidden
    ├─ Appearance
    ├─ Account → Sign out, Sign out on all devices
    ├─ Password and two-step sign-in → Change password, Set up two-step sign-in
@@ -84,7 +94,7 @@ Signed in
 
 | Tool | Where |
 |---|---|
-| Menu with seven pages and the library tree | On the left. Behind **Menu** on screens up to 900 px wide |
+| Menu with seven pages, Help included, and the library tree | On the left. Behind **Menu** on screens up to 900 px wide |
 | Fold the menu | The button at the top of the menu. In a lesson it starts folded on screens up to 1500 px |
 | Skip to content | The first stop with the Tab key |
 | Messages about saving, and **Undo** after removing something | At the top of the page |
@@ -112,6 +122,8 @@ Signed in
 | `/revision` | Revision | |
 | `/tutor` | Tutor | |
 | `/settings` | Settings | |
+| `/help` | Help | |
+| `/plan` | Plan study time | `?course=` the course to plan |
 | `/c/<course>` | Course overview | For example `/c/ccao-f` |
 | `/c/<course>/guide` | Study guide | |
 | `/c/<course>/l/<lesson>` | Lesson | For example `/c/ccao-f/l/s1` |

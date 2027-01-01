@@ -1,6 +1,6 @@
 # Feature inventory
 
-31 December 2026, commit `854ed18`. "Tested by" names files in `tests/`. A dash means that no test of its own was found.
+31 December 2026, for the next release in the [changelog](../../CHANGELOG.md). "Tested by" names files in `tests/`. A dash means that no test of its own was found.
 
 ## Features
 
@@ -11,15 +11,20 @@
 | [Two-step sign-in](USER_GUIDE.md#two-step-sign-in) | Protect against a stolen password | Settings | Yes | `e2e/manage`, `schema` |
 | Sign out on all devices | End a stolen or forgotten sign-in | Settings | Yes | `e2e/manage` |
 | [Continue learning](USER_GUIDE.md#dashboard) | Resume at once | Dashboard | No | `model` |
+| Get started | First steps, ticked when done | Dashboard | No | `e2e/start` |
+| [Plan study time](USER_GUIDE.md#plan-study-time) | Put study sessions in a calendar | Plan, from a course or the dashboard | No | `plan`, `e2e/start` |
+| Help | Short instructions | Help | No | `e2e/start` |
 | Today | Own objectives for the day | Dashboard | Yes, to change | `e2e/app` |
 | [Library search and sort](USER_GUIDE.md#course-library) | Find a course | Course Library | No | `model` |
 | [Lessons](USER_GUIDE.md#lesson) | Read and mark done | Course | Only to load the text | `e2e/app`, `sync` |
-| Edit lesson text | Correct or write a lesson | Lesson | Yes. The draft stays in the browser | - |
+| Edit lesson text | Correct or write a lesson. Shows both versions if it changed elsewhere | Lesson | Yes. The draft stays in the browser | `e2e/study` |
+| [Course map](USER_GUIDE.md#course-overview) | See the whole course at a glance | Overview | No | `e2e/app` |
 | [Revision](USER_GUIDE.md#revision) | Repeat at growing gaps | Revision, lesson | No | `revise`, `e2e/app` |
 | [Tutor](USER_GUIDE.md#tutor) | Be taught with questions, in Claude | Tutor | Yes, in Claude | `e2e/study` |
 | Weak topics | See what to repeat | Revision | No | `revise` |
 | Study sessions | See when you studied | Revision | No | `revise` |
 | [Practice](USER_GUIDE.md#practice) | Questions, drills, mock exams | CCAO-F | Only to open it | `practice`, `e2e/practice`, `e2e/frame` |
+| Daily five | A short set each day | CCAO-F | Only to open it | `e2e/practice` |
 | Undo a practice reset | Repair a slip | After a reset | No | `e2e/practice` |
 | [Learning Paths](USER_GUIDE.md#learning-paths) | Order courses | Learning Paths | Yes, to change | `e2e/study` |
 | [Udemy links](USER_GUIDE.md#udemy-links) | Follow a Udemy course beside a lesson | Overview, lesson | Yes, to change | `udemy`, choices only |
@@ -61,7 +66,7 @@ Nothing in the app was changed for this list. None of these stops you from study
 | 1 | The menu says "Course Library", the page heading says "Library" | Small. Two names for one page |
 | 2 | "Edit" in the menu opens a page called "Organise library" | The word doesn't say where you will land |
 | 3 | Only CCAO-F has practice questions | Weak topics in the other nine certifications come only from your own ratings |
-| 4 | The exam date can be set only inside CCAO-F's Practice | The dashboard doesn't know it, and other courses can't have one |
+| 4 | An exam date set in Practice fills in the study plan, but one set in the plan stays in that browser | The dashboard knows neither |
 | 5 | The lesson editor can make small quizzes, but no lesson in the packages uses one | A feature nobody meets |
 | 6 | Objectives, lesson links and courses in a path are removed at once, without a question or Undo | A slip has to be repaired by hand. Courses and categories do have Undo |
 | 7 | The site always starts in the light appearance until you choose another | A device set to dark still shows a light page the first time |

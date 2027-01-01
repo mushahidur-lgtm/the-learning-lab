@@ -5,7 +5,12 @@ import { after, test } from "node:test";
 import { chromium, firefox, webkit } from "playwright";
 import { site, starts, until } from "./site.ts";
 
-const hits: string[] = [], outside = createServer((q, r) => { hits.push(q.url!); r.setHeader("access-control-allow-origin", "*"); r.end("ok"); });
+const hits: string[] = [],
+  outside = createServer((q, r) => {
+    hits.push(q.url!);
+    r.setHeader("access-control-allow-origin", "*");
+    r.end("ok");
+  });
 await new Promise<void>(go => outside.listen(0, "127.0.0.1", go));
 const OUT = `http://127.0.0.1:${(outside.address() as any).port}`;
 const HOSTILE = `<!DOCTYPE html><html><head><title>x</title><link rel="stylesheet" href="${OUT}/css"><link rel="preconnect" href="${OUT}"><link rel=prefetch href="${OUT}/prefetch"><script src="${OUT}/script"></script><style>body{background:url(${OUT}/cssimg)}</style></head>
@@ -27,42 +32,89 @@ const leave = () => { setTimeout(() => document.getElementById("f").submit(), 40
 say({ type: "course:ready" });
 </script></body></html>`;
 const s = await site({ courses: [] });
-after(async () => { await s.close(); outside.closeAllConnections(); outside.close(); });
+after(async () => {
+  await s.close();
+  outside.closeAllConnections();
+  outside.close();
+});
 const manifest = { modules: [{ id: "m", title: "M", lessons: [{ id: "l1", title: "One" }] }], entry: "index.html" };
 
 const engines = { chromium, firefox, webkit };
-test("a hostile course page reaches nothing outside its frame and can't harm saved results", { concurrency: true }, async t => {
-  await Promise.all(Object.entries(engines).map(([name, engine]) => t.test(name, async x => {
-    if (!await starts(engine)) return x.skip(`${name} doesn't start on this computer`);
-    await s.addCourse({ id: `bad-${name}`, code: "BAD", title: "Bad", description: "", type: "interactive", ...manifest }, { "index.html": new TextEncoder().encode(HOSTILE.replaceAll(`${OUT}/`, `${OUT}/${name}-`)) });
-    const p = await s.device({ engine }); await p.goto(`/c/bad-${name}/practice`);
-    const frame = p.frames().find(f => f !== p.mainFrame()) ?? await p.waitForEvent("frameattached");
-    const got = JSON.parse((await frame.locator("#end").textContent())!);
-    for (const k of ["storage", "session", "parent", "parentStorage"]) assert.equal(got[k], "threw", `${k}: ${got[k]}`);
-    assert.equal(got.api, "blocked"); assert.notEqual(got.open, "opened");
-    await p.waitForTimeout(1500);
-    assert.deepEqual(hits.filter(h => h.startsWith(`/${name}-`)), []);
-    assert.ok(p.url().endsWith("/practice"), p.url()); assert.equal(p.context().pages().length, 1);
-    await until(async () => (await s.rows("course_state")).find(r => r.course_id === s.uuids[`bad-${name}`])?.state, "the one good save");
-    assert.deepEqual((await s.rows("course_state")).find(r => r.course_id === s.uuids[`bad-${name}`]).state, { P: { q: { "l1-1": [1, 0, 1, 1] } } });
-    await p.getByText("sent something that can't be saved").waitFor();
-  })));
-});
+test(
+  "a hostile course page reaches nothing outside its frame and can't harm saved results",
+  { concurrency: true },
+  async t => {
+    await Promise.all(
+      Object.entries(engines).map(([name, engine]) =>
+        t.test(name, async x => {
+          if (!(await starts(engine))) return x.skip(`${name} doesn't start on this computer`);
+          await s.addCourse(
+            { id: `bad-${name}`, code: "BAD", title: "Bad", description: "", type: "interactive", ...manifest },
+            { "index.html": new TextEncoder().encode(HOSTILE.replaceAll(`${OUT}/`, `${OUT}/${name}-`)) },
+          );
+          const p = await s.device({ engine });
+          await p.goto(`/c/bad-${name}/practice`);
+          const frame = p.frames().find(f => f !== p.mainFrame()) ?? (await p.waitForEvent("frameattached"));
+          const got = JSON.parse((await frame.locator("#end").textContent())!);
+          for (const k of ["storage", "session", "parent", "parentStorage"])
+            assert.equal(got[k], "threw", `${k}: ${got[k]}`);
+          assert.equal(got.api, "blocked");
+          assert.notEqual(got.open, "opened");
+          await p.waitForTimeout(1500);
+          assert.deepEqual(
+            hits.filter(h => h.startsWith(`/${name}-`)),
+            [],
+          );
+          assert.ok(p.url().endsWith("/practice"), p.url());
+          assert.equal(p.context().pages().length, 1);
+          await until(
+            async () => (await s.rows("course_state")).find(r => r.course_id === s.uuids[`bad-${name}`])?.state,
+            "the one good save",
+          );
+          assert.deepEqual((await s.rows("course_state")).find(r => r.course_id === s.uuids[`bad-${name}`]).state, {
+            P: { q: { "l1-1": [1, 0, 1, 1] } },
+          });
+          await p.getByText("sent something that can't be saved").waitFor();
+        }),
+      ),
+    );
+  },
+);
 
-test("another website can't use the frame to run its own page on this site's address", { concurrency: true }, async t => {
-  const page = "<script>parent.postMessage({ ran: self.origin }, '*')</script>", kinds = { none: "", sameOrigin: 'sandbox="allow-scripts allow-same-origin"', ours: 'sandbox="allow-scripts"' };
-  const elsewhere = createServer((_q, r) => { r.setHeader("content-type", "text/html"); r.end(`${Object.entries(kinds).map(([k, sandbox]) => `<iframe name="${k}" ${sandbox} src="${s.home}frame.html"></iframe>`).join("")}<script>
+test(
+  "another website can't use the frame to run its own page on this site's address",
+  { concurrency: true },
+  async t => {
+    const page = "<script>parent.postMessage({ ran: self.origin }, '*')</script>",
+      kinds = { none: "", sameOrigin: 'sandbox="allow-scripts allow-same-origin"', ours: 'sandbox="allow-scripts"' };
+    const elsewhere = createServer((_q, r) => {
+      r.setHeader("content-type", "text/html");
+      r.end(`${Object.entries(kinds)
+        .map(([k, sandbox]) => `<iframe name="${k}" ${sandbox} src="${s.home}frame.html"></iframe>`)
+        .join("")}<script>
     window.got = {}; window.loaded = 0; const send = w => w.postMessage({ type: "frame:page", html: ${JSON.stringify(page).replaceAll("</", "<\\/")} }, "*");
     onmessage = e => { if (e.data.type === "frame:ready") send(e.source); if (e.data.ran) got[[...document.querySelectorAll("iframe")].find(f => f.contentWindow === e.source).name] = e.data.ran; };
-    for (const f of document.querySelectorAll("iframe")) f.onload = () => { loaded++; send(f.contentWindow); };</script>`); });
-  await new Promise<void>(go => elsewhere.listen(0, go)); // reached as localhost, which is a different site from 127.0.0.1
-  await Promise.all(Object.entries(engines).map(([name, engine]) => t.test(name, async x => {
-    if (!await starts(engine)) return x.skip(`${name} doesn't start on this computer`);
-    const p = await s.device({ engine }); await p.goto(`http://localhost:${(elsewhere.address() as any).port}/`);
-    await p.waitForFunction("got.ours && loaded >= 3"); await p.waitForTimeout(500);
-    assert.deepEqual(await p.evaluate("got"), { ours: "null" }); // only the sandboxed one runs, and it has no address to misuse
-  })));
-  elsewhere.closeAllConnections(); elsewhere.close();
-});
+    for (const f of document.querySelectorAll("iframe")) f.onload = () => { loaded++; send(f.contentWindow); };</script>`);
+    });
+    await new Promise<void>(go => elsewhere.listen(0, go)); // reached as localhost, which is a different site from 127.0.0.1
+    await Promise.all(
+      Object.entries(engines).map(([name, engine]) =>
+        t.test(name, async x => {
+          if (!(await starts(engine))) return x.skip(`${name} doesn't start on this computer`);
+          const p = await s.device({ engine });
+          await p.goto(`http://localhost:${(elsewhere.address() as any).port}/`);
+          await p.waitForFunction("got.ours && loaded >= 3");
+          await p.waitForTimeout(500);
+          assert.deepEqual(await p.evaluate("got"), { ours: "null" }); // only the sandboxed one runs, and it has no address to misuse
+        }),
+      ),
+    );
+    elsewhere.closeAllConnections();
+    elsewhere.close();
+  },
+);
 
-test("the test server does see requests that get through", async () => { await fetch(OUT + "/control"); assert.ok(hits.includes("/control")); });
+test("the test server does see requests that get through", async () => {
+  await fetch(OUT + "/control");
+  assert.ok(hits.includes("/control"));
+});
