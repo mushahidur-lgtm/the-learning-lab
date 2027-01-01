@@ -31,7 +31,13 @@ const summary = (c: Change) =>
           c.changed.length + c.edited.length && n(c.changed.length + c.edited.length, "changed lesson"),
           c.removed.length && `${n(c.removed.length, "lesson")} taken out`,
           c.textLost.length && `${n(c.textLost.length, "lesson")} without text`,
-          c.details && "Outline or course details",
+          c.details.length &&
+            n(
+              c.details.length,
+              c.added.length + c.changed.length + c.edited.length + c.removed.length + c.textLost.length
+                ? "other change"
+                : "change",
+            ),
         ]
           .filter(Boolean)
           .join(", ");
@@ -130,6 +136,7 @@ export function Import({ group }: { group?: string }) {
                         <Icon name="right" />
                         <span>What changes in {f.code}</span>
                       </summary>
+                      {c.back && <p>It was removed, and comes back into the library.</p>}
                       <List title="New lessons" items={c.added} />
                       <List title="Changed lessons" items={c.changed} />
                       {c.untracked && c.changed.length > 0 && (
@@ -147,6 +154,7 @@ export function Import({ group }: { group?: string }) {
                             (r.kept && `. You have ${r.kept} on it, which is kept but no longer shown in the course`),
                         )}
                       />
+                      <List title="Other parts of the course" items={c.details} />
                     </details>
                   )}
                 </li>

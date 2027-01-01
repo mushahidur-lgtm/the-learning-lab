@@ -28,7 +28,13 @@ type L = { id: string; title?: string; text?: string };
 /** A chosen folder with one package in it, read the way the app reads it. */
 async function pack(
   lessons: L[],
-  { slug = "sql", title = "SQL", place = true, extra = {} as Record<string, string> } = {},
+  {
+    slug = "sql",
+    title = "SQL",
+    place = true,
+    extra = {} as Record<string, string>,
+    more = {} as Record<string, unknown>,
+  } = {},
 ) {
   const course = {
     format: 1,
@@ -48,6 +54,7 @@ async function pack(
         })),
       },
     ],
+    ...more,
   };
   const files = {
     [`x/${slug}/course.json`]: JSON.stringify(course),
@@ -172,6 +179,47 @@ test("the preview names what is new, changed, taken out and edited in the app, a
   assert.deepEqual([await rows("courses"), [...pg.files.keys()]], before);
 });
 
+test("the preview names every other part that changes, so its list is never empty", async () => {
+  const page = { type: "interactive", entry: "index.html" },
+    files = { "index.html": "<p>One</p>", "README.md": "Guide" };
+  await importPackages(await pack(V1, { more: page, extra: files }), undefined, quiet);
+  const named = async (o: Parameters<typeof pack>[1]) =>
+    (await previewImport(await pack(V1, { more: page, extra: files, ...o })))[0].details;
+  const lessons = V1.map(l => ({ id: l.id, title: l.id, file: `lessons/${l.id}.md` }));
+  assert.deepEqual(await named({}), []);
+  assert.deepEqual(await named({ extra: { ...files, "index.html": "<p>Two</p>", "practice.json": "{}" } }), [
+    "Practice page",
+  ]);
+  assert.deepEqual(await named({ more: { ...page, mock: [{ name: "Full", minutes: 60 }] } }), [
+    "Mock exams in the study plan",
+  ]);
+  assert.deepEqual(await named({ title: "SQL 2" }), ["Title, code or description"]);
+  assert.deepEqual(await named({ more: { ...page, modules: [{ id: "m", title: "M", weight: [5, 10], lessons }] } }), [
+    "Modules, exam weights or the order of lessons",
+  ]);
+  assert.deepEqual(await named({ more: { ...page, objectives: ["Know it"] } }), ["Objectives or prerequisites"]);
+  assert.deepEqual(
+    await named({ more: { ...page, source: { label: "Guide", official: true, checked: "2026-12-30" } } }),
+    ["Outline source or text check"],
+  );
+  assert.deepEqual(await named({ extra: { ...files, "README.md": "New", "img/a.png": "x" } }), [
+    "Study guide",
+    "Other files: img/a.png",
+  ]);
+  // The owner's own words in the study guide would be replaced too
+  await store.putFile((await rows("courses"))[0].id, "README.md", new Blob(["my guide"]));
+  assert.deepEqual(await named({}), ["Study guide, which you edited in the app"]);
+  assert.deepEqual(
+    (
+      await previewImport(
+        await pack([...V1, { id: "d", text: "four" }], { more: page, extra: { "index.html": files["index.html"] } }),
+      )
+    )[0].details,
+    [],
+    "a new lesson isn't named twice",
+  );
+});
+
 test("the same package again is unchanged, and a new study guide or title alone is an update", async () => {
   await importPackages(await pack(V1), undefined, quiet);
   const is = async (p: ReturnType<typeof pack>) => {
@@ -185,9 +233,9 @@ test("the same package again is unchanged, and a new study guide or title alone 
       await is(pack(V1, { extra: { "README.md": "Guide" } })),
     ],
     [
-      ["same", false],
-      ["update", true],
-      ["update", true],
+      ["same", []],
+      ["update", ["Title, code or description"]],
+      ["update", ["Study guide"]],
     ],
   );
 });

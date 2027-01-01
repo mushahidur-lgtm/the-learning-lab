@@ -235,6 +235,28 @@ test("the daily five: missed first, then unseen from other domains, the same all
   assert.ok(next.slice(1).every((i: string) => !ids.includes(i)));
 });
 
+test("an import that only changes the practice page says so", async () => {
+  const dir = smallCourse();
+  writeFileSync(join(dir, "index.html"), buildPage(dir));
+  const p = await s.device(),
+    choose = async () => {
+      await p.goto("/add");
+      await p.getByLabel("Choose folder").setInputFiles(dir);
+    };
+  await choose();
+  await p.getByRole("button", { name: "Import 1 course" }).click();
+  await p.getByText("1 course imported.").waitFor();
+  writeFileSync(join(dir, "index.html"), buildPage(dir) + "<!-- newer -->");
+  await choose();
+  await p.getByText("1 change", { exact: true }).waitFor();
+  await p.getByText("What changes in TINY").click();
+  await p
+    .getByRole("listitem")
+    .filter({ hasText: /^Practice page$/ })
+    .waitFor();
+  await s.d.pg.query("delete from public.courses where slug = 'tiny'");
+});
+
 test("a reset clears the course, and Undo brings every result back", async () => {
   const id = s.uuids["ccao-f"];
   await s.d.as(s.me, async q => {
