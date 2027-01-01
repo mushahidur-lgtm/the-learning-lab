@@ -8,7 +8,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { badFile, canon, isObj, lessonsOf, longDay, readPackage, slugify, weightText, type Module } from "../src/model.ts";
+import { badFile, canon, isObj, lessonsOf, longDay, readPackage, weightText, type Module } from "../src/model.ts";
 
 export type Question = { id: string; lesson: string; question: string; /** The right one first. The page mixes them */ answers: string[]; why: string };
 export type Practice = {

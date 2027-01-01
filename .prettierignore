@@ -1,0 +1,13 @@
+# Courses are content: an import compares their files byte by byte
+courses
+# The course page template is written out as it is, and the sandbox page stays as it is
+tools/practice.html
+public/frame.html
+# Results saved by an older page, kept as they were
+tests/fixtures
+# Words, not code. The add-course skill is also the prompt on a page
+*.md
+docs
+package-lock.json
+dist
+test-results

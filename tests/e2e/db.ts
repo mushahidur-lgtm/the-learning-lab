@@ -4,7 +4,7 @@ import { tables } from "../support/client.ts";
 const KEY = "test-session", listeners: ((e: string, s: any) => void)[] = [];
 const session = () => JSON.parse(localStorage.getItem(KEY) ?? "null") as { id: string; email: string; aal: string } | null;
 const wrap = (s: any) => s && { user: { id: s.id, email: s.email } };
-const put = (s: any, event: string) => { s ? localStorage.setItem(KEY, JSON.stringify(s)) : localStorage.removeItem(KEY); listeners.forEach(f => f(event, wrap(s))); };
+const put = (s: any, event: string) => { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); listeners.forEach(f => f(event, wrap(s))); };
 const call = async (kind: string, body: unknown) => {
   try { return await (await fetch(`/__test/${kind}`, { method: "POST", body: JSON.stringify({ who: session(), ...body as object }) })).json(); } catch { return { data: null, error: { message: "Failed to fetch" } }; }
 };

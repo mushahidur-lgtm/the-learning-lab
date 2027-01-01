@@ -52,7 +52,7 @@ export async function runRestore(backup: Backup, step: (text: string) => void): 
   const undo = async () => { for (const c of fresh) await clearFiles(c.to); for (const m of missing) await removeFiles(m.course, m.paths); };
   let n = 0;
   try { await each(jobs, async j => { await putFile(j.to, j.path, new Blob([backup.files.get(j.from)!.get(j.path)!])); step(`Uploading files, ${++n} of ${jobs.length}`); }); }
-  catch (e: any) { await undo().catch(() => {}); throw new Error(`${e.message} Nothing was restored.`); }
+  catch (e: any) { await undo().catch(() => {}); throw new Error(`${e.message} Nothing was restored.`, { cause: e }); }
   const count = Object.values(plan.rows).reduce((s, r) => s + r.length, 0);
   let added: Partial<Record<Kind, number>> = {};
   if (count) {

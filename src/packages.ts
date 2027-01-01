@@ -113,7 +113,7 @@ export async function importPackages(list: Found[], fallback: string | Place | u
   const undo = () => each(courses, c => clearFiles(c.id, c.expect === null ? "" : folder));
   let n = 0;
   try { await each(jobs, async j => { await putFile(j.id, j.path, await j.body(), j.folder); step(`Uploading ${++n} of ${jobs.length} files`); }); }
-  catch (e: any) { await undo().catch(() => {}); throw new Error(`${e.message} Nothing was imported.`); }
+  catch (e: any) { await undo().catch(() => {}); throw new Error(`${e.message} Nothing was imported.`, { cause: e }); }
   step("Switching to the new version");
   const [first] = courses;
   await commit("import_courses", { p: { categories: added, courses } }, r => r.courses.some(c => c.id === first.id && (first.expect === null || c.folder === folder)), undo);
