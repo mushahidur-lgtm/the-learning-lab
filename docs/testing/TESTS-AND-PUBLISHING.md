@@ -39,7 +39,7 @@ Checked that they can fail: the frame attack, sign-out, file names, notes and me
 
 | Job | Does | Rights |
 |---|---|---|
-| `checks` | Locked install, layout, lint, every course package, types, build, unit tests. On Mondays also `npm audit` | Read |
+| `checks` | Locked install, layout, lint, every course package, types, build, unit tests. On Mondays and for pull requests also `npm audit` | Read |
 | `browsers` | Chromium, Firefox and WebKit. A browser that can't start fails here | Read |
 | `publish` | Puts the site online. Only from `main`, only after both others passed, never on the Monday run or a pull request | Publish only. It installs no packages |
 
