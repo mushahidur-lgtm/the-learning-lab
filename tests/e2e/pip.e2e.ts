@@ -22,14 +22,20 @@ const open = async (p: Page, id: string) => {
   finish = (p: Page) => p.getByRole("button", { name: /^Mark done/ }).click();
 /** The other tests run with reduced motion, so these have to ask for it */
 const MOVES = { reducedMotion: "no-preference" } as const;
-/** What is moving, or about to */
-const moving = (p: Page) =>
-  p.evaluate(
-    () =>
-      document
-        .getAnimations()
-        .filter(a => (a.effect as KeyframeEffect)?.target?.closest(".pip, .sparks, .peek, .party")).length,
+/** The movements set on Pip and the sparks, by name. Reading the style doesn't depend on catching one in time. */
+const moves = (p: Page) =>
+  p.evaluate(() =>
+    [
+      ...new Set(
+        [...document.querySelectorAll(".pip, .sparks i")]
+          .map(e => getComputedStyle(e).animationName)
+          .filter(n => n !== "none"),
+      ),
+    ].sort(),
   );
+/** Sparks in view, when nothing moves */
+const sparks = (p: Page) =>
+  p.locator(".sparks i").evaluateAll(all => all.filter(e => getComputedStyle(e).opacity === "1").length);
 
 test("a finished lesson gets a small reaction that doesn't get in the way, and a module a bigger one", async () => {
   await done([]);
@@ -44,7 +50,7 @@ test("a finished lesson gets a small reaction that doesn't get in the way, and a
   await finish(p);
   await peek.getByText(PIP.module).waitFor();
   assert.ok((await peek.locator(".sparks .spark").count()) > 5);
-  assert.ok((await moving(p)) > 5, "the sparks fly");
+  assert.deepEqual(await moves(p), ["cheer", "fly"]);
   await p.locator(".finished").waitFor();
   await peek.waitFor({ state: "detached", timeout: 5000 });
   await p.reload();
@@ -61,6 +67,14 @@ test("a finished course is celebrated once, and a key press ends it", async () =
   await party.waitFor();
   await party.getByText(PIP.course(7)).waitFor();
   assert.equal(await p.locator(".peek").count(), 0);
+  await p.emulateMedia({ reducedMotion: "reduce" }); // the sparks at rest, at their widest
+  await p.setViewportSize({ width: 360, height: 740 });
+  const [over, edge] = await party.evaluate(e => [
+    e.scrollWidth - e.clientWidth,
+    e.querySelector("p")!.getBoundingClientRect().left - e.getBoundingClientRect().left,
+  ]);
+  assert.equal(over, 0, "nothing to scroll sideways on a small phone");
+  assert.ok(edge >= 16, `words keep clear of the edge: ${edge}px`);
   await p.keyboard.press("Escape");
   await party.waitFor({ state: "detached" });
   await open(p, lessons[3]);
@@ -81,20 +95,26 @@ test("Pip can be lively, quiet or hidden, and the choice stays in this browser",
     pips = p.locator(".pip, .face, .scene");
   await p.goto("/");
   await p.locator(".hero .pip").waitFor();
-  assert.equal(await p.locator(".hero .pip.hop").count(), 1, "one welcome"); // over in under half a second
+  assert.deepEqual(await moves(p), ["hop"], "one welcome");
   await p.getByRole("link", { name: "Settings" }).click();
   await p.getByRole("heading", { name: "Appearance" }).waitFor();
   await p.getByRole("link", { name: "Dashboard" }).click();
   await p.locator(".hero .pip").waitFor();
-  assert.equal(await p.locator(".hero .pip.hop").count(), 0, "only one");
+  assert.deepEqual(await moves(p), [], "only one");
   await pick("Quiet");
   await p.goto("/");
   await p.locator(".hero .pip").waitFor();
-  assert.equal(await moving(p), 0);
+  assert.deepEqual(await moves(p), []);
   await open(p, lessons[0]);
   await finish(p);
   await p.locator(".peek .pip").waitFor();
-  assert.equal(await moving(p), 0);
+  assert.deepEqual(await moves(p), []);
+  await done(lessons.slice(0, 2));
+  await open(p, lessons[2]);
+  await finish(p);
+  await p.locator(".peek.big").waitFor();
+  assert.deepEqual(await moves(p), []);
+  assert.ok((await sparks(p)) > 5, "quiet sparks");
   await pick("Hidden");
   await until(async () => (await pips.count()) === 0, "Pip leaves at once");
   for (const path of ["/", "/revision", "/paths", "/nowhere", "/library"]) {
@@ -102,7 +122,7 @@ test("Pip can be lively, quiet or hidden, and the choice stays in this browser",
     await p.locator("main h1").waitFor();
     assert.equal(await pips.count(), 0, path);
   }
-  await open(p, lessons[1]);
+  await open(p, lessons[3]);
   await finish(p);
   await p.getByRole("button", { name: /^Mark done/ }).waitFor();
   assert.equal(await p.locator(".peek").count(), 0);
@@ -119,10 +139,16 @@ test("with reduced motion nothing moves and nothing is missing", async () => {
   const p = await s.device({ reducedMotion: "reduce" });
   await p.goto("/");
   await p.locator(".hero .pip").waitFor();
-  assert.equal(await moving(p), 0);
+  assert.deepEqual(await moves(p), []);
   await open(p, lessons[0]);
   await finish(p);
   await p.locator(".peek").getByText("Lesson 1 done.").waitFor();
-  assert.equal(await moving(p), 0);
+  assert.deepEqual(await moves(p), []);
   assert.equal(await p.locator(".peek .pip").evaluate(e => getComputedStyle(e).opacity), "1");
+  await done(lessons.slice(0, 2));
+  await open(p, lessons[2]);
+  await finish(p);
+  await p.locator(".peek.big").waitFor();
+  assert.deepEqual(await moves(p), []);
+  assert.ok((await sparks(p)) > 5, "the sparks are there, and still");
 });

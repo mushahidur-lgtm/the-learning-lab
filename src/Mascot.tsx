@@ -42,10 +42,12 @@ export function Mascot({ mood = "hello", width, move }: { mood?: Mood; width: nu
 export const PipFace = () =>
   usePip() === "hidden" ? null : <img className="face" src={face} width="36" height="36" alt="" />;
 
-/** Sparks that fly from Pip's book. Only for a moment, and only when Pip is lively. */
-export const Sparks = ({ count }: { count: number }) =>
-  usePip() === "lively" ? (
-    <span className="sparks" aria-hidden="true">
+/** Sparks from Pip's book. They fly for a moment when Pip is lively, and hang still when nothing may move. */
+export function Sparks({ count }: { count: number }) {
+  const mode = usePip();
+  if (mode === "hidden") return null;
+  return (
+    <span className={mode === "lively" ? "sparks fly" : "sparks"} aria-hidden="true">
       {Array.from({ length: count }, (_, i) => (
         <i
           key={i}
@@ -61,7 +63,8 @@ export const Sparks = ({ count }: { count: number }) =>
         </i>
       ))}
     </span>
-  ) : null;
+  );
+}
 
 /** Pip on a piece of shelf */
 export const Perch = ({ mood, width }: { mood: Mood; width: number }) =>

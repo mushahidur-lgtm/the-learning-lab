@@ -2142,8 +2142,11 @@ h3 > .cloth {
 }
 .sparks i {
   position: absolute;
-  opacity: 0;
-  animation: fly 900ms ease-out var(--late);
+  /* Still, they hang over the book and keep off Pip's face */
+  transform: rotate(calc(var(--turn) * 0.35 - 35deg)) translateX(var(--far)) scale(0.8);
+}
+.sparks.fly i {
+  animation: fly 900ms ease-out var(--late) both;
 }
 .sparks .spark {
   width: 20px;
@@ -2196,6 +2199,10 @@ h3 > .cloth {
   gap: var(--s3);
   padding-top: var(--s10);
   text-align: center;
+  overflow-x: clip;
+}
+.party :is(h2, p, .buttons) {
+  margin-inline: var(--s4);
 }
 .party h2 {
   font: var(--t-title);
@@ -2206,7 +2213,7 @@ h3 > .cloth {
 }
 .party .buttons {
   justify-content: center;
-  margin: var(--s2) 0 var(--s3);
+  margin-block: var(--s2) var(--s3);
 }
 /* The finished book, gold from end to end */
 .gilt {
