@@ -4,13 +4,40 @@
   "code": "CCDV-P",
   "title": "Claude Certified Developer, Professional",
   "description": "Running Claude applications, agents and workflows in production at scale.",
-  "type": "standard",
+  "type": "interactive",
+  "entry": "index.html",
+  "entryLabel": "Practice",
   "source": {
     "label": "CCDV-P exam guide 1.0",
     "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf",
     "official": true,
     "checked": "2027-01-01"
   },
+  "mock": [
+    {
+      "name": "Short mock",
+      "minutes": 34
+    },
+    {
+      "name": "Full mock",
+      "minutes": 103
+    }
+  ],
+  "objectives": [
+    "Decide when several agents help, and design what they pass to each other",
+    "Build agents that survive a restart, and keep their context and memory under control",
+    "Tell limits, overload, cut-off answers and refusals apart, and respond to each",
+    "Change models, prompts and MCP servers in stages, with a way back",
+    "Trace and measure quality, cost and speed, and find the cause of a failure",
+    "Design tests, judges and live measurements that you can trust",
+    "Limit what an agent can do when it is misled",
+    "Run coding agents in parallel, unattended and across a whole organisation"
+  ],
+  "prerequisites": [
+    "The contents of CCDV-F, or the same knowledge from practice",
+    "Some experience with a Claude application that real users depend on",
+    "Basic programming, and an idea of how services are operated"
+  ],
   "modules": [
     {
       "id": "d1",

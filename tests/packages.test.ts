@@ -420,6 +420,35 @@ const PUBLISHED = {
       "provenance-and-uncertainty",
     ],
   },
+  "ccdv-p": {
+    d1: [
+      "multi-agent-orchestration",
+      "durable-execution-and-state-management",
+      "architecture-selection-at-scale",
+      "context-and-memory-architecture",
+    ],
+    d2: [
+      "reliability-engineering-for-claude-services",
+      "scale-and-throughput-management",
+      "production-mcp-and-change-management",
+      "retrieval-and-knowledge-grounding-at-scale",
+    ],
+    d3: ["telemetry-and-instrumentation", "production-monitoring-and-alerting", "trace-analysis-at-scale"],
+    d4: ["complex-failure-diagnosis", "incident-response-and-learning-loops"],
+    d5: ["evaluation-system-design", "llm-as-judge-engineering", "online-quality-measurement"],
+    d6: ["cost-architecture-at-scale", "latency-engineering"],
+    d7: [
+      "runtime-guardrail-systems",
+      "threat-defense-and-adversarial-testing-for-agentic-systems",
+      "identity-secrets-and-audit-at-scale",
+    ],
+    d8: [
+      "parallel-agent-orchestration-for-engineering-work",
+      "verification-and-ai-code-review-operations",
+      "unattended-and-event-driven-agent-operations",
+      "organization-wide-coding-agent-configuration",
+    ],
+  },
 };
 for (const [slug, ids] of Object.entries(PUBLISHED))
   test(`${slug} goes from lessons only to a course with practice, and keeps all that was done in it`, async () => {

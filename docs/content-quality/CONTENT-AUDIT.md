@@ -70,6 +70,19 @@ No course, module, lesson or question id changed. Courses that were already impo
 - **Lessons:** 25 short summaries. For a professional exam they name the right decisions and show few trade-offs.
 - **Open:** worked examples, practice.
 
+**2 January 2027.** All 25 lessons were rewritten, each with a worked example. The companies, prices and figures in the examples are invented.
+
+- **Corrected:** the lessons told you to slow down after every 429. A spend limit gives a 429 that waiting doesn't solve, and a sudden rise gives one below the normal limits. An answer that stops at `max_tokens` had no advice.
+- **Added:** errors inside a stream, later system messages that keep the cache, alerts on how fast an error budget burns, two kinds of test suites, agreement by chance, the break-even of a cascade, a leftover API key that wins over federation, and the setting without which users can widen an allowlist of MCP servers.
+- **Names, not numbers:** OWASP's Top 10 for LLM applications has a 2026 edition with another order, so the lessons teach names. NIST has a new version of its framework in draft. The guide names the current one.
+- **Other sources:** Anthropic's documentation doesn't cover general operations. Alerts, incidents, overload and staged releases follow Google's reliability books, sampling follows OpenTelemetry, and single topics follow Microsoft, scikit-learn, Evan Miller and Simon Willison.
+- **Beta features** are named as such where a lesson depends on them, and questions don't ask for names of parameters or prices.
+- **Practice:** 163 questions, 5 to 9 for each lesson, and 60 others for the mock. The mock has 10, 12, 7, 6, 7, 5, 7 and 6 questions for the eight domains. Each question names its source and the points of the outline that it covers, and a script shows that every point has at least one practice question.
+- **Different from the exam:** some real questions ask for more than one answer. Here, one answer is always right, and the page says so.
+- **Sample questions:** the guide holds 3. Ours were compared with them, and with the questions of CCDV-F and CCAR-F. Six that came too close to one of these were replaced.
+- **Second read:** all 223 questions were read again in mixed order. Answers weren't written down and compared with the key this time, as they were for CCAR-F. About 70 wrong answers that were too easy to rule out were replaced after this read and a later review, and one question whose deadline was too short for a batch. The same author wrote and read them, so this finds slips, not blind spots.
+- **Open:** an independent reader.
+
 ## CCAR-P
 
 - **Exam:** guide 1.1, effective 7 December 2026. 70 items (60 scored), 120 minutes, 720, $175, 12 months.

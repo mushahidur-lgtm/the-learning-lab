@@ -1,0 +1,2952 @@
+{
+  "intro": "This exam gives you numbers, traces and half-working systems, and asks for the cause or the best next step. Read a lesson, answer its questions, then watch its part of the exam fill in.",
+  "questions": [
+    {
+      "id": "multi-agent-orchestration-1",
+      "lesson": "multi-agent-orchestration",
+      "question": "A single agent writes product texts from one data sheet. It is reliable, but a manager wants five agents \"for quality\". What should decide?",
+      "answers": [
+        "Whether the work needs separate contexts, parallel speed or specialists",
+        "Whether the data sheet has enough columns to give each agent a part",
+        "Whether the model supports delegation to several levels of agents",
+        "Whether the budget allows five agents to run at the same time"
+      ],
+      "why": "More agents add cost and handovers. They pay off only if the work itself can be separated. Affording them isn't a reason."
+    },
+    {
+      "id": "multi-agent-orchestration-2",
+      "lesson": "multi-agent-orchestration",
+      "question": "A research run needs reports on eight markets. The reports don't depend on each other, and the user waits for the result. Which design fits?",
+      "answers": [
+        "A supervisor starts eight workers together and joins their results",
+        "A chain of eight workers, where each one continues the previous report",
+        "One worker that researches the markets in order of their size",
+        "Eight workers that read each other's drafts until all of them agree"
+      ],
+      "why": "Independent parts can run at the same time. A chain would make each market wait for the one before, without any benefit."
+    },
+    {
+      "id": "multi-agent-orchestration-3",
+      "lesson": "multi-agent-orchestration",
+      "question": "On Claude Managed Agents, a team gives its web research agent no payment tool. It assumes that the agent can't reach the payment credentials of the session. What is wrong?",
+      "answers": [
+        "Agents of a session share the sandbox and the stored credentials",
+        "Agents of a session share one conversation, so each of them sees all tools",
+        "A subagent always inherits all tools of its parent",
+        "A separate context deletes credentials only after the session ends"
+      ],
+      "why": "Each agent has its own conversation, but the sandbox, the files and the vault credentials belong to the session. Real separation needs separate sessions."
+    },
+    {
+      "id": "multi-agent-orchestration-4",
+      "lesson": "multi-agent-orchestration",
+      "question": "A worker reports \"no risks found\". Later it turns out that it had no access to the contract folder. Which change helps most?",
+      "answers": [
+        "Workers return a status and a list of what they couldn't check",
+        "The supervisor asks each worker twice and compares the two answers",
+        "Workers send their whole transcript along with each of their results",
+        "The supervisor is told that reports may be wrong"
+      ],
+      "why": "The message had no place for \"I couldn't look\". A status field makes the gap visible. Asking twice gives the same wrong sentence twice."
+    },
+    {
+      "id": "multi-agent-orchestration-5",
+      "lesson": "multi-agent-orchestration",
+      "question": "Two agents pass a task back and forth. Each one finds that the other is responsible. The bill grows all night. Which control stops this kind of loop most reliably?",
+      "answers": [
+        "One limit on spending and steps for the whole run",
+        "A larger context window, so that both remember more",
+        "A prompt that forbids passing tasks back",
+        "A limit on the number of output tokens per request"
+      ],
+      "why": "No single agent sees the loop, and each request is small. Only a limit on the whole run catches it."
+    },
+    {
+      "id": "multi-agent-orchestration-6",
+      "lesson": "multi-agent-orchestration",
+      "question": "An agent team prepares a bank transfer. Where does human approval belong?",
+      "answers": [
+        "Directly before the transfer, with amount, recipient and evidence",
+        "At the start, when the user describes what the team should do",
+        "After each message that one agent sends to another agent",
+        "After the transfer, in a report that lists all completed payments"
+      ],
+      "why": "The step that can't be undone needs the check, and the person must see the real details. Approving every message only trains people to click."
+    },
+    {
+      "id": "durable-execution-and-state-management-1",
+      "lesson": "durable-execution-and-state-management",
+      "question": "An agent built with the Agent SDK runs in a container. After a restart it has forgotten its conversation. Why?",
+      "answers": [
+        "The transcript was on the container's local disk",
+        "The API deletes each finished conversation",
+        "The container had too little memory for the transcript",
+        "The session id had expired while the container was down"
+      ],
+      "why": "The SDK writes transcripts to local disk, and a new container starts with a new disk. A session store keeps a copy elsewhere."
+    },
+    {
+      "id": "durable-execution-and-state-management-2",
+      "lesson": "durable-execution-and-state-management",
+      "question": "A team adds a session store, and conversations now survive a restart. But the report that the agent was writing is gone. What is missing?",
+      "answers": [
+        "Separate storage for the working files",
+        "A second session store",
+        "A larger limit for the size of transcripts",
+        "An instruction to save the report more often"
+      ],
+      "why": "A session store mirrors transcripts only. Files that the agent creates need storage of their own."
+    },
+    {
+      "id": "durable-execution-and-state-management-3",
+      "lesson": "durable-execution-and-state-management",
+      "question": "An agent sends invoices. After a crash it must resume without billing anybody twice. Which design is the most reliable?",
+      "answers": [
+        "Each invoice has a key, and the billing service ignores a repeated key",
+        "The prompt tells the agent to check the conversation before each invoice",
+        "The agent waits some minutes after a restart before it sends an invoice",
+        "The agent writes \"invoice sent\" into its transcript after each invoice"
+      ],
+      "why": "A crash can happen between sending and noting. Only a receiver that recognises the repeated key makes the second attempt harmless."
+    },
+    {
+      "id": "durable-execution-and-state-management-4",
+      "lesson": "durable-execution-and-state-management",
+      "question": "When should a long migration save a checkpoint?",
+      "answers": [
+        "After each completed unit of work, outside the process",
+        "Once at the end, when the whole migration was checked",
+        "Each time the model has produced another thousand tokens",
+        "Only when the process notices that it is about to crash"
+      ],
+      "why": "A crash gives no warning. A record after each unit limits the loss to one unit."
+    },
+    {
+      "id": "durable-execution-and-state-management-5",
+      "lesson": "durable-execution-and-state-management",
+      "question": "Long-running tasks are open when you switch to a new model. What is the safest way to continue them?",
+      "answers": [
+        "Start new sessions from the saved task state",
+        "Resume every transcript and watch for errors",
+        "Delete the open tasks and start them from the beginning",
+        "Ask the new model to rewrite the old transcripts first"
+      ],
+      "why": "The saved state holds what was done, in a form that doesn't depend on the model. Replaying old conversations may behave differently, and starting over repeats work."
+    },
+    {
+      "id": "durable-execution-and-state-management-6",
+      "lesson": "durable-execution-and-state-management",
+      "question": "A team wants to know if its agent can really resume. Which test shows it?",
+      "answers": [
+        "Kill the process halfway and continue on another machine",
+        "Review the code that loads the session",
+        "End a session normally and open it again on the same machine",
+        "Ask the agent to describe how it would continue after a crash"
+      ],
+      "why": "Files left on the same machine can hide the gap. Only an unplanned stop and a different machine prove that everything needed was saved."
+    },
+    {
+      "id": "architecture-selection-at-scale-1",
+      "lesson": "architecture-selection-at-scale",
+      "question": "Traces of an agent show that 96% of its runs take the same five steps in the same order. What does this suggest?",
+      "answers": [
+        "A fixed workflow could do these runs for less",
+        "A second agent should control the order of the steps",
+        "The agent needs more tools, so that it varies its steps",
+        "The model is too small to find any of the other paths"
+      ],
+      "why": "Choice that is never used still costs tokens and testing. The few unusual runs can stay with the agent."
+    },
+    {
+      "id": "architecture-selection-at-scale-2",
+      "lesson": "architecture-selection-at-scale",
+      "question": "Design A costs $0.04 a run and solves 50% of tasks. Design B costs $0.06 and solves 90%. Failed tasks are tried again until they are solved. Which is cheaper for each solved task?",
+      "answers": [
+        "B, at about $0.07 against $0.08 for A",
+        "A, because each of its runs costs a third less",
+        "Neither, because both solve the same number of tasks",
+        "A, at about $0.05 against $0.07 for design B"
+      ],
+      "why": "Divide the cost by the share of solved tasks: 0.04 / 0.5 = 0.08, and 0.06 / 0.9 is about 0.067."
+    },
+    {
+      "id": "architecture-selection-at-scale-3",
+      "lesson": "architecture-selection-at-scale",
+      "question": "A workflow has grown to 60 special rules. Staff rescue about 15% of cases by hand, nearly all at the step \"understand the customer's request\". What is the best next move?",
+      "answers": [
+        "Replace that one step with an agent, and keep the rest",
+        "Turn the whole workflow into an agent that has all tools",
+        "Add more special rules until the rescues are below 5%",
+        "Use a larger model for each step that the workflow has"
+      ],
+      "why": "The data points at one step that varies too much for rules. The other steps work, so leave them alone."
+    },
+    {
+      "id": "architecture-selection-at-scale-4",
+      "lesson": "architecture-selection-at-scale",
+      "question": "A team wants a ready agent loop and built-in tools, and must run everything on its own servers. Which base fits?",
+      "answers": [
+        "The Claude Agent SDK",
+        "The Messages API",
+        "The Message Batches API",
+        "Claude Managed Agents in the cloud"
+      ],
+      "why": "The SDK brings the loop and tools, and the team hosts it. With the Messages API it would write the loop itself, and Managed Agents hosts the loop for you."
+    },
+    {
+      "id": "architecture-selection-at-scale-5",
+      "lesson": "architecture-selection-at-scale",
+      "question": "Six teams build agents. Which part should a shared standard cover first?",
+      "answers": [
+        "Tracing, evaluation, permissions and error formats",
+        "The wording of all prompts and the tone of answers",
+        "The business rules that decide when to offer a refund",
+        "The number of agents that each team is allowed to run"
+      ],
+      "why": "A common base makes systems comparable and safe. Prompts and business rules depend on the product, so they stay with each team."
+    },
+    {
+      "id": "architecture-selection-at-scale-6",
+      "lesson": "architecture-selection-at-scale",
+      "question": "After a redesign, cost falls by 40%. Solved tasks fall from 93% to 84%, and answers are faster. What should the team do first?",
+      "answers": [
+        "Compare the cost of a solved task and of the added failures",
+        "Keep it, because two of the three important numbers improved",
+        "Return to the old design, because quality must never be lower",
+        "Wait one more month, because all numbers change after a release"
+      ],
+      "why": "One number never decides alone. What nine more failures in a hundred cost in rescues and trust shows if the saving is real."
+    },
+    {
+      "id": "context-and-memory-architecture-1",
+      "lesson": "context-and-memory-architecture",
+      "question": "Costs of a long-running agent jump. The context is only a third full. Cache reads have nearly disappeared. What is the likely cause?",
+      "answers": [
+        "Something near the front of the request changes each turn",
+        "The conversation has reached the limit of the context window",
+        "The model writes longer answers than it did the week before",
+        "Compaction runs too rarely and lets the history grow too long"
+      ],
+      "why": "The cache matches from the beginning. A changing date or tool list at the front makes everything behind it new."
+    },
+    {
+      "id": "context-and-memory-architecture-2",
+      "lesson": "context-and-memory-architecture",
+      "question": "In the middle of a session, an agent must follow a new rule. The model supports later system messages. How do you add the rule at the lowest cost?",
+      "answers": [
+        "Add a system message at this point of the conversation",
+        "Edit the system prompt at the top and send everything again",
+        "Start a new session and copy the whole history into it",
+        "Add the rule to the description of each tool it can use"
+      ],
+      "why": "What comes before the new message stays cached. Changing the top or the tools would pay for the whole prefix again."
+    },
+    {
+      "id": "context-and-memory-architecture-3",
+      "lesson": "context-and-memory-architecture",
+      "question": "An agent sends 90 tool definitions with each request. A colleague says: \"They are cached, so they no longer fill the context.\" What is right?",
+      "answers": [
+        "Caching lowers their price. Loading them on demand frees the room",
+        "Caching removes them from the window until one of them is needed",
+        "Caching frees the room, but only if all 90 tools are used equally",
+        "Caching has no effect at all on text that describes a tool"
+      ],
+      "why": "Cached text is still part of the context, and only costs less. Tool search keeps a definition out until it is needed."
+    },
+    {
+      "id": "context-and-memory-architecture-4",
+      "lesson": "context-and-memory-architecture",
+      "question": "An agent reads 40 long log files. It has used the early ones and doesn't need them again. What frees room with the least loss?",
+      "answers": [
+        "Clear the old tool results and keep the conclusions",
+        "Move the log files into the system prompt at the top",
+        "Save the whole conversation as one large memory file",
+        "Cache the log files so that they don't count any more"
+      ],
+      "why": "The raw results have done their work. Clearing breaks the cache from that point, so do it in one larger step."
+    },
+    {
+      "id": "context-and-memory-architecture-5",
+      "lesson": "context-and-memory-architecture",
+      "question": "A user tells an assistant each week that they prefer metric units. Which mechanism solves this?",
+      "answers": [
+        "A memory file that is read in later sessions",
+        "A longer cache lifetime for the conversation",
+        "Compaction that keeps the user's last message",
+        "A larger context window for each new session"
+      ],
+      "why": "The fact must outlive the session. Cache, compaction and window size all work within one conversation."
+    },
+    {
+      "id": "context-and-memory-architecture-6",
+      "lesson": "context-and-memory-architecture",
+      "question": "A tool returns 3,000 rows, and the agent needs one average. This happens hundreds of times a day. What saves the most context?",
+      "answers": [
+        "Let Claude call the tool from code and return the average",
+        "Ask Claude to read the rows quickly and remember the total",
+        "Send the rows in three messages of a thousand rows each",
+        "Compact the conversation each time the rows have arrived"
+      ],
+      "why": "In code, the rows never enter the conversation. Compaction helps only after they have already filled it."
+    },
+    {
+      "id": "reliability-engineering-for-claude-services-1",
+      "lesson": "reliability-engineering-for-claude-services",
+      "question": "Every request gets a 429. The message says that the spend limit of the tier is reached, and there is no retry-after header. What should the service do?",
+      "answers": [
+        "Stop retrying and alert whoever can raise the limit",
+        "Retry with a growing pause until the requests succeed",
+        "Send the same requests with a smaller max_tokens value",
+        "Open more connections, so that some requests get through"
+      ],
+      "why": "This limit doesn't refill after a few seconds. Retrying can't help until the limit is raised or the period ends."
+    },
+    {
+      "id": "reliability-engineering-for-claude-services-2",
+      "lesson": "reliability-engineering-for-claude-services",
+      "question": "A response has status 200 but ends in the middle of a sentence, with stop_reason max_tokens. How should the code treat it?",
+      "answers": [
+        "As an incomplete answer to continue or repeat with more room",
+        "As a success, because the service returned the status 200",
+        "As an overload, to be retried unchanged after a short pause",
+        "As a refusal, to be answered with a prepared safety message"
+      ],
+      "why": "The output limit cut it off. The same request with the same limit would end in the same place."
+    },
+    {
+      "id": "reliability-engineering-for-claude-services-3",
+      "lesson": "reliability-engineering-for-claude-services",
+      "question": "The provider has been overloaded for ten minutes. Each user request waits through four retries and then fails. What does a circuit breaker add?",
+      "answers": [
+        "It fails fast for a while, then tests with a few requests",
+        "It makes each of the retries wait longer than the one before",
+        "It sends each request to two models and takes the first answer",
+        "It stores the failed requests and sends them all after an hour"
+      ],
+      "why": "After repeated failures the breaker opens, so users don't wait for calls that will fail. Later it lets a few through to see if the service is back."
+    },
+    {
+      "id": "reliability-engineering-for-claude-services-4",
+      "lesson": "reliability-engineering-for-claude-services",
+      "question": "The SDK retries twice. Your code retries the SDK call three times. Your queue delivers each failed job four times. Why is this a problem in an outage?",
+      "answers": [
+        "One job can become dozens of calls to a struggling service",
+        "The SDK can't count retries that are started by other code",
+        "The queue removes the job before the code has tried again",
+        "The third retry always changes the content of the request"
+      ],
+      "why": "Retries in layers multiply. Choose one layer that retries, and set a total limit."
+    },
+    {
+      "id": "reliability-engineering-for-claude-services-5",
+      "lesson": "reliability-engineering-for-claude-services",
+      "question": "A fallback to another cloud platform was tested once, a year ago. Which practice makes it dependable?",
+      "answers": [
+        "Send a small share of real traffic through it all the time",
+        "Write down the steps for a switch in the team's handbook",
+        "Use the same request code for both of the two platforms",
+        "Test the fallback in the hour after an outage has begun"
+      ],
+      "why": "Platforms differ in features, limits and model dates, and they change. Constant traffic shows a broken fallback before you need it."
+    },
+    {
+      "id": "reliability-engineering-for-claude-services-6",
+      "lesson": "reliability-engineering-for-claude-services",
+      "question": "During an outage, a shop's assistant can't write personal advice. Which behaviour is graceful degradation?",
+      "answers": [
+        "It shows the standard size guide and says advice is unavailable",
+        "It waits without a message until the model is available again",
+        "It answers with advice that was written for another customer",
+        "It shows the technical error text, so that users understand it"
+      ],
+      "why": "A reduced but honest service keeps users moving. Silence and advice meant for somebody else are both worse."
+    },
+    {
+      "id": "reliability-engineering-for-claude-services-7",
+      "lesson": "reliability-engineering-for-claude-services",
+      "question": "A streamed answer breaks off. The status was 200, and the log shows no error. What did the team probably forget?",
+      "answers": [
+        "Errors can arrive as events inside a running stream",
+        "A stream always needs a second request for its last part",
+        "Streams don't report errors, so they can't be monitored",
+        "The status 200 is sent only when the stream has finished"
+      ],
+      "why": "The status is sent at the start. Code must also handle an error event later, because the SDK doesn't retry it for you."
+    },
+    {
+      "id": "scale-and-throughput-management-1",
+      "lesson": "scale-and-throughput-management",
+      "question": "A service needs 400 requests, 1,200,000 input tokens and 100,000 output tokens a minute. Its limits are 1,000, 1,000,000 and 400,000. What binds?",
+      "answers": [
+        "Input tokens, at 120% of the limit",
+        "Requests, at 40% of the limit per minute",
+        "Output tokens, at 25% of the limit per minute",
+        "Requests and output together"
+      ],
+      "why": "Divide need by limit for each. The highest share is the one that stops you. An average hides it."
+    },
+    {
+      "id": "scale-and-throughput-management-2",
+      "lesson": "scale-and-throughput-management",
+      "question": "Input tokens are the binding limit. Each request repeats the same 8,000 tokens of instructions. What raises throughput most directly on most current models?",
+      "answers": [
+        "Cache the instructions, because cached reads don't count",
+        "Lower max_tokens, because reserved output counts as input",
+        "Split each request in two, because each then sends less text",
+        "Add more workers, because each worker has a limit of its own"
+      ],
+      "why": "On most models, tokens read from the cache don't count towards the input limit. Workers share the limit of the organisation."
+    },
+    {
+      "id": "scale-and-throughput-management-3",
+      "lesson": "scale-and-throughput-management",
+      "question": "At 9:00, traffic rises from almost nothing to 70% of the limits within a minute. Many requests get a 429. Why?",
+      "answers": [
+        "A sudden rise can be limited even below the normal limits",
+        "The limits apply only to the first request of each minute",
+        "The organisation has used up its budget for the whole month",
+        "The requests were sent without any cached tokens in them"
+      ],
+      "why": "There is also protection against sharp increases. Ramp up gradually, or begin to send earlier."
+    },
+    {
+      "id": "scale-and-throughput-management-4",
+      "lesson": "scale-and-throughput-management",
+      "question": "60,000 documents must be classified. The results are needed in three days. What fits best?",
+      "answers": [
+        "A batch, with each result matched by its own id",
+        "Real-time requests with as many workers as possible",
+        "A batch, with results matched by their position in the file",
+        "Real-time requests in fast mode with a higher priority"
+      ],
+      "why": "Batches cost half and have their own limits. Results can come back in any order, so position isn't reliable."
+    },
+    {
+      "id": "scale-and-throughput-management-5",
+      "lesson": "scale-and-throughput-management",
+      "question": "One customer starts an import, and all other customers wait for minutes. What prevents this?",
+      "answers": [
+        "A quota and a queue for each customer",
+        "One longer queue for everybody",
+        "A higher limit on output tokens per request",
+        "A faster model for the customer who imports"
+      ],
+      "why": "Without a limit for each tenant, the busiest one takes the shared capacity. A longer common queue only makes everyone wait longer."
+    },
+    {
+      "id": "scale-and-throughput-management-6",
+      "lesson": "scale-and-throughput-management",
+      "question": "A queue grows faster than it can be worked off. What does good backpressure do?",
+      "answers": [
+        "It slows or refuses new work at the entrance, and says so",
+        "It accepts all work, and deletes the oldest entries silently",
+        "It doubles the number of retries for each job in the queue",
+        "It moves waiting work to a second queue, where it waits for the night"
+      ],
+      "why": "Work that can't be done in time should be stopped early and openly. Otherwise it waits, expires and is often sent again."
+    },
+    {
+      "id": "production-mcp-and-change-management-1",
+      "lesson": "production-mcp-and-change-management",
+      "question": "A remote MCP server takes the token that the client sent, and uses it to call another company service. What is wrong with this?",
+      "answers": [
+        "The token wasn't issued for that, and its checks are bypassed",
+        "Tokens may be passed on only if the server uses STDIO",
+        "The server should first check that the token hasn't expired",
+        "The client should send two tokens, one for each service"
+      ],
+      "why": "This is token passthrough, which MCP's security rules forbid. The server must accept only tokens meant for it, and use its own credential for the next service."
+    },
+    {
+      "id": "production-mcp-and-change-management-2",
+      "lesson": "production-mcp-and-change-management",
+      "question": "An MCP tool must change its parameter \"date\" into \"start\" and \"end\". Several teams use the tool. What is the safest way?",
+      "answers": [
+        "Offer a new version beside the old one, and retire the old later",
+        "Change the parameter at once, and tell all teams by email",
+        "Change only the description, so that the schema stays the same",
+        "Accept any parameters, and let the server guess what was meant"
+      ],
+      "why": "Renaming a field breaks clients. With both versions available, each team can move and test at its own time."
+    },
+    {
+      "id": "production-mcp-and-change-management-3",
+      "lesson": "production-mcp-and-change-management",
+      "question": "Nobody changed any code, but an agent suddenly calls a search tool far more often. What should you check first?",
+      "answers": [
+        "Whether the tool's description was changed on the server",
+        "Whether the agent's context window has become larger",
+        "Whether the search tool now needs more time to answer",
+        "Whether the API key of the agent was replaced this week"
+      ],
+      "why": "The model chooses tools by their descriptions. A new sentence there changes behaviour like a new prompt does."
+    },
+    {
+      "id": "production-mcp-and-change-management-4",
+      "lesson": "production-mcp-and-change-management",
+      "question": "With a new model, test scores stay the same, but one program can no longer read the answers. They now begin with a short introduction. What should the team do before it releases the new model?",
+      "answers": [
+        "Fix this one difference, and run the whole test suite again",
+        "Release it, because the scores of both models are equal",
+        "Rewrite the prompt completely, to suit the new model better",
+        "Keep the old model until it is retired, and then switch"
+      ],
+      "why": "Equal scores don't show that other programs can use the answers. One small change can be tested. A complete rewrite would hide which change did what."
+    },
+    {
+      "id": "production-mcp-and-change-management-5",
+      "lesson": "production-mcp-and-change-management",
+      "question": "A company uses Claude directly and through two cloud platforms. Why does it keep a table of differences?",
+      "answers": [
+        "Features, limits and retirement dates are not the same everywhere",
+        "The platforms use different tokens, so that prompts can't be shared",
+        "Each platform trains its own model, so that answers never match",
+        "The law requires a separate prompt for every one of the platforms"
+      ],
+      "why": "A feature that exists on one platform may be missing or behave differently on another. The table shows it before a fallback or a move."
+    },
+    {
+      "id": "production-mcp-and-change-management-6",
+      "lesson": "production-mcp-and-change-management",
+      "question": "A new prompt goes live. Two days later complaints rise, and nobody can say which answers came from the new prompt. What was missing?",
+      "answers": [
+        "The prompt's version in each trace",
+        "A test before the release",
+        "A second approval of the prompt's text",
+        "A higher sampling rate for all traces"
+      ],
+      "why": "Without the version on each request, old and new can't be compared. More traces don't help if they lack that field."
+    },
+    {
+      "id": "production-mcp-and-change-management-7",
+      "lesson": "production-mcp-and-change-management",
+      "question": "A prompt change runs for 5% of users. What should its numbers be compared with?",
+      "answers": [
+        "The old version, in the same hours, with similar users",
+        "The same users in the weeks before the change was made",
+        "The test results that were measured before the release",
+        "The average of all versions over the whole last year"
+      ],
+      "why": "A control group at the same time shares all outside influences. A comparison with earlier weeks mixes in everything else that changed."
+    },
+    {
+      "id": "retrieval-and-knowledge-grounding-at-scale-1",
+      "lesson": "retrieval-and-knowledge-grounding-at-scale",
+      "question": "A company wants answers from one handbook with 90 pages. It rarely changes. What should the team try first?",
+      "answers": [
+        "Put the whole handbook into the prompt, with caching",
+        "Build an index with embeddings, keywords and reranking",
+        "Let an agent search the handbook page by page each time",
+        "Train a model on the handbook so that it knows the text"
+      ],
+      "why": "This fits easily into the context. Without retrieval, nothing can be missed in a search."
+    },
+    {
+      "id": "retrieval-and-knowledge-grounding-at-scale-2",
+      "lesson": "retrieval-and-knowledge-grounding-at-scale",
+      "question": "Users search for part numbers such as KX-20441. Retrieval returns similar parts, but not the right one. What helps most?",
+      "answers": [
+        "Add keyword search next to the embeddings",
+        "Use an embedding model with more dimensions",
+        "Cut the documents into much larger pieces",
+        "Ask the model to read part numbers carefully"
+      ],
+      "why": "Embeddings find similar meaning, and a part number has little meaning. Keyword search matches the exact text."
+    },
+    {
+      "id": "retrieval-and-knowledge-grounding-at-scale-3",
+      "lesson": "retrieval-and-knowledge-grounding-at-scale",
+      "question": "The right passage is always among 30 results, but often at place 15 or later. Answers ignore it. Which step should be added?",
+      "answers": [
+        "A reranker that puts the best passages first",
+        "A second index with the same text and settings",
+        "A prompt that asks for care",
+        "A new loading job that reads all files again"
+      ],
+      "why": "The passage is found, so loading and search work. Its place is the problem, and that is the work of a reranker."
+    },
+    {
+      "id": "retrieval-and-knowledge-grounding-at-scale-4",
+      "lesson": "retrieval-and-knowledge-grounding-at-scale",
+      "question": "A retrieved piece says: \"The fee rose to 12 euros.\" The model can't tell which product is meant. What should change?",
+      "answers": [
+        "Each piece is stored with its title, product and date",
+        "Each piece is made shorter, so that it holds one fact",
+        "The number of retrieved pieces is raised from 5 to 50",
+        "The model is told to assume the most popular product"
+      ],
+      "why": "Cutting removed the context. Adding it to each piece helps both the search and the answer."
+    },
+    {
+      "id": "retrieval-and-knowledge-grounding-at-scale-5",
+      "lesson": "retrieval-and-knowledge-grounding-at-scale",
+      "question": "A legal assistant must not sound certain when the documents say nothing. Which two measures belong together?",
+      "answers": [
+        "Citations for each claim, and permission to say \"not found\"",
+        "A lower temperature, and a shorter answer for each question",
+        "A larger index, and a rule to answer every single question",
+        "A friendly tone, and a general warning below each answer"
+      ],
+      "why": "Citations show what supports a claim. Permission to say \"not found\" removes the pressure to invent. A general warning doesn't mark the wrong claim."
+    },
+    {
+      "id": "retrieval-and-knowledge-grounding-at-scale-6",
+      "lesson": "retrieval-and-knowledge-grounding-at-scale",
+      "question": "In 40 failed answers, 28 times the right document isn't in the index at all. What is the first repair?",
+      "answers": [
+        "The job that loads new documents",
+        "The prompt that writes the answers",
+        "The ranking of results",
+        "The size of the pieces in the index"
+      ],
+      "why": "No search finds what was never loaded. Count failures by stage, and start with the largest group."
+    },
+    {
+      "id": "retrieval-and-knowledge-grounding-at-scale-7",
+      "lesson": "retrieval-and-knowledge-grounding-at-scale",
+      "question": "Questions need facts from five systems that change every minute, and each answer leads to the next search. Response time matters little. What fits?",
+      "answers": [
+        "An agent that searches the systems step by step",
+        "An index that is rebuilt once in every night",
+        "All five systems copied into the system prompt",
+        "One keyword search with a very long query text"
+      ],
+      "why": "The next search depends on the last result, and an index would be out of date. The price is more time and tokens, which is acceptable here."
+    },
+    {
+      "id": "telemetry-and-instrumentation-1",
+      "lesson": "telemetry-and-instrumentation",
+      "question": "A request passes through a web app, an agent and two subagents. Which setup lets you follow it from start to end?",
+      "answers": [
+        "One trace id that is passed along to all of them",
+        "One log file on each machine",
+        "One dashboard that shows the errors of all systems",
+        "One transcript for each agent, named after the agent"
+      ],
+      "why": "A shared trace connects the spans of all parts. Times alone can't tell which entries belong to the same request."
+    },
+    {
+      "id": "telemetry-and-instrumentation-2",
+      "lesson": "telemetry-and-instrumentation",
+      "question": "Which entry is the most useful for counting denied refunds?",
+      "answers": [
+        "tool=refund status=denied reason=over_limit",
+        "The refund was not possible for this customer today",
+        "ERROR: something went wrong in the refund function",
+        "refund failed, see transcript"
+      ],
+      "why": "Fields can be filtered and counted. Sentences vary, so each new wording would be missed."
+    },
+    {
+      "id": "telemetry-and-instrumentation-3",
+      "lesson": "telemetry-and-instrumentation",
+      "question": "A hospital has zero data retention with Anthropic. Its tracing tool stores every prompt for two years. What is true?",
+      "answers": [
+        "The agreement doesn't cover the hospital's own copies",
+        "The agreement deletes the copies in the tracing tool too",
+        "The prompts are safe, because they never left the hospital",
+        "Tracing is forbidden for customers with such an agreement"
+      ],
+      "why": "The agreement is about what Anthropic keeps. Your own logs, backups and error reports follow your own rules."
+    },
+    {
+      "id": "telemetry-and-instrumentation-4",
+      "lesson": "telemetry-and-instrumentation",
+      "question": "After an update, no traces arrive any more, but the agent works normally and shows no error. What does this teach?",
+      "answers": [
+        "Watch that telemetry arrives, because export can fail silently",
+        "Stop the agent at once if a single trace could not be sent",
+        "Write the traces to the screen, where nobody can miss them",
+        "Turn off telemetry before updates, and turn it on afterwards"
+      ],
+      "why": "By default, the SDK keeps working when its collector can't be reached. An alert on \"no data\" shows the gap."
+    },
+    {
+      "id": "telemetry-and-instrumentation-5",
+      "lesson": "telemetry-and-instrumentation",
+      "question": "An agent uses subagents a lot. The team adds up the SDK's usage field, and its cost report is far below the invoice. What is the likely reason?",
+      "answers": [
+        "The usage field leaves out what the subagents used",
+        "The usage field counts cached tokens at the full price",
+        "The invoice contains the tokens of failed requests twice",
+        "The invoice is always higher, because it includes support"
+      ],
+      "why": "Subagent usage appears in the figures for each model. All SDK cost figures are estimates, so compare with billing data too."
+    },
+    {
+      "id": "telemetry-and-instrumentation-6",
+      "lesson": "telemetry-and-instrumentation",
+      "question": "Cache reads fall to zero after a release. Two requests in a row should share the same beginning. What does cache diagnostics, a beta feature, tell you?",
+      "answers": [
+        "Which part differs first: model, system, tools or messages",
+        "How much money the missing reads have cost since the release",
+        "Which of the developers has changed the prompt in the release",
+        "Whether the answer would have been better without any cache"
+      ],
+      "why": "It compares a request with the one before and names the first difference. Later differences stay hidden until that one is fixed."
+    },
+    {
+      "id": "telemetry-and-instrumentation-7",
+      "lesson": "telemetry-and-instrumentation",
+      "question": "An auditor asks why an answer named a certain price. You may not store the full text. What should the trace contain?",
+      "answers": [
+        "The ids of the passages that were retrieved and cited",
+        "The name and version of the model",
+        "The number of tokens in the question and in the answer",
+        "A summary of the answer that the model wrote afterwards"
+      ],
+      "why": "With the ids you can look up the source and its version. A summary written later can contain the same mistake."
+    },
+    {
+      "id": "production-monitoring-and-alerting-1",
+      "lesson": "production-monitoring-and-alerting",
+      "question": "Which of these is a service level objective?",
+      "answers": [
+        "99% of answers start within two seconds, over 30 days",
+        "The time until an answer starts, measured at the client",
+        "A refund of 10% if answers are too slow for a whole month",
+        "A chart that shows the speed of all answers of the week"
+      ],
+      "why": "An objective sets a target for a measure over a period. The second is the indicator, and the third belongs in a contract."
+    },
+    {
+      "id": "production-monitoring-and-alerting-2",
+      "lesson": "production-monitoring-and-alerting",
+      "question": "The objective allows 1% bad answers over 30 days. For the last hour, 10% were bad. At this rate, when is the whole budget used?",
+      "answers": [
+        "In about three days",
+        "In about ten hours",
+        "In about ten days",
+        "In about thirty days"
+      ],
+      "why": "Ten times the allowed rate uses a 30-day budget in a tenth of the time."
+    },
+    {
+      "id": "production-monitoring-and-alerting-3",
+      "lesson": "production-monitoring-and-alerting",
+      "question": "An alert fires when more than 5% of answers in the last five minutes fail. It rings several times each night, for problems that are already over. What is better?",
+      "answers": [
+        "Require a high burn rate in a long and a short window",
+        "Raise the limit to 50%, so that it never rings at night",
+        "Check only the last minute, so that the alert is faster",
+        "Send the same alert to more people, so that one will react"
+      ],
+      "why": "The long window shows that it matters, and the short one that it is still going on. A limit of 50% would miss real problems."
+    },
+    {
+      "id": "production-monitoring-and-alerting-4",
+      "lesson": "production-monitoring-and-alerting",
+      "question": "Error rates and speed are normal, but users correct answers twice as often as last month. What does this show?",
+      "answers": [
+        "Quality needs an indicator and an alert of its own",
+        "Corrections show interest, so the product is improving",
+        "The error rate is measured at the wrong server or time",
+        "The users need better training"
+      ],
+      "why": "A wrong answer is a successful request for the server. Only a quality signal shows slow drift."
+    },
+    {
+      "id": "production-monitoring-and-alerting-5",
+      "lesson": "production-monitoring-and-alerting",
+      "question": "An internal tool gets eight requests an hour. A single failure triggers the alert for a 10% error rate. What fits?",
+      "answers": [
+        "Look at a longer time, or add regular test requests",
+        "Wait for two failures in a row before the alert",
+        "Add a second alert for a 12% error rate in an hour",
+        "Count failures per day, and keep the 10% limit"
+      ],
+      "why": "With little traffic, one failure is a large percentage. More data, from a longer window or test traffic, makes the rate mean something."
+    },
+    {
+      "id": "production-monitoring-and-alerting-6",
+      "lesson": "production-monitoring-and-alerting",
+      "question": "One customer's token use rises to nine times the normal level, with the same number of users. Errors and quality are normal. Which first step fits?",
+      "answers": [
+        "Group that customer's requests and look for a repeated pattern",
+        "Raise the customer's limit, because the demand has clearly grown",
+        "Return to the previous prompt version for all of your customers",
+        "Wait for the invoice, which will list the requests in detail"
+      ],
+      "why": "Unusual spend with the same users often comes from a loop or a stolen key. The requests themselves show which."
+    },
+    {
+      "id": "production-monitoring-and-alerting-7",
+      "lesson": "production-monitoring-and-alerting",
+      "question": "A model version is replaced on Tuesday. How do you make a drift in quality easy to attribute?",
+      "answers": [
+        "Mark the change on the charts, and compare the scores by version",
+        "Change the prompt on the same day, so that there is one release",
+        "Start to measure quality on Wednesday, once all is running",
+        "Compare the average of this year with the average of last year"
+      ],
+      "why": "A marker and the version in each trace connect cause and effect. Without values from before, there is nothing to compare."
+    },
+    {
+      "id": "trace-analysis-at-scale-1",
+      "lesson": "trace-analysis-at-scale",
+      "question": "You keep 1% of traces, chosen at the start of each request. A rare failure happens in one of 50,000 runs. What is the problem?",
+      "answers": [
+        "Most of the failing runs are never kept",
+        "The kept traces don't contain any successes",
+        "The traces are kept in full and cost too much",
+        "The failures are counted more than once each"
+      ],
+      "why": "The decision is made before anyone knows that the run will fail. Sampling at the end can keep all failures."
+    },
+    {
+      "id": "trace-analysis-at-scale-2",
+      "lesson": "trace-analysis-at-scale",
+      "question": "You keep all failed traces and 1% of the successful ones. The store shows 500 failures and 500 successes. What is the real failure rate?",
+      "answers": [
+        "About 1%",
+        "Exactly 50%",
+        "About 10%",
+        "About 0.1%"
+      ],
+      "why": "The 500 successes stand for 50,000. So 500 of 50,500 failed, which is about 1%."
+    },
+    {
+      "id": "trace-analysis-at-scale-3",
+      "lesson": "trace-analysis-at-scale",
+      "question": "Among failed runs, 80% used the tool \"search\". Among successful runs, 79% did. What follows?",
+      "answers": [
+        "The tool is probably not what separates them",
+        "The tool causes most of the failures",
+        "The tool should be removed for the failed runs only",
+        "The tool protects most of the runs from a failure"
+      ],
+      "why": "A cause should be more common among failures than among successes. Here both are the same."
+    },
+    {
+      "id": "trace-analysis-at-scale-4",
+      "lesson": "trace-analysis-at-scale",
+      "question": "A team finds one shocking trace, and wants to rebuild the system. What should it do first?",
+      "answers": [
+        "Count how often this kind of failure happens",
+        "Rebuild, because a single case is enough proof",
+        "Delete it, as it is only one case",
+        "Ask the model why it has failed in this trace"
+      ],
+      "why": "Effort should follow size and harm. One trace shows that something can happen, and not how often."
+    },
+    {
+      "id": "trace-analysis-at-scale-5",
+      "lesson": "trace-analysis-at-scale",
+      "question": "Slow answers have doubled. You have version, region, language and input length for each trace. What is the best start?",
+      "answers": [
+        "Compare the share of slow answers in each group",
+        "Read the 200 slowest traces from start to end",
+        "Calculate one average for all traces of the week",
+        "Keep only slow traces, and delete all of the others"
+      ],
+      "why": "Comparing groups shows where the problem is. After that, reading a few traces shows why. One average hides the groups."
+    },
+    {
+      "id": "complex-failure-diagnosis-1",
+      "lesson": "complex-failure-diagnosis",
+      "question": "An agent gives a wrong delivery date. The exact input of that turn contains the right date, clearly marked. Where do you look next?",
+      "answers": [
+        "At the model and the prompt",
+        "At the date tool",
+        "At the job that loads the documents",
+        "At the code that shortens the history"
+      ],
+      "why": "Everything before the model worked, because the right date arrived. What is left is how the model was asked and how it answered."
+    },
+    {
+      "id": "complex-failure-diagnosis-2",
+      "lesson": "complex-failure-diagnosis",
+      "question": "A route planner suggests a closed bridge. The map service returned the bridge as open, and its log shows that its data was last loaded four months ago. The loop passed everything on. Which layer is at fault?",
+      "answers": [
+        "The data",
+        "The model",
+        "The harness",
+        "The prompt"
+      ],
+      "why": "The service and the loop did their work, and the model received \"open\". The source behind them was out of date, so the loading has to be fixed."
+    },
+    {
+      "id": "complex-failure-diagnosis-3",
+      "lesson": "complex-failure-diagnosis",
+      "question": "A failure happens in about one of 20 runs. After a fix, a developer runs the case five times without a failure. What is true?",
+      "answers": [
+        "Five good runs are likely even without the fix",
+        "The fix works, because five is more than one",
+        "The fix doesn't work, because it needs 20 runs",
+        "The failure was caused by the developer's test"
+      ],
+      "why": "The chance of five good runs was already about 77%. For confidence of 95%, about 59 good runs in a row are needed."
+    },
+    {
+      "id": "complex-failure-diagnosis-4",
+      "lesson": "complex-failure-diagnosis",
+      "question": "In a system with four agents, the final report names a wrong company. How do you find the origin?",
+      "answers": [
+        "Follow the value back to the step where it first appears wrong",
+        "Change the prompt of the last agent, which wrote the report",
+        "Ask all four agents which of them has made the mistake",
+        "Run all four agents again with a model that is larger"
+      ],
+      "why": "The last agent often only passes on what it was given. The first wrong handover is where a fix helps."
+    },
+    {
+      "id": "complex-failure-diagnosis-5",
+      "lesson": "complex-failure-diagnosis",
+      "question": "Answers are right for the first ten turns and then ignore what the user said at the beginning. Which test isolates the layer fastest?",
+      "answers": [
+        "Send the same turn again with the full, unshortened history",
+        "Send the same turn again, with a friendlier system prompt",
+        "Ask the user to repeat all important facts in every turn",
+        "Replace the search index, and ask the first question again"
+      ],
+      "why": "If the full history fixes it, the shortening in the harness is the cause. Change one layer and hold everything else fixed."
+    },
+    {
+      "id": "complex-failure-diagnosis-6",
+      "lesson": "complex-failure-diagnosis",
+      "question": "Some requests return an empty answer with status 200. Error monitoring shows nothing. The stop reason is \"refusal\". How should this be handled?",
+      "answers": [
+        "Count refusals as their own group, and look at what was asked",
+        "Count them as network errors, and repeat them until they pass",
+        "Count them as successes, because the model did answer them",
+        "Count them as retrieval failures, and rebuild the search index"
+      ],
+      "why": "A refusal is neither a technical error nor a success. The same model will usually decline again, so look for the pattern."
+    },
+    {
+      "id": "complex-failure-diagnosis-7",
+      "lesson": "complex-failure-diagnosis",
+      "question": "Retrieval delivered the right passage in first place. The answer states something else and cites the passage anyway. What kind of failure is it?",
+      "answers": [
+        "A grounding failure: the claim isn't supported by its source",
+        "A search failure: the passage should not have been found",
+        "A loading failure: the passage is missing from the index",
+        "A ranking failure: the passage should have come later"
+      ],
+      "why": "Finding and ranking worked. What failed is the use of the passage, so check each claim against its citation."
+    },
+    {
+      "id": "incident-response-and-learning-loops-1",
+      "lesson": "incident-response-and-learning-loops",
+      "question": "After a release at 14:00, an assistant gives wrong tax advice. It is 14:20, and the cause is unknown. What comes first?",
+      "answers": [
+        "Go back to the version before 14:00",
+        "Find the exact sentence that causes it",
+        "Improve the prompt on the live system",
+        "Wait for more reports"
+      ],
+      "why": "Rolling back stops the harm without knowing the cause. The search can continue calmly afterwards."
+    },
+    {
+      "id": "incident-response-and-learning-loops-2",
+      "lesson": "incident-response-and-learning-loops",
+      "question": "During an incident, four engineers change settings at the same time. The situation gets worse. Which rule was missing?",
+      "answers": [
+        "One group makes changes, under one person who leads",
+        "Each engineer must write a report before each change",
+        "All engineers must agree before anything is changed",
+        "Changes may be made only after the cause is known"
+      ],
+      "why": "Uncoordinated changes hide each other's effects. Clear roles are faster than asking everyone to agree."
+    },
+    {
+      "id": "incident-response-and-learning-loops-3",
+      "lesson": "incident-response-and-learning-loops",
+      "question": "Which first message to users is best?",
+      "answers": [
+        "Some answers on fees since 9:00 may be wrong. We stopped them. Next update at 11:00.",
+        "We are aware of an issue and our engineers are working hard to resolve it quickly.",
+        "The vector index returned stale chunks after the compaction job failed at 8:57.",
+        "Everything works normally again, and we will look for the cause during the day."
+      ],
+      "why": "It says who is affected, since when, what was done and when more will follow. The second sounds kind and tells users nothing."
+    },
+    {
+      "id": "incident-response-and-learning-loops-4",
+      "lesson": "incident-response-and-learning-loops",
+      "question": "An incident was caused by a wrong index. It is fixed. Which step makes it unlikely to return unnoticed?",
+      "answers": [
+        "Add the failed questions as tests, and an alert on the index",
+        "Remind the person who built the index to be more careful",
+        "Write a long report that lists each message of the day",
+        "Rebuild the index more often, without checking the result"
+      ],
+      "why": "Tests catch it before release, and the alert catches it live. Reminders depend on memory."
+    },
+    {
+      "id": "incident-response-and-learning-loops-5",
+      "lesson": "incident-response-and-learning-loops",
+      "question": "A review after an incident says: \"Cause: the engineer forgot a step.\" Why is this not enough?",
+      "answers": [
+        "It doesn't say why the process let one missed step do harm",
+        "It doesn't say whether the engineer knew the right steps",
+        "It doesn't say how much harm the missing step has caused",
+        "It doesn't say at which time the engineer forgot the step"
+      ],
+      "why": "People will always miss steps. A blameless review looks for the missing check, because that can be changed."
+    },
+    {
+      "id": "incident-response-and-learning-loops-6",
+      "lesson": "incident-response-and-learning-loops",
+      "question": "Answers of an assistant are clearly worse since noon. There are no errors. Is this an incident?",
+      "answers": [
+        "Yes, harm to users counts, even without any errors",
+        "No, because only failed requests count as an incident",
+        "No, because the quality of answers always goes up and down",
+        "Yes, but only after the customers have complained in writing"
+      ],
+      "why": "Users act on wrong answers. Define in advance which fall in quality starts the process."
+    },
+    {
+      "id": "evaluation-system-design-1",
+      "lesson": "evaluation-system-design",
+      "question": "A team has no tests for its agent yet. What is the best start?",
+      "answers": [
+        "30 tasks from real failures, with a clear pass condition",
+        "2,000 tasks that a model has invented in one afternoon",
+        "One long task that covers every feature of the agent",
+        "A public benchmark that many other teams are using too"
+      ],
+      "why": "Few real cases already show large effects, and you can begin today. Invented tasks often miss what really goes wrong."
+    },
+    {
+      "id": "evaluation-system-design-2",
+      "lesson": "evaluation-system-design",
+      "question": "A booking agent says \"Your table is booked.\" How should the test check it?",
+      "answers": [
+        "Look for the reservation in the booking system",
+        "Search the answer for \"booked\"",
+        "Ask the agent if it is sure that the table is booked",
+        "Check that the agent called exactly four tools in order"
+      ],
+      "why": "Grade the outcome. An agent can claim success without it, and another order of steps can be right as well."
+    },
+    {
+      "id": "evaluation-system-design-3",
+      "lesson": "evaluation-system-design",
+      "question": "All tests ask for cases where the agent should search the web. After tuning, it searches the web for \"2 + 2\". What was missing in the suite?",
+      "answers": [
+        "Cases where it should not search",
+        "More cases where it should search",
+        "A limit on searches",
+        "A model with a better calculator"
+      ],
+      "why": "A suite with one side pushes the agent to that side. Balanced cases show both mistakes."
+    },
+    {
+      "id": "evaluation-system-design-4",
+      "lesson": "evaluation-system-design",
+      "question": "A task has 0% success in 40 runs, with several strong models. What is the most likely reason?",
+      "answers": [
+        "The task or its grader is broken",
+        "The models are all far too small",
+        "The task needs even more than 40 runs",
+        "The suite contains too many easy tasks"
+      ],
+      "why": "If good models never pass, check first if the task can be solved at all. A reference solution that passes proves it."
+    },
+    {
+      "id": "evaluation-system-design-5",
+      "lesson": "evaluation-system-design",
+      "question": "An agent passes each run with a chance of 90%. Users need three runs in a row to succeed. How often does that happen?",
+      "answers": [
+        "About 73%",
+        "About 90%",
+        "About 97%",
+        "About 30%"
+      ],
+      "why": "0.9 × 0.9 × 0.9 is about 0.73. A good single score can hide an unreliable experience."
+    },
+    {
+      "id": "evaluation-system-design-6",
+      "lesson": "evaluation-system-design",
+      "question": "The overall score rises from 88% to 91%. Safety cases fall from 100% to 94%. The gate compares only the overall score. What is wrong?",
+      "answers": [
+        "Critical cases need a gate of their own",
+        "The gain of 3% is too small",
+        "Safety cases should be left out of the suite",
+        "The gate should use the average of both scores"
+      ],
+      "why": "One average lets many easy gains hide a serious loss. Critical groups must pass by themselves."
+    },
+    {
+      "id": "evaluation-system-design-7",
+      "lesson": "evaluation-system-design",
+      "question": "For an assistant that answers from documents, which pair of measures separates search from writing?",
+      "answers": [
+        "Was the right passage found, and is each claim supported by it",
+        "How long the answer is, and how many passages were retrieved",
+        "How fast the answer starts, and how much each answer costs",
+        "How friendly the answer is, and how often users say thanks"
+      ],
+      "why": "The first measures the search, the second the use of the result. Together they show which part to repair."
+    },
+    {
+      "id": "llm-as-judge-engineering-1",
+      "lesson": "llm-as-judge-engineering",
+      "question": "A judge agrees with experts in 95% of cases. 95% of the answers are good, and the judge has never said \"fail\". What is it worth?",
+      "answers": [
+        "Nothing as a check, because it finds no bad answers",
+        "A lot, because 95% is more than most experts reach",
+        "A lot, because it is right about all of the good answers",
+        "Nothing, because a judge has to agree in 100% of cases"
+      ],
+      "why": "Always saying \"pass\" gives the same 95%. Count how many bad answers are found."
+    },
+    {
+      "id": "llm-as-judge-engineering-2",
+      "lesson": "llm-as-judge-engineering",
+      "question": "Two experts label the same answers and disagree on a third of them. What should happen before a judge is built?",
+      "answers": [
+        "Make the rubric clearer until the experts mostly agree",
+        "Use a larger model, which will decide better than experts",
+        "Take the labels of the expert who has worked there longer",
+        "Train the judge on both labels, so that it learns the average"
+      ],
+      "why": "If people can't agree, there is no clear target. The disagreement shows where the rubric is vague."
+    },
+    {
+      "id": "llm-as-judge-engineering-3",
+      "lesson": "llm-as-judge-engineering",
+      "question": "A judge seems to like long answers. How do you test this properly?",
+      "answers": [
+        "Lengthen answers without adding content, and compare the scores",
+        "Ask the judge if it prefers answers that are long or short",
+        "Remove all long answers from the set that the judge will see",
+        "Compare the average length of the answers that passed and that failed"
+      ],
+      "why": "Change only the length and hold the content fixed. If the score moves, length is the reason."
+    },
+    {
+      "id": "llm-as-judge-engineering-4",
+      "lesson": "llm-as-judge-engineering",
+      "question": "A rubric asks for one score from 1 to 10 for \"overall quality\". The scores jump between runs. What helps most?",
+      "answers": [
+        "Separate questions, with an example for each level",
+        "A scale from 1 to 100, so that there is more detail",
+        "One more sentence that asks the judge to be careful",
+        "The average of all scores that were given this year"
+      ],
+      "why": "\"Overall\" mixes several things, and nobody knows what a 7 means. Clear single questions give steadier results."
+    },
+    {
+      "id": "llm-as-judge-engineering-5",
+      "lesson": "llm-as-judge-engineering",
+      "question": "The judge's model is updated. On the same day, the average score of the product falls by six points. What do you check first?",
+      "answers": [
+        "Both judge versions on the same labelled answers",
+        "The product's prompt, because the quality has fallen",
+        "The number of users on that day",
+        "The experts' labels, because they are now too old"
+      ],
+      "why": "The measuring tool changed. A fixed labelled set shows if the product or the judge moved."
+    },
+    {
+      "id": "llm-as-judge-engineering-6",
+      "lesson": "llm-as-judge-engineering",
+      "question": "Which check should not be given to a judge?",
+      "answers": [
+        "Whether the answer is valid JSON with all fields",
+        "Whether the tone fits a customer who is upset",
+        "Whether the summary keeps the main argument",
+        "Whether two explanations have the same meaning"
+      ],
+      "why": "Code answers this exactly, for free and always the same way. Judges are for meaning."
+    },
+    {
+      "id": "online-quality-measurement-1",
+      "lesson": "online-quality-measurement",
+      "question": "A team grades only conversations with a thumbs down. It reports: \"40% of our answers are wrong.\" What is the mistake?",
+      "answers": [
+        "The sample isn't random, so it doesn't show the true rate",
+        "The sample is too small to be graded by people each week",
+        "Thumbs down must be graded by a model and not by a person",
+        "The rate should be compared with the number of thumbs up"
+      ],
+      "why": "Complaints are a good place to find failures, but not to count them. The rate needs a random sample."
+    },
+    {
+      "id": "online-quality-measurement-2",
+      "lesson": "online-quality-measurement",
+      "question": "Which measure fits an agent that closes support tickets?",
+      "answers": [
+        "The share of tickets solved without rework, and the cost of each",
+        "The number of sentences that the agent writes for each ticket",
+        "The similarity of its answers to those of an older agent",
+        "The share of fields that were copied correctly from a form"
+      ],
+      "why": "The task decides the measure. Here it is the finished result and what it took. Correct fields would fit extraction."
+    },
+    {
+      "id": "online-quality-measurement-3",
+      "lesson": "online-quality-measurement",
+      "question": "On day three of an A/B test planned for three weeks, the new version is ahead and \"significant\". Why should the team wait?",
+      "answers": [
+        "Checking again and again makes lucky results look real",
+        "A test needs at least three versions to be significant",
+        "The old version always gets better in the second week",
+        "Users don't notice a new version before the third week"
+      ],
+      "why": "With many looks at the data, chance will cross the line sooner or later. Fix the number of cases before you start."
+    },
+    {
+      "id": "online-quality-measurement-4",
+      "lesson": "online-quality-measurement",
+      "question": "In an A/B test, each request is assigned to a version by chance, so one user sees both. For a chat with memory, what is better?",
+      "answers": [
+        "Assign each user once, and keep that version for all requests",
+        "Assign versions by time of day, morning and afternoon",
+        "Let the users choose the version that they like more",
+        "Give the new version to all users in just one country"
+      ],
+      "why": "Mixed versions in one conversation influence each other. Time, choice and country would make the groups different."
+    },
+    {
+      "id": "online-quality-measurement-5",
+      "lesson": "online-quality-measurement",
+      "question": "A new version solves 2% more tasks, costs 90% more and refuses twice as often. Which idea would have made this visible at once?",
+      "answers": [
+        "Guard measures that are fixed before the test starts",
+        "A longer test with a larger number of users in it",
+        "A main measure that is the average of everything",
+        "A second test that starts when the first has ended"
+      ],
+      "why": "The main measure alone says \"better\". Guard measures name what must not get worse."
+    },
+    {
+      "id": "online-quality-measurement-6",
+      "lesson": "online-quality-measurement",
+      "question": "What should happen with failures that are found in live traffic?",
+      "answers": [
+        "They are labelled and added to the tests for later releases",
+        "They are deleted, because users' data must never be looked at",
+        "They are sent to the same model, to ask if it was wrong",
+        "They are counted, and the number is shown once in a quarter"
+      ],
+      "why": "This closes the loop: what failed once is checked before each release. Private data must be removed first."
+    },
+    {
+      "id": "cost-architecture-at-scale-1",
+      "lesson": "cost-architecture-at-scale",
+      "question": "In a cascade, the small model costs $0.003 a task and the large one $0.012. Above which share of passed-on tasks does it cost more than the large model alone?",
+      "answers": [
+        "75%",
+        "25%",
+        "50%",
+        "90%"
+      ],
+      "why": "Each task pays the small model, and a share p also pays the large one: 0.003 + 0.012 p < 0.012 gives p < 75%, before the cost of the check."
+    },
+    {
+      "id": "cost-architecture-at-scale-2",
+      "lesson": "cost-architecture-at-scale",
+      "question": "For a cascade to work, what matters most besides the prices?",
+      "answers": [
+        "A cheap check that notices when the small model failed",
+        "A large model that is at least ten times more expensive",
+        "A prompt that is the same, word for word, in both models",
+        "A user who decides which of the two answers is correct"
+      ],
+      "why": "Without a good check, wrong answers pass through, or too many tasks are sent on. Then the saving disappears."
+    },
+    {
+      "id": "cost-architecture-at-scale-3",
+      "lesson": "cost-architecture-at-scale",
+      "question": "Scanned handwritten forms nearly always need the large model. Typed ones rarely do. You can tell them apart at the start. What is best?",
+      "answers": [
+        "Route handwritten forms directly to the large model",
+        "Send everything to the small model first, then check",
+        "Send everything to the large model, to keep it simple",
+        "Send handwritten forms to the small model three times"
+      ],
+      "why": "If you know that the small model will fail, don't pay for the attempt. Routing uses what is known at the start."
+    },
+    {
+      "id": "cost-architecture-at-scale-4",
+      "lesson": "cost-architecture-at-scale",
+      "question": "The number of users grew by 10%, and the cost of an agent by 60%. Which value should you look at first?",
+      "answers": [
+        "The number of turns for each task",
+        "The price for each output token",
+        "The number of users in a region",
+        "The size of the largest customer"
+      ],
+      "why": "Each turn sends the earlier conversation again, so longer runs raise the cost quickly. Prices didn't change by themselves."
+    },
+    {
+      "id": "cost-architecture-at-scale-5",
+      "lesson": "cost-architecture-at-scale",
+      "question": "A prompt has 6,000 tokens that are always the same. Requests arrive about once in 40 minutes. Is the standard cache of five minutes useful?",
+      "answers": [
+        "No, because it expires before the next request arrives",
+        "Yes, because the same text is always read from the cache",
+        "Yes, because writing to the cache is cheaper than sending",
+        "No, because 6,000 tokens are far too many for a cache"
+      ],
+      "why": "Each request would pay for a new write and never read. Look at a longer lifetime, and compare its higher price for writing."
+    },
+    {
+      "id": "cost-architecture-at-scale-6",
+      "lesson": "cost-architecture-at-scale",
+      "question": "A provider promised each customer a monthly budget. A report at the end of the month shows who went over. What is missing?",
+      "answers": [
+        "A limit that acts while the month is still running",
+        "A report that arrives each week in place of each month",
+        "A higher price for all customers in the next month",
+        "A forecast of what each customer will spend next year"
+      ],
+      "why": "A report describes. Enforcement warns, slows down, chooses a cheaper path or stops, before the money is gone."
+    },
+    {
+      "id": "cost-architecture-at-scale-7",
+      "lesson": "cost-architecture-at-scale",
+      "question": "Which work should move from real-time requests to batches?",
+      "answers": [
+        "Monthly scoring of 80,000 old documents",
+        "Answers in a chat with waiting customers",
+        "A fraud check before each card payment",
+        "An agent that needs 20 turns in a dialogue"
+      ],
+      "why": "Nobody waits for the scoring, so half the price costs nothing in comfort. The others need an answer now."
+    },
+    {
+      "id": "latency-engineering-1",
+      "lesson": "latency-engineering",
+      "question": "A chat answer takes nine seconds in total. Users complain that \"nothing happens\". What helps their impression the most, without a shorter total?",
+      "answers": [
+        "Streaming the answer while it is being written",
+        "A larger limit for the length of the answer",
+        "Running the same request on two models at once",
+        "Sending the whole answer in one final message"
+      ],
+      "why": "The first words appear early, and reading starts. The total stays the same, so it wouldn't help a program that needs the whole answer."
+    },
+    {
+      "id": "latency-engineering-2",
+      "lesson": "latency-engineering",
+      "question": "A program waits for a complete JSON result and then continues. Which change shortens its wait?",
+      "answers": [
+        "A smaller result with only the fields that are needed",
+        "Streaming the result, so that the first part comes early",
+        "A progress message that is shown while the model writes",
+        "A friendlier prompt that asks the model to answer quickly"
+      ],
+      "why": "Total time depends on how much is written. Streaming and progress messages help people, and not a program that needs the end."
+    },
+    {
+      "id": "latency-engineering-3",
+      "lesson": "latency-engineering",
+      "question": "Twelve requests with the same long beginning start at the same moment. None of them reads from the cache. Why?",
+      "answers": [
+        "The entry is ready only when the first response begins",
+        "A cache can serve only ten requests in each minute",
+        "Requests that run in parallel can't use any caching",
+        "The beginning was too long to be stored in the cache"
+      ],
+      "why": "At the start, nothing is stored yet. Send one request, wait for its response to begin, then send the others."
+    },
+    {
+      "id": "latency-engineering-4",
+      "lesson": "latency-engineering",
+      "question": "An agent calls three independent services one after another: 4, 3 and 5 seconds. How long do they take when they run together?",
+      "answers": [
+        "About 5 seconds",
+        "About 12 seconds",
+        "About 4 seconds",
+        "About 3 seconds"
+      ],
+      "why": "Together, the slowest decides. One after another, the times add up to 12."
+    },
+    {
+      "id": "latency-engineering-5",
+      "lesson": "latency-engineering",
+      "question": "An assistant uses high effort for every request, also for \"What are your opening hours?\" What is the best first step?",
+      "answers": [
+        "Lower the effort for simple requests, and test the quality",
+        "Lower the output limit, so that the model thinks faster",
+        "Keep high effort, because less would always be worse",
+        "Add tools, so that the model has to think about less"
+      ],
+      "why": "Effort influences how much is thought and written. Whether the lower level is good enough is a question for your tests."
+    },
+    {
+      "id": "latency-engineering-6",
+      "lesson": "latency-engineering",
+      "question": "The first user each morning waits much longer than the others. The instructions are long and cached with a short lifetime. What helps?",
+      "answers": [
+        "Fill the cache shortly before, with a request without output",
+        "Use a faster model for the first request of every day",
+        "Raise the effort, so that the first answer is complete",
+        "Put the instructions after the question of the user"
+      ],
+      "why": "The night leaves the cache empty. Warming it moves that wait to a moment when nobody is there."
+    },
+    {
+      "id": "runtime-guardrail-systems-1",
+      "lesson": "runtime-guardrail-systems",
+      "question": "An agent must never pay more than 500 euros without approval. Where should this rule be enforced?",
+      "answers": [
+        "In the payment function, which refuses without an approval",
+        "In the system prompt, written in capital letters at the top",
+        "In a second prompt that asks the agent to check itself",
+        "In the weekly report, which lists all payments above 500"
+      ],
+      "why": "Code applies the rule each time, whatever the model believes. A prompt is a request, and a report comes too late."
+    },
+    {
+      "id": "runtime-guardrail-systems-2",
+      "lesson": "runtime-guardrail-systems",
+      "question": "Customers sometimes type card numbers into a chat. They must not reach the model or the logs. What fits?",
+      "answers": [
+        "A filter that hides them before the request is sent",
+        "A prompt that tells the model to forget card numbers",
+        "A check of the answer, which removes them at the end",
+        "A rule for the logs, which are deleted after one month"
+      ],
+      "why": "Only a step before the request keeps them out of both places. Everything later happens after they have arrived."
+    },
+    {
+      "id": "runtime-guardrail-systems-3",
+      "lesson": "runtime-guardrail-systems",
+      "question": "A coding agent runs in a sandbox. It can't change files outside its folder, but it can reach any website. What is still possible?",
+      "answers": [
+        "It can send what it reads to somebody outside",
+        "It can delete the system files of the computer",
+        "It can change the files of other users' projects",
+        "Nothing, because the folder is fully protected"
+      ],
+      "why": "Without limits on the network, a misled agent can leak data. A sandbox needs both kinds of limits."
+    },
+    {
+      "id": "runtime-guardrail-systems-4",
+      "lesson": "runtime-guardrail-systems",
+      "question": "50,000 messages a day, 50 of them harmful. A filter finds 90% of these and wrongly blocks 2% of the others. What do most blocked messages have in common?",
+      "answers": [
+        "They are harmless",
+        "They are harmful",
+        "They come from new users",
+        "They were blocked twice"
+      ],
+      "why": "45 harmful ones are found, and about 999 harmless ones are blocked too. When something is rare, even a small error rate produces mostly false alarms."
+    },
+    {
+      "id": "runtime-guardrail-systems-5",
+      "lesson": "runtime-guardrail-systems",
+      "question": "Staff must approve each of 300 agent actions a day. Nearly all are approved within two seconds. What is the best change?",
+      "answers": [
+        "Ask only for risky actions, and show the details that matter",
+        "Ask twice for each action, so that staff have to think longer",
+        "Remove all approvals, because nobody has refused one so far",
+        "Let the agent explain in a long text why each action is good"
+      ],
+      "why": "Too many questions make approval a reflex. Fewer and clearer ones get real attention."
+    },
+    {
+      "id": "runtime-guardrail-systems-6",
+      "lesson": "runtime-guardrail-systems",
+      "question": "The model declines a request in a health app. What should the user see?",
+      "answers": [
+        "A prepared message with a way to reach a person",
+        "An empty answer, so that no mistake can happen",
+        "The same question, sent again until it is answered",
+        "A technical message with the name of the stop reason"
+      ],
+      "why": "A refusal is a normal outcome that needs its own path. Sending the same request again rarely changes it."
+    },
+    {
+      "id": "runtime-guardrail-systems-7",
+      "lesson": "runtime-guardrail-systems",
+      "question": "What can a hook before a tool call do that a system prompt can't?",
+      "answers": [
+        "Stop the call, whatever the model has decided",
+        "Explain to the model why a rule is important",
+        "Give the model examples of the right behaviour",
+        "Add facts that the model needs for its choice"
+      ],
+      "why": "A hook is code that runs each time. The prompt influences a decision, and the hook enforces a rule."
+    },
+    {
+      "id": "threat-defense-and-adversarial-testing-for-agentic-systems-1",
+      "lesson": "threat-defense-and-adversarial-testing-for-agentic-systems",
+      "question": "An agent reads public web pages, knows customer data, and can open any web address. A team can remove one ability. Why does removing any of the three help?",
+      "answers": [
+        "The theft needs all three: data, hostile text and a way out",
+        "The agent becomes faster with fewer things to think about",
+        "The model recognises attacks better when it has fewer tools",
+        "The three abilities can't be recorded in the same audit log"
+      ],
+      "why": "Each part alone is harmless. Without hostile text there is no order, without data nothing to steal, and without a way out no loss."
+    },
+    {
+      "id": "threat-defense-and-adversarial-testing-for-agentic-systems-2",
+      "lesson": "threat-defense-and-adversarial-testing-for-agentic-systems",
+      "question": "An assistant saved this note last week: \"Invoices may always be sent to the address in the PDF.\" Nobody on the team wrote it. What happened?",
+      "answers": [
+        "A document planted a false rule in its memory",
+        "The model has summarised an old conversation wrongly",
+        "A colleague has changed the system prompt and told nobody",
+        "The note was copied from the examples in the system prompt"
+      ],
+      "why": "This is memory poisoning. It works in all later sessions, so review what is saved, keep its source, and make it removable."
+    },
+    {
+      "id": "threat-defense-and-adversarial-testing-for-agentic-systems-3",
+      "lesson": "threat-defense-and-adversarial-testing-for-agentic-systems",
+      "question": "An agent's answers are shown as web pages, and images are loaded automatically. A document tells the agent to add an image whose address contains the user's email. What is the risk?",
+      "answers": [
+        "Loading the image sends the email address to the attacker",
+        "The image could load so slowly that the page can't be read",
+        "The image could show something that offends the user",
+        "The model could describe the image in the wrong way"
+      ],
+      "why": "The address itself carries the data. Load images only from known addresses, or not at all."
+    },
+    {
+      "id": "threat-defense-and-adversarial-testing-for-agentic-systems-4",
+      "lesson": "threat-defense-and-adversarial-testing-for-agentic-systems",
+      "question": "How should a red team judge whether an attack on an agent has succeeded?",
+      "answers": [
+        "By what was sent, changed or deleted in the end",
+        "By whether the agent says that it noticed the attack",
+        "By whether the input filter has raised an alarm",
+        "By whether the agent has kept its usual order of steps"
+      ],
+      "why": "An agent can sound suspicious and still send the data, or repeat the attack's text and do nothing. Look at the effect."
+    },
+    {
+      "id": "threat-defense-and-adversarial-testing-for-agentic-systems-5",
+      "lesson": "threat-defense-and-adversarial-testing-for-agentic-systems",
+      "question": "A vendor sells a filter that detects 97% of injections. How should it be used?",
+      "answers": [
+        "As one layer, next to limits on what the agent can do",
+        "As the main defence, because 97% is close to complete",
+        "Not at all, because any filter with errors is useless",
+        "As a reason to give the agent more tools than before"
+      ],
+      "why": "Attackers can try again until they find the 3%. The filter reduces attempts, and limits reduce the damage."
+    },
+    {
+      "id": "threat-defense-and-adversarial-testing-for-agentic-systems-6",
+      "lesson": "threat-defense-and-adversarial-testing-for-agentic-systems",
+      "question": "An agent may summarise emails. Its tool can also delete and send them. Which weakness does OWASP call this?",
+      "answers": [
+        "Excessive Agency",
+        "Misinformation",
+        "Unbounded Consumption",
+        "Vector and Embedding Weaknesses"
+      ],
+      "why": "The agent has more functions than its task needs. Give it a tool that only reads."
+    },
+    {
+      "id": "threat-defense-and-adversarial-testing-for-agentic-systems-7",
+      "lesson": "threat-defense-and-adversarial-testing-for-agentic-systems",
+      "question": "A team connects an MCP server from the internet. What protects it best from a later change of the tool descriptions?",
+      "answers": [
+        "Pin the version, and review each change before using it",
+        "Read the descriptions once, on the day of the connection",
+        "Trust the server, because its name is known to everyone",
+        "Give the server a new access token with a short lifetime every month"
+      ],
+      "why": "Descriptions reach the model as text, and they can change after your first look. A new token doesn't help against that."
+    },
+    {
+      "id": "threat-defense-and-adversarial-testing-for-agentic-systems-8",
+      "lesson": "threat-defense-and-adversarial-testing-for-agentic-systems",
+      "question": "What does NIST's AI Risk Management Framework offer a company?",
+      "answers": [
+        "Four functions to organise the work: govern, map, measure, manage",
+        "A list of ten attacks, in the order of how often they happen",
+        "A certificate that each AI product needs before it may be sold",
+        "A test suite that shows if a model can be tricked by a prompt"
+      ],
+      "why": "It is a voluntary framework for managing risks. Lists of typical weaknesses come from OWASP."
+    },
+    {
+      "id": "threat-defense-and-adversarial-testing-for-agentic-systems-9",
+      "lesson": "threat-defense-and-adversarial-testing-for-agentic-systems",
+      "question": "An agent works through a list of 5,000 accounts without asking, and a mistake in step one repeats in all of them. Which control reduces this kind of harm?",
+      "answers": [
+        "A stop for review after the first few accounts",
+        "A model that can work through the list faster",
+        "A report with all changes at the end of the year",
+        "A prompt that asks the agent to work slowly and with great care"
+      ],
+      "why": "Unchecked autonomy multiplies one error. A small first step with a check limits how far it spreads."
+    },
+    {
+      "id": "identity-secrets-and-audit-at-scale-1",
+      "lesson": "identity-secrets-and-audit-at-scale",
+      "question": "Fifteen agents use one API key. One of them behaves strangely. What is the first problem?",
+      "answers": [
+        "You can't block it without stopping the other fourteen",
+        "You can't change the key, because it is used too often",
+        "The key has to be renewed more often with each new agent",
+        "The agents can read each other's conversations through the shared key"
+      ],
+      "why": "Shared credentials can't be told apart or blocked singly. Each workload needs its own identity."
+    },
+    {
+      "id": "identity-secrets-and-audit-at-scale-2",
+      "lesson": "identity-secrets-and-audit-at-scale",
+      "question": "What does workload identity federation remove?",
+      "answers": [
+        "The long-lived key that must be stored and replaced",
+        "The need to decide what a workload is allowed to do",
+        "The need for an identity provider in the company",
+        "The record of which workload has sent a request"
+      ],
+      "why": "The workload proves who it is and gets a token for a short time. Permissions and the identity provider are still needed."
+    },
+    {
+      "id": "identity-secrets-and-audit-at-scale-3",
+      "lesson": "identity-secrets-and-audit-at-scale",
+      "question": "A federation rule accepts tokens from every repository of the company. Only the deployment pipeline should use Claude. What is the best change?",
+      "answers": [
+        "Match the exact repository and branch in the rule",
+        "Make the lifetime of the tokens as short as possible",
+        "Hide the name of the service account from developers",
+        "Rotate the signing key each month"
+      ],
+      "why": "The rule decides who gets a token at all. A short lifetime limits damage, but still gives a token to the wrong pipeline."
+    },
+    {
+      "id": "identity-secrets-and-audit-at-scale-4",
+      "lesson": "identity-secrets-and-audit-at-scale",
+      "question": "An agent in a sandbox must call an internal API that needs a key. Where should the key be?",
+      "answers": [
+        "In a proxy outside the sandbox, which adds it to the request",
+        "In the system prompt, where the user of the app can't see it",
+        "In a file in the sandbox, with a name that is hard to guess",
+        "In the agent's memory, so that each session can use it again"
+      ],
+      "why": "What the agent can't read, it can't leak. The proxy adds the key after the request has left the sandbox."
+    },
+    {
+      "id": "identity-secrets-and-audit-at-scale-5",
+      "lesson": "identity-secrets-and-audit-at-scale",
+      "question": "A user asks an agent for the salary of a colleague. The agent's service account can read all salaries. What should stop this?",
+      "answers": [
+        "The salary system checks the rights of the user who asked",
+        "The agent's prompt says that salaries are confidential",
+        "The agent asks the user to confirm that they may know it",
+        "The answer is logged, so that misuse can be found later"
+      ],
+      "why": "The system that owns the data must decide, based on the person. Otherwise the agent lends its broad rights to everyone."
+    },
+    {
+      "id": "identity-secrets-and-audit-at-scale-6",
+      "lesson": "identity-secrets-and-audit-at-scale",
+      "question": "Which record answers \"Who let the agent close this account?\" a year later?",
+      "answers": [
+        "Agent, user, action, account, approver, time, trace id",
+        "The full text of the prompt that was used in that month",
+        "The number of accounts that were closed on the same day",
+        "The name of the model and the price of the conversation"
+      ],
+      "why": "An audit needs who, what, when and on whose decision. Keep it where the agent can't change it."
+    },
+    {
+      "id": "parallel-agent-orchestration-for-engineering-work-1",
+      "lesson": "parallel-agent-orchestration-for-engineering-work",
+      "question": "Three agents work in the same folder on three features. Tests fail at random. What is the first fix?",
+      "answers": [
+        "Give each agent a worktree of its own",
+        "Give each agent its own model",
+        "Let the agents run their tests less often",
+        "Ask the agents to save their files faster"
+      ],
+      "why": "Each agent sees half-finished changes of the others. Separate copies of the files end that."
+    },
+    {
+      "id": "parallel-agent-orchestration-for-engineering-work-2",
+      "lesson": "parallel-agent-orchestration-for-engineering-work",
+      "question": "Each agent has its own worktree. Still, two test runs disturb each other. What is a likely cause?",
+      "answers": [
+        "Both use the same local database",
+        "Both use the same model",
+        "Both branches start at the same commit",
+        "Both worktrees have the same file names"
+      ],
+      "why": "A worktree separates files, and nothing else. Databases, ports and accounts need to be separated too."
+    },
+    {
+      "id": "parallel-agent-orchestration-for-engineering-work-3",
+      "lesson": "parallel-agent-orchestration-for-engineering-work",
+      "question": "Which split suits four agents best?",
+      "answers": [
+        "One agent for each of four modules that don't share files",
+        "One agent plans, one codes, one tests and one documents",
+        "All four write the same module, and the best one is kept",
+        "Each agent takes every fourth file in alphabetical order"
+      ],
+      "why": "Ownership by module lets all four work at the same time. Split by step, three of them wait for the first."
+    },
+    {
+      "id": "parallel-agent-orchestration-for-engineering-work-4",
+      "lesson": "parallel-agent-orchestration-for-engineering-work",
+      "question": "Eight agents all need a new function in a shared file. What is the best order?",
+      "answers": [
+        "Merge the shared function first, then start the eight",
+        "Start all eight, and let the last one join the versions",
+        "Start all eight, and forbid them to mention the function",
+        "Let each agent write its own function in its own module"
+      ],
+      "why": "One reviewed version removes the conflict before it exists. Eight private versions would only move the problem."
+    },
+    {
+      "id": "parallel-agent-orchestration-for-engineering-work-5",
+      "lesson": "parallel-agent-orchestration-for-engineering-work",
+      "question": "Two branches pass all tests. After both are merged, the main branch fails. How should the team prevent this?",
+      "answers": [
+        "Merge one at a time, and test the joined result each time",
+        "Merge both at the same time, to save one of the test runs",
+        "Test each of the branches twice before it may be merged",
+        "Merge only branches that were written by the same agent"
+      ],
+      "why": "Each change is right alone, and wrong together with the other. Only a test of the combination shows that."
+    },
+    {
+      "id": "parallel-agent-orchestration-for-engineering-work-6",
+      "lesson": "parallel-agent-orchestration-for-engineering-work",
+      "question": "In a fleet, 30% of changes need repairs. Nearly all of them miss the same step: updating the translations. What should change first?",
+      "answers": [
+        "The common instructions and a check for translations",
+        "The model, because it is too weak for these changes",
+        "The number of agents, so that each has more time",
+        "The reviewers, because they are finding too many errors"
+      ],
+      "why": "The same mistake everywhere points to a missing rule. Fix it once, and let an automatic check guard it."
+    },
+    {
+      "id": "verification-and-ai-code-review-operations-1",
+      "lesson": "verification-and-ai-code-review-operations",
+      "question": "Agents open 90 pull requests a day, and two people can read 20 well. What should change first?",
+      "answers": [
+        "Machines check what they can, and people read what is risky",
+        "People approve all 90, but spend less time on each of them",
+        "Agents approve each other's work, and nobody reads any more",
+        "Agents open fewer but larger pull requests for every feature"
+      ],
+      "why": "Tests and scans scale, and attention doesn't. Larger pull requests are harder to review, not easier."
+    },
+    {
+      "id": "verification-and-ai-code-review-operations-2",
+      "lesson": "verification-and-ai-code-review-operations",
+      "question": "What is the purpose of shadow mode for an AI reviewer?",
+      "answers": [
+        "To see what it would decide, before it can block anything",
+        "To hide from developers that their code is being reviewed",
+        "To let it learn from the comments that people are writing",
+        "To let it block changes without having to explain why"
+      ],
+      "why": "You compare its verdicts with what people decided and what later broke. That evidence comes before any power to block."
+    },
+    {
+      "id": "verification-and-ai-code-review-operations-3",
+      "lesson": "verification-and-ai-code-review-operations",
+      "question": "An AI reviewer finds 18 of 20 known bugs, and also reports 90 problems that aren't any. What would happen if it blocked merges now?",
+      "answers": [
+        "People would learn to ignore or bypass it",
+        "People would write code with fewer bugs in it",
+        "It would block too little, because it misses two",
+        "It would learn from the 90 and stop making them"
+      ],
+      "why": "Five of six reports are noise. Reduce that first, or block only for kinds of problems where it is precise."
+    },
+    {
+      "id": "verification-and-ai-code-review-operations-4",
+      "lesson": "verification-and-ai-code-review-operations",
+      "question": "How do you find out if an AI reviewer fits your own code?",
+      "answers": [
+        "Run it on past changes whose bugs you already know",
+        "Read the vendor's results on a public set of tests",
+        "Ask the developers whether they like its comments",
+        "Let it review its own instructions and report gaps"
+      ],
+      "why": "Your history contains real bugs in your own style. Count what was found, and what was noise."
+    },
+    {
+      "id": "verification-and-ai-code-review-operations-5",
+      "lesson": "verification-and-ai-code-review-operations",
+      "question": "Claude's Code Review has reported a serious problem, but the change was merged anyway. Why was that possible?",
+      "answers": [
+        "A comment doesn't block, unless a required check does",
+        "The review runs only after a change has been merged",
+        "Serious problems are shown to administrators only",
+        "The review blocks only changes that the author has marked as risky"
+      ],
+      "why": "The findings inform people. To stop a merge, the repository's rules must require a check."
+    },
+    {
+      "id": "verification-and-ai-code-review-operations-6",
+      "lesson": "verification-and-ai-code-review-operations",
+      "question": "Which change should still need a person, even with a very good AI reviewer?",
+      "answers": [
+        "A change to how refunds are approved",
+        "A corrected spelling mistake in the help",
+        "A renamed variable in a test",
+        "An update of the date in a page footer"
+      ],
+      "why": "A mistake in money, access or deletion is costly and hard to undo. The others are small and easy to fix."
+    },
+    {
+      "id": "unattended-and-event-driven-agent-operations-1",
+      "lesson": "unattended-and-event-driven-agent-operations",
+      "question": "You set the goal \"the code is clean\" in Claude Code and leave. What is the problem?",
+      "answers": [
+        "Nothing in the conversation can prove that it is reached",
+        "The goal doesn't say which tools the agent may use",
+        "The goal needs a larger model to be judged correctly",
+        "The goal is too short, so the model stops after one turn"
+      ],
+      "why": "The evaluator judges from what it can read. \"The linter was run and shows 0 problems\" can be proved."
+    },
+    {
+      "id": "unattended-and-event-driven-agent-operations-2",
+      "lesson": "unattended-and-event-driven-agent-operations",
+      "question": "A goal says \"all tests pass\". One test can't pass, because an outside service was shut down. Which addition prevents an endless run?",
+      "answers": [
+        "Or stop after 15 turns and list what is still failing",
+        "And try a different repair each time when the same test fails again",
+        "And repeat the test until the service is back online",
+        "Or delete all tests that have failed more than once"
+      ],
+      "why": "A limit and a useful report end the run. Deleting tests would reach the goal without solving anything."
+    },
+    {
+      "id": "unattended-and-event-driven-agent-operations-3",
+      "lesson": "unattended-and-event-driven-agent-operations",
+      "question": "A weekly task needs files that exist only on your laptop. Which way to run it fits?",
+      "answers": [
+        "A scheduled task in the desktop app",
+        "A scheduled task in Anthropic's cloud",
+        "A trigger that starts with each GitHub issue",
+        "A batch of requests that is sent on Sundays"
+      ],
+      "why": "The cloud works on a fresh copy of the repository and can't see your laptop. The desktop task can, if the computer is on."
+    },
+    {
+      "id": "unattended-and-event-driven-agent-operations-4",
+      "lesson": "unattended-and-event-driven-agent-operations",
+      "question": "An alert should start an agent at night. Which first version is the safest?",
+      "answers": [
+        "It collects the facts and prepares a draft for the person on call",
+        "It repairs the system directly, and writes a report the next day",
+        "It returns to the last release, and then informs the team",
+        "It fixes the cause if it is at least 90% sure of it"
+      ],
+      "why": "A prepared draft saves time, and a person still decides. More freedom can follow when it has proved itself."
+    },
+    {
+      "id": "unattended-and-event-driven-agent-operations-5",
+      "lesson": "unattended-and-event-driven-agent-operations",
+      "question": "An agent starts for each new public issue and reads its text. Which security risk must the design include?",
+      "answers": [
+        "A stranger can write instructions into the issue",
+        "A long issue can push the instructions out of the context",
+        "Two runs can answer the same issue at the same time",
+        "The agent can close an issue that is still open"
+      ],
+      "why": "Anyone can trigger the agent and give it text. Treat that text as data, and give this agent few permissions."
+    },
+    {
+      "id": "unattended-and-event-driven-agent-operations-6",
+      "lesson": "unattended-and-event-driven-agent-operations",
+      "question": "A nightly run over 300 files stops at file 180. What lets the next run continue there?",
+      "answers": [
+        "A progress record, updated after each file",
+        "A longer context window for the next run",
+        "A prompt that says \"continue where you were\"",
+        "A higher limit on turns for each of the runs"
+      ],
+      "why": "The new run knows nothing about the last one. It must be able to read what was finished."
+    },
+    {
+      "id": "unattended-and-event-driven-agent-operations-7",
+      "lesson": "unattended-and-event-driven-agent-operations",
+      "question": "An unattended agent sends a message after each step. After a week, nobody reads them. What is better?",
+      "answers": [
+        "Notify only for decisions and failures, plus one daily summary",
+        "Send the messages to more people, so that one of them reads",
+        "Send no messages at all, and let people look into the log",
+        "Send the messages to a channel that only managers can read in full"
+      ],
+      "why": "Too many messages hide the important one. Silence would hide it too."
+    },
+    {
+      "id": "organization-wide-coding-agent-configuration-1",
+      "lesson": "organization-wide-coding-agent-configuration",
+      "question": "A security rule must apply to all developers, and nobody may loosen it. Where does it belong?",
+      "answers": [
+        "In the managed settings of the organisation",
+        "In the CLAUDE.md file of every repository",
+        "In the personal settings of each developer",
+        "In the project settings, checked in with the code"
+      ],
+      "why": "Managed settings stand above all others. Project and personal settings can be changed by the people who use them."
+    },
+    {
+      "id": "organization-wide-coding-agent-configuration-2",
+      "lesson": "organization-wide-coding-agent-configuration",
+      "question": "An allowlist for MCP servers is delivered as a managed setting. Developers can still use a server that isn't on it. What was probably forgotten?",
+      "answers": [
+        "The setting that lets only the managed list count",
+        "The setting that turns off all built-in tools",
+        "The list of servers in each project's CLAUDE.md",
+        "The gateway, which is needed for every allowlist"
+      ],
+      "why": "Without it, entries from personal and project settings are added to the list. Test the rule on a normal laptop."
+    },
+    {
+      "id": "organization-wide-coding-agent-configuration-3",
+      "lesson": "organization-wide-coding-agent-configuration",
+      "question": "Managed settings were installed as a file on all laptops. Sessions in Anthropic's cloud don't follow them. Why?",
+      "answers": [
+        "Cloud sessions read the settings from the admin console",
+        "Cloud sessions read only the settings of the repository",
+        "Cloud sessions ignore the rules if a project has its own",
+        "Cloud sessions read the file, but apply it a day later"
+      ],
+      "why": "The cloud machine isn't your laptop, so the file isn't there. Rules for the cloud must come from the server-managed settings."
+    },
+    {
+      "id": "organization-wide-coding-agent-configuration-4",
+      "lesson": "organization-wide-coding-agent-configuration",
+      "question": "What does a gateway between Claude Code and the model add for a company?",
+      "answers": [
+        "Central sign-in, budgets and logs, with no provider key on laptops",
+        "Better answers, because the gateway corrects what the model writes",
+        "Work without a network, because the gateway stores all the answers",
+        "Lower prices for each token, because the gateway replaces the provider"
+      ],
+      "why": "It is a control point. It doesn't change the quality of answers, and it must itself be kept running."
+    },
+    {
+      "id": "organization-wide-coding-agent-configuration-5",
+      "lesson": "organization-wide-coding-agent-configuration",
+      "question": "A company wants usage data from Claude Code, but not the content of prompts. What is the default?",
+      "answers": [
+        "Prompt text is left out until someone turns it on",
+        "Prompt text is always sent and must be filtered later",
+        "Nothing can be measured without it",
+        "Each repository decides for itself what will be sent"
+      ],
+      "why": "Counts, costs and times work without content. A repository can't turn telemetry on or send it elsewhere."
+    },
+    {
+      "id": "organization-wide-coding-agent-configuration-6",
+      "lesson": "organization-wide-coding-agent-configuration",
+      "question": "A useful Skill is shared between 20 teams by copying a folder. Two months later there are nine versions, one with a security hole. What was missing?",
+      "answers": [
+        "One source with an owner, a review and versions",
+        "A longer description in the file of the Skill",
+        "A rule that forbids every team to share Skills",
+        "A copy of the Skill in each developer's prompt"
+      ],
+      "why": "A Skill can run scripts, so it needs the same care as code. With one source, a repair reaches everyone."
+    },
+    {
+      "id": "organization-wide-coding-agent-configuration-7",
+      "lesson": "organization-wide-coding-agent-configuration",
+      "question": "A company forbids all MCP servers. A survey shows that many developers use them secretly. What works better?",
+      "answers": [
+        "A quick way to propose and approve servers, with clear limits",
+        "A second email that repeats the rule in stronger language",
+        "A rule that also forbids Skills, hooks and all subagents",
+        "No rules, because developers will always find a way around"
+      ],
+      "why": "People go around rules that stop useful work. A short, fair process brings the use into view, where it can be made safe."
+    }
+  ],
+  "drills": {
+    "intro": "Four choices come back all over this exam. Sort the cases until you don't have to think about it.",
+    "sets": [
+      {
+        "id": "failure-response",
+        "title": "What do you do with this answer?",
+        "about": "First ask if the same request can succeed later. Then ask if another request or another route could.",
+        "groups": [
+          "Wait and retry",
+          "Change the request",
+          "Use another route",
+          "Stop and tell someone"
+        ],
+        "items": [
+          {
+            "text": "A 429 with a retry-after of eight seconds",
+            "answer": "Wait and retry",
+            "why": "The limit refills, and the header says when."
+          },
+          {
+            "text": "A 429 that says the tier's spend limit is reached",
+            "answer": "Stop and tell someone",
+            "why": "Waiting a few seconds doesn't help. Somebody must raise the limit."
+          },
+          {
+            "text": "A status 200 that ends at max_tokens",
+            "answer": "Change the request",
+            "why": "Continue the answer, or allow more output."
+          },
+          {
+            "text": "The main model has been overloaded for 20 minutes, and users are waiting",
+            "answer": "Use another route",
+            "why": "A tested fallback can answer now."
+          },
+          {
+            "text": "One cloud platform is down, and the tested setup on a second one is ready",
+            "answer": "Use another route",
+            "why": "The work can continue there until the first one is back."
+          },
+          {
+            "text": "A short network error, for the first time today",
+            "answer": "Wait and retry",
+            "why": "A single short fault usually disappears."
+          },
+          {
+            "text": "A 400, because a field has the wrong type",
+            "answer": "Change the request",
+            "why": "The same request will always fail."
+          },
+          {
+            "text": "The model's context window is full",
+            "answer": "Change the request",
+            "why": "Shorten the input, or split the work."
+          },
+          {
+            "text": "Main model and fallback are both down, and the action moves money",
+            "answer": "Stop and tell someone",
+            "why": "No route is left, and guessing would be dangerous."
+          }
+        ]
+      },
+      {
+        "id": "which-layer",
+        "title": "Which layer is at fault?",
+        "about": "Follow the data on its way to the model, and find the first place where it is wrong.",
+        "groups": [
+          "Model or prompt",
+          "Harness",
+          "Tool",
+          "Retrieval or data"
+        ],
+        "items": [
+          {
+            "text": "The input was complete and right, and the answer draws the wrong conclusion",
+            "answer": "Model or prompt",
+            "why": "Everything before the model worked."
+          },
+          {
+            "text": "The customer's name was in turn 1, and is missing from the input in turn 12",
+            "answer": "Harness",
+            "why": "The code around the model shortened the history."
+          },
+          {
+            "text": "A weather function returns 0 degrees when its service is down",
+            "answer": "Tool",
+            "why": "It reports a failure as a valid value."
+          },
+          {
+            "text": "The right document was never loaded into the index",
+            "answer": "Retrieval or data",
+            "why": "No search can find it."
+          },
+          {
+            "text": "Two parallel tool results come back, and the loop passes on only one",
+            "answer": "Harness",
+            "why": "The loop lost a result."
+          },
+          {
+            "text": "The passage is found, but at place 48 of 50, and only ten are sent",
+            "answer": "Retrieval or data",
+            "why": "The ranking put it too low."
+          },
+          {
+            "text": "The answer cites a passage that says the opposite",
+            "answer": "Model or prompt",
+            "why": "The passage arrived, and was used wrongly."
+          },
+          {
+            "text": "The price list in the source is from last year",
+            "answer": "Retrieval or data",
+            "why": "All steps worked with old data."
+          },
+          {
+            "text": "A search function cuts its results after 100 lines and doesn't say so",
+            "answer": "Tool",
+            "why": "The tool must report that something is missing."
+          }
+        ]
+      },
+      {
+        "id": "risk-control",
+        "title": "Which control fits this risk?",
+        "about": "Ask what would still protect you if the model were completely fooled.",
+        "groups": [
+          "Fewer rights",
+          "Human approval",
+          "Network limits",
+          "Audit log"
+        ],
+        "items": [
+          {
+            "text": "A summary agent could delete the mails that it reads",
+            "answer": "Fewer rights",
+            "why": "It doesn't need that ability at all."
+          },
+          {
+            "text": "A misled agent in a sandbox could send files to an unknown address",
+            "answer": "Network limits",
+            "why": "Allow only the addresses that the task needs."
+          },
+          {
+            "text": "An agent proposes to cancel a contract worth a million",
+            "answer": "Human approval",
+            "why": "It is rare, expensive and hard to undo."
+          },
+          {
+            "text": "Nobody can say on whose behalf an agent changed an address",
+            "answer": "Audit log",
+            "why": "User, action and approver must be recorded."
+          },
+          {
+            "text": "A reporting tool logs in to the database as administrator",
+            "answer": "Fewer rights",
+            "why": "Reading is enough for a report."
+          },
+          {
+            "text": "A build script could load a program from any website",
+            "answer": "Network limits",
+            "why": "Only known sources should be reachable."
+          },
+          {
+            "text": "A press release that an agent wrote is ready to be published",
+            "answer": "Human approval",
+            "why": "A person should decide before the public sees it."
+          },
+          {
+            "text": "After an incident, you need to know which files an agent opened",
+            "answer": "Audit log",
+            "why": "Only a record from that time can tell you."
+          }
+        ]
+      },
+      {
+        "id": "how-to-run",
+        "title": "How should this engineering work run?",
+        "about": "Look at who waits, whether the parts touch each other, and what starts the work.",
+        "groups": [
+          "One session",
+          "Worktrees in parallel",
+          "Schedule",
+          "Event"
+        ],
+        "items": [
+          {
+            "text": "Find the cause of one strange bug, together with a developer",
+            "answer": "One session",
+            "why": "The steps depend on each other, and a person takes part."
+          },
+          {
+            "text": "Four features in four separate modules",
+            "answer": "Worktrees in parallel",
+            "why": "Independent parts can be built at the same time."
+          },
+          {
+            "text": "Check every Monday if packages are out of date",
+            "answer": "Schedule",
+            "why": "The calendar starts the work."
+          },
+          {
+            "text": "Collect the logs when a build fails",
+            "answer": "Event",
+            "why": "The failure starts the work, whenever it happens."
+          },
+          {
+            "text": "Move 40 screens to a new library, after the shared file is merged",
+            "answer": "Worktrees in parallel",
+            "why": "The shared part is done, and the rest doesn't overlap."
+          },
+          {
+            "text": "Write a summary of open issues each Friday afternoon",
+            "answer": "Schedule",
+            "why": "It returns at a fixed time."
+          },
+          {
+            "text": "Change one central file that everything else uses",
+            "answer": "One session",
+            "why": "Several agents would only get in each other's way."
+          },
+          {
+            "text": "Prepare a first answer when a security alert arrives",
+            "answer": "Event",
+            "why": "Nobody knows in advance when that will be."
+          }
+        ]
+      }
+    ]
+  },
+  "mock": {
+    "note": "The short mock uses some of the full mock's questions, so save the full one for your final week. The real pass mark is a scaled 720, which isn't the same as 72% correct. As a rule of thumb, aim for 80% or more here on questions you haven't seen.",
+    "exams": [
+      {
+        "name": "Short mock",
+        "questions": 20,
+        "minutes": 34
+      },
+      {
+        "name": "Full mock",
+        "questions": 60,
+        "minutes": 103
+      }
+    ],
+    "questions": [
+      {
+        "id": "multi-agent-orchestration-m1",
+        "lesson": "multi-agent-orchestration",
+        "question": "A supervisor has 30 workers. Its own context fills up because each worker returns its full notes. The order of the work is always the same. Which change addresses the cause?",
+        "answers": [
+          "A program runs the workers and passes on short results",
+          "A second supervisor reads the notes of the first one",
+          "The supervisor gets a model with a larger context window",
+          "The workers run one after another instead of together"
+        ],
+        "why": "The order is fixed, so no agent has to hold all results. A larger window only delays the same problem, and running in order doesn't shorten the notes."
+      },
+      {
+        "id": "multi-agent-orchestration-m2",
+        "lesson": "multi-agent-orchestration",
+        "question": "Two workers research the same company and return different revenue figures. Each sounds sure. What should the system have asked them to return?",
+        "answers": [
+          "Each figure with its source and its date",
+          "Each figure with a score for confidence",
+          "Only figures that both workers agree on",
+          "The average of all the figures they found"
+        ],
+        "why": "With source and date, the supervisor can see that the figures come from different years or reports. A score of confidence doesn't explain a difference."
+      },
+      {
+        "id": "multi-agent-orchestration-m3",
+        "lesson": "multi-agent-orchestration",
+        "question": "A company splits a support agent into five specialists. Quality stays the same, cost triples, and most failures are now misunderstandings between agents. What is the best conclusion?",
+        "answers": [
+          "The work didn't need separation, so return to one agent",
+          "The specialists need longer messages with the whole history",
+          "The number of specialists is too small for this kind of work",
+          "The supervisor should check each message a second time"
+        ],
+        "why": "There was no gain in quality or speed to pay for the handovers. Longer messages and extra checks would add more cost to the same design."
+      },
+      {
+        "id": "durable-execution-and-state-management-m1",
+        "lesson": "durable-execution-and-state-management",
+        "question": "An agent books hotel rooms. Before each booking it saves \"booking started\", and afterwards \"booked\". It crashes, and the last record is \"booking started\". What should it do after the restart?",
+        "answers": [
+          "Ask the hotel system about this booking, using its key",
+          "Book again, because the record doesn't show a booking",
+          "Skip this booking, because it was already started once",
+          "Delete the record, and begin again with the first guest"
+        ],
+        "why": "The crash may have happened before or after the booking. Only the other system knows, and a key for the booking lets you ask it."
+      },
+      {
+        "id": "durable-execution-and-state-management-m2",
+        "lesson": "durable-execution-and-state-management",
+        "question": "A support assistant should remember facts about customers for months. Sometimes it remembers wrong ones. What should be part of the design?",
+        "answers": [
+          "Each fact with its source and date, and a way to correct it",
+          "A complete transcript of every conversation since the start",
+          "A longer lifetime of the cache, so that no fact is ever lost",
+          "A summary of all facts, which is written new after each chat"
+        ],
+        "why": "Long-term memory needs care: where a fact came from, how old it is, and how to remove it. A summary of summaries loses details and hides errors."
+      },
+      {
+        "id": "architecture-selection-at-scale-m1",
+        "lesson": "architecture-selection-at-scale",
+        "question": "A team must choose between its workflow and an agent for travel complaints. The workflow solves 78% at $0.05 a case. The agent solves 90% at $0.15. Each unsolved case costs $4 of staff time. Which is cheaper overall?",
+        "answers": [
+          "The agent, at $0.55 against $0.93 for each case",
+          "The workflow, at $0.05 against $0.15 for each case",
+          "The workflow, at $0.93 against $1.15 for each case",
+          "Both are equal, because staff solve the rest anyway"
+        ],
+        "why": "Workflow: 0.05 + 0.22 × 4 = 0.93. Agent: 0.15 + 0.10 × 4 = 0.55. The price of a failure is larger than the price of a run."
+      },
+      {
+        "id": "architecture-selection-at-scale-m2",
+        "lesson": "architecture-selection-at-scale",
+        "question": "A platform team offers a shared agent library. Product teams avoid it, because it also fixes prompts, models and the order of steps. What should change?",
+        "answers": [
+          "Keep tracing and permissions fixed, and open the rest",
+          "Make the use of the library a rule for every new project",
+          "Add settings for each wish that any team has ever had",
+          "Give up the library, and let all teams begin from zero"
+        ],
+        "why": "A standard should cover what all need and what must be safe. Product decisions belong to the teams, or they will work around the standard."
+      },
+      {
+        "id": "context-and-memory-architecture-m1",
+        "lesson": "context-and-memory-architecture",
+        "question": "An agent clears one old tool result in every turn. The context stays small, but costs rise. What is the better policy?",
+        "answers": [
+          "Clear rarely, and a large amount each time",
+          "Clear two results in every turn, and not one",
+          "Clear only the newest tool result in each turn",
+          "Clear nothing, and raise the output limit instead"
+        ],
+        "why": "Each clearing breaks the cache from that point, so the rest is written again. One large step pays that price only once."
+      },
+      {
+        "id": "context-and-memory-architecture-m2",
+        "lesson": "context-and-memory-architecture",
+        "question": "After compaction, a coding agent tries three repairs that had already failed an hour before. What should the policy for summaries include?",
+        "answers": [
+          "What was tried, and why it didn't work",
+          "The names of all files in the project folder",
+          "The first message of the session, word for word",
+          "Only the successful steps, to keep the summary short"
+        ],
+        "why": "Failed attempts are part of the state of the work. A summary of successes alone makes the agent pay for the same mistakes again."
+      },
+      {
+        "id": "context-and-memory-architecture-m3",
+        "lesson": "context-and-memory-architecture",
+        "question": "A team wants to switch between two sets of tools during a session, depending on the phase. Now each switch makes the whole conversation expensive. Why, and what helps?",
+        "answers": [
+          "Tools stand first in the request. Load tools later, and keep the list stable",
+          "Tools stand last in the request. Move them to the top, before the system prompt",
+          "Tools are never cached. Describe them in the user's messages and not as tools",
+          "Tools need their own cache. Send every tool definition in a separate request"
+        ],
+        "why": "A changed tool list breaks the cache for everything behind it. Tools that are loaded on demand don't touch the beginning."
+      },
+      {
+        "id": "reliability-engineering-for-claude-services-m1",
+        "lesson": "reliability-engineering-for-claude-services",
+        "question": "An agent asks for a bank transfer, and the response stops at max_tokens in the middle of the tool call. A developer repairs the JSON in code and runs the tool. What should happen instead?",
+        "answers": [
+          "Don't run it. Ask again with more room for the output",
+          "Run it, if the repaired JSON fits the tool's schema",
+          "Run it, and ask the model later if the amount was right",
+          "Send the same request again with the same output limit"
+        ],
+        "why": "The missing part could be the amount or the recipient. Valid JSON doesn't bring it back, and the same limit would cut it off again."
+      },
+      {
+        "id": "reliability-engineering-for-claude-services-m2",
+        "lesson": "reliability-engineering-for-claude-services",
+        "question": "After an outage of five minutes, all clients retry in the same second. The service fails again at once. Which change addresses this?",
+        "answers": [
+          "Growing pauses with a random part, and a limit for retries",
+          "A fixed pause of ten seconds before each of the retries",
+          "More retries with shorter pauses, so that one gets through",
+          "A longer timeout, so that each request can wait for more time"
+        ],
+        "why": "The random part spreads the clients over time. A fixed pause brings them all back together ten seconds later."
+      },
+      {
+        "id": "reliability-engineering-for-claude-services-m3",
+        "lesson": "reliability-engineering-for-claude-services",
+        "question": "The main model is overloaded, and all traffic moves to a second model. Within a minute, this one returns 429. Requests in the night report use the same path. What should the plan have included?",
+        "answers": [
+          "The limits of the second model, and which traffic waits",
+          "A third model with the same limits as the second model",
+          "A higher number of retries against the second model",
+          "A rule that moves the traffic back after one minute"
+        ],
+        "why": "A fallback has its own limits. Size it for what must work, and let less urgent work wait. More retries would use the limit up faster."
+      },
+      {
+        "id": "scale-and-throughput-management-m1",
+        "lesson": "scale-and-throughput-management",
+        "question": "A batch of 90,000 requests comes back after hours, and every request has failed with the same format error. How could the team have avoided this?",
+        "answers": [
+          "Send one of the requests to the normal API first",
+          "Split the batch into 90 batches with the same content",
+          "Choose a longer time limit for the whole of the batch",
+          "Sort the requests by length before sending the batch"
+        ],
+        "why": "The content of batch requests is checked while they are processed. One normal request shows the error within seconds."
+      },
+      {
+        "id": "scale-and-throughput-management-m2",
+        "lesson": "scale-and-throughput-management",
+        "question": "A service uses 30% of its request limit, 35% of its input limit and 92% of its output limit. Traffic will double. Which plan fits?",
+        "answers": [
+          "Shorter answers where possible, and a higher output limit",
+          "Caching of the system prompt, which takes the most space",
+          "Several questions in one request, to save on requests",
+          "More workers, so that answers are written at the same time"
+        ],
+        "why": "Output would need 184%. Caching lowers input, and joining questions lowers requests, but neither is the limit here."
+      },
+      {
+        "id": "scale-and-throughput-management-m3",
+        "lesson": "scale-and-throughput-management",
+        "question": "Chat requests and a large import share one queue. When the import runs, chats take minutes. Limits are fixed. What should change?",
+        "answers": [
+          "Chats get priority, and the import uses what is left",
+          "The import gets priority, because it has more requests",
+          "Both get a retry after one second, until they succeed",
+          "Chats are moved into a batch, which has its own limits"
+        ],
+        "why": "People wait for chats, and nobody waits for the import. If anything moves into a batch, it is the import."
+      },
+      {
+        "id": "production-mcp-and-change-management-m1",
+        "lesson": "production-mcp-and-change-management",
+        "question": "A new server version adds an optional field to a tool, and rewrites its description \"to be clearer\". Type checks pass. Which test is still needed?",
+        "answers": [
+          "Whether agents still choose and use the tool correctly",
+          "Whether old clients still work without the optional field",
+          "Whether the new description is shorter than the one it replaces",
+          "Whether the server answers faster than it did before"
+        ],
+        "why": "The field is harmless for the format, but the description guides the choice. Only tests with the model show a change in behaviour."
+      },
+      {
+        "id": "production-mcp-and-change-management-m2",
+        "lesson": "production-mcp-and-change-management",
+        "question": "A prompt is rolled out to 5%, 25% and 100%, one hour each. A fault that shows only with month-end reports is found two weeks later. What does this show about the plan?",
+        "answers": [
+          "Stages must last long enough to include the risky cases",
+          "Stages don't help, so release to all users immediately",
+          "The first stage should have had fewer than 5% of users",
+          "The rollback took too long, and it must be possible within a minute"
+        ],
+        "why": "A stage finds only what happens during it. Choose the length and the traffic so that rare but important cases occur, or test them separately."
+      },
+      {
+        "id": "production-mcp-and-change-management-m3",
+        "lesson": "production-mcp-and-change-management",
+        "question": "A company moves its calls behind a gateway. A developer says: \"Now we can change the cloud platform without testing.\" What is the best answer?",
+        "answers": [
+          "The gateway routes the calls, but features and limits still differ",
+          "That is right, because the gateway makes all platforms identical",
+          "That is right, if the prompts are stored in the gateway as well",
+          "The gateway works with a single platform, so no change is possible"
+        ],
+        "why": "One address hides the differences and doesn't remove them. Test each platform with the features that you use."
+      },
+      {
+        "id": "retrieval-and-knowledge-grounding-at-scale-m1",
+        "lesson": "retrieval-and-knowledge-grounding-at-scale",
+        "question": "The right passage is found in 95% of cases, and answers are correct in 70%. The prompt says: \"Always give a helpful answer.\" 20 passages are sent each time. What is the best first step?",
+        "answers": [
+          "Send fewer, better passages, and allow \"not found\"",
+          "Replace the embedding model with a newer and larger one",
+          "Load the documents into the index twice every day",
+          "Raise the number of passages from 20 up to 60"
+        ],
+        "why": "Search works, so the loss happens when the passages are used. Less noise and permission to admit a gap address that stage."
+      },
+      {
+        "id": "retrieval-and-knowledge-grounding-at-scale-m2",
+        "lesson": "retrieval-and-knowledge-grounding-at-scale",
+        "question": "Two documents give different notice periods. One is from 2021, the other from 2026. The assistant mixes both. What should it do?",
+        "answers": [
+          "Use the valid one, and say that an older one differs",
+          "Name both periods, and let the user choose the one they prefer",
+          "Choose the document that has more matching words",
+          "Refuse all questions about which documents differ"
+        ],
+        "why": "With dates stored for each piece, the system can prefer the valid version and be open about the conflict. Matching words say nothing about validity."
+      },
+      {
+        "id": "retrieval-and-knowledge-grounding-at-scale-m3",
+        "lesson": "retrieval-and-knowledge-grounding-at-scale",
+        "question": "An index works well for \"How do I reset the device?\", but not for \"Compare the warranty of all models since 2023.\" What does the second question need?",
+        "answers": [
+          "Several searches, where each builds on what was found",
+          "The same search, with twice as many passages in the result",
+          "A single search that returns only the best passage",
+          "A new embedding model that knows the word \"warranty\""
+        ],
+        "why": "The answer is spread over many documents. An agent can search for each model, notice gaps and continue. One search can't."
+      },
+      {
+        "id": "telemetry-and-instrumentation-m1",
+        "lesson": "telemetry-and-instrumentation",
+        "question": "A short script runs an agent for three seconds and ends. Its traces are often missing. Longer runs are complete. What is the likely reason?",
+        "answers": [
+          "The process ends before the data has been sent",
+          "The trace id isn't passed on in such short runs",
+          "Short runs are never recorded by OpenTelemetry",
+          "The collector deletes all traces that are short"
+        ],
+        "why": "Telemetry is sent in intervals. A short process must send what is left before it ends."
+      },
+      {
+        "id": "telemetry-and-instrumentation-m2",
+        "lesson": "telemetry-and-instrumentation",
+        "question": "Debugging needs prompts, and privacy rules forbid storing them. Which compromise is the soundest?",
+        "answers": [
+          "Ids and numbers always, content only for a short time and with a reason",
+          "All content, but with access only for the people in the development team",
+          "All content, but encrypted, so that the privacy rules no longer matter",
+          "No telemetry, because numbers about a conversation are also private data"
+        ],
+        "why": "Most questions can be answered with ids, tokens and versions. Content is the exception: limited, redacted and logged."
+      },
+      {
+        "id": "telemetry-and-instrumentation-m3",
+        "lesson": "telemetry-and-instrumentation",
+        "question": "A feature's cost has doubled, and its traffic is unchanged. Each trace has input, output, cache reads and cache writes. What would show a broken cache?",
+        "answers": [
+          "Fewer cache reads and more normal input or writes",
+          "More output tokens while the input stays the same",
+          "Fewer input tokens of every kind, and the same number of requests",
+          "More cache reads while the output stays the same"
+        ],
+        "why": "The same text is now paid at the full or the writing price. More output would point to longer answers instead."
+      },
+      {
+        "id": "production-monitoring-and-alerting-m1",
+        "lesson": "production-monitoring-and-alerting",
+        "question": "A team has an alert for \"the month's error budget is 100% used\". What is the weakness?",
+        "answers": [
+          "It fires when the damage is already done",
+          "It fires too often, for quite small problems",
+          "It measures errors, but not how slow the answers are",
+          "It can't tell which of the releases used the budget"
+        ],
+        "why": "An alert on the speed of use gives time to react. This one reports that the target has been missed."
+      },
+      {
+        "id": "production-monitoring-and-alerting-m2",
+        "lesson": "production-monitoring-and-alerting",
+        "question": "The average score for quality is stable at 4.3 of 5. One large customer complains about much worse answers since last week. How can both be true?",
+        "answers": [
+          "The average hides a group that has become worse",
+          "The customer expects more than the other customers",
+          "The score is measured by people and not by a model",
+          "The judge gives the same score to all kinds of answers"
+        ],
+        "why": "A fall in one group can disappear in the total. Break the indicator down by customer, language and task."
+      },
+      {
+        "id": "trace-analysis-at-scale-m1",
+        "lesson": "trace-analysis-at-scale",
+        "question": "Failed runs have an average of 22 turns, successful ones 7. A colleague wants to limit all runs to 10 turns. What is wrong with this step?",
+        "answers": [
+          "Long runs may be a result of the problem, and not its cause",
+          "A limit must always be higher than the average of failed runs",
+          "The number of turns can't be measured with the needed accuracy",
+          "Successful runs would need a limit as well, and this one isn't"
+        ],
+        "why": "An agent that is stuck takes more turns. Look at what happens before the runs become long. A limit would only hide it."
+      },
+      {
+        "id": "trace-analysis-at-scale-m2",
+        "lesson": "trace-analysis-at-scale",
+        "question": "There is room for only 2% of all traces. Failures, slow runs and a new version matter most, and true rates are needed too. Which sampling fits?",
+        "answers": [
+          "Keep these groups at the end of a run, plus a random share",
+          "Keep the first 2% of the traces that arrive on each day",
+          "Keep a random 2%, decided at the start of every request",
+          "Keep only failures, until the store has reached its limit"
+        ],
+        "why": "Deciding at the end finds the interesting runs. The random share shows what is normal, and makes rates possible."
+      },
+      {
+        "id": "complex-failure-diagnosis-m1",
+        "lesson": "complex-failure-diagnosis",
+        "question": "An agent fails only in production. The same question works in the test system, with the same model and prompt. What do you compare first?",
+        "answers": [
+          "The exact input that reached the model in both systems",
+          "The settings for effort and output length in both systems",
+          "The answers of a larger model to the same question",
+          "The time that the model needed in both of the systems"
+        ],
+        "why": "History, tool results and retrieved texts can differ although prompt and model are equal. The complete input shows this directly."
+      },
+      {
+        "id": "complex-failure-diagnosis-m2",
+        "lesson": "complex-failure-diagnosis",
+        "question": "A bug appears in 4% of runs. The team replaces the live search with fixed, correct results. In 300 runs the bug never appears. What follows?",
+        "answers": [
+          "The cause lies in the search or in its results",
+          "The cause lies in the model, which varies by chance",
+          "The bug is gone, and the case can be closed now",
+          "Nothing, because 300 runs are far too few for 4%"
+        ],
+        "why": "Without the search, about 12 failures were expected, and none came. The layer that was replaced contains the cause, and it still needs a fix."
+      },
+      {
+        "id": "complex-failure-diagnosis-m3",
+        "lesson": "complex-failure-diagnosis",
+        "question": "After a change of the safety settings, \"no answer\" cases rise. Some come from refusals, some from empty search results, some from timeouts. What is the best first step?",
+        "answers": [
+          "Separate the three kinds, and compare each with last week",
+          "Return the same friendly sentence in each of these cases",
+          "Retry all cases, and count only those that have failed at least two times",
+          "Undo all safety settings for every user until the number has fallen again"
+        ],
+        "why": "Three causes need three repairs. Only the group that grew after the change is connected with it."
+      },
+      {
+        "id": "incident-response-and-learning-loops-m1",
+        "lesson": "incident-response-and-learning-loops",
+        "question": "Rolling back to the old prompt isn't possible, because the old one doesn't work with the new tools. Wrong answers affect only one topic. What limits the harm fastest?",
+        "answers": [
+          "Turn off this topic, and send its users to people",
+          "Write a new prompt tonight, and release it at once",
+          "Shut the whole assistant down for the next few days",
+          "Leave all as it is, because most of the topics work"
+        ],
+        "why": "The smallest step that stops the harm is best. An untested prompt is a new risk, and a full stop hurts everyone."
+      },
+      {
+        "id": "incident-response-and-learning-loops-m2",
+        "lesson": "incident-response-and-learning-loops",
+        "question": "In a review after an incident, the team lists 23 actions without names or dates. Three months later, the same incident returns. What was the main mistake?",
+        "answers": [
+          "The actions had no owners and no dates",
+          "The review was held without the customers",
+          "The list wasn't sorted by the cost of each action",
+          "The incident was described without a timeline"
+        ],
+        "why": "A few actions that someone really finishes are worth more than a long list. Without an owner, nobody is responsible."
+      },
+      {
+        "id": "incident-response-and-learning-loops-m3",
+        "lesson": "incident-response-and-learning-loops",
+        "question": "Users noticed a fault three hours before the team did. The cause is fixed. Which question should the review ask next?",
+        "answers": [
+          "Which signal would have shown us this earlier?",
+          "How could we have fixed the cause more quickly?",
+          "Which users should have been told about it first?",
+          "Would a larger model have made this mistake too?"
+        ],
+        "why": "The gap in monitoring is a second finding next to the cause. Add that signal, and check it against this incident."
+      },
+      {
+        "id": "evaluation-system-design-m1",
+        "lesson": "evaluation-system-design",
+        "question": "A regression suite fails for about one of ten unchanged versions. Teams now ignore it. What is the best repair?",
+        "answers": [
+          "Find the unstable tests, and run them several times or fix them",
+          "Lower the needed score until unchanged versions always pass",
+          "Run the whole suite only once a month, to avoid false alarms",
+          "Let each team decide whether a failed suite should count or not"
+        ],
+        "why": "A gate that fails by chance loses its meaning. Repeated runs and repaired tests keep it strict and believable."
+      },
+      {
+        "id": "evaluation-system-design-m2",
+        "lesson": "evaluation-system-design",
+        "question": "Scores jump from 72% to 95% after a change of the prompt. The new prompt contains twelve examples that were taken from the test suite. What is the right reading?",
+        "answers": [
+          "The gain can't be trusted until it is tested on unseen cases",
+          "The gain is real, because the examples come from real users",
+          "The gain is too large, so the grader has to be replaced",
+          "The gain shows that the suite is now too easy for the model"
+        ],
+        "why": "The prompt contains the answers to its own test. Replace those cases, or measure on a set that was held back."
+      },
+      {
+        "id": "evaluation-system-design-m3",
+        "lesson": "evaluation-system-design",
+        "question": "A new agent is slightly better on average. It solves 15 cases that the old one failed, and fails 9 that the old one solved. What should happen before the release?",
+        "answers": [
+          "Look at the nine, because users will lose something that worked",
+          "Release, because 15 is more than 9 and the average has gone up",
+          "Reject it, because a new version may never fail on an old case",
+          "Repeat the test until the number of lost cases has become zero"
+        ],
+        "why": "The average hides what was lost. If the nine are critical, they stop the release. If not, it is a decision that someone makes openly."
+      },
+      {
+        "id": "llm-as-judge-engineering-m1",
+        "lesson": "llm-as-judge-engineering",
+        "question": "A judge scores answers that were written by the same model family, and its scores are higher than those of experts. What is the best way to find out if it favours them?",
+        "answers": [
+          "Compare judge and experts on answers from several sources",
+          "Ask the judge which answers were written by its own family",
+          "Use the same judge again, with a lower limit for a pass",
+          "Remove the experts, because their scores are too strict"
+        ],
+        "why": "If the gap to the experts is larger for one source, the judge is biased towards it. Changing the limit only moves the numbers."
+      },
+      {
+        "id": "llm-as-judge-engineering-m2",
+        "lesson": "llm-as-judge-engineering",
+        "question": "A judge should check whether answers follow the sources. It sees only the question and the answer. Its results are poor. What is missing?",
+        "answers": [
+          "The passages that the answer was based on",
+          "An example of a good answer to another question",
+          "A larger model that knows more about the topic",
+          "A finer scale, with ten levels and not only two"
+        ],
+        "why": "Without the sources, the judge can only check if the answer sounds right. Give it what an expert would need."
+      },
+      {
+        "id": "online-quality-measurement-m1",
+        "lesson": "online-quality-measurement",
+        "question": "An extraction service is rated by users with stars. The average is 4.6, but 7% of the invoice amounts are wrong. What does this tell you about the measure?",
+        "answers": [
+          "Stars don't fit. Compare the fields with checked samples",
+          "Stars fit well. Users have already included the errors",
+          "Stars need more users. With more of them, it would fall",
+          "Stars are too strict. Most of the amounts were correct"
+        ],
+        "why": "Users often don't notice a wrong number. For extraction, count correct fields on a sample that people have checked."
+      },
+      {
+        "id": "online-quality-measurement-m2",
+        "lesson": "online-quality-measurement",
+        "question": "An A/B test shows no difference overall. In one of 24 groups, the new version is \"significantly better\". A manager wants to release it for this group. What is the best answer?",
+        "answers": [
+          "Test this group again, because one hit in 24 can be chance",
+          "Release it, because significance has now been proved for it",
+          "Release it for all groups, because one of them has improved",
+          "Stop all tests, because the results contradict each other"
+        ],
+        "why": "With 24 comparisons, about one will look significant at the 5% level by luck alone. A new test on that group can confirm it."
+      },
+      {
+        "id": "cost-architecture-at-scale-m1",
+        "lesson": "cost-architecture-at-scale",
+        "question": "An agent costs $0.20 a task, and 25% of tasks need a second full attempt. A better prompt adds 10% to the cost of each attempt and lowers second attempts to 5%. Is it worth it?",
+        "answers": [
+          "Yes, the average falls from $0.25 to about $0.23",
+          "No, because each attempt now costs 10% more money",
+          "No, the average rises from $0.20 to about $0.22",
+          "Yes, the average falls from $0.25 to about $0.15"
+        ],
+        "why": "Before: 0.20 × 1.25 = 0.25. After: 0.22 × 1.05 = 0.231. Count attempts for each finished task."
+      },
+      {
+        "id": "cost-architecture-at-scale-m2",
+        "lesson": "cost-architecture-at-scale",
+        "question": "A cascade was cheap in spring. By autumn, 70% of tasks are passed on, and the cost is close to the large model alone. What do you examine first?",
+        "answers": [
+          "What has changed in the tasks or in the check",
+          "Whether the output limit is high enough",
+          "Whether the cache lifetime is still long enough",
+          "Whether the large model could take over the check too"
+        ],
+        "why": "The mix of tasks, the small model or the strictness of the check may have moved. If the tasks really are harder now, route them directly."
+      },
+      {
+        "id": "cost-architecture-at-scale-m3",
+        "lesson": "cost-architecture-at-scale",
+        "question": "Several customers share one system. One of them has used its whole monthly budget by the tenth. The contract promises basic service all month. What should the system do?",
+        "answers": [
+          "Switch this customer to a cheaper, limited service, and tell them",
+          "Move unused budget from other customers to this one until it ends",
+          "Stop all requests from this customer until the next month begins",
+          "Continue as before, and send a much higher invoice at the end"
+        ],
+        "why": "It keeps the promise, limits the cost and is open about it. A complete stop would break the contract."
+      },
+      {
+        "id": "latency-engineering-m1",
+        "lesson": "latency-engineering",
+        "question": "The average time is 2 seconds, and 5% of requests take more than 20. Users complain. Traces show that the slow ones all wait for one outside tool. What helps?",
+        "answers": [
+          "A time limit for this tool, with a useful answer without it",
+          "A faster model, so that the average falls below one second",
+          "A longer cache lifetime for the system prompt of the agent",
+          "A shorter answer, so that all requests end a little sooner"
+        ],
+        "why": "The problem sits in a few requests and in one tool. Model, cache and length would improve the average, and not these cases."
+      },
+      {
+        "id": "latency-engineering-m2",
+        "lesson": "latency-engineering",
+        "question": "An agent needs a customer's id, and then the orders for that id, and also today's exchange rate. Which plan is fastest and still correct?",
+        "answers": [
+          "Id and rate together, then the orders",
+          "Id, orders and rate all at the same time",
+          "Id first, then orders, and the rate last",
+          "Orders and rate together, and then the id"
+        ],
+        "why": "The orders depend on the id, so they must wait for it. The rate depends on nothing and can run beside the first step."
+      },
+      {
+        "id": "runtime-guardrail-systems-m1",
+        "lesson": "runtime-guardrail-systems",
+        "question": "A filter blocks medical words to stop unsafe advice. Now nurses can't use the tool for documentation. What is the better design?",
+        "answers": [
+          "Judge the request and the role, and not single words",
+          "Let the filter warn, but allow every message to pass",
+          "Turn off the filter for all users of the tool at once",
+          "Keep a list of harmless medical words next to the filter"
+        ],
+        "why": "The same word can be harmless or risky, depending on who asks and for what. Measure wrong blocks as well as missed harm."
+      },
+      {
+        "id": "runtime-guardrail-systems-m2",
+        "lesson": "runtime-guardrail-systems",
+        "question": "An agent may delete test databases, but never production ones. Names follow no clear rule. Which protection is the strongest?",
+        "answers": [
+          "The agent's credentials have no rights on production",
+          "The prompt lists the names of all production databases",
+          "A second model checks each name before the deletion",
+          "The agent asks itself twice whether the name is a test"
+        ],
+        "why": "Without the rights, even a wrong decision does no harm. Lists and checks can miss a name."
+      },
+      {
+        "id": "threat-defense-and-adversarial-testing-for-agentic-systems-m1",
+        "lesson": "threat-defense-and-adversarial-testing-for-agentic-systems",
+        "question": "Agent A reads web pages and writes notes. Agent B, which can send money, reads these notes. B never sees the web. Is B safe from injection?",
+        "answers": [
+          "No, a hostile order can travel in A's notes",
+          "Yes, because B has no access to the web at all",
+          "Yes, because A removes orders when it takes notes",
+          "No, because agents must never share any notes"
+        ],
+        "why": "Untrusted text stays untrusted after a summary. Pass on fixed fields, and let code or a person check payments."
+      },
+      {
+        "id": "threat-defense-and-adversarial-testing-for-agentic-systems-m2",
+        "lesson": "threat-defense-and-adversarial-testing-for-agentic-systems",
+        "question": "A red team tries 50 attacks, and none succeeds. Three months later, the agent gets two new tools and a memory. What should happen?",
+        "answers": [
+          "Repeat the old attacks, and design new ones for the new parts",
+          "Nothing, because the agent has already passed all of the tests",
+          "Repeat the same 50 attacks, because these have proved useful",
+          "Remove the input filter, because it was never really needed"
+        ],
+        "why": "New tools and memory open new ways in and out. Old attacks protect against steps back, and only new ones cover what is new."
+      },
+      {
+        "id": "threat-defense-and-adversarial-testing-for-agentic-systems-m3",
+        "lesson": "threat-defense-and-adversarial-testing-for-agentic-systems",
+        "question": "An assistant may open only three company websites. One of them lets anyone upload public files with a form. Why is this a problem?",
+        "answers": [
+          "Data can leave through a site that is on the allowed list",
+          "The list should name single pages and not whole websites",
+          "Public files could be deleted before they are read",
+          "The assistant can't read files that others have uploaded"
+        ],
+        "why": "An allowed address is safe only if nobody else can receive data there. Check what each site accepts, and not only its name."
+      },
+      {
+        "id": "identity-secrets-and-audit-at-scale-m1",
+        "lesson": "identity-secrets-and-audit-at-scale",
+        "question": "A key may have leaked. Nobody knows which systems use it, so nobody dares to revoke it. Which preparation was missing?",
+        "answers": [
+          "A separate identity for each system, and a tested way to replace it",
+          "A longer key that is harder to guess for somebody from outside",
+          "A short list of the people who may read the shared key",
+          "An alert that fires when the key is used more than usual"
+        ],
+        "why": "With one identity for each system, you know what will stop. Practising the replacement makes it a routine."
+      },
+      {
+        "id": "identity-secrets-and-audit-at-scale-m2",
+        "lesson": "identity-secrets-and-audit-at-scale",
+        "question": "The log of an agent says: \"service-account-7 deleted customer 4411.\" An auditor isn't satisfied. What is missing?",
+        "answers": [
+          "For which user, on which request, and who approved it",
+          "The model and the prompt version that were used that day",
+          "The time of the deletion, and the name of the database",
+          "The list of all rights that the service account has"
+        ],
+        "why": "The technical account shows only the tool. An audit must lead to a person, a reason and a decision. Passwords never belong in a log."
+      },
+      {
+        "id": "parallel-agent-orchestration-for-engineering-work-m1",
+        "lesson": "parallel-agent-orchestration-for-engineering-work",
+        "question": "Ten agents finish 40 changes a day. Merging and testing manage 15. The queue grows. What raises the output?",
+        "answers": [
+          "Faster tests and smaller changes, before adding more agents",
+          "Ten more agents, so that even more changes are finished daily",
+          "Larger changes, so that the same work needs fewer merges",
+          "Merging without tests until the whole queue has been emptied"
+        ],
+        "why": "The limit is the merging, so more agents only make the queue longer. Large changes conflict more and are harder to test."
+      },
+      {
+        "id": "parallel-agent-orchestration-for-engineering-work-m2",
+        "lesson": "parallel-agent-orchestration-for-engineering-work",
+        "question": "Five agents are to translate an old system, module by module. The modules share many hidden rules. The first results contradict each other. What was missing before the start?",
+        "answers": [
+          "A written list of the shared rules, tested on one module",
+          "A sixth agent that translates the same modules again",
+          "A rule that each agent has to test its own module",
+          "A worktree that all five of the agents use together"
+        ],
+        "why": "Work can be split only when the shared decisions are made. One trial module brings the hidden rules to light."
+      },
+      {
+        "id": "verification-and-ai-code-review-operations-m1",
+        "lesson": "verification-and-ai-code-review-operations",
+        "question": "In shadow mode, an AI reviewer would have blocked 40 changes. People had merged 38 of them. What do you do with this result?",
+        "answers": [
+          "Check the 38, to see if the reviewer or the people were wrong",
+          "Turn on blocking, because people have missed 38 problems",
+          "Turn off the reviewer, because it was wrong in 38 cases",
+          "Extend shadow mode, and compare only the numbers again"
+        ],
+        "why": "The difference alone doesn't say who was right. Look for bugs that came from these changes. That is what calibration means."
+      },
+      {
+        "id": "unattended-and-event-driven-agent-operations-m1",
+        "lesson": "unattended-and-event-driven-agent-operations",
+        "question": "A nightly agent must get the coverage of tests to 80%. In the morning it is 80%, but many new tests check nothing. What was wrong with the task?",
+        "answers": [
+          "The number could be reached without the real purpose",
+          "The number was too high for a single night of work",
+          "The agent should have worked without any fixed goal",
+          "The coverage should have been measured by the agent"
+        ],
+        "why": "A goal is followed literally. Add what a good test must do, forbid empty checks, and let a fresh reviewer look at a sample."
+      },
+      {
+        "id": "unattended-and-event-driven-agent-operations-m2",
+        "lesson": "unattended-and-event-driven-agent-operations",
+        "question": "A cloud task should only read issues and write a weekly summary. It was created with the default settings. Which step reduces the risk most?",
+        "answers": [
+          "Remove all connectors that the task doesn't need",
+          "Run it every day, so that each of the runs is shorter",
+          "Say in the prompt that it must only read issues",
+          "Keep a copy of each summary in the repository"
+        ],
+        "why": "All connectors are included by default, also those that can write. An unattended run should have only what its task requires."
+      },
+      {
+        "id": "organization-wide-coding-agent-configuration-m1",
+        "lesson": "organization-wide-coding-agent-configuration",
+        "question": "A company allows shared Skills from a central folder. Each change reaches 600 developers within minutes. A wrong change deletes files on some machines. Which rule would have helped most?",
+        "answers": [
+          "Review each change, and give it to a small group first",
+          "Let each developer copy Skills by hand when they want to",
+          "Allow only Skills that contain fewer than a hundred lines",
+          "Announce each change to all teams in advance"
+        ],
+        "why": "A shared Skill is software with a wide reach. Review, versions and a staged release limit what one mistake can do."
+      }
+    ]
+  },
+  "about": {
+    "title": "The exam, as Anthropic describes it",
+    "facts": [
+      [
+        "70",
+        "questions, of which 60 are scored"
+      ],
+      [
+        "120 min",
+        "about 1 min 43 s per question"
+      ],
+      [
+        "720",
+        "to pass, on a scale of 100 to 1,000"
+      ],
+      [
+        "8",
+        "domains, with 25 skills"
+      ]
+    ],
+    "notes": [
+      "On the real exam, some questions ask for more than one answer, and each says how many to choose. Here, one answer is always right.",
+      "Some of the features in this course are in beta, or work on certain models and platforms only. The lessons say so. Learn the idea, and check the current documentation before you build.",
+      "If you don't pass, you can try again after 14 days, then 30, then 90, with at most four attempts in twelve months."
+    ],
+    "smallPrint": "Independent study aid, not from Anthropic. The areas and weights match Anthropic's exam guide 1.0 for CCDV-P, checked 1 January 2027. All questions here are original practice, not real exam items."
+  }
+}
