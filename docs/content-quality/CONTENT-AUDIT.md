@@ -112,6 +112,14 @@ No course, module, lesson or question id changed. Courses that were already impo
 - **Lessons:** 14, right on the points that were compared.
 - **Open:** worked examples, practice. Evaluation advice and chunk sizes are general practice, without a source.
 
+**Later the same day.** All 14 lessons were rewritten, each with a worked example. Twelve show code, a command or a prompt. It follows the documentation, but none of it was run, because that needs a paid Azure account. The numbers in the worked examples are invented. Evaluation advice and chunk sizes now have a source.
+
+- **Corrected or added:** Low-priority machines are retired, so clusters get Spot machines. A Reader can get the keys saved in a datastore. A package without a version keeps the one from the first build. At most half of the traffic can be mirrored, to one deployment. A model monitor sends "run status changed", not a drift event, and it doesn't work in a network that allows only approved outbound traffic. Prompt flow retires on 20 April 2027. A model deployment that opts out of upgrades stops when its version retires. PTU quota isn't a promise of capacity. Managed compute in Foundry has no content filter of its own.
+- **Practice:** 88 questions, 6 to 10 for each lesson, and 50 others for the mock. The mock has 9, 15, 12, 7 and 7 questions for the five areas, from the middle of Microsoft's ranges. Each question names the saved page that it comes from, and a script shows that every one of the 58 points of the outline has at least one practice question.
+- **Second read:** all 138 questions and the 32 drill cards were answered again from mixed lists without the key, and every answer agreed. Two questions allowed a second answer, so their wording was made tighter. The same author wrote and read them, so this finds slips and second right answers, not gaps in knowledge.
+- **No question depends on** points where Microsoft's pages disagree: whether low-priority machines are still offered, and how much chunks should overlap.
+- **Open:** an independent reader, and running the code.
+
 ## AB-100
 
 - **Exam:** skills as of 11 January 2027. 700 to pass. Time not stated on its page.

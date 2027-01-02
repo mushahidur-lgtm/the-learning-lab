@@ -87,6 +87,15 @@ for (const { slug, each, split, mocks } of [
       [50, 120, "Full mock", null],
     ],
   },
+  {
+    slug: "ai-300",
+    each: 6,
+    split: [9, 15, 12, 7, 7],
+    mocks: [
+      [25, 60, "Short mock", [5, 8, 6, 3, 3]],
+      [50, 120, "Full mock", null],
+    ],
+  },
 ])
   test(`${slug}: the mock exams follow the exam weights with their own questions, and every lesson has enough practice`, () => {
     const dir = fileURLToPath(new URL(`../courses/certifications/microsoft-cert/${slug}`, import.meta.url)),

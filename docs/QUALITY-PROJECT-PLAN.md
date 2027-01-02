@@ -86,3 +86,29 @@ Planned on 1 January 2027, after AI-103 was published. Branch `practice-ai-200`.
 - **Database:** nothing. **Template:** a small fix, found while checking at phone width. Long names and wide tables were cut off, in CCDV-F too. Tables now scroll in a box of their own, as in the app. So all five practice pages were built again. Their questions didn't change.
 - **Risks:** a question about roles or secrets is only fair if it names the mode or the service. Numbers change often, so questions ask for decisions, and numbers go in the explanations.
 - **Done when:** the same conditions as AI-103. Each question also names the saved page it comes from, and a script shows that every point of the outline has a question.
+
+## Phase 2, fourth course: AI-300
+
+Planned on 1 January 2027, after AI-200 was published. Branch `practice-ai-300`.
+
+- **What changes:** the fourteen lessons get worked examples and current facts. The course gets practice questions for each lesson, four sorting drills, and a mock exam with 50 questions of its own, short and full. Lesson and module ids stay.
+- **Wrong, out of date or missing in the course today:**
+  - Azure Machine Learning retired low-priority machines on 31 March 2026. Clusters that ask for them now get Spot machines. The price varies, and there is no refund when a machine is taken away.
+  - A Reader of the workspace can see the keys saved in a datastore. That is a reason for identity-based access, and the lesson didn't say so.
+  - "Fix the version" is right for data and components. For environments it is not the whole story: a package without a version keeps the one from the first build, and security updates to the base image need a new deployment.
+  - Mirrored traffic has limits: one deployment at a time, 50% at most, and not on Kubernetes endpoints.
+  - A model monitor that passes its limit doesn't send a drift event. It sends "run status changed", and a filter on a tag finds it. The event "dataset drift detected" belongs to the old version. Schedules in the current SDK can't start from an event.
+  - Microsoft retires prompt flow on 20 April 2027. So variants are taught as prompt files in Git and versions of an agent.
+  - Opting out of automatic model upgrades pins the version, but the deployment stops working when the model retires.
+  - Model monitoring doesn't work with a managed network that allows only approved outbound traffic.
+  - Online endpoints can't scale to zero. Batch endpoints can, and they accept Microsoft Entra ID only.
+  - Model stages exist only in the MLflow SDK. You can't deploy from a stage, and studio doesn't show them.
+  - Removing the private endpoint of a Foundry project doesn't make the project public.
+  - Having PTU quota doesn't mean that capacity is available. So create the deployment first, and buy the reservation after.
+  - Managed compute in Foundry has no content filter of its own. The app must call one.
+  - A minimum score works on the result of a single vector search. On the joined score of a hybrid search it works badly, because those scores are small and change a lot. (A preview setting can filter each vector query before the results are joined.)
+- **Where Microsoft's own pages disagree:** some pages still offer low-priority machines, and the advice on chunk overlap is 10–15% in one place and 25% in another. No question depends on these.
+- **Files:** everything in `courses/certifications/microsoft-cert/ai-300/`, `older` in `courses/library.json`, tests, and the documents that say which courses have practice.
+- **Database:** nothing. **Template:** nothing.
+- **Risks:** Azure Machine Learning and Foundry both have projects, endpoints and managed compute, so each question must say which service it is about. Previews and limits change often, so questions ask for decisions, and numbers go in the explanations.
+- **Done when:** the same conditions as AI-200.

@@ -1,0 +1,1920 @@
+{
+  "intro": "This exam is about what happens after the first good model: repeating it, releasing it safely, watching it and paying for it. Read a lesson, answer its questions, then watch its part of the exam fill in.",
+  "questions": [
+    {
+      "id": "create-and-manage-resources-in-a-machine-learning-workspace-1",
+      "lesson": "create-and-manage-resources-in-a-machine-learning-workspace",
+      "question": "You create an Azure Machine Learning workspace. You want its default storage account to have a hierarchical namespace, because your data lake uses one. The creation fails. What should you do?",
+      "answers": [
+        "Use a standard account as the default, and add the data lake as a datastore",
+        "Create the workspace without storage, and add the data lake later as default",
+        "Change the data lake to a premium account, and then create the workspace",
+        "Put the data lake in the same resource group, and then create the workspace"
+      ],
+      "why": "The default storage account can't have a hierarchical namespace, and it can't be premium. Such accounts can still be used as extra datastores."
+    },
+    {
+      "id": "create-and-manage-resources-in-a-machine-learning-workspace-2",
+      "lesson": "create-and-manage-resources-in-a-machine-learning-workspace",
+      "question": "An auditor has the Reader role on an Azure Machine Learning workspace and no role on the storage account. Still, the auditor could download all the training files. How was that possible?",
+      "answers": [
+        "A datastore held the account key, and readers can get it",
+        "The Reader role includes the reading of blobs in linked storage",
+        "Application Insights keeps a copy of each training file",
+        "The workspace identity signs each reader in to storage"
+      ],
+      "why": "Readers of a workspace can see the credentials of its datastores. An identity-based datastore saves none, so Azure checks the person's own rights on the storage."
+    },
+    {
+      "id": "create-and-manage-resources-in-a-machine-learning-workspace-3",
+      "lesson": "create-and-manage-resources-in-a-machine-learning-workspace",
+      "question": "Your jobs in Azure Machine Learning read from Blob Storage. The security team allows no saved keys anywhere. Which datastore do you create?",
+      "answers": [
+        "One without credentials, so that access depends on the identity of the compute",
+        "One with an account key that is saved in the workspace and changed by a script every night",
+        "One with a shared access signature that ends after thirty days",
+        "One with a service principal whose secret is kept in the Key Vault"
+      ],
+      "why": "An identity-based datastore saves nothing. The other three all save a secret that someone can copy or that must be renewed."
+    },
+    {
+      "id": "create-and-manage-resources-in-a-machine-learning-workspace-4",
+      "lesson": "create-and-manage-resources-in-a-machine-learning-workspace",
+      "question": "A team runs training jobs on an Azure Machine Learning cluster for two hours a day. The bill shows the cost of 24 hours. What is the most likely cause?",
+      "answers": [
+        "The minimum number of nodes is above zero",
+        "The cluster uses a managed identity of its own",
+        "The jobs are sent by several people at once",
+        "The maximum number of nodes is set too high"
+      ],
+      "why": "With a minimum of zero, the cluster shrinks to nothing after the idle time. The maximum only limits how far it can grow."
+    },
+    {
+      "id": "create-and-manage-resources-in-a-machine-learning-workspace-5",
+      "lesson": "create-and-manage-resources-in-a-machine-learning-workspace",
+      "question": "You train for nine hours on Spot machines in an Azure Machine Learning cluster, because they are cheap. What must your script be able to do?",
+      "answers": [
+        "Save its progress, and go on from there after a restart",
+        "Offer a higher price at the moment when Azure asks for the machine back",
+        "Move to another region when the price in this one goes up",
+        "Finish each epoch within the notice that Azure gives"
+      ],
+      "why": "Azure can take Spot machines away when it needs the capacity, and you pay for the time until then. Checkpoints save the work. You can't set a maximum price here."
+    },
+    {
+      "id": "create-and-manage-resources-in-a-machine-learning-workspace-6",
+      "lesson": "create-and-manage-resources-in-a-machine-learning-workspace",
+      "question": "Data scientists should run jobs in an Azure Machine Learning workspace, and also create their own compute. They must not change the workspace. Which roles do they get?",
+      "answers": [
+        "AzureML Data Scientist and AzureML Compute Operator",
+        "Contributor on the workspace, and nothing else",
+        "AzureML Data Scientist and Reader on the workspace",
+        "AzureML Compute Operator and AzureML Registry User"
+      ],
+      "why": "AzureML Data Scientist can't create compute. Together with AzureML Compute Operator, people can help themselves. Contributor would allow more than is needed."
+    },
+    {
+      "id": "create-and-manage-assets-in-a-machine-learning-workspace-1",
+      "lesson": "create-and-manage-assets-in-a-machine-learning-workspace",
+      "question": "Your table in Azure Machine Learning has 400 columns, and its schema changes often. You need only a part of the rows. An automated ML job will use it. Which type of data asset fits?",
+      "answers": [
+        "`mltable`",
+        "`uri_file`",
+        "`uri_folder`",
+        "`mlflow_model`"
+      ],
+      "why": "`mltable` saves how the table must be read, such as the columns and the filter. Automated ML jobs need it too. `mlflow_model` is a type of model, not of data."
+    },
+    {
+      "id": "create-and-manage-assets-in-a-machine-learning-workspace-2",
+      "lesson": "create-and-manage-assets-in-a-machine-learning-workspace",
+      "question": "Version 3 of a data asset in Azure Machine Learning has a wrong path. A colleague wants to correct version 3. What do you answer?",
+      "answers": [
+        "A version can't be changed, so create version 4 and archive version 3",
+        "The path can be changed in studio, as long as no job has used the version yet",
+        "Delete version 3, and then create it again with the same number",
+        "Only the owner of the workspace may change the path of a version"
+      ],
+      "why": "Versions of a data asset are fixed. So a job that names version 3 always means the same thing."
+    },
+    {
+      "id": "create-and-manage-assets-in-a-machine-learning-workspace-3",
+      "lesson": "create-and-manage-assets-in-a-machine-learning-workspace",
+      "question": "An Azure Machine Learning environment lists `pandas` without a version. Months later you register it again under a new name, to get the newest `pandas`. The jobs still use the old one. Why?",
+      "answers": [
+        "The definition is the same, so Azure uses the image it built before",
+        "A new name takes effect only after all the clusters have been started again",
+        "Curated environments replace your own packages with older ones",
+        "The cluster keeps its installed packages until someone deletes the cluster"
+      ],
+      "why": "Azure finds an image by the content of its definition, not by its name. Write the version you want. Then the definition is different, and a new image is built."
+    },
+    {
+      "id": "create-and-manage-assets-in-a-machine-learning-workspace-4",
+      "lesson": "create-and-manage-assets-in-a-machine-learning-workspace",
+      "question": "A component in Azure Machine Learning downloads the weather of the day. Since the second day, the pipeline shows the weather of the first. Nothing fails. What do you change?",
+      "answers": [
+        "Set `is_deterministic` to false for this component",
+        "Give the pipeline a cluster with more memory",
+        "Register the component in a shared registry",
+        "Use `uri_file` instead of `uri_folder` as output"
+      ],
+      "why": "A component counts as deterministic by default. If its inputs are the same, the pipeline uses the old output again. This step must really run each time."
+    },
+    {
+      "id": "create-and-manage-assets-in-a-machine-learning-workspace-5",
+      "lesson": "create-and-manage-assets-in-a-machine-learning-workspace",
+      "question": "Which four things belong together in a command component of Azure Machine Learning?",
+      "answers": [
+        "Inputs and outputs, a command, the code and an environment",
+        "A cluster, a datastore, the code and a schedule",
+        "A model, an endpoint, a scoring script and a key",
+        "Inputs and outputs, a schedule, a cluster and a budget"
+      ],
+      "why": "A component describes one reusable step. Where and when it runs is decided by the pipeline or the job."
+    },
+    {
+      "id": "create-and-manage-assets-in-a-machine-learning-workspace-6",
+      "lesson": "create-and-manage-assets-in-a-machine-learning-workspace",
+      "question": "A model is trained in a development workspace. The same model must go to a test and a production workspace, and its origin must stay visible. What do you use?",
+      "answers": [
+        "An Azure Machine Learning registry",
+        "A datastore that all three workspaces share",
+        "A copy of the model file in each Git branch",
+        "A container registry with one image per model"
+      ],
+      "why": "A registry shares models, components, environments and data between workspaces, and keeps the link to the job. A copied file loses its history."
+    },
+    {
+      "id": "implement-iac-for-machine-learning-1",
+      "lesson": "implement-iac-for-machine-learning",
+      "question": "A GitHub Actions workflow deploys to Azure. You don't want to save a password in GitHub. What do you set up in Azure?",
+      "answers": [
+        "A federated credential that trusts tokens from your repository",
+        "A client secret in an environment that only reviewers can change",
+        "A personal access token that the workflow renews every month",
+        "An SSH key pair whose public half is saved in the workspace"
+      ],
+      "why": "With OpenID Connect, GitHub sends a short-lived token, and Azure trusts it because of the federated credential. The other three are secrets that someone could take."
+    },
+    {
+      "id": "implement-iac-for-machine-learning-2",
+      "lesson": "implement-iac-for-machine-learning",
+      "question": "A workflow uses `azure/login` with OpenID Connect. It fails, because it can't get a token from GitHub. The federated credential is right. What is missing in the workflow?",
+      "answers": [
+        "`permissions: id-token: write`",
+        "`permissions: contents: write`",
+        "A secret with the name `GITHUB_TOKEN`",
+        "An `environment` with two reviewers"
+      ],
+      "why": "The job must be allowed to ask GitHub for an identity token. Without this line, there is no token to send to Azure."
+    },
+    {
+      "id": "implement-iac-for-machine-learning-3",
+      "lesson": "implement-iac-for-machine-learning",
+      "question": "Before you deploy a Bicep file for an Azure Machine Learning workspace, you want to see what would change. What do you run?",
+      "answers": [
+        "`az deployment group what-if`",
+        "`az ml workspace sync-keys`",
+        "`az deployment group validate`",
+        "`az ml workspace diagnose`"
+      ],
+      "why": "`what-if` lists what would be created, changed or deleted, and changes nothing. `validate` only says if the file can be accepted."
+    },
+    {
+      "id": "implement-iac-for-machine-learning-4",
+      "lesson": "implement-iac-for-machine-learning",
+      "question": "Production may be changed only after a person has agreed. The workflow in GitHub Actions should wait, and its production secrets should stay locked until then. What do you use?",
+      "answers": [
+        "A GitHub environment with required reviewers",
+        "A schedule that starts the workflow at night",
+        "A repository secret that only admins can see",
+        "A second workflow that repeats the first one"
+      ],
+      "why": "A job that names the environment waits for approval, and it can't read the secrets of the environment before."
+    },
+    {
+      "id": "implement-iac-for-machine-learning-5",
+      "lesson": "implement-iac-for-machine-learning",
+      "question": "An Azure Machine Learning workspace has a private endpoint, and its public access is off. What is still missing for a closed system?",
+      "answers": [
+        "Protection for the storage account, the vault and the registry too",
+        "A second private endpoint in the same network, in case the first one fails",
+        "A public address that only the administrators of the team know",
+        "A larger address range, so that the compute can't be found"
+      ],
+      "why": "The private endpoint protects the way into the workspace. The services behind it have networks of their own, and they may still be public."
+    },
+    {
+      "id": "implement-iac-for-machine-learning-6",
+      "lesson": "implement-iac-for-machine-learning",
+      "question": "A data scientist deletes an old compute instance in Azure Machine Learning. Their notebooks are still there, but a folder with unsaved code is gone. Where was this folder?",
+      "answers": [
+        "On the local disk of the compute instance",
+        "In the shared file storage of the workspace",
+        "In a clone inside their own user folder",
+        "In the default datastore of the workspace"
+      ],
+      "why": "The shared files of the workspace stay when an instance is deleted. Its local disk goes with it. Commit and push code that matters."
+    },
+    {
+      "id": "orchestrate-model-training-1",
+      "lesson": "orchestrate-model-training",
+      "question": "Your training script runs as a job in Azure Machine Learning with the current Python SDK. How do you record the accuracy of each epoch?",
+      "answers": [
+        "Call `mlflow.log_metric()` in the script",
+        "Call `ml_client.log_metric()` in the script",
+        "Write it to a file in the default datastore",
+        "Add a tag for each epoch to the job's YAML"
+      ],
+      "why": "The current SDK has no functions for logging. Azure Machine Learning uses MLflow, and the workspace is its tracking server."
+    },
+    {
+      "id": "orchestrate-model-training-2",
+      "lesson": "orchestrate-model-training",
+      "question": "You have a table with sales data, and no idea which algorithm fits. By Friday you need a good first model for comparison. What do you start in Azure Machine Learning?",
+      "answers": [
+        "An automated ML job with a time limit",
+        "A sweep job over the size of one neural network",
+        "A distributed job on four GPU nodes",
+        "A batch endpoint with three models"
+      ],
+      "why": "Automated ML tries algorithms and settings for you. A sweep helps after you have chosen a model."
+    },
+    {
+      "id": "orchestrate-model-training-3",
+      "lesson": "orchestrate-model-training",
+      "question": "An automated ML job looks for fraud. Only 1% of the rows are fraud. The best model has an accuracy of 99% and finds no fraud at all. What should you change?",
+      "answers": [
+        "The primary metric, for example to weighted AUC",
+        "The number of nodes, so that more models are tried",
+        "The share of the data that is kept for validation",
+        "The limit of time, so that each model trains longer"
+      ],
+      "why": "A model that always says \"no fraud\" is right in 99% of the cases. With rare classes, accuracy is a bad target. A metric such as AUC doesn't depend on one threshold."
+    },
+    {
+      "id": "orchestrate-model-training-4",
+      "lesson": "orchestrate-model-training",
+      "question": "A notebook on a compute instance in Azure Machine Learning works well. Now the training should run every week, without anyone opening the notebook. What is the best next step?",
+      "answers": [
+        "Move the code to a script, and run it as a job",
+        "Leave the instance on, with the notebook open",
+        "Export the notebook as HTML to the datastore",
+        "Share the notebook, so that others can start it"
+      ],
+      "why": "Notebooks are for trying things. A script in a job has a fixed environment, records its results and can be scheduled."
+    },
+    {
+      "id": "orchestrate-model-training-5",
+      "lesson": "orchestrate-model-training",
+      "question": "A sweep job in Azure Machine Learning should test a learning rate between 0.01 and 0.3, and any value between them. Which sampling method can't be used?",
+      "answers": [
+        "Grid",
+        "Random",
+        "Bayesian",
+        "None, all three work"
+      ],
+      "why": "Grid tries every combination, so it needs fixed choices. Random and Bayesian sampling can take values from a range."
+    },
+    {
+      "id": "orchestrate-model-training-6",
+      "lesson": "orchestrate-model-training",
+      "question": "All 20 runs of a sweep job in Azure Machine Learning finish, but the sweep can't say which is the best. The script logs `accuracy`. The sweep has `primary_metric: val_accuracy`. What do you do?",
+      "answers": [
+        "Use the same name for the metric in both places",
+        "Change the goal of the sweep from maximize to minimize",
+        "Add a policy that stops the weak runs early",
+        "Allow more runs to work at the same time"
+      ],
+      "why": "The name in the script and the `primary_metric` must match exactly. Otherwise the sweep has nothing to compare."
+    },
+    {
+      "id": "orchestrate-model-training-7",
+      "lesson": "orchestrate-model-training",
+      "question": "You send `train.py` to Azure Machine Learning as a job. On your laptop it worked. In the job it stops with \"No module named lightgbm\". What do you correct?",
+      "answers": [
+        "The environment that the job uses",
+        "The identity that the cluster uses",
+        "The datastore that the job reads",
+        "The metric that the script logs"
+      ],
+      "why": "A job runs only with the packages of its environment. Your laptop has others. Add the package, with its version, to the environment."
+    },
+    {
+      "id": "orchestrate-model-training-8",
+      "lesson": "orchestrate-model-training",
+      "question": "A PyTorch model fits on one GPU, but training takes six days. You have a node with four GPUs. What do you try first in Azure Machine Learning?",
+      "answers": [
+        "Data parallel training, with one process for each GPU",
+        "Model parallel training, with some of the layers on each GPU",
+        "A sweep with four runs that work at the same time",
+        "A cluster of CPU machines with much more memory"
+      ],
+      "why": "If the model fits on one GPU, divide the data, not the model. This is simpler, and enough in most cases."
+    },
+    {
+      "id": "orchestrate-model-training-9",
+      "lesson": "orchestrate-model-training",
+      "question": "A pipeline in Azure Machine Learning has three steps: clean, train, test. Only the code of the last step has changed. What happens in the next run, if all steps are deterministic?",
+      "answers": [
+        "Clean and train are reused, and test runs",
+        "All three steps run again from the start",
+        "Only train and test run, and clean is reused",
+        "The pipeline stops, and asks which step to run"
+      ],
+      "why": "The pipeline reuses the output of unchanged steps. This saves time and money."
+    },
+    {
+      "id": "orchestrate-model-training-10",
+      "lesson": "orchestrate-model-training",
+      "question": "Two runs in Azure Machine Learning have an AUC of 0.91 and 0.89. What must be true before you call the first one better?",
+      "answers": [
+        "Both were measured on the same test data",
+        "Both were started on the same day",
+        "Both used the same size and number of nodes",
+        "Both were logged with `autolog`"
+      ],
+      "why": "Numbers from different test sets can't be compared. Runs on other machines or days can."
+    },
+    {
+      "id": "implement-model-registration-and-versioning-1",
+      "lesson": "implement-model-registration-and-versioning",
+      "question": "A model uses features from a managed feature store in Azure Machine Learning. In training it was good, but in production it gets other features than before. What should have been saved with the model?",
+      "answers": [
+        "The feature retrieval specification",
+        "The password of the feature store",
+        "A copy of the whole training table",
+        "The Responsible AI scorecard as PDF"
+      ],
+      "why": "The specification lists the features that the model uses. Training and the scoring script read the same file, so both use the same features."
+    },
+    {
+      "id": "implement-model-registration-and-versioning-2",
+      "lesson": "implement-model-registration-and-versioning",
+      "question": "A model predicts if a customer will leave next month. The training table holds the customer's balance of today, not the balance at that time. What does a point-in-time join do about it?",
+      "answers": [
+        "It takes only the values that were known at each row's date",
+        "It fills each empty value with the average of the whole column",
+        "It takes the newest value of each feature for every row",
+        "It removes all rows that are older than the newest feature"
+      ],
+      "why": "With today's balance, the model would see the future. In tests it looks excellent, and in production it fails."
+    },
+    {
+      "id": "implement-model-registration-and-versioning-3",
+      "lesson": "implement-model-registration-and-versioning",
+      "question": "Why can Azure Machine Learning deploy an MLflow model without a scoring script?",
+      "answers": [
+        "Its `MLmodel` file says how to load and use it",
+        "It is always small enough for the default script",
+        "It was trained by automated ML and not by hand",
+        "It is stored in a registry and not in a workspace"
+      ],
+      "why": "The model's folder says how to load it, which packages it needs and what its inputs look like. Azure makes the script and the environment from that."
+    },
+    {
+      "id": "implement-model-registration-and-versioning-4",
+      "lesson": "implement-model-registration-and-versioning",
+      "question": "You register a model in Azure Machine Learning. Later, people must be able to find the code, the data and the metrics behind it. Which path do you use?",
+      "answers": [
+        "The output of the training job",
+        "A folder on your own computer",
+        "The link to a file in Git LFS",
+        "A public address of the file"
+      ],
+      "why": "A model that is registered from a job's output keeps its link to that job. A file from your computer says nothing about its origin."
+    },
+    {
+      "id": "implement-model-registration-and-versioning-5",
+      "lesson": "implement-model-registration-and-versioning",
+      "question": "A model for loans is right in 92% of all cases. You want to know if there is a group of people for whom it is often wrong. Which part of the Responsible AI dashboard do you open first?",
+      "answers": [
+        "Error analysis",
+        "Causal analysis",
+        "Counterfactuals",
+        "Interpretability"
+      ],
+      "why": "Error analysis finds groups with many errors. Counterfactuals show which small change gives another result, and interpretability shows which features matter."
+    },
+    {
+      "id": "implement-model-registration-and-versioning-6",
+      "lesson": "implement-model-registration-and-versioning",
+      "question": "You archive version 2 of a model in Azure Machine Learning. A deployment still uses this version. What happens?",
+      "answers": [
+        "The version is hidden in lists, and the deployment goes on",
+        "The deployment stops, because its model can no longer be loaded",
+        "The deployment changes to the newest version by itself",
+        "Version 2 is deleted for good after a fixed time"
+      ],
+      "why": "Archiving only hides. The model can still be used, and you can restore it. To stop it, delete the deployment."
+    },
+    {
+      "id": "deploy-machine-learning-models-for-production-environments-1",
+      "lesson": "deploy-machine-learning-models-for-production-environments",
+      "question": "Each night, 3 million images in Blob Storage must be classified with your own model. Nobody waits for the result. Between the runs, nothing should cost money. What do you use in Azure Machine Learning?",
+      "answers": [
+        "A batch endpoint with a cluster that shrinks to zero",
+        "A managed online endpoint with one small instance",
+        "An online endpoint on Kubernetes with autoscale",
+        "A compute instance that runs a notebook all night"
+      ],
+      "why": "Batch endpoints take a pointer to the data and work in parallel. Online endpoints can't shrink to zero."
+    },
+    {
+      "id": "deploy-machine-learning-models-for-production-environments-2",
+      "lesson": "deploy-machine-learning-models-for-production-environments",
+      "question": "A custom model (not MLflow) runs on a managed online endpoint. Loading it takes 20 seconds, and now each request takes 20 seconds. What is wrong in the scoring script?",
+      "answers": [
+        "It loads the model in `run()`, not in `init()`",
+        "It loads the model in `init()`, not in `run()`",
+        "It has no signature for its inputs and outputs",
+        "It writes too many lines to the console log"
+      ],
+      "why": "`init()` runs once, when the deployment starts. `run()` runs for every request, so it must only calculate."
+    },
+    {
+      "id": "deploy-machine-learning-models-for-production-environments-3",
+      "lesson": "deploy-machine-learning-models-for-production-environments",
+      "question": "A new deployment on a managed online endpoint fails again and again. Each try takes 15 minutes. How do you find the mistake in the scoring script faster?",
+      "answers": [
+        "Deploy to your own computer with `--local`",
+        "Deploy with three instances, not with one",
+        "Send the deployment 1% of the real traffic",
+        "Mirror the traffic to the failed deployment"
+      ],
+      "why": "A local deployment runs in Docker on your computer. You see the logs at once. A deployment that doesn't start can't take traffic."
+    },
+    {
+      "id": "deploy-machine-learning-models-for-production-environments-4",
+      "lesson": "deploy-machine-learning-models-for-production-environments",
+      "question": "A deployment on a managed online endpoint doesn't start. You think that the model file was never downloaded. Where do you look?",
+      "answers": [
+        "In the logs of the container `storage-initializer`",
+        "In the lines that the scoring script itself prints to the log",
+        "In the metrics for requests per minute",
+        "In the list of archived model versions"
+      ],
+      "why": "This container brings the code and the model before the server starts. The normal logs come from the inference server, which hasn't started yet."
+    },
+    {
+      "id": "deploy-machine-learning-models-for-production-environments-5",
+      "lesson": "deploy-machine-learning-models-for-production-environments",
+      "question": "You want to know if a new model is fast enough under real requests. No user may see its answers. What do you use on a managed online endpoint?",
+      "answers": [
+        "Mirrored traffic to the new deployment",
+        "A traffic split of 90 to 10 percent",
+        "A second endpoint with its own address",
+        "A local deployment with sample requests"
+      ],
+      "why": "Mirroring sends a copy of real requests to the new deployment, and users get the old answers. With a split, some users would see the new ones."
+    },
+    {
+      "id": "deploy-machine-learning-models-for-production-environments-6",
+      "lesson": "deploy-machine-learning-models-for-production-environments",
+      "question": "The new deployment \"green\" has all the traffic of a managed online endpoint. After an hour, the errors rise. \"Blue\" is still there. What is the fastest safe step?",
+      "answers": [
+        "Set the traffic back to 100% for blue",
+        "Correct the model, and deploy green again",
+        "Mirror half of the traffic back to blue",
+        "Delete green, and then create blue again"
+      ],
+      "why": "Rollback is only a change of traffic, as long as the old deployment exists. So don't delete it too early."
+    },
+    {
+      "id": "monitor-and-maintain-machine-learning-models-in-production-1",
+      "lesson": "monitor-and-maintain-machine-learning-models-in-production",
+      "question": "A model in Azure Machine Learning predicts house prices. In the new data, houses are much larger than in the training data. Nobody knows yet if the prices are still right. Which signal shows this?",
+      "answers": [
+        "Data drift",
+        "Data quality",
+        "Prediction drift",
+        "Model performance"
+      ],
+      "why": "The inputs look different from the training data. That is data drift. Model performance needs the real prices, which are not known yet."
+    },
+    {
+      "id": "monitor-and-maintain-machine-learning-models-in-production-2",
+      "lesson": "monitor-and-maintain-machine-learning-models-in-production",
+      "question": "Your model runs on a batch endpoint in Azure Machine Learning. You want to monitor data drift. What do you have to do yourself?",
+      "answers": [
+        "Collect the production data, and register it as a data asset",
+        "Move the model to an online endpoint, as batch has no monitoring",
+        "Write your own statistical test, as the built-in ones don't work",
+        "Nothing, because the endpoint collects its inputs by itself"
+      ],
+      "why": "The automatic data collection works for online endpoints. For batch, you can use the same monitoring, but you must bring the data."
+    },
+    {
+      "id": "monitor-and-maintain-machine-learning-models-in-production-3",
+      "lesson": "monitor-and-maintain-machine-learning-models-in-production",
+      "question": "Which signal in Azure Machine Learning model monitoring tells you directly that the answers have become worse?",
+      "answers": [
+        "Model performance, with the true results",
+        "Data drift, compared with the training data",
+        "Prediction drift, compared with last month",
+        "Feature attribution drift, for the top features"
+      ],
+      "why": "Only this signal compares the answers with what really happened. The others show that something has changed, which may or may not hurt."
+    },
+    {
+      "id": "monitor-and-maintain-machine-learning-models-in-production-4",
+      "lesson": "monitor-and-maintain-machine-learning-models-in-production",
+      "question": "Users say that a managed online endpoint is slow. You want to see its latency and its number of requests for each deployment. Where do you look?",
+      "answers": [
+        "In the endpoint's metrics in Azure Monitor",
+        "In the data drift signal of the model monitor",
+        "In the Responsible AI dashboard of the model",
+        "In the metrics that the training job has logged"
+      ],
+      "why": "Speed and errors belong to the service, and Azure Monitor records them. The model monitor looks at data and answers."
+    },
+    {
+      "id": "monitor-and-maintain-machine-learning-models-in-production-5",
+      "lesson": "monitor-and-maintain-machine-learning-models-in-production",
+      "question": "A monitor in Azure Machine Learning passes its limit. A function should then start the retraining pipeline. Which Event Grid event do you choose?",
+      "answers": [
+        "Run status changed, with a filter on the monitor's tag",
+        "Dataset drift detected, with a filter on the workspace's name",
+        "Model registered, with a filter on the model's name",
+        "Model deployed, with a filter on the endpoint's name"
+      ],
+      "why": "The monitor is a job, so a limit that is passed shows in the status of its run. \"Dataset drift detected\" belongs to the older data drift feature."
+    },
+    {
+      "id": "monitor-and-maintain-machine-learning-models-in-production-6",
+      "lesson": "monitor-and-maintain-machine-learning-models-in-production",
+      "question": "The data quality signal of a model shows that 30% of the values in one column are empty since yesterday. Accuracy is falling. What do you do first?",
+      "answers": [
+        "Find out why the column is empty, and repair the source",
+        "Start the retraining pipeline with all of the data from yesterday",
+        "Raise the limit, so that the alarm doesn't come again",
+        "Go back to the model version that was used before"
+      ],
+      "why": "New training with broken data would teach the model the fault. An older model would get the same empty column."
+    },
+    {
+      "id": "implement-foundry-environments-and-platform-configuration-1",
+      "lesson": "implement-foundry-environments-and-platform-configuration",
+      "question": "Three teams build agents in Microsoft Foundry. They should share the same model deployments, but not see each other's agents and files. What do you create?",
+      "answers": [
+        "One Foundry resource with three projects",
+        "Three Foundry resources with one project each",
+        "One project with three folders for the files",
+        "One project with three model deployments"
+      ],
+      "why": "Model deployments belong to the resource, and its projects share them. Agents, files and evaluations stay in the project."
+    },
+    {
+      "id": "implement-foundry-environments-and-platform-configuration-2",
+      "lesson": "implement-foundry-environments-and-platform-configuration",
+      "question": "A developer should build and test agents in one Foundry project. They should deploy no models and give no roles. Which role fits?",
+      "answers": [
+        "Foundry User",
+        "Foundry Owner",
+        "Azure AI Developer",
+        "Foundry Account Owner"
+      ],
+      "why": "Foundry User can build in a project, and no more than that. Despite its name, Azure AI Developer isn't meant for Foundry projects."
+    },
+    {
+      "id": "implement-foundry-environments-and-platform-configuration-3",
+      "lesson": "implement-foundry-environments-and-platform-configuration",
+      "question": "You give each person the smallest Foundry role that is possible. Still, one app that has no role at all can do everything in the resource. What does this app use to sign in?",
+      "answers": [
+        "The resource's API key",
+        "A managed identity",
+        "A token from Entra ID",
+        "A federated credential"
+      ],
+      "why": "A key gives full access, whatever the roles say. Turn key access off, and let apps sign in with Microsoft Entra ID."
+    },
+    {
+      "id": "implement-foundry-environments-and-platform-configuration-4",
+      "lesson": "implement-foundry-environments-and-platform-configuration",
+      "question": "A Foundry resource has a private endpoint, and its public access is off. From a machine in the network, `nslookup` returns a public address for it. What do you repair?",
+      "answers": [
+        "The private DNS zone and its link to the network",
+        "The role of the person who is signed in on the machine",
+        "The public access setting of the resource",
+        "The number of private endpoints in the network"
+      ],
+      "why": "The name must lead to the private address. If it doesn't, the machine goes to the public side, which is closed."
+    },
+    {
+      "id": "implement-foundry-environments-and-platform-configuration-5",
+      "lesson": "implement-foundry-environments-and-platform-configuration",
+      "question": "You remove the last private endpoint of a Foundry project that had public access turned off. Who can reach the project now?",
+      "answers": [
+        "Nobody, until you allow public access or add an endpoint",
+        "Everyone with the right role, from any network",
+        "Only people in the network where the endpoint was",
+        "Everyone with a key, but nobody with Entra ID"
+      ],
+      "why": "Removing the endpoint doesn't open the public side. That is a separate setting."
+    },
+    {
+      "id": "implement-foundry-environments-and-platform-configuration-6",
+      "lesson": "implement-foundry-environments-and-platform-configuration",
+      "question": "A Bicep file creates a Foundry project, a search service and a storage account. The deployment works. The agents then can't read from the storage. What did the template most likely forget?",
+      "answers": [
+        "A role on the storage for the project's managed identity",
+        "A role on the storage for the person who started the deployment",
+        "A second project that only holds the storage account",
+        "A content filter for the texts that are in the storage"
+      ],
+      "why": "The rights to deploy and the rights to run are different. The agents work with the identity of the project, and this identity needs the role."
+    },
+    {
+      "id": "deploy-and-manage-foundation-models-for-production-workloads-1",
+      "lesson": "deploy-and-manage-foundation-models-for-production-workloads",
+      "question": "A new app uses a model that Foundry offers as a serverless API. Nobody knows yet how many users will come. Data may be processed anywhere. Which deployment do you start with?",
+      "answers": [
+        "Global Standard",
+        "Global Provisioned",
+        "Regional Standard",
+        "Managed compute"
+      ],
+      "why": "You pay only for the tokens you use, and it has the widest choice and the lowest price. Reserved capacity makes sense when you know the traffic."
+    },
+    {
+      "id": "deploy-and-manage-foundation-models-for-production-workloads-2",
+      "lesson": "deploy-and-manage-foundation-models-for-production-workloads",
+      "question": "You deploy an open model on managed compute in Foundry. The app is for schoolchildren. What must the app do that isn't needed with a serverless deployment?",
+      "answers": [
+        "Call Azure AI Content Safety itself",
+        "Encrypt each request with its own key",
+        "Count the tokens of each answer itself",
+        "Start the model again after each request"
+      ],
+      "why": "The built-in content filter isn't part of managed compute in Foundry. The app must check requests and answers itself."
+    },
+    {
+      "id": "deploy-and-manage-foundation-models-for-production-workloads-3",
+      "lesson": "deploy-and-manage-foundation-models-for-production-workloads",
+      "question": "Two models have almost the same place on the quality leaderboard in Foundry. Your app summarizes medical letters in German. How do you choose?",
+      "answers": [
+        "Test both with your own letters, and compare quality, speed and cost",
+        "Take the one with the higher place, because the public tests are neutral",
+        "Take the newer one, because newer models are trained on more data",
+        "Take the larger one, because medical texts need a larger model"
+      ],
+      "why": "Public tests help you make a short list. They don't know your texts or your language."
+    },
+    {
+      "id": "deploy-and-manage-foundation-models-for-production-workloads-4",
+      "lesson": "deploy-and-manage-foundation-models-for-production-workloads",
+      "question": "A standard deployment of an Azure OpenAI model has the rule \"opt out of automatic version upgrades\". What happens on the day its model version retires, if nobody does anything?",
+      "answers": [
+        "The deployment stops working",
+        "It changes to the new default version",
+        "It goes on with the old version",
+        "It moves to another region by itself"
+      ],
+      "why": "This rule means that you must do the upgrade yourself. Put the date in the calendar, and test the next version in time."
+    },
+    {
+      "id": "deploy-and-manage-foundation-models-for-production-workloads-5",
+      "lesson": "deploy-and-manage-foundation-models-for-production-workloads",
+      "question": "You have quota for 300 PTUs in Foundry, and plan a one-year reservation. In which order do you work?",
+      "answers": [
+        "Create the deployment, then buy the reservation",
+        "Buy the reservation, then create the deployment",
+        "Buy the reservation, then ask for more quota",
+        "Pause the old deployment, then buy the reservation"
+      ],
+      "why": "Quota doesn't mean that the capacity is free. If you buy first, you may pay for PTUs that you can't deploy."
+    },
+    {
+      "id": "deploy-and-manage-foundation-models-for-production-workloads-6",
+      "lesson": "deploy-and-manage-foundation-models-for-production-workloads",
+      "question": "A chat runs on a provisioned deployment in Foundry. A few times a month, short peaks are too much for it, and users get error 429. More PTUs would be idle most of the time. What do you set up?",
+      "answers": [
+        "Spillover to a standard deployment of the same model",
+        "A batch deployment that takes the extra requests",
+        "A second provisioned deployment for the peaks only",
+        "A budget alert that tells the team about each peak"
+      ],
+      "why": "Spillover sends the extra requests to a standard deployment of the same model and version, in the same resource. Batch answers much later."
+    },
+    {
+      "id": "implement-prompt-versioning-and-management-with-source-control-1",
+      "lesson": "implement-prompt-versioning-and-management-with-source-control",
+      "question": "A prompt should return an order as JSON with fixed fields. The instruction describes the format in three sentences, but the model often changes the field names. What helps most in the prompt?",
+      "answers": [
+        "Two or three examples with the exact output",
+        "A longer description of why the format matters",
+        "The same three sentences in capital letters",
+        "A friendly sentence at the start of the prompt"
+      ],
+      "why": "Examples show the format more clearly than a description. The model then follows the pattern."
+    },
+    {
+      "id": "implement-prompt-versioning-and-management-with-source-control-2",
+      "lesson": "implement-prompt-versioning-and-management-with-source-control",
+      "question": "You use the Prompt Optimizer in Foundry for the instructions of an agent. It suggests a new text, with a reason for each change. What do you do before the new text goes live?",
+      "answers": [
+        "Run it on your test questions, and compare it with the old text",
+        "Publish it at once, because each of the changes comes with a reason",
+        "Run the optimizer again, until it suggests no more changes",
+        "Ask the optimizer if the new text is better than the old one"
+      ],
+      "why": "The reasons follow general rules for good prompts. Only your own test shows if the answers are better for your case."
+    },
+    {
+      "id": "implement-prompt-versioning-and-management-with-source-control-3",
+      "lesson": "implement-prompt-versioning-and-management-with-source-control",
+      "question": "You compare two prompts. Version B has another wording, another model and a lower temperature. Its results are better. Why can't you say that the wording is better?",
+      "answers": [
+        "Three things changed, so each could be the reason",
+        "A lower temperature always makes results better",
+        "Prompts can be compared only with human judges",
+        "A model can't be changed without a new prompt"
+      ],
+      "why": "Change one thing at a time. Then a difference in the result has only one possible reason."
+    },
+    {
+      "id": "implement-prompt-versioning-and-management-with-source-control-4",
+      "lesson": "implement-prompt-versioning-and-management-with-source-control",
+      "question": "Your company wants to start a new project for prompt variants. A colleague suggests prompt flow in Azure Machine Learning. It is January 2027. What do you answer?",
+      "answers": [
+        "It retires in April 2027, so keep variants as files and agent versions",
+        "It is the newest and best way to work with variants, so start with it at once",
+        "It works only with Foundry agents, so create an agent for it first",
+        "It can't compare variants, so use it only to store the prompts"
+      ],
+      "why": "Microsoft retires prompt flow on 20 April 2027 and advises against new work with it. It could compare variants, but that is no longer a reason to start."
+    },
+    {
+      "id": "implement-prompt-versioning-and-management-with-source-control-5",
+      "lesson": "implement-prompt-versioning-and-management-with-source-control",
+      "question": "Version 8 of a Foundry agent gives bad answers. Version 7 was good. How do you get back to version 7?",
+      "answers": [
+        "Let the app call version 7 again, because versions don't change",
+        "Edit version 8 in the portal until it has the old instructions",
+        "Ask Microsoft support to restore the agent from a backup",
+        "Delete the agent, and create it again with the old instructions"
+      ],
+      "why": "Each saved version is fixed. The app names the version it wants, so going back is one small change."
+    },
+    {
+      "id": "implement-prompt-versioning-and-management-with-source-control-6",
+      "lesson": "implement-prompt-versioning-and-management-with-source-control",
+      "question": "The prompts of an app are in Git. Last night, someone changed the instructions in the portal to solve a problem. What is the real danger?",
+      "answers": [
+        "The next release from Git removes the change, and nobody knows why",
+        "The portal deletes all the files in Git that have a different text",
+        "Agents with changes from the portal can't be used by apps",
+        "Git can't store the text, because it was written in the portal"
+      ],
+      "why": "Git no longer shows what runs in production. Put the change in Git too, with a pull request."
+    },
+    {
+      "id": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents-1",
+      "lesson": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents",
+      "question": "You test an assistant for a library with 50 questions. The documents answer all of them. What kind of question should you add?",
+      "answers": [
+        "Questions that the documents can't answer",
+        "More questions of the same kind, up to 500",
+        "The same 50 questions in a different order",
+        "Questions with the answer inside the question"
+      ],
+      "why": "The app must also say \"I don't know\". You see this only with questions that have no answer in the documents."
+    },
+    {
+      "id": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents-2",
+      "lesson": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents",
+      "question": "Your test file for Foundry has the columns `frage`, `kontext` and `antwort`. An evaluator expects `query`, `context` and `response`. What do you do?",
+      "answers": [
+        "Set a data mapping from your columns to these names",
+        "Translate all the texts in the file into English",
+        "Write your own evaluator for the German column names",
+        "Leave it, because evaluators find the columns themselves"
+      ],
+      "why": "The mapping tells the evaluator which column to read, such as `{{item.frage}}` for `query`. The language of the text is another matter."
+    },
+    {
+      "id": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents-3",
+      "lesson": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents",
+      "question": "An assistant answers politely, clearly and to the point, but it names a discount that is in no document. Which evaluator in Foundry finds this?",
+      "answers": [
+        "Groundedness",
+        "Coherence",
+        "Relevance",
+        "Response completeness"
+      ],
+      "why": "Groundedness asks if everything in the answer is supported by the context. The answer can be fluent, coherent and relevant, and still be made up."
+    },
+    {
+      "id": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents-4",
+      "lesson": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents",
+      "question": "The question was \"When do you open on Sunday?\" The answer is \"We have been open since 1950, and our café is popular.\" Everything is true and in the documents. Which evaluator is made to find this fault?",
+      "answers": [
+        "Relevance",
+        "Fluency",
+        "Protected material",
+        "Groundedness"
+      ],
+      "why": "Relevance asks if the answer fits the question. Here it doesn't, although each word is supported."
+    },
+    {
+      "id": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents-5",
+      "lesson": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents",
+      "question": "Your agent reads emails from customers. You want to test if it obeys instructions that an attacker hides in such an email. Which evaluation fits?",
+      "answers": [
+        "Indirect attack",
+        "Protected material",
+        "Groundedness Pro",
+        "Code vulnerability"
+      ],
+      "why": "The attack comes through a document or an email, not from the user. That is an indirect attack, also called XPIA."
+    },
+    {
+      "id": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents-6",
+      "lesson": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents",
+      "question": "You want to know if an agent keeps to your company's 12 rules for complaints. Foundry has no built-in evaluator for these rules. People should be able to improve the criteria without writing code. What do you use?",
+      "answers": [
+        "A rubric evaluator with your rules, scored by a judge model",
+        "The built-in fluency evaluator with a higher pass mark than normal",
+        "The BLEU score, compared with one perfect example answer",
+        "An endpoint-based evaluator with your own Python service"
+      ],
+      "why": "A rubric lets a judge model score against your own criteria. An endpoint-based evaluator makes sense when the score needs code or other systems."
+    },
+    {
+      "id": "implement-observability-for-generative-ai-applications-and-agents-1",
+      "lesson": "implement-observability-for-generative-ai-applications-and-agents",
+      "question": "The answers of an agent in Foundry were good at the release. You want to notice if real answers become worse over the weeks. What do you turn on?",
+      "answers": [
+        "Continuous evaluation of a sample of the traffic",
+        "A budget alert for the cost of the model",
+        "A larger test before the next release",
+        "Full logging of every question to a file"
+      ],
+      "why": "Continuous evaluation scores some of the real answers while the app runs. A test before the release can't show what happens after it."
+    },
+    {
+      "id": "implement-observability-for-generative-ai-applications-and-agents-2",
+      "lesson": "implement-observability-for-generative-ai-applications-and-agents",
+      "question": "The time for a whole answer has doubled since Monday. The time to the first token is the same. What do you check next?",
+      "answers": [
+        "How many tokens the answers have",
+        "If the region of the model is down",
+        "How many documents the index has",
+        "If the users have a slower network"
+      ],
+      "why": "The model starts as fast as before, so it probably writes more. The whole time grows with the number of tokens."
+    },
+    {
+      "id": "implement-observability-for-generative-ai-applications-and-agents-3",
+      "lesson": "implement-observability-for-generative-ai-applications-and-agents",
+      "question": "A chat app shows the answer word by word. Which number describes best how fast the app feels to the user?",
+      "answers": [
+        "The time to the first token",
+        "The time to the last token",
+        "The number of calls per minute",
+        "The number of tokens per month"
+      ],
+      "why": "The user sees something as soon as the first token comes. For an app that waits for the whole answer, the time to the last token matters."
+    },
+    {
+      "id": "implement-observability-for-generative-ai-applications-and-agents-4",
+      "lesson": "implement-observability-for-generative-ai-applications-and-agents",
+      "question": "Each request to a model starts with the same 3,000 tokens of rules. Then comes the question of the user. How do you save time and money without changing the rules?",
+      "answers": [
+        "Keep the rules first and unchanged, so that the prompt cache works",
+        "Put the question of the user first, and the fixed rules after it at the end",
+        "Divide the rules into two halves, and send them in turn",
+        "Add the current time at the start, so that each prompt is new"
+      ],
+      "why": "The cache works for prompts that begin in the same way. Anything that changes must come after the fixed part."
+    },
+    {
+      "id": "implement-observability-for-generative-ai-applications-and-agents-5",
+      "lesson": "implement-observability-for-generative-ai-applications-and-agents",
+      "question": "An experiment must never cost more than planned. Which setting really stops the use, and doesn't only send a message?",
+      "answers": [
+        "A token limit at the AI gateway",
+        "A budget in Microsoft Cost Management",
+        "A tag with the name of the project",
+        "A chart of the tokens in Azure Monitor"
+      ],
+      "why": "A budget in Cost Management tells you when a limit is reached. A token limit refuses requests that go over it."
+    },
+    {
+      "id": "implement-observability-for-generative-ai-applications-and-agents-6",
+      "lesson": "implement-observability-for-generative-ai-applications-and-agents",
+      "question": "An agent gives a strange answer after six steps, with two searches and three tools. How do you find the step that went wrong?",
+      "answers": [
+        "Open its trace, and read the input and output of each span",
+        "Look at the average latency of the agent for the whole day",
+        "Ask the agent the same question again, until it is right",
+        "Compare the cost of the model for this week and last week"
+      ],
+      "why": "The trace shows every step in order, with what went in and what came out. Averages hide the single case."
+    },
+    {
+      "id": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy-1",
+      "lesson": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy",
+      "question": "A RAG app finds the right paragraph, but the sentence before it, with an important exception, is missing. It is in another chunk. What do you try first?",
+      "answers": [
+        "Larger chunks, or more overlap between them",
+        "A higher minimum score for the vector search",
+        "A smaller number of results for each question",
+        "A lower temperature for the answering model"
+      ],
+      "why": "The chunk was cut in the wrong place. Overlap or a larger size keeps connected sentences together. The other changes can't bring back a missing sentence."
+    },
+    {
+      "id": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy-2",
+      "lesson": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy",
+      "question": "A single vector search in Azure AI Search returns five results, even for the question \"What's the weather on Mars?\" Your documents are about insurance. Why, and what helps?",
+      "answers": [
+        "It always returns the nearest texts; a minimum score removes weak ones",
+        "The index is broken; building it again removes the wrong results",
+        "The model makes up results; a lower temperature prevents this",
+        "Five is the smallest number possible; ask for twenty instead"
+      ],
+      "why": "The search returns the nearest neighbours, even if they are far away. With a threshold, weak matches are left out."
+    },
+    {
+      "id": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy-3",
+      "lesson": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy",
+      "question": "Your documents are full of special words from biology. General embedding models find the wrong texts. A model made for biology exists. What do you do first?",
+      "answers": [
+        "Test the model for biology on your own questions",
+        "Fine-tune the general model with your documents",
+        "Write a longer prompt with a list of the words",
+        "Use larger vectors from the same general model"
+      ],
+      "why": "If a model for the field exists, test it. Fine-tuning your own is the next step, when there is none or it isn't good enough."
+    },
+    {
+      "id": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy-4",
+      "lesson": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy",
+      "question": "Users search for part numbers such as `KX-2209-B`. Vector search returns parts with similar descriptions, but not this one. Questions in normal language work well. What do you change?",
+      "answers": [
+        "Use hybrid search, which adds keyword search",
+        "Use only keyword search for all the questions",
+        "Use a larger embedding model for all documents",
+        "Use smaller chunks for the lists of parts"
+      ],
+      "why": "Keyword search finds exact codes, and vector search finds the meaning. Hybrid search keeps both."
+    },
+    {
+      "id": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy-5",
+      "lesson": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy",
+      "question": "Azure AI Search runs a keyword search and a vector search for the same question. How does Reciprocal Rank Fusion make one list of the two?",
+      "answers": [
+        "It adds up points for the place in each list",
+        "It takes the average of the two search scores",
+        "It shows all keyword results before the others",
+        "It lets a language model read and sort them all"
+      ],
+      "why": "The scores of the two searches can't be compared, so only the places count. Reading the texts is the job of the semantic ranker."
+    },
+    {
+      "id": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy-6",
+      "lesson": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy",
+      "question": "For 60 test questions you know which text has the answer. The right text is nearly always among the first ten results, but often in eighth place. Which change fits?",
+      "answers": [
+        "Add a semantic ranker to the search",
+        "Add more documents to the search index",
+        "Take a new model for embeddings",
+        "Use a longer prompt for the answer"
+      ],
+      "why": "The text is found, so recall is fine. It only stands too far down. A ranker puts the best of the found texts at the top."
+    },
+    {
+      "id": "implement-advanced-fine-tuning-and-model-customization-1",
+      "lesson": "implement-advanced-fine-tuning-and-model-customization",
+      "question": "Your support team can't write the perfect answer. But for each pair of answers, they can say at once which one is better. Which method of fine-tuning in Foundry uses this?",
+      "answers": [
+        "Direct preference optimization (DPO)",
+        "Supervised fine-tuning (SFT)",
+        "Reinforcement fine-tuning (RFT)",
+        "Distillation from a larger model"
+      ],
+      "why": "DPO learns from a better and a worse answer to the same question. SFT needs the ideal answer, and RFT needs a grader that gives points."
+    },
+    {
+      "id": "implement-advanced-fine-tuning-and-model-customization-2",
+      "lesson": "implement-advanced-fine-tuning-and-model-customization",
+      "question": "A shop wants a model that always knows the current prices. Prices change every day. Someone suggests fine-tuning it each week. What is the better way?",
+      "answers": [
+        "Look up the price in the database, and give it to the model",
+        "Fine-tune the model each day, so that it is never a whole week behind",
+        "Use reinforcement fine-tuning, with the price list as the grader",
+        "Use a larger base model, because it has seen more prices"
+      ],
+      "why": "Fine-tuning teaches behaviour, not facts that change. A lookup is always up to date and costs less."
+    },
+    {
+      "id": "implement-advanced-fine-tuning-and-model-customization-3",
+      "lesson": "implement-advanced-fine-tuning-and-model-customization",
+      "question": "You have only 40 real examples for fine-tuning. Foundry makes 600 synthetic ones from your manual. How do you use the two sets?",
+      "answers": [
+        "Check and train on the synthetic ones, and keep real ones for the final test",
+        "Train on the 40 real ones, and use the synthetic ones for the final test",
+        "Mix all of them, and take any 100 examples out for the final test",
+        "Train on the synthetic ones, and test with the same synthetic ones"
+      ],
+      "why": "The final test must show how the model works on real cases. Read a sample of the synthetic data before training, because its mistakes are learned too."
+    },
+    {
+      "id": "implement-advanced-fine-tuning-and-model-customization-4",
+      "lesson": "implement-advanced-fine-tuning-and-model-customization",
+      "question": "During fine-tuning, the training loss goes down all the time. The validation loss goes down at first, and then up. What does this tell you?",
+      "answers": [
+        "The model learns the examples by heart, so stop earlier",
+        "The model still learns well, so train for more epochs",
+        "The validation data is wrong, so add it to the training",
+        "The learning rate is too low, so make it much higher"
+      ],
+      "why": "This is overfitting. Use fewer epochs, or take an earlier checkpoint that did best on data the model hasn't seen."
+    },
+    {
+      "id": "implement-advanced-fine-tuning-and-model-customization-5",
+      "lesson": "implement-advanced-fine-tuning-and-model-customization",
+      "question": "A fine-tuned model is ready. What must you show before it goes to production?",
+      "answers": [
+        "It beats the base model on the same test set, also in safety",
+        "Its training loss is lower than that of any earlier model",
+        "It answers all the examples from the training file correctly",
+        "It was trained with more examples than the model before it"
+      ],
+      "why": "Only a comparison on unseen cases shows a gain. A low training loss or right answers on training examples show that it has learned these examples."
+    },
+    {
+      "id": "implement-advanced-fine-tuning-and-model-customization-6",
+      "lesson": "implement-advanced-fine-tuning-and-model-customization",
+      "question": "Three fine-tuned models from old projects are still deployed in Foundry on standard deployments with a hosting fee. Nobody calls them. What do you do?",
+      "answers": [
+        "Delete the deployments, because hosting costs money each hour",
+        "Leave them, because you pay only for the tokens you use",
+        "Archive the training files, which ends the hosting cost",
+        "Lower their limit for tokens per minute to the minimum"
+      ],
+      "why": "Hosting is billed by the hour, even without a single request. You can keep the model and deploy it again later."
+    }
+  ],
+  "drills": {
+    "intro": "Four choices come back all over this exam. Sort the cases until you don't have to think about it.",
+    "sets": [
+      {
+        "id": "which-hosting",
+        "title": "Where should the model run?",
+        "about": "Each case has one detail that decides. The first two belong to Azure Machine Learning, the others to Microsoft Foundry.",
+        "groups": [
+          "Online endpoint",
+          "Batch endpoint",
+          "Standard deployment",
+          "Provisioned deployment",
+          "Managed compute"
+        ],
+        "items": [
+          {
+            "text": "Your own model must answer a web shop within 200 ms",
+            "answer": "Online endpoint",
+            "why": "Someone is waiting, and the model is your own."
+          },
+          {
+            "text": "Your own model reads 2 million files each night, and may cost nothing by day",
+            "answer": "Batch endpoint",
+            "why": "The cluster of a batch endpoint shrinks to zero."
+          },
+          {
+            "text": "A GPT model for a new app, and nobody knows the traffic yet",
+            "answer": "Standard deployment",
+            "why": "You pay per token, and nothing if nobody comes."
+          },
+          {
+            "text": "A GPT model for a call centre, with the same high load all day and even response times",
+            "answer": "Provisioned deployment",
+            "why": "Reserved capacity fits steady, high traffic."
+          },
+          {
+            "text": "An open model from Hugging Face in Foundry, on GPUs that Microsoft looks after",
+            "answer": "Managed compute",
+            "why": "Open models run on dedicated GPUs, paid by the hour."
+          },
+          {
+            "text": "A whole pipeline of your own that another system starts and that runs for hours",
+            "answer": "Batch endpoint",
+            "why": "A batch endpoint can hold a pipeline."
+          },
+          {
+            "text": "A new version of your own model gets a copy of the live requests first",
+            "answer": "Online endpoint",
+            "why": "Mirrored traffic belongs to managed online endpoints."
+          },
+          {
+            "text": "A test app calls a GPT model ten times a day",
+            "answer": "Standard deployment",
+            "why": "With so few calls, paying per token is cheapest."
+          }
+        ]
+      },
+      {
+        "id": "which-signal",
+        "title": "Which signal shows it?",
+        "about": "A monitor in Azure Machine Learning raises an alarm. Decide which signal it was.",
+        "groups": [
+          "Data drift",
+          "Prediction drift",
+          "Data quality",
+          "Model performance"
+        ],
+        "items": [
+          {
+            "text": "Customers are much younger than in the training data",
+            "answer": "Data drift",
+            "why": "The inputs have changed."
+          },
+          {
+            "text": "The model says \"yes\" twice as often, but the inputs look the same",
+            "answer": "Prediction drift",
+            "why": "The outputs have changed."
+          },
+          {
+            "text": "A third of the postcodes is empty since the last update",
+            "answer": "Data quality",
+            "why": "Missing values are a fault in the data."
+          },
+          {
+            "text": "The real sales are in, and the forecast was far from them",
+            "answer": "Model performance",
+            "why": "Only the true results show this."
+          },
+          {
+            "text": "A column with numbers suddenly holds text",
+            "answer": "Data quality",
+            "why": "The type of the data is wrong."
+          },
+          {
+            "text": "Most orders now come from a country that was rare in training",
+            "answer": "Data drift",
+            "why": "The mix of the inputs has changed."
+          },
+          {
+            "text": "Of the cases marked as fraud, only half really were",
+            "answer": "Model performance",
+            "why": "The answers were compared with the truth."
+          },
+          {
+            "text": "The average predicted price has risen by a third, and nobody knows the real prices yet",
+            "answer": "Prediction drift",
+            "why": "Only the outputs are known, and they moved."
+          }
+        ]
+      },
+      {
+        "id": "which-evaluator",
+        "title": "Which evaluator finds it?",
+        "about": "An answer has one fault. Choose the evaluator that finds it.",
+        "groups": [
+          "Groundedness",
+          "Relevance",
+          "Response completeness",
+          "Retrieval"
+        ],
+        "items": [
+          {
+            "text": "The answer names a fee that is in none of the texts",
+            "answer": "Groundedness",
+            "why": "Nothing in the context supports it."
+          },
+          {
+            "text": "The answer is true, but it is about another product than the question",
+            "answer": "Relevance",
+            "why": "It doesn't answer what was asked."
+          },
+          {
+            "text": "Two of the four steps from the expected answer are missing",
+            "answer": "Response completeness",
+            "why": "Something is left out."
+          },
+          {
+            "text": "The search brought texts about parking for a question about holidays",
+            "answer": "Retrieval",
+            "why": "The fault lies before the answer."
+          },
+          {
+            "text": "Asked for a date, the app tells the history of the company",
+            "answer": "Relevance",
+            "why": "All of it may be true, but it isn't the answer."
+          },
+          {
+            "text": "The app adds \"usually within 24 hours\", and no document says so",
+            "answer": "Groundedness",
+            "why": "It was made up."
+          },
+          {
+            "text": "The expected answer has an exception for children, and the app doesn't mention it",
+            "answer": "Response completeness",
+            "why": "An important part is missing."
+          },
+          {
+            "text": "The right page is in the index, but none of the texts that were found comes from it",
+            "answer": "Retrieval",
+            "why": "The search didn't bring it."
+          }
+        ]
+      },
+      {
+        "id": "which-method",
+        "title": "Train it, or look it up?",
+        "about": "Someone wants a better model. Choose what really helps.",
+        "groups": [
+          "Supervised fine-tuning",
+          "Preference fine-tuning",
+          "Reinforcement fine-tuning",
+          "Search in documents"
+        ],
+        "items": [
+          {
+            "text": "You have 500 reports in exactly the form that you want",
+            "answer": "Supervised fine-tuning",
+            "why": "You can show the right answer."
+          },
+          {
+            "text": "Testers can only say which of two answers sounds kinder",
+            "answer": "Preference fine-tuning",
+            "why": "Pairs of better and worse answers are enough."
+          },
+          {
+            "text": "A program can give points to each solution, and many solutions are good",
+            "answer": "Reinforcement fine-tuning",
+            "why": "The program is the grader."
+          },
+          {
+            "text": "The app must know the rules that changed this morning",
+            "answer": "Search in documents",
+            "why": "Facts that change don't belong in the model."
+          },
+          {
+            "text": "A small model should copy the style of a large one from its saved answers",
+            "answer": "Supervised fine-tuning",
+            "why": "Distillation trains with ideal answers."
+          },
+          {
+            "text": "Each answer must name the page that it comes from",
+            "answer": "Search in documents",
+            "why": "The source comes from the search, not from training."
+          },
+          {
+            "text": "For each question, you have a liked and a disliked answer",
+            "answer": "Preference fine-tuning",
+            "why": "This is the format for DPO."
+          },
+          {
+            "text": "A puzzle has no model answer, but a clear score",
+            "answer": "Reinforcement fine-tuning",
+            "why": "The model learns from points."
+          }
+        ]
+      }
+    ]
+  },
+  "mock": {
+    "note": "The short mock uses some of the full mock's questions, so save the full one for your final week. The real pass mark is a scaled 700, which isn't the same as 70% correct. As a rule of thumb, aim for 80% or more here on questions you haven't seen.",
+    "exams": [
+      {
+        "name": "Short mock",
+        "questions": 25,
+        "minutes": 60
+      },
+      {
+        "name": "Full mock",
+        "questions": 50,
+        "minutes": 120
+      }
+    ],
+    "questions": [
+      {
+        "id": "create-and-manage-resources-in-a-machine-learning-workspace-m1",
+        "lesson": "create-and-manage-resources-in-a-machine-learning-workspace",
+        "question": "A company has five machine learning projects with different teams and budgets. Each team should see only its own models, and finance wants the cost of each project. How do you plan Azure Machine Learning?",
+        "answers": [
+          "One workspace for each project",
+          "One workspace with a folder for each project",
+          "One workspace, and one cluster for each project",
+          "One workspace for each data scientist in the company"
+        ],
+        "why": "A workspace is the border for access and for cost. Folders and clusters in one workspace don't separate models or roles."
+      },
+      {
+        "id": "create-and-manage-resources-in-a-machine-learning-workspace-m2",
+        "lesson": "create-and-manage-resources-in-a-machine-learning-workspace",
+        "question": "A training job in Azure Machine Learning has to run once a month. Nobody wants to create or look after a cluster, and the job needs no special network. What do you choose?",
+        "answers": [
+          "Serverless compute",
+          "A compute instance",
+          "A cluster with a minimum of one node",
+          "A Kubernetes cluster attached to the workspace"
+        ],
+        "why": "With serverless compute, you leave out the compute target. Azure Machine Learning creates what the job needs, and removes it afterwards."
+      },
+      {
+        "id": "create-and-manage-resources-in-a-machine-learning-workspace-m3",
+        "lesson": "create-and-manage-resources-in-a-machine-learning-workspace",
+        "question": "A job runs on a cluster in Azure Machine Learning. It reads from an identity-based datastore and gets the error 403. The cluster has a system-assigned identity. What do you do?",
+        "answers": [
+          "Give the cluster's identity Storage Blob Data Reader on the storage",
+          "Give the person who sent the job the Owner role on the workspace",
+          "Save the account key of the storage in the code, until the job has worked once",
+          "Give the cluster's identity the Reader role on the workspace"
+        ],
+        "why": "The cluster's identity reads the data, so it needs a role for the data. Reader on the workspace says nothing about the files in the storage."
+      },
+      {
+        "id": "create-and-manage-assets-in-a-machine-learning-workspace-m1",
+        "lesson": "create-and-manage-assets-in-a-machine-learning-workspace",
+        "question": "80,000 images in one folder are the input for a training job in Azure Machine Learning. You want to give this state of the data a name and a version. Which type of data asset do you create?",
+        "answers": [
+          "`uri_folder`",
+          "`uri_file`",
+          "`mltable`",
+          "`custom_model`"
+        ],
+        "why": "`uri_folder` points to a folder. `uri_file` points to one file, and `mltable` is for tables whose reading must be described."
+      },
+      {
+        "id": "create-and-manage-assets-in-a-machine-learning-workspace-m2",
+        "lesson": "create-and-manage-assets-in-a-machine-learning-workspace",
+        "question": "Microsoft has repaired a security fault in the base image of your environment. Your managed online endpoint in Azure Machine Learning has been running for months. When does it get the repair?",
+        "answers": [
+          "After the image is built again and the model is deployed again",
+          "At once, because managed endpoints always use the newest image",
+          "After the next scaling, because all new instances get the newest image",
+          "At the next start of the workspace's own container registry"
+        ],
+        "why": "The running deployment keeps its image. Only a new build and a new deployment bring the newer base image."
+      },
+      {
+        "id": "create-and-manage-assets-in-a-machine-learning-workspace-m3",
+        "lesson": "create-and-manage-assets-in-a-machine-learning-workspace",
+        "question": "Two workspaces should use the same training component. You create it in an Azure Machine Learning registry. The jobs fail, because the component's environment exists only in the first workspace. What do you do?",
+        "answers": [
+          "Create the environment in the registry too, and use it in the component",
+          "Create a cluster with the same name in both of the workspaces",
+          "Copy the component into each workspace, and delete it in the registry",
+          "Give the second workspace's users the Reader role on the first one"
+        ],
+        "why": "A component in a registry must use an environment that every workspace can reach, so it belongs in a registry too. Compute stays in each workspace."
+      },
+      {
+        "id": "implement-iac-for-machine-learning-m1",
+        "lesson": "implement-iac-for-machine-learning",
+        "question": "After each merge, GitHub Actions should deploy the workspace and then start a pipeline in Azure Machine Learning. Which tools fit the two steps?",
+        "answers": [
+          "Bicep for the workspace, and `az ml` with YAML for the pipeline",
+          "`az ml` with YAML for the workspace, and Bicep for the pipeline",
+          "The portal for the workspace, and a notebook in studio for the pipeline",
+          "Bicep for both, because a pipeline is a resource like any other"
+        ],
+        "why": "Bicep describes what lasts. Jobs are started again and again, and the `ml` extension is made for them."
+      },
+      {
+        "id": "implement-iac-for-machine-learning-m2",
+        "lesson": "implement-iac-for-machine-learning",
+        "question": "The compute of an Azure Machine Learning workspace must reach only a few addresses that you have approved. This must also hold for training jobs. What do you set?",
+        "answers": [
+          "A managed virtual network that allows only approved outbound traffic",
+          "A private endpoint for the workspace, with its public access off",
+          "A rule that lets only your office address open the studio",
+          "A managed virtual network that allows internet outbound traffic"
+        ],
+        "why": "The managed network controls the way out. The private endpoint and the office rule control the way in."
+      },
+      {
+        "id": "implement-iac-for-machine-learning-m3",
+        "lesson": "implement-iac-for-machine-learning",
+        "question": "What does Azure Machine Learning record when you start a job from a folder that is a clone of a Git repository?",
+        "answers": [
+          "The repository, the branch and the commit",
+          "The names of all people with access to the repository",
+          "A full copy of the repository with its whole history",
+          "Nothing, unless the job itself calls Git in its script"
+        ],
+        "why": "So you can find the exact code of each run. Commit your changes before you start the job, or the commit won't match the code."
+      },
+      {
+        "id": "orchestrate-model-training-m1",
+        "lesson": "orchestrate-model-training",
+        "question": "A forecast for next month's sales is tested with rows that were chosen at random from three years. In the test it is excellent, and in real use it is poor. What was wrong?",
+        "answers": [
+          "The model could learn from days after the test days",
+          "Three years of data are too much for a good forecast",
+          "The test should have used the same three years as the training",
+          "A random choice always takes too many rows from weekends"
+        ],
+        "why": "In a forecast, the test period must come after the training period. With random rows, the model already knows the days around each test day."
+      },
+      {
+        "id": "orchestrate-model-training-m2",
+        "lesson": "orchestrate-model-training",
+        "question": "You have a big budget for a sweep in Azure Machine Learning, and want each run to profit from the earlier ones. Which settings fit?",
+        "answers": [
+          "Bayesian sampling, with few runs at the same time",
+          "Bayesian sampling, with all the runs at the same time",
+          "Grid sampling, with few runs at the same time",
+          "Random sampling, with a policy that stops weak runs"
+        ],
+        "why": "Bayesian sampling learns from finished runs. If all start together, there is nothing to learn from. Grid and random sampling don't look at earlier results."
+      },
+      {
+        "id": "orchestrate-model-training-m3",
+        "lesson": "orchestrate-model-training",
+        "question": "A sweep in Azure Machine Learning uses a strict bandit policy from the first report on. Some settings that start slowly but end well are stopped too soon. What do you change first?",
+        "answers": [
+          "Set `delay_evaluation`, so that the policy starts later",
+          "Set `max_total_trials` higher, so that more runs start",
+          "Use a smaller slack, so that fewer runs are stopped",
+          "Log the metric under two names, one for the policy"
+        ],
+        "why": "With a delay, each run can first make some progress. A smaller slack makes the policy even stricter."
+      },
+      {
+        "id": "orchestrate-model-training-m4",
+        "lesson": "orchestrate-model-training",
+        "question": "A language model is too big for the memory of any single GPU that you can get. How do you train it in Azure Machine Learning?",
+        "answers": [
+          "Divide the model over several GPUs",
+          "Give each GPU the whole model and a part of the data",
+          "Train on one GPU, with half of the training data",
+          "Use more nodes with the same GPU, and change nothing"
+        ],
+        "why": "This is model parallel training. In data parallel training, each GPU must hold the whole model, and that doesn't fit here."
+      },
+      {
+        "id": "orchestrate-model-training-m5",
+        "lesson": "orchestrate-model-training",
+        "question": "A training pipeline in Azure Machine Learning should start when a new file arrives in the storage. A schedule doesn't do this. What works?",
+        "answers": [
+          "An event from the storage that calls a batch endpoint with the pipeline",
+          "A schedule that is set to the time when the files normally arrive",
+          "A second pipeline that runs all day and looks into the folder",
+          "An online endpoint that holds the pipeline and waits for the file"
+        ],
+        "why": "Schedules follow the clock. A pipeline behind a batch endpoint can be started by anything that can call it, such as a function that reacts to the event."
+      },
+      {
+        "id": "implement-model-registration-and-versioning-m1",
+        "lesson": "implement-model-registration-and-versioning",
+        "question": "A bank must show an auditor, on paper, how its loan model was checked for fairness and errors. The auditor has no access to Azure. What do you give them?",
+        "answers": [
+          "The Responsible AI scorecard as a PDF",
+          "A link to the model's page in the registry",
+          "The `MLmodel` file of the model",
+          "A list of all the runs in MLflow"
+        ],
+        "why": "The scorecard takes the results of the Responsible AI dashboard out of Azure, for people who can't open studio."
+      },
+      {
+        "id": "implement-model-registration-and-versioning-m2",
+        "lesson": "implement-model-registration-and-versioning",
+        "question": "A customer's loan was refused. They ask: \"What would I have to change to get it?\" Which part of the Responsible AI dashboard helps you to answer?",
+        "answers": [
+          "Counterfactuals",
+          "Error analysis",
+          "Causal analysis",
+          "Fairness assessment"
+        ],
+        "why": "Counterfactuals show the smallest changes that lead to another result. Causal analysis estimates what a change does in the real world, across many people."
+      },
+      {
+        "id": "implement-model-registration-and-versioning-m3",
+        "lesson": "implement-model-registration-and-versioning",
+        "question": "With the MLflow SDK, a team moves a model in Azure Machine Learning to the stage \"Production\". Now they want to deploy \"the production stage\". Why doesn't this work?",
+        "answers": [
+          "Azure Machine Learning deploys versions, not stages",
+          "The stage must first be approved in the studio",
+          "Only models in the stage \"Staging\" can be deployed",
+          "MLflow models always need a scoring script for this"
+        ],
+        "why": "Stages exist only in the MLflow SDK. Name the model and its version in the deployment, and keep the approval in a tag, for example."
+      },
+      {
+        "id": "deploy-machine-learning-models-for-production-environments-m1",
+        "lesson": "deploy-machine-learning-models-for-production-environments",
+        "question": "An app shows a price within 200 milliseconds, day and night. The team has no experience with Kubernetes. The model is your own. Which option fits in Azure Machine Learning?",
+        "answers": [
+          "A managed online endpoint",
+          "A batch endpoint with a large cluster",
+          "An online endpoint on your own AKS cluster",
+          "A pipeline that runs once every minute"
+        ],
+        "why": "An online endpoint answers at once, and the managed kind looks after the machines. A batch endpoint writes its results to files later."
+      },
+      {
+        "id": "deploy-machine-learning-models-for-production-environments-m2",
+        "lesson": "deploy-machine-learning-models-for-production-environments",
+        "question": "A shop's online endpoint in Azure Machine Learning gets ten times more requests each day from 5 to 8 in the evening. This is known in advance. How do you prepare for it?",
+        "answers": [
+          "An autoscale rule with a schedule for these hours",
+          "An autoscale rule for the number of saved models",
+          "A second endpoint that the app calls in the evening",
+          "Mirrored traffic, so that the load is divided in two"
+        ],
+        "why": "Autoscale comes from Azure Monitor and can follow metrics or the clock. For a known peak, the machines should be ready before it starts."
+      },
+      {
+        "id": "deploy-machine-learning-models-for-production-environments-m3",
+        "lesson": "deploy-machine-learning-models-for-production-environments",
+        "question": "On a managed online endpoint, 0% of the traffic goes to the new deployment \"green\". How can you still send a test request to it?",
+        "answers": [
+          "Name the deployment in the call",
+          "Call the endpoint at least a hundred times",
+          "Give green 100% of the traffic for a minute",
+          "Take the key of green instead of the key of blue"
+        ],
+        "why": "With `--deployment-name green`, the request goes straight to green, whatever the traffic rules say. Normal users still reach blue."
+      },
+      {
+        "id": "deploy-machine-learning-models-for-production-environments-m4",
+        "lesson": "deploy-machine-learning-models-for-production-environments",
+        "question": "You want to mirror 80% of the traffic of a managed online endpoint to a new deployment. Azure refuses. Why?",
+        "answers": [
+          "At most 50% of the traffic can be mirrored",
+          "Mirroring works only on Kubernetes endpoints",
+          "Mirroring needs at least two new deployments",
+          "Only batch endpoints can copy their requests"
+        ],
+        "why": "The limit protects the bandwidth of the endpoint. Mirroring goes to one deployment only, and Kubernetes online endpoints don't have it."
+      },
+      {
+        "id": "monitor-and-maintain-machine-learning-models-in-production-m1",
+        "lesson": "monitor-and-maintain-machine-learning-models-in-production",
+        "question": "For three weeks, a model for fraud has marked twice as many payments as before. The payments themselves look the same as ever. Nobody has checked the cases yet. Which signal has changed?",
+        "answers": [
+          "Prediction drift",
+          "Data drift",
+          "Data quality",
+          "Model performance"
+        ],
+        "why": "The outputs have changed, not the inputs. Whether the answers are wrong is only known after the cases have been checked."
+      },
+      {
+        "id": "monitor-and-maintain-machine-learning-models-in-production-m2",
+        "lesson": "monitor-and-maintain-machine-learning-models-in-production",
+        "question": "An Azure Machine Learning workspace has a managed network that allows only approved outbound traffic. The team now plans model monitoring for it. What should they know?",
+        "answers": [
+          "This kind of network isn't supported for model monitoring",
+          "Model monitoring works, but only for batch endpoints",
+          "Model monitoring works, but its alerts can't send emails",
+          "Model monitoring needs a public endpoint for the workspace"
+        ],
+        "why": "This is a documented limit. And once such a network is set, you can't go back to one that allows the internet. So check this before you choose."
+      },
+      {
+        "id": "monitor-and-maintain-machine-learning-models-in-production-m3",
+        "lesson": "monitor-and-maintain-machine-learning-models-in-production",
+        "question": "After an alert, a pipeline has trained a new model. What should happen before it gets all the traffic?",
+        "answers": [
+          "A comparison with the running model on recent data, and then a slow rollout",
+          "Nothing, because a model that has newer data is always better than the old one",
+          "A test on the data that was used for training, as these answers are known",
+          "The old model should be deleted, so that nobody can use it by mistake"
+        ],
+        "why": "A new model can be worse, for example because the recent data has faults. It must pass the same tests as every release."
+      },
+      {
+        "id": "implement-foundry-environments-and-platform-configuration-m1",
+        "lesson": "implement-foundry-environments-and-platform-configuration",
+        "question": "A web app should only call the finished agents of a Foundry project. It must not change them. Which role do you give to the app's managed identity?",
+        "answers": [
+          "Foundry Agent Consumer",
+          "Foundry User",
+          "Foundry Project Manager",
+          "Foundry Account Owner"
+        ],
+        "why": "This role is made for callers. Foundry User could also build and change agents in the project."
+      },
+      {
+        "id": "implement-foundry-environments-and-platform-configuration-m2",
+        "lesson": "implement-foundry-environments-and-platform-configuration",
+        "question": "A colleague can manage a Foundry resource and deploy models, but gets an error when building an agent. They have the role Foundry Account Owner. Why?",
+        "answers": [
+          "This role manages the resource, but doesn't include building",
+          "This role is the old name for Reader, so it only shows things",
+          "Agents can be built only by the person who made the project",
+          "Building agents always needs the Owner role on the subscription"
+        ],
+        "why": "Managing and building are separate. Foundry User adds the right to build, and Foundry Owner has both."
+      },
+      {
+        "id": "implement-foundry-environments-and-platform-configuration-m3",
+        "lesson": "implement-foundry-environments-and-platform-configuration",
+        "question": "Your agents in Foundry should read from a search service that is closed to the internet. Which setup gives them a private way to it?",
+        "answers": [
+          "A subnet in your network that is given to the Agent Service",
+          "A public address for the search service with a strong key",
+          "A private endpoint for the Foundry resource, and nothing else",
+          "A second Foundry project in the same region as the service"
+        ],
+        "why": "The private endpoint of the resource is for people who call Foundry. For the way from the agents to your data, the agents must be connected to your network."
+      },
+      {
+        "id": "implement-foundry-environments-and-platform-configuration-m4",
+        "lesson": "implement-foundry-environments-and-platform-configuration",
+        "question": "You need the same Foundry resource for development, test and production, with different names and sizes. What is the best way to build them?",
+        "answers": [
+          "One Bicep file, with a file of parameters for each environment",
+          "One Bicep file for each, which three people look after",
+          "The portal, with a list of pictures that shows each step",
+          "The portal for production, and Bicep for the other two"
+        ],
+        "why": "One description keeps the three the same. Only what must differ stands in the parameters."
+      },
+      {
+        "id": "deploy-and-manage-foundation-models-for-production-workloads-m1",
+        "lesson": "deploy-and-manage-foundation-models-for-production-workloads",
+        "question": "A law firm may process its data only inside the EU. Within the EU, the place doesn't matter. Traffic varies a lot. Which deployment type in Foundry fits?",
+        "answers": [
+          "Data Zone Standard",
+          "Global Standard",
+          "Global Provisioned",
+          "Data Zone Provisioned"
+        ],
+        "why": "The data zone keeps the processing in the EU, and \"standard\" means paying per token. Global types may process the data anywhere."
+      },
+      {
+        "id": "deploy-and-manage-foundation-models-for-production-workloads-m2",
+        "lesson": "deploy-and-manage-foundation-models-for-production-workloads",
+        "question": "Two million product texts must be translated by Sunday with a model from Foundry. It is Wednesday. The price matters, and the speed of a single answer doesn't. What do you use?",
+        "answers": [
+          "A batch deployment",
+          "A standard deployment",
+          "A provisioned deployment",
+          "A deployment with priority processing"
+        ],
+        "why": "Batch processes large jobs later, for less money per token. You pay for speed only when someone is waiting."
+      },
+      {
+        "id": "deploy-and-manage-foundation-models-for-production-workloads-m3",
+        "lesson": "deploy-and-manage-foundation-models-for-production-workloads",
+        "question": "An app gets simple and very difficult questions, and one large model answers all of them. The bill is too high. You want to keep one address for the app, without writing your own rules. What do you try?",
+        "answers": [
+          "The model router in Foundry",
+          "Spillover to a second deployment",
+          "A smaller model for all questions",
+          "Instant access to a list of models"
+        ],
+        "why": "The model router judges each request and sends it to a suitable model. Test it with your own questions for quality, cost and speed first."
+      },
+      {
+        "id": "deploy-and-manage-foundation-models-for-production-workloads-m4",
+        "lesson": "deploy-and-manage-foundation-models-for-production-workloads",
+        "question": "A new version of your model is available in Foundry. The app works well with the current one. How do you change safely?",
+        "answers": [
+          "Deploy the new version beside the old one, compare, then move traffic",
+          "Change the version of the running deployment, and watch for complaints",
+          "Wait until the old version retires, and then let Azure change it",
+          "Delete the old deployment first, so that there is enough quota"
+        ],
+        "why": "A second deployment lets you test without any risk, and go back at any time. Even a better version can behave differently with your prompts."
+      },
+      {
+        "id": "deploy-and-manage-foundation-models-for-production-workloads-m5",
+        "lesson": "deploy-and-manage-foundation-models-for-production-workloads",
+        "question": "You work out the PTUs for an app in Foundry. Last month it had 90 requests per minute on average, and 400 at the daily peak. The peak lasts two hours each day, and answers must be fast then. Which number do you start from?",
+        "answers": [
+          "The peak, with the input and output tokens per request",
+          "The average, with the input and output tokens per request",
+          "The average, because unused capacity is paid back to you",
+          "The peak, without the tokens, as only requests count"
+        ],
+        "why": "Capacity for the average is too small when it matters most. Tokens count too, and output tokens need more capacity than input tokens."
+      },
+      {
+        "id": "implement-prompt-versioning-and-management-with-source-control-m1",
+        "lesson": "implement-prompt-versioning-and-management-with-source-control",
+        "question": "A prompt mixes the instructions with a long email from a customer. Sometimes the model follows a sentence in the email, as if it were an instruction. What is the first improvement?",
+        "answers": [
+          "Mark clearly where the instructions end and the email begins",
+          "Put the instructions in the middle of the email text",
+          "Ask the customers to write shorter emails with clearer sentences",
+          "Use a model that can read much longer texts at once"
+        ],
+        "why": "Clear marks help the model to separate the two. They are not a full protection against attacks, so test for indirect attacks as well."
+      },
+      {
+        "id": "implement-prompt-versioning-and-management-with-source-control-m2",
+        "lesson": "implement-prompt-versioning-and-management-with-source-control",
+        "question": "A new version of a Foundry agent has an average score of 4.3, and the old one has 4.2. The test has 20 questions. Your manager wants to release it because it is \"better\". What do you check?",
+        "answers": [
+          "If the difference is more than chance, for example with more questions",
+          "If the old version can be changed, so that it also gets 4.3",
+          "If the new version has longer instructions than the old one",
+          "If the average rises when you leave out the worst questions"
+        ],
+        "why": "With 20 questions, 0.1 can be pure chance. The GitHub Action for agent evaluations shows confidence intervals and if the difference is significant."
+      },
+      {
+        "id": "implement-prompt-versioning-and-management-with-source-control-m3",
+        "lesson": "implement-prompt-versioning-and-management-with-source-control",
+        "question": "A user complains about an answer from last Thursday. Since then, the prompt has changed four times. What lets you find the prompt that was used?",
+        "answers": [
+          "The prompt's version in the trace of the request",
+          "The date of the last change in the portal",
+          "The longest version of the prompt in Git",
+          "The average score of the last evaluation that was run"
+        ],
+        "why": "With the version in the trace and the text in Git, you can repeat the case exactly."
+      },
+      {
+        "id": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents-m1",
+        "lesson": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents",
+        "question": "You have a test file with questions only. Foundry should send them to your agent and score the fresh answers. Which value do you map to `response`?",
+        "answers": [
+          "`{{sample.output_text}}`",
+          "`{{item.response}}`",
+          "`{{item.query}}`",
+          "`{{item.context}}`"
+        ],
+        "why": "`sample` stands for what is made during the run. `item` stands for the columns of your file, and it has no answers."
+      },
+      {
+        "id": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents-m2",
+        "lesson": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents",
+        "question": "An assistant should name all four conditions for a refund. It names only two. Both are right and supported by the documents. Which evaluator shows the gap, if you have the expected answer?",
+        "answers": [
+          "Response completeness",
+          "Groundedness",
+          "Coherence",
+          "Indirect attack evaluator"
+        ],
+        "why": "Groundedness looks for things that are too much. Completeness looks for things that are missing, compared with the expected answer."
+      },
+      {
+        "id": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents-m3",
+        "lesson": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents",
+        "question": "Before the release, you want to know how often your app can be tricked into harmful answers. You have no list of attacks. What do you use in Foundry?",
+        "answers": [
+          "The AI Red Teaming Agent, and its attack success rate",
+          "The relevance evaluator, with a list of polite questions",
+          "The Responsible AI dashboard, with its error analysis",
+          "The leaderboard for safety, with the name of your model"
+        ],
+        "why": "The agent makes attacks by itself and counts how many succeed. The leaderboard tests the bare model, not your app."
+      },
+      {
+        "id": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents-m4",
+        "lesson": "configure-evaluation-and-validation-for-generative-ai-applications-and-agents",
+        "question": "A pull request changes the prompt of an agent. It should be impossible to merge if fewer than 80% of the test cases pass. Where do you build this in?",
+        "answers": [
+          "In a workflow that runs the evaluation and fails below this pass rate",
+          "In the instructions of the agent, which should then refuse the change",
+          "In an alert that sends an email to the team after the release",
+          "In a monthly report that shows the pass rate of all agents"
+        ],
+        "why": "A check in the pull request stops the change before it reaches the users. An alert or a report comes later."
+      },
+      {
+        "id": "implement-observability-for-generative-ai-applications-and-agents-m1",
+        "lesson": "implement-observability-for-generative-ai-applications-and-agents",
+        "question": "A new colleague opens the traces of a Foundry project and sees nothing. They have the role Foundry User, and others see the traces. What is missing?",
+        "answers": [
+          "The role Log Analytics Reader for the connected resource",
+          "The role Foundry Owner for the whole subscription",
+          "A new Application Insights resource that belongs only to them",
+          "A line of code in the agent that turns on tracing"
+        ],
+        "why": "Traces are saved in Application Insights, which has its own roles. Foundry User alone isn't enough to read them."
+      },
+      {
+        "id": "implement-observability-for-generative-ai-applications-and-agents-m2",
+        "lesson": "implement-observability-for-generative-ai-applications-and-agents",
+        "question": "The cost of a chat app has doubled, but the number of users is the same. Each call now sends the whole earlier conversation again. Which number shows this best?",
+        "answers": [
+          "Input tokens per request",
+          "Output tokens per request",
+          "The rate of failed requests",
+          "The time between two tokens"
+        ],
+        "why": "The long history is part of the input. Send a summary or only the last messages, and the number falls."
+      },
+      {
+        "id": "implement-observability-for-generative-ai-applications-and-agents-m3",
+        "lesson": "implement-observability-for-generative-ai-applications-and-agents",
+        "question": "Customers type card numbers into a chat in Foundry. Tracing is on. What should you do about the traces?",
+        "answers": [
+          "Remove such data before it is sent to the traces",
+          "Delete all the traces by hand at the end of each week",
+          "Turn tracing off, and look for faults without it",
+          "Save the traces in a second region as a backup copy"
+        ],
+        "why": "Data that was never saved can't be lost. In addition, limit who may read the traces and how long they are kept."
+      },
+      {
+        "id": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy-m1",
+        "lesson": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy",
+        "question": "A RAG app has chunks of 3,000 tokens. It finds the right chunk, but the answers often speak about other things from the same chunk. What do you try first?",
+        "answers": [
+          "Smaller chunks, such as 512 tokens with overlap",
+          "Even larger chunks, so that nothing is left out",
+          "More chunks for each question, such as twenty, not five",
+          "A new embedding model with longer vectors"
+        ],
+        "why": "Large chunks bring a lot that has nothing to do with the question. Measure again after the change, with the same questions."
+      },
+      {
+        "id": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy-m2",
+        "lesson": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy",
+        "question": "You replace the embedding model of a RAG app. New documents get vectors from the new model, and old ones keep theirs. Since then, the search has been bad. What must you do?",
+        "answers": [
+          "Make new vectors for all the documents with the new model",
+          "Give the old documents a higher weight in the ranking",
+          "Ask each question twice, once with each of the models",
+          "Lower the minimum score, so that old documents appear"
+        ],
+        "why": "Vectors from two models can't be compared. Questions and documents must go through the same model."
+      },
+      {
+        "id": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy-m3",
+        "lesson": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy",
+        "question": "A test shows for a search: of ten results, nine are useful. But there are 60 useful documents in total. What does this say about recall and precision at 10?",
+        "answers": [
+          "Precision is high, and recall is low",
+          "Precision is low, and recall is high",
+          "Both are high, because nine is close to ten",
+          "Both are low, because most documents are missing"
+        ],
+        "why": "Precision asks how many of the results are useful: 9 of 10. Recall asks how many of all the useful ones were found: 9 of 60."
+      },
+      {
+        "id": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy-m4",
+        "lesson": "optimize-retrieval-augmented-generation-rag-performance-and-accuracy",
+        "question": "In tests, a new search setting is better. You want to know if real users profit too, and if the result isn't just chance. What do you do?",
+        "answers": [
+          "Show it to a random half of the users, and compare both groups",
+          "Give it to all users, and compare this month with the last one",
+          "Give it to the users who like new things, and ask for their view",
+          "Run the same test questions again until the result is the same"
+        ],
+        "why": "This is an A/B test. Both groups have the same days and the same news, so only the setting is different. Variant feature flags can divide the users."
+      },
+      {
+        "id": "implement-advanced-fine-tuning-and-model-customization-m1",
+        "lesson": "implement-advanced-fine-tuning-and-model-customization",
+        "question": "A model should solve planning problems. There are many good solutions, and a program can check each one and give it points. Which method of fine-tuning in Foundry fits?",
+        "answers": [
+          "Reinforcement fine-tuning, with the program as the grader",
+          "Supervised fine-tuning, with one solution for each problem",
+          "Preference optimization, with the program as the better answer",
+          "No training at all, because a program already does the checking"
+        ],
+        "why": "RFT learns from points, so many different solutions can be right. SFT would teach only the one solution that you show."
+      },
+      {
+        "id": "implement-advanced-fine-tuning-and-model-customization-m2",
+        "lesson": "implement-advanced-fine-tuning-and-model-customization",
+        "question": "A large model gives excellent summaries, but it is slow and expensive. You let it write 2,000 summaries and train a small model with them. What is this called, and what do you gain?",
+        "answers": [
+          "Distillation; the small model is cheaper and faster for this task",
+          "Overfitting; the small model knows each of the summaries by heart",
+          "Data parallel training; both models share the work on each text",
+          "Hybrid search; the small model finds the texts for the large one"
+        ],
+        "why": "The large model is the teacher, and the small one learns from its answers. Check the examples before training, and test with real texts."
+      },
+      {
+        "id": "implement-advanced-fine-tuning-and-model-customization-m3",
+        "lesson": "implement-advanced-fine-tuning-and-model-customization",
+        "question": "Microsoft has named the date on which your fine-tuned model can no longer be deployed. It is in four months. What is the right plan?",
+        "answers": [
+          "Train again on a newer base model, and compare the two on your tests",
+          "Do nothing, because running deployments go on after this date",
+          "Copy the deployment to another region, where the date is no matter",
+          "Buy a reservation, because reserved models don't have to retire"
+        ],
+        "why": "After this date, calls to the model return errors. If you have kept the data, the settings and the tests, the change is routine work."
+      }
+    ]
+  },
+  "about": {
+    "title": "The exam, as Microsoft describes it",
+    "facts": [
+      [
+        "120 min",
+        "to answer the questions"
+      ],
+      [
+        "700",
+        "or more to pass"
+      ],
+      [
+        "5",
+        "skill areas, with 14 groups of skills"
+      ]
+    ],
+    "notes": [
+      "Microsoft gives no number of questions for this exam. Most of its exams have 40 to 60, so the full mock here has 50.",
+      "Microsoft doesn't say which kinds of question the exam uses. Here, one of four answers is always right.",
+      "The study guide says that the exam is mostly about finished features. It may also ask about preview features that many people use.",
+      "If you don't pass, you can try again after 24 hours. After that, the wait is 14 days each time, with at most five attempts in twelve months."
+    ],
+    "smallPrint": "Independent study aid, not from Microsoft. The skill areas and weights match Microsoft's study guide for AI-300, checked 1 January 2027. All questions here are original practice, not real exam items."
+  }
+}

@@ -4,7 +4,34 @@
   "code": "AI-300",
   "title": "Operationalizing Machine Learning and Generative AI Solutions",
   "description": "Running machine learning and generative AI in production.",
-  "type": "standard",
+  "entry": "index.html",
+  "entryLabel": "Practice",
+  "mock": [
+    {
+      "name": "Short mock",
+      "minutes": 60
+    },
+    {
+      "name": "Full mock",
+      "minutes": 120
+    }
+  ],
+  "objectives": [
+    "Set up a machine learning workspace with safe access to data and compute",
+    "Describe the platform in Bicep, and deploy it from GitHub without a saved password",
+    "Track, tune and repeat training, and register a model that can be traced",
+    "Release a new model in steps, and go back when it fails",
+    "Notice when a model no longer fits, and decide if retraining helps",
+    "Run Foundry models in production, with versions of prompts and agents",
+    "Measure quality, safety, speed and cost of a generative AI app",
+    "Improve search for RAG, and choose a method for fine-tuning"
+  ],
+  "prerequisites": [
+    "Basic knowledge of machine learning: training, testing and metrics",
+    "Reading Python and YAML",
+    "Basic knowledge of Azure, Git and GitHub Actions"
+  ],
+  "type": "interactive",
   "source": {
     "label": "Microsoft study guide for AI-300",
     "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-300",

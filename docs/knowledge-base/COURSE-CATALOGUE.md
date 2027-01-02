@@ -360,7 +360,7 @@ Every course, module and lesson in this repository, with the source of each outl
 
 ### AI-300
 
-**Operationalizing Machine Learning and Generative AI Solutions.** Running machine learning and generative AI in production.
+**Operationalizing Machine Learning and Generative AI Solutions.** Running machine learning and generative AI in production. It has its own practice page.
 
 **Design and implement an MLOps infrastructure**, 15 to 20% of the exam
 
