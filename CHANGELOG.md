@@ -10,7 +10,7 @@
 - AI-300 follows Microsoft's current documentation: Spot machines in place of low-priority ones, and versions of prompts and agents in place of prompt flow, which retires on 20 April 2027.
 
 ### Fixed
-- Corrected in AI-300: which event a model monitor sends, and when a package or a security update reaches an environment.
+- Corrected in AI-300: low-priority machines are retired, and a tuned model has an end date of its own, not that of its base model.
 
 ### After publishing
 - Import the courses again to get it. Progress, notes and review dates stay.
