@@ -1,6 +1,21 @@
 # Changelog
 
-## Not published yet: practice for AI-200
+## Not published yet: practice for AI-300
+
+### Added
+- **AI-300 has a practice page:** 88 questions, a daily five, 4 sorting drills, and a mock exam with 50 questions of its own.
+- Its 14 lessons are longer, each with a worked example. Most show code, a command or a prompt.
+
+### Changed
+- AI-300 follows Microsoft's current documentation: Spot machines in place of low-priority ones, and versions of prompts and agents in place of prompt flow, which retires on 20 April 2027.
+
+### Fixed
+- Corrected in AI-300: which event a model monitor sends, and when a package or a security update reaches an environment.
+
+### After publishing
+- Import the courses again to get it. Progress, notes and review dates stay.
+
+## 1 January 2027: practice for AI-200
 
 ### Added
 - **AI-200 has a practice page:** 86 questions, a daily five, 4 sorting drills, and a mock exam with 50 questions of its own.

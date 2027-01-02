@@ -334,6 +334,32 @@ const PUBLISHED = {
     d3: ["develop-event-and-message-based-ai-solutions", "develop-and-implement-azure-functions"],
     d4: ["implement-secure-azure-solutions", "monitor-and-troubleshoot-azure-solutions"],
   },
+  "ai-300": {
+    d1: [
+      "create-and-manage-resources-in-a-machine-learning-workspace",
+      "create-and-manage-assets-in-a-machine-learning-workspace",
+      "implement-iac-for-machine-learning",
+    ],
+    d2: [
+      "orchestrate-model-training",
+      "implement-model-registration-and-versioning",
+      "deploy-machine-learning-models-for-production-environments",
+      "monitor-and-maintain-machine-learning-models-in-production",
+    ],
+    d3: [
+      "implement-foundry-environments-and-platform-configuration",
+      "deploy-and-manage-foundation-models-for-production-workloads",
+      "implement-prompt-versioning-and-management-with-source-control",
+    ],
+    d4: [
+      "configure-evaluation-and-validation-for-generative-ai-applications-and-agents",
+      "implement-observability-for-generative-ai-applications-and-agents",
+    ],
+    d5: [
+      "optimize-retrieval-augmented-generation-rag-performance-and-accuracy",
+      "implement-advanced-fine-tuning-and-model-customization",
+    ],
+  },
 };
 for (const [slug, ids] of Object.entries(PUBLISHED))
   test(`${slug} goes from lessons only to a course with practice, and keeps all that was done in it`, async () => {
