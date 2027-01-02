@@ -23,8 +23,8 @@
 | [Tutor](USER_GUIDE.md#tutor) | Be taught with questions, in Claude | Tutor | Yes, in Claude | `e2e/study` |
 | Weak topics | See what to repeat | Revision | No | `revise` |
 | Study sessions | See when you studied | Revision | No | `revise` |
-| [Practice](USER_GUIDE.md#practice) | Questions, drills, mock exams | CCAO-F, CCDV-F, AI-901, AI-103, AI-200, AI-300 | Only to open it | `practice`, `e2e/practice`, `e2e/frame` |
-| Daily five | A short set each day | CCAO-F, CCDV-F, AI-901, AI-103, AI-200, AI-300 | Only to open it | `e2e/practice` |
+| [Practice](USER_GUIDE.md#practice) | Questions, drills, mock exams | CCAO-F, CCDV-F, AI-901, AI-103, AI-200, AI-300, AB-100 | Only to open it | `practice`, `e2e/practice`, `e2e/frame` |
+| Daily five | A short set each day | CCAO-F, CCDV-F, AI-901, AI-103, AI-200, AI-300, AB-100 | Only to open it | `e2e/practice` |
 | Undo a practice reset | Repair a slip | After a reset | No | `e2e/practice` |
 | [Learning Paths](USER_GUIDE.md#learning-paths) | Order courses | Learning Paths | Yes, to change | `e2e/study` |
 | [Udemy links](USER_GUIDE.md#udemy-links) | Follow a Udemy course beside a lesson | Overview, lesson | Yes, to change | `udemy`, choices only |
@@ -66,7 +66,7 @@ Nothing in the app was changed for this list. None of these stops you from study
 |---|---|---|
 | 1 | The menu says "Course Library", the page heading says "Library" | Small. Two names for one page |
 | 2 | "Edit" in the menu opens a page called "Organise library" | The word doesn't say where you will land |
-| 3 | Only CCAO-F, CCDV-F, AI-901, AI-103, AI-200 and AI-300 have practice questions | Weak topics in the other four certifications come only from your own ratings |
+| 3 | Only CCAO-F, CCDV-F, AI-901, AI-103, AI-200, AI-300 and AB-100 have practice questions | Weak topics in the other three certifications come only from your own ratings |
 | 4 | An exam date set in Practice fills in the study plan, but one set in the plan stays in that browser | The dashboard knows neither |
 | 5 | The lesson editor can make small quizzes, but no lesson in the packages uses one | A feature nobody meets |
 | 6 | Objectives, lesson links and courses in a path are removed at once, without a question or Undo | A slip has to be repaired by hand. Courses and categories do have Undo |

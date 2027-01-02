@@ -4,7 +4,34 @@
   "code": "AB-100",
   "title": "Agentic AI Business Solutions Architect",
   "description": "Planning, designing and deploying AI for business solutions.",
-  "type": "standard",
+  "entry": "index.html",
+  "entryLabel": "Practice",
+  "mock": [
+    {
+      "name": "Short mock",
+      "minutes": 60
+    },
+    {
+      "name": "Full mock",
+      "minutes": 120
+    }
+  ],
+  "objectives": [
+    "Decide if a process needs an agent, and if its data is ready",
+    "Choose between Microsoft Copilot, prebuilt agents, Copilot Studio and Foundry",
+    "Calculate costs, benefits and the return on an AI project",
+    "Design conversations, tools, autonomous agents and the handoff to people",
+    "Connect agents to other systems with connectors, MCP, A2A or computer use",
+    "Set up Copilot and prebuilt agents in Dynamics 365 and Microsoft 365",
+    "Test, monitor and release agents across several environments",
+    "Protect agents and data, and prove what happened"
+  ],
+  "prerequisites": [
+    "Basic knowledge of AI agents, for example from AI-103",
+    "Basic knowledge of Power Platform and Dynamics 365",
+    "Experience with business processes or IT projects"
+  ],
+  "type": "interactive",
   "source": {
     "label": "Microsoft study guide for AB-100",
     "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-100",

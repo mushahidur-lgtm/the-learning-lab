@@ -24,7 +24,7 @@ There is one account. No sign-up, no roles, no sharing.
 | Official exam guides from Anthropic (five) | Domains, weights and lesson titles of the Claude courses | Checked on 29 and 30 December 2026. Guides change |
 | Microsoft's study guides (five) | The same for the Microsoft courses. Weights are ranges | Checked on 30 December 2026 |
 | Product documentation | The lesson summaries | Features change often. No second person has checked the text |
-| The owner's own answers and ratings | Weak topics and revision | Practice answers exist for CCAO-F, CCDV-F, AI-901, AI-103, AI-200 and AI-300 only |
+| The owner's own answers and ratings | Weak topics and revision | Practice answers exist for CCAO-F, CCDV-F, AI-901, AI-103, AI-200, AI-300 and AB-100 only |
 
 The gaps between revisions (3, 7, 21, 60 and 120 days) were chosen for this site. They aren't taken from a study.
 

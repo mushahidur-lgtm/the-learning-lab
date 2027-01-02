@@ -393,7 +393,7 @@ Every course, module and lesson in this repository, with the source of each outl
 
 ### AB-100
 
-**Agentic AI Business Solutions Architect.** Planning, designing and deploying AI for business solutions.
+**Agentic AI Business Solutions Architect.** Planning, designing and deploying AI for business solutions. It has its own practice page.
 
 **Plan AI-powered business solutions**, 35 to 40% of the exam
 

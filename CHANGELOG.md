@@ -1,6 +1,21 @@
 # Changelog
 
-## Not published yet: practice for AI-300
+## Not published yet: practice for AB-100
+
+### Added
+- **AB-100 has a practice page:** 102 questions, a daily five, 4 sorting drills, and a mock exam with 50 questions of its own. Microsoft doesn't publish the length of this exam, so the time of the mock is our own choice.
+- Its 10 lessons are longer, each with a worked example.
+
+### Changed
+- AB-100 follows Microsoft's current documentation: testing agents with evaluation methods, Agent 365, identities for agents, and the three harnesses of Copilot Studio.
+
+### Fixed
+- Corrected in AB-100: a change made directly in production hides later releases, and isn't overwritten by them. Computer use copes with a changed screen better than a script does.
+
+### After publishing
+- Import the courses again to get it. Progress, notes and review dates stay.
+
+## 1 January 2027: practice for AI-300
 
 ### Added
 - **AI-300 has a practice page:** 88 questions, a daily five, 4 sorting drills, and a mock exam with 50 questions of its own.

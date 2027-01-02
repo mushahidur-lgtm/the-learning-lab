@@ -127,6 +127,18 @@ No course, module, lesson or question id changed. Courses that were already impo
 - **Requires clarification:** the length of the exam, and the name "AI hub", which the study guide uses and the page that we opened doesn't.
 - **Open:** worked examples, practice. Dynamics 365 features vary by region and licence, and were compared only in part.
 
+**Later the same day.** All 10 lessons were rewritten, each with a worked example about a decision. The companies and figures in the examples are invented.
+
+- **Settled:** "AI hub" is a place in Power Apps and Power Automate. Microsoft's pages about prompts and about document models use the name.
+- **Still open at Microsoft:** the length of the exam. The mock allows 120 minutes for 50 questions. That is our own choice, and the page says so.
+- **Corrected:** A change made directly in production isn't overwritten by the next deployment. It sits in an unmanaged layer on top and hides the deployment. A changed screen is a smaller problem for computer use than for a script. The real limits are speed, cost, credentials and hidden instructions.
+- **Added:** what doesn't travel in a solution, the methods of agent evaluation, Agent 365, identities of agents, the sign-in of user or maker, harnesses, A2A, and a calculated business case.
+- **Practice:** 102 questions, 6 to 21 for each lesson, and 50 others for the mock. The mock has 20, 18 and 12 questions for the three areas, from the middle of Microsoft's ranges. Each question names the saved page that it comes from, and a script shows that every one of the 74 points of the outline has at least one practice question.
+- **Second read:** all 152 questions and the 32 drill cards were answered again from mixed lists. Every answer agreed. In the first try, the answer list had lost three rows, so it was compared and then written again with numbers. By then, part of the key had been seen, so this read was not fully blind. Four questions then got clearer wording. The same author wrote and read them.
+- **No question depends on** points where Microsoft's pages disagree: the name Microsoft Copilot or Microsoft 365 Copilot, which harness offers reasoning models, and who gets the reviews of computer use, and whether the in-app help of finance and operations can use virtual entities. For agents that answer about data, Microsoft's tutorial shows them.
+- **Thin:** the outline asks for Power Platform Well-Architected for intelligent workloads. The address of that guide now leads to general Copilot Studio guidance, so the course applies the five pillars to an agent by itself.
+- **Open:** an independent reader, and trying the features in a real environment. Many are previews.
+
 ## Udemy Picks
 
 Not a certification course. All 23 links open and match their exam. Ratings and Personal Plan status are from 30 December 2026.

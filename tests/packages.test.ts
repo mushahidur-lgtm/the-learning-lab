@@ -360,6 +360,24 @@ const PUBLISHED = {
       "implement-advanced-fine-tuning-and-model-customization",
     ],
   },
+  "ab-100": {
+    d1: [
+      "analyze-requirements-for-ai-powered-business-solutions",
+      "design-overall-ai-strategy-for-business-solutions",
+      "evaluate-the-costs-and-benefits-of-an-ai-powered-business-solution",
+    ],
+    d2: [
+      "design-ai-and-agents-for-business-solutions",
+      "design-extensibility-of-ai-solutions",
+      "orchestrate-configuration-for-prebuilt-agents-and-apps",
+    ],
+    d3: [
+      "analyze-monitor-and-tune-ai-powered-business-solutions",
+      "manage-the-testing-of-ai-powered-business-solutions",
+      "design-the-alm-process-for-ai-powered-business-solutions",
+      "design-responsible-ai-security-governance-risk-management-and-compliance",
+    ],
+  },
 };
 for (const [slug, ids] of Object.entries(PUBLISHED))
   test(`${slug} goes from lessons only to a course with practice, and keeps all that was done in it`, async () => {
