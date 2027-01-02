@@ -10,6 +10,7 @@
 - AI-200 follows Microsoft's current documentation: the newer permission mode of the container registry, Flex Consumption for Functions, and the Microsoft OpenTelemetry Distro.
 
 ### Fixed
+- On a narrow phone, long names and wide tables in a practice page's lessons are no longer cut off. CCDV-F had this too.
 - Corrected in AI-200: how a changed secret reaches an app, how long a function may run, when Event Grid stops trying, and which languages have the change feed library.
 
 ### After publishing

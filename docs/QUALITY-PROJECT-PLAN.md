@@ -83,6 +83,6 @@ Planned on 1 January 2027, after AI-103 was published. Branch `practice-ai-200`.
   - In Container Apps, a CPU or memory rule alone always keeps one replica.
 - **Where Microsoft's own pages disagree:** whether an expired Service Bus lock counts as a delivery, whether the Python provider for App Configuration can watch all keys, whether a Cosmos DB vector policy can be replaced, and how fast a DiskANN index builds. No question depends on these.
 - **Files:** everything in `courses/certifications/microsoft-cert/ai-200/`, `older` in `courses/library.json`, tests, and the documents that say which courses have practice.
-- **Database:** nothing. **Template:** nothing.
+- **Database:** nothing. **Template:** one style line, found while checking at phone width. Long names were cut off, in CCDV-F too. So all five practice pages were built again. Their questions didn't change.
 - **Risks:** a question about roles or secrets is only fair if it names the mode or the service. Numbers change often, so questions ask for decisions, and numbers go in the explanations.
 - **Done when:** the same conditions as AI-103. Each question also names the saved page it comes from, and a script shows that every point of the outline has a question.
