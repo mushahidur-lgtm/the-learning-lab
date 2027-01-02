@@ -65,3 +65,24 @@ Planned on 1 January 2027, after AI-901 was published. Branch `practice-ai-103`.
 - **Database:** nothing. **Template:** nothing.
 - **Risks:** the exam's outline is from April 2026 and some products changed since. Where the two differ, a lesson says both. A question touches a preview feature only where Microsoft's outline names it. It then asks for the idea, and the explanation says that it's a preview.
 - **Done when:** the same conditions as AI-901. Wrong answers are believable, which AI-901 needed a second round for.
+
+## Phase 2, third course: AI-200
+
+Planned on 1 January 2027, after AI-103 was published. Branch `practice-ai-200`.
+
+- **What changes:** the nine lessons get worked examples and current facts. The course gets practice questions for each lesson, four sorting drills, and a mock exam with 50 questions of its own, short and full. Areas with more in Microsoft's outline, such as PostgreSQL and container orchestration, get more questions. Lesson and module ids stay.
+- **Wrong or out of date in the course today:**
+  - The AcrPull role works only in registries with the older permission mode. In registries with repository permissions (ABAC), the role is Container Registry Repository Reader.
+  - Long work does not rule out Azure Functions. Flex Consumption has a default limit of 30 minutes and no maximum. What is limited to 230 seconds is the answer to an HTTP request.
+  - Flex Consumption has no deployment slots, and Linux apps on the old Consumption plan must move by 30 September 2028.
+  - The change feed processor library exists for .NET and Java only. Python uses the pull model or a Functions trigger.
+  - A changed secret reaches an app differently in App Service and in Container Apps.
+  - New apps use the Microsoft OpenTelemetry Distro. The Azure Monitor distro still works for existing ones.
+  - Event Grid stops after 30 attempts or 24 hours, whichever comes first, and never retries some errors.
+  - Vector search in Azure Managed Redis does not work with the OSS clustering policy.
+  - In Container Apps, a CPU or memory rule alone always keeps one replica.
+- **Where Microsoft's own pages disagree:** whether an expired Service Bus lock counts as a delivery, whether the Python provider for App Configuration can watch all keys, whether a Cosmos DB vector policy can be replaced, and how fast a DiskANN index builds. No question depends on these.
+- **Files:** everything in `courses/certifications/microsoft-cert/ai-200/`, `older` in `courses/library.json`, tests, and the documents that say which courses have practice.
+- **Database:** nothing. **Template:** nothing.
+- **Risks:** a question about roles or secrets is only fair if it names the mode or the service. Numbers change often, so questions ask for decisions, and numbers go in the explanations.
+- **Done when:** the same conditions as AI-103. Each question also names the saved page it comes from, and a script shows that every point of the outline has a question.

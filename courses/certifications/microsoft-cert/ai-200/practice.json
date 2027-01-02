@@ -1,0 +1,1898 @@
+{
+  "intro": "This exam gives you a problem with a limit, such as cost, time or rights, and asks for the service or setting that solves it. Read a lesson, answer its questions, then watch its part of the exam fill in.",
+  "questions": [
+    {
+      "id": "implement-container-application-hosting-1",
+      "lesson": "implement-container-application-hosting",
+      "question": "A production app uses the image tag latest. After a restart, one of three instances runs newer code than the others. What prevents this?",
+      "answers": [
+        "Deploy a unique tag for each build",
+        "Restart all three instances together",
+        "Lock the tag latest after each push",
+        "Pull the image again every night"
+      ],
+      "why": "A moving tag can point to other code at each pull. A unique tag, such as the commit ID, always means the same image. Locking latest would stop the next push."
+    },
+    {
+      "id": "implement-container-application-hosting-2",
+      "lesson": "implement-container-application-hosting",
+      "question": "A developer has no Docker on their laptop. They need an image in the registry from the code in their folder. What is the simplest way?",
+      "answers": [
+        "Run az acr build in that folder",
+        "Create a virtual machine with Docker for builds",
+        "Set up a task that starts on every commit",
+        "Import a public image, then add the code"
+      ],
+      "why": "The quick task sends the folder to Azure, builds there and pushes the image. A task on commits also works, but needs a repository and more setup."
+    },
+    {
+      "id": "implement-container-application-hosting-3",
+      "lesson": "implement-container-application-hosting",
+      "question": "A security fix appears in the base image that 30 app images use. Nobody changes the apps' code. How are the 30 images rebuilt without handwork?",
+      "answers": [
+        "ACR Tasks that start on a base image update",
+        "ACR Tasks that start on each new code commit",
+        "A webhook that restarts the 30 apps",
+        "A lock on the 30 images"
+      ],
+      "why": "The task knows which base image each app image uses and builds again when it changes. With no commit, a commit trigger stays quiet, and a restart runs the old image."
+    },
+    {
+      "id": "implement-container-application-hosting-4",
+      "lesson": "implement-container-application-hosting",
+      "question": "Before an image goes to the registry, it must be built, started and tested in the cloud, all in one run. What fits?",
+      "answers": [
+        "A multi-step task, described in a YAML file",
+        "Three quick builds, started one after the other",
+        "A base image trigger on the finished image",
+        "A deployment slot for the registry"
+      ],
+      "why": "A task file lists steps that build, run and push, and can stop when a test fails. Quick builds only build and push."
+    },
+    {
+      "id": "implement-container-application-hosting-5",
+      "lesson": "implement-container-application-hosting",
+      "question": "A registry uses the mode with ABAC repository permissions. A web app's identity has the role AcrPull, but the pull is refused. What should you do?",
+      "answers": [
+        "Assign Container Registry Repository Reader",
+        "Assign AcrPull again, for that one repository",
+        "Assign Reader on the resource group",
+        "Assign AcrPush, which includes pulling"
+      ],
+      "why": "This mode ignores the older roles AcrPull and AcrPush. Reader shows the registry itself here, but not its images."
+    },
+    {
+      "id": "implement-container-application-hosting-6",
+      "lesson": "implement-container-application-hosting",
+      "question": "A container works on a laptop and listens on port 8000. In App Service it starts, but every request fails. What do you check first?",
+      "answers": [
+        "That WEBSITES_PORT is set to 8000",
+        "That the plan has enough memory",
+        "That the image tag is unique",
+        "That persistent storage is on"
+      ],
+      "why": "App Service expects port 80 unless it is told otherwise. The container runs, but requests go to the wrong port."
+    },
+    {
+      "id": "implement-container-application-hosting-7",
+      "lesson": "implement-container-application-hosting",
+      "question": "A web app needs a database password. It must not be readable in the app's settings, and the code should read it like any other setting. What fits?",
+      "answers": [
+        "An app setting with a Key Vault reference",
+        "An environment variable in the Dockerfile",
+        "An app setting that is marked as a slot setting",
+        "A file with the password in the /home folder"
+      ],
+      "why": "App Service reads the secret with the app's identity and hands it over as an environment variable. A slot setting only stays with its slot, and a password in an image can be read by everybody who can pull it."
+    },
+    {
+      "id": "implement-container-application-hosting-8",
+      "lesson": "implement-container-application-hosting",
+      "question": "A new version must be tested in Azure and then go live with no downtime. If it fails, the old version must be back within a minute. What fits?",
+      "answers": [
+        "Deploy to a staging slot and swap",
+        "Deploy to production at night",
+        "Scale out, then deploy to production",
+        "Stop the app, deploy, and start it"
+      ],
+      "why": "The swap warms up the new version first. Swapping again brings the old one back. Scaling out adds instances, but keeps no old version."
+    },
+    {
+      "id": "implement-container-application-hosting-9",
+      "lesson": "implement-container-application-hosting",
+      "question": "The staging slot uses a test database. After a swap, production suddenly uses the test database too. What was forgotten?",
+      "answers": [
+        "Marking the connection as a slot setting",
+        "Warming up the staging slot before the swap",
+        "Giving production a Key Vault reference",
+        "Swapping the two slots a second time"
+      ],
+      "why": "Normal settings move with the app. A slot setting stays where it is. Swapping again hides the problem until next time."
+    },
+    {
+      "id": "implement-container-orchestrated-solutions-1",
+      "lesson": "implement-container-orchestrated-solutions",
+      "question": "A team changes an app's image in Container Apps. Ten percent of the users should get the new version for a week. What do they need?",
+      "answers": [
+        "Multiple revision mode with a traffic split",
+        "Single revision mode with two replicas",
+        "A second environment with its own ingress",
+        "A scale rule with a limit of ten percent"
+      ],
+      "why": "Two revisions stay active, and traffic weights divide the requests. In single mode, all traffic moves as soon as the new revision is ready."
+    },
+    {
+      "id": "implement-container-orchestrated-solutions-2",
+      "lesson": "implement-container-orchestrated-solutions",
+      "question": "Which change to a container app creates a new revision?",
+      "answers": [
+        "A different number of maximum replicas",
+        "A new value for a secret",
+        "Turning ingress on for the app",
+        "A new split of traffic between two revisions"
+      ],
+      "why": "Scale rules belong to the template, so they make a revision. Secrets, ingress and traffic belong to the whole app."
+    },
+    {
+      "id": "implement-container-orchestrated-solutions-3",
+      "lesson": "implement-container-orchestrated-solutions",
+      "question": "Testers want to open a new revision at a fixed address, while customers stay on the old one. What fits?",
+      "answers": [
+        "A label on the new revision",
+        "A traffic weight of 50 for each",
+        "Internal ingress for the app",
+        "A custom domain for the environment"
+      ],
+      "why": "A label gives one revision its own address, whatever the traffic split is. Equal weights would send customers to it too."
+    },
+    {
+      "id": "implement-container-orchestrated-solutions-4",
+      "lesson": "implement-container-orchestrated-solutions",
+      "question": "Several container apps must call each other on a private network and share one place for logs. What do they need in common?",
+      "answers": [
+        "The same environment",
+        "The same revision name",
+        "The same user-assigned identity",
+        "The same container registry"
+      ],
+      "why": "The environment is the border for the network and the logs. An identity gives rights, not a network."
+    },
+    {
+      "id": "implement-container-orchestrated-solutions-5",
+      "lesson": "implement-container-orchestrated-solutions",
+      "question": "A worker reads a Service Bus queue that is empty most of the day. It should cost nothing when idle and grow with the queue. Which scale setup fits?",
+      "answers": [
+        "Queue length rule, at least 0 replicas",
+        "CPU rule at 70 percent, at least 0 replicas",
+        "HTTP rule, at least 0 replicas",
+        "Queue length rule, at least 1 replica"
+      ],
+      "why": "The queue can be measured while no replica runs, so it can wake the app. A CPU rule alone never goes to zero, and nobody sends this worker HTTP requests."
+    },
+    {
+      "id": "implement-container-orchestrated-solutions-6",
+      "lesson": "implement-container-orchestrated-solutions",
+      "question": "A container app has no ingress, no scale rule and no minimum number of replicas. It ran after deployment, and now it has stopped for good. Why?",
+      "answers": [
+        "It went to zero, and nothing can wake it",
+        "Its revision passed the limit of 100 versions",
+        "Apps without ingress are removed after an hour",
+        "Its probes need an address on the internet"
+      ],
+      "why": "The default rule reacts to HTTP requests, which can't arrive without ingress. Add a rule for the real source of work, or keep one replica."
+    },
+    {
+      "id": "implement-container-orchestrated-solutions-7",
+      "lesson": "implement-container-orchestrated-solutions",
+      "question": "A report runs for 20 minutes every night and then ends. Which part of Container Apps is made for this?",
+      "answers": [
+        "A scheduled job",
+        "An app with one fixed replica",
+        "An app with an HTTP scale rule",
+        "An event-driven job on a queue"
+      ],
+      "why": "A job starts, does its work and stops. An app is meant to keep running and would pay for idle hours."
+    },
+    {
+      "id": "implement-container-orchestrated-solutions-8",
+      "lesson": "implement-container-orchestrated-solutions",
+      "question": "In AKS, a Deployment runs three healthy pods with the label app: api. Its Service selects app: web. What do callers see?",
+      "answers": [
+        "No answer, as the Service has no endpoints",
+        "Answers from one pod, since only one is matched",
+        "A few failed calls, until the pods restart",
+        "Normal answers, because both are in one namespace"
+      ],
+      "why": "A Service finds pods only by labels. With no match, its list of endpoints is empty. The pods themselves are fine, so nothing restarts."
+    },
+    {
+      "id": "implement-container-orchestrated-solutions-9",
+      "lesson": "implement-container-orchestrated-solutions",
+      "question": "A model server needs 40 seconds to load. During every rollout in AKS, some requests fail in that time. Which setting helps most?",
+      "answers": [
+        "A readiness probe on the container",
+        "A liveness probe with a short interval",
+        "A higher memory limit for the container",
+        "A Service of type LoadBalancer"
+      ],
+      "why": "A pod gets no traffic until its readiness probe succeeds. A strict liveness probe would make it worse, because it restarts a server that is still loading."
+    },
+    {
+      "id": "implement-container-orchestrated-solutions-10",
+      "lesson": "implement-container-orchestrated-solutions",
+      "question": "A new pod in AKS stays Pending for ten minutes. What is the most likely cause?",
+      "answers": [
+        "No node has enough free CPU or memory for it",
+        "The app stops with an error when it starts",
+        "The image name has a spelling mistake",
+        "The Service points to a port that is not open"
+      ],
+      "why": "Pending means that the pod has no node yet. A wrong image or a crashing app shows up after it has been placed."
+    },
+    {
+      "id": "implement-container-orchestrated-solutions-11",
+      "lesson": "implement-container-orchestrated-solutions",
+      "question": "A container in AKS is ended again and again with the reason OOMKilled. CPU use is low. What should you look at?",
+      "answers": [
+        "The memory limit and how much the app really uses",
+        "The CPU limit and how the app uses its threads",
+        "The pull rights of the kubelet identity",
+        "The labels that the Service uses"
+      ],
+      "why": "The kernel ends a container that goes over its memory limit. Too much CPU only slows it down."
+    },
+    {
+      "id": "implement-container-orchestrated-solutions-12",
+      "lesson": "implement-container-orchestrated-solutions",
+      "question": "A container app's new revision is degraded. You want to know whether the platform stopped it because of a failed probe. Where do you look?",
+      "answers": [
+        "In the system logs",
+        "In the console logs",
+        "In the registry's task logs",
+        "In the traffic settings"
+      ],
+      "why": "System logs hold what the platform did, such as failed probes and restarts. Console logs hold only what the app itself printed."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-1",
+      "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+      "question": "An app knows the ID and the partition key of the item it needs. Which call costs the fewest RUs?",
+      "answers": [
+        "read_item with both values",
+        "query_items with a filter on both values",
+        "query_items with a filter on the ID only",
+        "query_items with TOP 1 and both values"
+      ],
+      "why": "A point read is the cheapest read. A query that filters on ID and partition key is still a query and costs more."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-2",
+      "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+      "question": "A query in Python puts a user's search word into the SQL text with an f-string. What is the better way?",
+      "answers": [
+        "Pass the word in the parameters list",
+        "Put the word between two sets of quotes",
+        "Read all items and compare them in Python",
+        "Turn on queries across all partitions"
+      ],
+      "why": "Parameters keep the input apart from the query, so that it can't change the query. Extra quotes can be broken by the input."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-3",
+      "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+      "question": "A chat app stores messages and nearly always loads them for one conversation. Which partition key fits?",
+      "answers": [
+        "The conversation ID",
+        "The date of the message",
+        "The language of the chat",
+        "The role: user or assistant"
+      ],
+      "why": "It has many values and appears in the main query, so each load stays in one partition. With a date, all of today's writes hit the same partition."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-4",
+      "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+      "question": "A container takes many writes. Items have 60 properties, but queries filter on only three. How do you make the writes cheaper?",
+      "answers": [
+        "Leave unused paths out of the index",
+        "Add a composite index on the three",
+        "Use strong consistency for the writes",
+        "Choose a smaller page size for queries"
+      ],
+      "why": "By default every property is indexed, and each one costs something on every write. A composite index adds to the work."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-5",
+      "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+      "question": "A query sorts by category and then by price. It fails without a certain index. Which one?",
+      "answers": [
+        "A composite index on both, in that order",
+        "A range index on the property price only",
+        "Two separate indexes, one for each property",
+        "A vector index on category and price"
+      ],
+      "why": "Sorting by two or more properties needs a composite index with the same order. Two single indexes don't make one."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-6",
+      "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+      "question": "An account uses strong consistency. A page with product texts is read often, and a short delay after changes is fine. What halves the cost of these reads?",
+      "answers": [
+        "Ask for eventual consistency on those reads",
+        "Ask for bounded staleness on those reads",
+        "Add the product texts to the index",
+        "Add a second region for the reads"
+      ],
+      "why": "Strong and bounded staleness read two copies and cost about twice as much. A request may ask for less than the account's level, never for more."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-7",
+      "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+      "question": "Ten million chunks with 1,536 dimensions must be searched quickly. Results may be approximate. Which vector index fits?",
+      "answers": [
+        "diskANN",
+        "flat",
+        "quantizedFlat",
+        "A composite index"
+      ],
+      "why": "diskANN is made for large sets. flat allows at most 505 dimensions, and quantizedFlat still compares with every vector it has to look at."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-8",
+      "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+      "question": "A vector search works but costs many RUs. The query sorts by VectorDistance and returns every item. What do you add first?",
+      "answers": [
+        "TOP with the number of results you need",
+        "A second VectorDistance with another measure",
+        "A higher consistency level for the query",
+        "An ORDER BY on the item's date"
+      ],
+      "why": "Without TOP, the search tries to return far more than needed. Microsoft says to use it always."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-9",
+      "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+      "question": "A Python service must make a new embedding whenever a text in Cosmos DB changes. Which way needs the least code of your own?",
+      "answers": [
+        "A function with a Cosmos DB trigger",
+        "The change feed processor library",
+        "A timer that reads all items each hour",
+        "The pull model with your own bookmarks"
+      ],
+      "why": "The trigger uses the change feed and keeps its place for you. The processor library is for .NET and Java only, and with the pull model you save the position yourself."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-10",
+      "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+      "question": "A search index is kept up to date from the change feed in its usual mode. Deleted items stay in the index. What solves it?",
+      "answers": [
+        "Mark items as deleted, and remove them later",
+        "Use a second lease container for deletions",
+        "Read the change feed from the beginning again",
+        "Set strong consistency on the container"
+      ],
+      "why": "This mode shows new and changed items, not deletions. A flag such as deleted is a change, so the feed shows it. A time to live can then remove the item."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-1",
+      "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "question": "An app signs in to PostgreSQL with a Microsoft Entra token. It works after each start, and the next day new connections fail. What is missing?",
+      "answers": [
+        "Getting a new token before the old one ends",
+        "Turning on the vector extension again",
+        "Adding the app's address to the firewall daily",
+        "Raising the number of allowed connections"
+      ],
+      "why": "The token takes the place of the password and has a limited life. The app must ask for a new one in time."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-2",
+      "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "question": "A Python app inserts rows with psycopg. No error appears, but the rows aren't there afterwards. What was most likely forgotten?",
+      "answers": [
+        "commit on the connection",
+        "fetchall on the cursor",
+        "An index on the table",
+        "CREATE EXTENSION in the database"
+      ],
+      "why": "The insert is part of a transaction. Without a commit, it is undone when the connection closes. fetchall only reads results."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-3",
+      "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "question": "The extension vector is allowed on the server, but CREATE TABLE with a vector column fails in one database. In another it works. What do you do?",
+      "answers": [
+        "Run CREATE EXTENSION vector in that database",
+        "Add vector to azure.extensions a second time",
+        "Move the table to the database that works",
+        "Change the server to Memory Optimized"
+      ],
+      "why": "Allowing the extension is for the server. Creating it is done once in each database."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-4",
+      "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "question": "A table has a column embedding of type vector, with no number. Creating an HNSW index fails. What should change?",
+      "answers": [
+        "The type should be vector(1536), as the model returns",
+        "The type should be jsonb, which any index can use",
+        "The index should be IVFFlat, which needs no size",
+        "The table should be empty before the index is made"
+      ],
+      "why": "To be indexed, a vector column needs its number of dimensions. That holds for IVFFlat too."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-5",
+      "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "question": "Tickets have a fixed customer, a date and a status, and also extra fields that differ for each product. Which design fits?",
+      "answers": [
+        "Typed columns, and one jsonb column for the extras",
+        "One jsonb column for everything, with no others",
+        "Typed columns, with a new one for each extra field",
+        "One text column that holds all values as a list"
+      ],
+      "why": "Typed columns are checked and easy to index. jsonb takes what changes from product to product."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-6",
+      "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "question": "An index was made with vector_l2_ops. The query sorts by embedding <=> the question. EXPLAIN shows that the whole table is read. What is the cause?",
+      "answers": [
+        "The index is for another distance than the query",
+        "The index needs an ANALYZE after every query",
+        "The query needs a higher value for ef_search",
+        "The LIMIT is too small for an index to be used"
+      ],
+      "why": "<=> is cosine distance and needs vector_cosine_ops. vector_l2_ops belongs to <->."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-7",
+      "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "question": "A search with an IVFFlat index is fast, but often misses rows that are clearly the closest. What do you try first?",
+      "answers": [
+        "A higher value for probes",
+        "A lower value for LIMIT",
+        "More connections in the pool",
+        "A B-tree index on the vectors"
+      ],
+      "why": "Probes is the number of lists that are searched. More lists find more of the right rows and take a little longer."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-8",
+      "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "question": "The embeddings all have length 1. The team wants to make the distance as cheap as possible to compute, with the same order of results. Which operator fits?",
+      "answers": [
+        "<#>, the negative inner product",
+        "<=>, the cosine distance",
+        "<->, the Euclidean distance",
+        "<+>, the taxicab distance (L1)"
+      ],
+      "why": "For vectors of length 1, inner product gives the same order as cosine and is the fastest. The index must then use vector_ip_ops."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-9",
+      "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "question": "A server for vector search has free CPU, but reads from disk all the time because the index doesn't fit in memory. What helps most?",
+      "answers": [
+        "A Memory Optimized size",
+        "A Burstable size with more CPU credits",
+        "A lower value for maintenance_work_mem",
+        "A second index with the same settings"
+      ],
+      "why": "The index should fit in memory. A second index needs even more of it, and maintenance_work_mem is for building, not for searching."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-10",
+      "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "question": "A Burstable server runs vector searches all day. In the afternoon it becomes very slow each time. Why?",
+      "answers": [
+        "Its CPU credits are used up",
+        "Its tokens from Entra have ended",
+        "Its index was built before loading",
+        "Its disk shrinks when it is idle"
+      ],
+      "why": "Burstable saves credits while it is quiet and spends them under load. Steady work needs General Purpose or Memory Optimized."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-11",
+      "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "question": "An assistant answers from contracts in PostgreSQL. Each user may see only their own company's. Where should this limit be?",
+      "answers": [
+        "In the WHERE clause, with the company of the signed-in user",
+        "In the prompt, with a rule to ignore other companies",
+        "In the app, which hides other companies' text after the answer",
+        "In the question, where the user types the company's name"
+      ],
+      "why": "What the query doesn't return can't reach the model. A prompt is no lock, and a user could type another company's name."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-12",
+      "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "question": "A help desk stores old tickets with their embeddings. A new ticket should bring up similar ones, whatever words people use. What does the app do with the new text?",
+      "answers": [
+        "Embed it with the same model, and sort by distance",
+        "Embed it with a newer model, and sort by distance",
+        "Search for its words with LIKE, and sort by date",
+        "Ask the chat model to guess the ticket numbers"
+      ],
+      "why": "Vectors can only be compared if they come from the same model. LIKE finds the same letters, not the same meaning."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-13",
+      "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "question": "Hundreds of short function calls each open their own connection. PostgreSQL spends its time on connecting. What fits best?",
+      "answers": [
+        "Connect through PgBouncer on port 6432",
+        "Raise max_connections as far as it goes",
+        "Keep one transaction open in each function",
+        "Give each function its own database user"
+      ],
+      "why": "The pool keeps connections open and lends them out. Each PostgreSQL connection costs memory, so a higher limit makes things worse in the end."
+    },
+    {
+      "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-14",
+      "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "question": "Through PgBouncer in transaction mode, an app runs SET hnsw.ef_search = 100, and later its query. Sometimes the setting has no effect. What is right?",
+      "answers": [
+        "SET LOCAL in the same transaction as the query",
+        "SET twice, before and after the query",
+        "SET in a separate connection on port 5432",
+        "SET in a start-up script that runs on the server"
+      ],
+      "why": "In this mode, each transaction may get another connection. Inside one transaction, the setting and the query stay together."
+    },
+    {
+      "id": "integrate-azure-managed-redis-in-ai-solutions-1",
+      "lesson": "integrate-azure-managed-redis-in-ai-solutions",
+      "question": "An app changes a price in the database and uses cache-aside. In which order should it work?",
+      "answers": [
+        "Write to the database, then delete the key",
+        "Delete the key, then write to the database",
+        "Write the cache, and the database at night",
+        "Write to the database, and leave the key"
+      ],
+      "why": "If the key goes first, a reader can fetch the old price and store it again before the write is done."
+    },
+    {
+      "id": "integrate-azure-managed-redis-in-ai-solutions-2",
+      "lesson": "integrate-azure-managed-redis-in-ai-solutions",
+      "question": "Redis is full, and new writes fail. The team finds that no key has an expiry time. Why does the default rule not make room?",
+      "answers": [
+        "It removes only keys that have a TTL",
+        "It removes only keys that were never read",
+        "It waits until half of the memory is free",
+        "It works only on instances without modules"
+      ],
+      "why": "The default is volatile-lru. Without any TTL, there is nothing it may remove. Setting a TTL on cached data solves it."
+    },
+    {
+      "id": "integrate-azure-managed-redis-in-ai-solutions-3",
+      "lesson": "integrate-azure-managed-redis-in-ai-solutions",
+      "question": "Opening hours change a few times a year. They are read thousands of times a day, and a wrong value annoys customers. Which plan fits?",
+      "answers": [
+        "A TTL of a day, and delete the key after an edit",
+        "A TTL of a day, and wait until it runs out",
+        "No TTL, and restart the cache after an edit",
+        "No cache, and read the database each time"
+      ],
+      "why": "Deleting the key shows the change at once. The TTL is a safety net, in case the deletion is missed."
+    },
+    {
+      "id": "integrate-azure-managed-redis-in-ai-solutions-4",
+      "lesson": "integrate-azure-managed-redis-in-ai-solutions",
+      "question": "A cache goes down for five minutes. Which behaviour shows that the app was built well?",
+      "answers": [
+        "It is slower, but answers from the database",
+        "It shows an error until the cache is back",
+        "It keeps new data in the cache's backup",
+        "It answers with the last value it can guess"
+      ],
+      "why": "A cache is a copy. The database has the truth, so the app must be able to go on without the cache."
+    },
+    {
+      "id": "integrate-azure-managed-redis-in-ai-solutions-5",
+      "lesson": "integrate-azure-managed-redis-in-ai-solutions",
+      "question": "A semantic cache sometimes gives the answer for returning shoes to people who ask about exchanging shoes. What should change first?",
+      "answers": [
+        "A smaller distance threshold",
+        "A larger distance threshold",
+        "A longer TTL for the answers",
+        "An embedding with fewer dimensions"
+      ],
+      "why": "The threshold says how far apart two questions may be. Smaller is stricter. A larger one would mix up even more questions."
+    },
+    {
+      "id": "integrate-azure-managed-redis-in-ai-solutions-6",
+      "lesson": "integrate-azure-managed-redis-in-ai-solutions",
+      "question": "A team wants vector search on Redis 7.4. Their instance was created without modules. What do they have to do?",
+      "answers": [
+        "Create a new instance with RediSearch",
+        "Add RediSearch in the instance's settings",
+        "Scale the instance to a larger size",
+        "Change the embedding model in use"
+      ],
+      "why": "With this version, modules are chosen when the instance is created and can't be added later."
+    },
+    {
+      "id": "integrate-azure-managed-redis-in-ai-solutions-7",
+      "lesson": "integrate-azure-managed-redis-in-ai-solutions",
+      "question": "A Redis index holds five million vectors. Each search must take a few milliseconds, and a rare miss is fine. Which index type fits?",
+      "answers": [
+        "HNSW",
+        "FLAT",
+        "A sorted set",
+        "A hash for each group"
+      ],
+      "why": "HNSW looks at a small part of the vectors. FLAT compares with all five million, which is exact but slow."
+    },
+    {
+      "id": "develop-event-and-message-based-ai-solutions-1",
+      "lesson": "develop-event-and-message-based-ai-solutions",
+      "question": "One message about a new order must reach billing, stock and shipping. Each works at its own speed. What fits?",
+      "answers": [
+        "A topic with three subscriptions",
+        "A queue with three consumers",
+        "A queue with three sessions",
+        "An event with three retries for each team"
+      ],
+      "why": "Each subscription gets its own copy and keeps it until it's done. In a queue, only one of the three would get the message."
+    },
+    {
+      "id": "develop-event-and-message-based-ai-solutions-2",
+      "lesson": "develop-event-and-message-based-ai-solutions",
+      "question": "A worker takes a message in peek-lock mode and crashes halfway. What happens to the message?",
+      "answers": [
+        "It comes back when the lock ends",
+        "It is lost with the worker",
+        "It goes to the dead-letter queue at once",
+        "It stays locked until an admin frees it"
+      ],
+      "why": "The message was never completed. In receive-and-delete mode, it would have been lost."
+    },
+    {
+      "id": "develop-event-and-message-based-ai-solutions-3",
+      "lesson": "develop-event-and-message-based-ai-solutions",
+      "question": "A model needs eight minutes for each file. The queue's lock lasts five minutes, and files are processed twice. What solves the cause?",
+      "answers": [
+        "Renew the lock while the work goes on",
+        "Set the lock to eight minutes or more",
+        "Use receive-and-delete for these files",
+        "Lower the maximum number of deliveries"
+      ],
+      "why": "Five minutes is the longest lock, so long work has to renew it. Receive-and-delete would lose a file in a crash."
+    },
+    {
+      "id": "develop-event-and-message-based-ai-solutions-4",
+      "lesson": "develop-event-and-message-based-ai-solutions",
+      "question": "A message has a damaged attachment, and every try will fail. The worker notices this on the first try. What is best?",
+      "answers": [
+        "Send it to the dead-letter queue, with a reason",
+        "Abandon it, so that it can be tried again",
+        "Complete it, and write the error to the log",
+        "Let the lock run out, so that others can try"
+      ],
+      "why": "Trying again can't help, so the worker sets it aside itself. Then a person can see and repair it. Completing it would hide the problem."
+    },
+    {
+      "id": "develop-event-and-message-based-ai-solutions-5",
+      "lesson": "develop-event-and-message-based-ai-solutions",
+      "question": "Customers report orders that never arrived. The queue is empty, and no error is shown. What should you look at first?",
+      "answers": [
+        "The dead-letter queue",
+        "The list of scheduled messages",
+        "The size of the namespace",
+        "The filters of the queue"
+      ],
+      "why": "After too many failed deliveries, messages move there and wait. Nobody is told, unless you set an alert."
+    },
+    {
+      "id": "develop-event-and-message-based-ai-solutions-6",
+      "lesson": "develop-event-and-message-based-ai-solutions",
+      "question": "After a network error, a sender isn't sure whether its message arrived, and sends it again. How can the queue drop the second one?",
+      "answers": [
+        "Duplicate detection with a fixed MessageId",
+        "Duplicate detection with a new ID for each try",
+        "Sessions with one session for each try",
+        "A shorter lifetime for each message"
+      ],
+      "why": "The queue compares the MessageId with those it has seen lately. So the ID must come from the business case, such as the order number."
+    },
+    {
+      "id": "develop-event-and-message-based-ai-solutions-7",
+      "lesson": "develop-event-and-message-based-ai-solutions",
+      "question": "Steps of one booking must be processed in order. Different bookings can run side by side. What fits?",
+      "answers": [
+        "Sessions, with the booking as session ID",
+        "One consumer for the whole queue",
+        "A topic with a subscription for each step",
+        "A lock of five minutes on each message"
+      ],
+      "why": "Messages of one session stay in order with one receiver. A single consumer keeps the order too, but nothing runs side by side."
+    },
+    {
+      "id": "develop-event-and-message-based-ai-solutions-8",
+      "lesson": "develop-event-and-message-based-ai-solutions",
+      "question": "A handler should run only for PNG files that land in the container drawings. How do you set up the Event Grid subscription?",
+      "answers": [
+        "Filter the subject by its start and its end",
+        "Filter the event type by the word PNG",
+        "Let all events through and check in the code",
+        "Make a custom topic for each type of file"
+      ],
+      "why": "The subject holds the container and the file name. So the start picks the container, and the end picks .png. Checking in code works, but pays for needless calls."
+    },
+    {
+      "id": "develop-event-and-message-based-ai-solutions-9",
+      "lesson": "develop-event-and-message-based-ai-solutions",
+      "question": "An endpoint was down for two days. Afterwards, events from that time are missing, with no trace of them. What should have been set up?",
+      "answers": [
+        "A dead-letter location in storage",
+        "A second event type for failures",
+        "A longer time-to-live, such as seven days",
+        "A subject filter on the subscription"
+      ],
+      "why": "Event Grid stops after 24 hours at most, and then drops the event. With a dead-letter location, it is saved there."
+    },
+    {
+      "id": "develop-event-and-message-based-ai-solutions-10",
+      "lesson": "develop-event-and-message-based-ai-solutions",
+      "question": "Your own app wants to tell other teams when a model has been trained. Later, more teams may listen. What should it use?",
+      "answers": [
+        "A custom topic in Event Grid",
+        "A system topic for its storage account",
+        "A queue with one message for each team",
+        "An HTTP call to each team's service"
+      ],
+      "why": "The app sends one event, and new listeners only add a subscription. With a queue or calls, the sender must know every team."
+    },
+    {
+      "id": "develop-and-implement-azure-functions-1",
+      "lesson": "develop-and-implement-azure-functions",
+      "question": "A function should run when a message arrives in a queue, read one customer from Cosmos DB and save a file. How many triggers does it have?",
+      "answers": [
+        "One: the queue. The other two are bindings",
+        "Two: the queue and the Cosmos DB item",
+        "Three, one for each of the services it uses",
+        "None: the code asks the queue for messages"
+      ],
+      "why": "A function has exactly one trigger. Reading the customer is an input binding, and saving the file is an output binding."
+    },
+    {
+      "id": "develop-and-implement-azure-functions-2",
+      "lesson": "develop-and-implement-azure-functions",
+      "question": "An HTTP function calls a model that needs six minutes. Callers get an error after about four. What is the right change?",
+      "answers": [
+        "Answer 202 at once, and do the work from a queue",
+        "Raise functionTimeout in host.json to ten minutes",
+        "Move the function to a Premium plan with more CPU",
+        "Add always ready instances to the function app"
+      ],
+      "why": "An HTTP call must be answered within 230 seconds on every plan. functionTimeout can't change that, and neither can more instances."
+    },
+    {
+      "id": "develop-and-implement-azure-functions-3",
+      "lesson": "develop-and-implement-azure-functions",
+      "question": "A public web page's own users must call an API that is built with Functions, and each user may see only their data. What is right?",
+      "answers": [
+        "Sign users in, and check who is calling",
+        "Use level function, with one key for the page",
+        "Use level admin, with the master key",
+        "Use level anonymous, with a secret route"
+      ],
+      "why": "A key shows that a caller has the key, not who it is. In a public page, everybody can read it."
+    },
+    {
+      "id": "develop-and-implement-azure-functions-4",
+      "lesson": "develop-and-implement-azure-functions",
+      "question": "A process has five steps. One waits up to three days for an approval. If a step fails, it should go on from there. What fits?",
+      "answers": [
+        "Durable Functions",
+        "One function with a very long timeout",
+        "Five functions that call each other by HTTP",
+        "A timer that starts all five steps each hour"
+      ],
+      "why": "Durable Functions saves the state after each step, and can wait for days without running. A single function would lose its place in a crash."
+    },
+    {
+      "id": "develop-and-implement-azure-functions-5",
+      "lesson": "develop-and-implement-azure-functions",
+      "question": "A new serverless Python API must reach a database in a virtual network, cost little at night, and avoid slow first calls in the day. Which plan fits?",
+      "answers": [
+        "Flex Consumption with always ready instances",
+        "The older Consumption plan on Linux",
+        "A Dedicated plan that is always on",
+        "The older Consumption plan on Windows"
+      ],
+      "why": "Flex Consumption reaches virtual networks, scales on demand and can keep instances ready. The older Consumption plan has neither."
+    },
+    {
+      "id": "develop-and-implement-azure-functions-6",
+      "lesson": "develop-and-implement-azure-functions",
+      "question": "A team uses slots for its function app and wants to move to Flex Consumption. What must they plan for?",
+      "answers": [
+        "Another way to update without downtime",
+        "Another language for their functions",
+        "A limit of ten minutes for each run",
+        "A master key for each new version"
+      ],
+      "why": "Flex Consumption has no deployment slots. It has its own update strategies."
+    },
+    {
+      "id": "develop-and-implement-azure-functions-7",
+      "lesson": "develop-and-implement-azure-functions",
+      "question": "A function works on a laptop. In Azure it can't find the setting SEARCH_URL. What is the likely reason?",
+      "answers": [
+        "The setting is only in local.settings.json",
+        "The setting is only in host.json on Azure",
+        "The name of a setting can't have capitals",
+        "The function needs an input binding for it"
+      ],
+      "why": "local.settings.json stays on the computer. In Azure, the value must be an app setting of the function app."
+    },
+    {
+      "id": "develop-and-implement-azure-functions-8",
+      "lesson": "develop-and-implement-azure-functions",
+      "question": "A function app should read Service Bus with its managed identity, and no connection string may be stored. What do you set?",
+      "answers": [
+        "<name>__fullyQualifiedNamespace, and a role for the identity",
+        "<name> with the connection string, and a lock on the setting",
+        "AzureWebJobsStorage, with the address of the Service Bus queue",
+        "<name>__masterKey, with the key from the function app"
+      ],
+      "why": "The setting holds only the address of the namespace. The identity needs a data role, such as receiver, on Service Bus."
+    },
+    {
+      "id": "implement-secure-azure-solutions-1",
+      "lesson": "implement-secure-azure-solutions",
+      "question": "An app only has to read the values of secrets in Key Vault. The vault uses Azure roles. Which role fits?",
+      "answers": [
+        "Key Vault Secrets User",
+        "Key Vault Reader",
+        "Key Vault Secrets Officer",
+        "Key Vault Administrator"
+      ],
+      "why": "Reader sees the names and not the values. Officer and Administrator can also change secrets, which the app doesn't need."
+    },
+    {
+      "id": "implement-secure-azure-solutions-2",
+      "lesson": "implement-secure-azure-solutions",
+      "question": "The same Python code must read a secret on a laptop and in Azure, with no password in the code or the settings. What fits?",
+      "answers": [
+        "DefaultAzureCredential",
+        "A connection string in App Configuration",
+        "A client secret in an environment variable",
+        "The vault's access key in the code"
+      ],
+      "why": "On the laptop it uses the developer's sign-in, and in Azure the managed identity. A client secret is a password again."
+    },
+    {
+      "id": "implement-secure-azure-solutions-3",
+      "lesson": "implement-secure-azure-solutions",
+      "question": "An app asks Key Vault for the same secret on every request. At noon, some calls fail with error 429. What is the best change?",
+      "answers": [
+        "Keep the secret in memory, and read it again if it fails",
+        "Write the secret to a file on disk, and read that instead",
+        "Put the secret into the image, so that no call is needed",
+        "Ask for the secret twice, and use the faster answer"
+      ],
+      "why": "429 means too many requests. Microsoft advises caching in memory and reading again when the value stops working."
+    },
+    {
+      "id": "implement-secure-azure-solutions-4",
+      "lesson": "implement-secure-azure-solutions",
+      "question": "An API has two valid keys. How do you rotate them without an outage?",
+      "answers": [
+        "Renew the unused key, store it, and change over",
+        "Renew both keys at the same moment, at night",
+        "Renew the key in use, then store the other one",
+        "Delete both keys, and create two new ones"
+      ],
+      "why": "The key in use stays valid until all apps have changed over. Then it's the next one to be renewed."
+    },
+    {
+      "id": "implement-secure-azure-solutions-5",
+      "lesson": "implement-secure-azure-solutions",
+      "question": "A web app in App Service uses a Key Vault reference without a version. A password was rotated at 9:00 and must be in use at 9:05. What do you do?",
+      "answers": [
+        "Change a setting of the app, which fetches it again",
+        "Wait, since the reference is checked each minute",
+        "Delete the old version of the secret in the vault",
+        "Give the web app the role Secrets Officer"
+      ],
+      "why": "App Service keeps the value for up to 24 hours. A change to the configuration restarts the app and reads the references again."
+    },
+    {
+      "id": "implement-secure-azure-solutions-6",
+      "lesson": "implement-secure-azure-solutions",
+      "question": "An app needs 40 settings that differ between test and production. The names of the settings should stay the same. What fits?",
+      "answers": [
+        "App Configuration with a label for each environment",
+        "App Configuration with the environment in each name",
+        "Key Vault with one secret for each of the settings",
+        "Key Vault with a vault for each of the settings"
+      ],
+      "why": "A label gives one key several values, and the app loads the label it needs. Key Vault is for secrets."
+    },
+    {
+      "id": "implement-secure-azure-solutions-7",
+      "lesson": "implement-secure-azure-solutions",
+      "question": "Five settings belong together. Running apps must never load only some of the new values. With a sentinel key, what is the right order?",
+      "answers": [
+        "Change the five, then the sentinel",
+        "Change the sentinel, then the five",
+        "Change the sentinel before and after",
+        "Change the five, and leave the sentinel"
+      ],
+      "why": "Apps load everything again when the sentinel changes. So it has to come last, when all five are in place."
+    },
+    {
+      "id": "implement-secure-azure-solutions-8",
+      "lesson": "implement-secure-azure-solutions",
+      "question": "A Python app loads App Configuration with refresh_on set to a sentinel key. The key changes, but the app keeps its old values. What is missing?",
+      "answers": [
+        "A call to refresh() while the app works",
+        "A feature flag that turns refreshing on",
+        "A label on the sentinel key",
+        "A Key Vault reference for each value"
+      ],
+      "why": "The provider checks only when the app calls refresh(), for example at each request. It doesn't work in the background."
+    },
+    {
+      "id": "monitor-and-troubleshoot-azure-solutions-1",
+      "lesson": "monitor-and-troubleshoot-azure-solutions",
+      "question": "A web app puts a job in a queue with code of its own, and a worker does it. The trace ends at the queue. What is missing?",
+      "answers": [
+        "The trace context inside the message",
+        "A higher sampling rate in the worker",
+        "The same service name in both apps",
+        "A longer name for the worker's span"
+      ],
+      "why": "For HTTP, libraries send the context along. In your own messages, you put it in and take it out yourself. Otherwise the worker starts a new trace."
+    },
+    {
+      "id": "monitor-and-troubleshoot-azure-solutions-2",
+      "lesson": "monitor-and-troubleshoot-azure-solutions",
+      "question": "You want to compare how long answers take for each model. What do you add to the span?",
+      "answers": [
+        "An attribute with the model's name",
+        "A new trace ID for each model",
+        "A log line with the full prompt",
+        "A second span with the same name"
+      ],
+      "why": "Attributes can be filtered and grouped later. In Application Insights they are in customDimensions. Prompts can hold personal data."
+    },
+    {
+      "id": "monitor-and-troubleshoot-azure-solutions-3",
+      "lesson": "monitor-and-troubleshoot-azure-solutions",
+      "question": "A new Python app should send traces to Application Insights. Which start does Microsoft recommend today?",
+      "answers": [
+        "The Microsoft OpenTelemetry Distro",
+        "The older Application Insights SDK",
+        "Both distros, started one after the other",
+        "A file with log lines for each request"
+      ],
+      "why": "It is the recommended start for new apps. Apps with the Azure Monitor distro can keep it, but one app must not start both."
+    },
+    {
+      "id": "monitor-and-troubleshoot-azure-solutions-4",
+      "lesson": "monitor-and-troubleshoot-azure-solutions",
+      "question": "Five services send data to one Application Insights resource. The application map shows them as a single circle. What should you set?",
+      "answers": [
+        "A service name for each service",
+        "A longer name for each of the spans",
+        "A higher rate for the sampling",
+        "An alert for errors in each service"
+      ],
+      "why": "The map groups by role name, which comes from service.name. Names of spans only show what each step does."
+    },
+    {
+      "id": "monitor-and-troubleshoot-azure-solutions-5",
+      "lesson": "monitor-and-troubleshoot-azure-solutions",
+      "question": "A query over 30 days of requests is slow. You need only the last hour. What do you change first?",
+      "answers": [
+        "Put a filter on the time at the start",
+        "Put a filter on the time at the end",
+        "Use contains, and not has, in the filters",
+        "Sort the rows before filtering them"
+      ],
+      "why": "An early time filter cuts down what has to be read. contains is slower than has, because it looks inside words."
+    },
+    {
+      "id": "monitor-and-troubleshoot-azure-solutions-6",
+      "lesson": "monitor-and-troubleshoot-azure-solutions",
+      "question": "The average answer takes one second, but some users complain. Which KQL function shows how slow the slowest 5% are?",
+      "answers": [
+        "percentile(duration, 95)",
+        "avg(duration)",
+        "count() by duration",
+        "percentile(duration, 5)"
+      ],
+      "why": "95% of requests are faster than this value. An average hides a few very slow ones, and the 5th percentile shows the fastest."
+    },
+    {
+      "id": "monitor-and-troubleshoot-azure-solutions-7",
+      "lesson": "monitor-and-troubleshoot-azure-solutions",
+      "question": "A query for Log Analytics starts with AppRequests and filters on timestamp. It fails. Why?",
+      "answers": [
+        "The time column there is called TimeGenerated",
+        "The table there is called requests",
+        "Filters on time need the function bin()",
+        "Tables can only be read after a summarize"
+      ],
+      "why": "Application Insights has requests with timestamp. Log Analytics has AppRequests with TimeGenerated. Don't mix them."
+    },
+    {
+      "id": "monitor-and-troubleshoot-azure-solutions-8",
+      "lesson": "monitor-and-troubleshoot-azure-solutions",
+      "question": "A chart should show failed requests in steps of five minutes. Which part of the query makes the steps?",
+      "answers": [
+        "summarize with bin(timestamp, 5m)",
+        "where with timestamp > ago(5m)",
+        "top 5 by timestamp",
+        "project with timestamp and success"
+      ],
+      "why": "bin() rounds each time down to a step, and summarize counts for each one. ago(5m) would show only the last five minutes."
+    }
+  ],
+  "drills": {
+    "intro": "Four choices come back all over this exam. Sort the cases until you don't have to think about it.",
+    "sets": [
+      {
+        "id": "which-compute",
+        "title": "Where should it run?",
+        "about": "Each case has one detail that decides. Choose the best place.",
+        "groups": [
+          "App Service",
+          "Container Apps",
+          "Container Apps job",
+          "AKS",
+          "Functions"
+        ],
+        "items": [
+          {
+            "text": "One web API whose new versions are tested in a slot and then swapped",
+            "answer": "App Service",
+            "why": "Deployment slots belong to App Service."
+          },
+          {
+            "text": "Eight small services in containers, with traffic split between two revisions",
+            "answer": "Container Apps",
+            "why": "Revisions and traffic weights belong to Container Apps."
+          },
+          {
+            "text": "A container that runs for two hours each night and then ends",
+            "answer": "Container Apps job",
+            "why": "A scheduled job starts, works and stops."
+          },
+          {
+            "text": "A platform that needs its own Kubernetes operators",
+            "answer": "AKS",
+            "why": "Only AKS gives you the Kubernetes API."
+          },
+          {
+            "text": "Ten lines of Python for each new file, with no container",
+            "answer": "Functions",
+            "why": "A trigger starts a small piece of code."
+          },
+          {
+            "text": "A team that must choose the machine size of every node",
+            "answer": "AKS",
+            "why": "Control of the nodes means AKS."
+          },
+          {
+            "text": "A container service that is always on call, scales on events, and needs no Kubernetes skills",
+            "answer": "Container Apps",
+            "why": "Container Apps uses KEDA and hides the cluster."
+          },
+          {
+            "text": "One container run for each video, which ends when the video is done",
+            "answer": "Container Apps job",
+            "why": "An event-driven job starts a run for each piece of work."
+          }
+        ]
+      },
+      {
+        "id": "which-message",
+        "title": "Queue, topic or event?",
+        "about": "Ask who needs it, and whether it is work, news or a stream.",
+        "groups": [
+          "Service Bus queue",
+          "Service Bus topic",
+          "Event Grid",
+          "Event Hubs"
+        ],
+        "items": [
+          {
+            "text": "Each file must be handled by exactly one of ten workers",
+            "answer": "Service Bus queue",
+            "why": "A queue gives each message to one consumer."
+          },
+          {
+            "text": "Billing and stock each need their own copy of an order, until they are done with it",
+            "answer": "Service Bus topic",
+            "why": "Each subscription keeps its own copy."
+          },
+          {
+            "text": "Call a webhook as soon as a file appears in Blob Storage",
+            "answer": "Event Grid",
+            "why": "Storage sends this event itself."
+          },
+          {
+            "text": "Clicks from millions of users, as one long stream for analysis",
+            "answer": "Event Hubs",
+            "why": "Event Hubs takes in large streams."
+          },
+          {
+            "text": "Steps of one booking go in order to a single worker",
+            "answer": "Service Bus queue",
+            "why": "A queue with sessions keeps the order."
+          },
+          {
+            "text": "React when a secret in Key Vault is about to end",
+            "answer": "Event Grid",
+            "why": "Key Vault sends this event itself."
+          },
+          {
+            "text": "Three departments need the same work message, each with its own filter",
+            "answer": "Service Bus topic",
+            "why": "Each subscription has its own rules."
+          },
+          {
+            "text": "Temperature readings from 50,000 machines every second",
+            "answer": "Event Hubs",
+            "why": "It is a stream of readings, not work or news."
+          }
+        ]
+      },
+      {
+        "id": "what-to-check",
+        "title": "What do you check first?",
+        "about": "Each sign points to one cause. Choose where to look.",
+        "groups": [
+          "Port",
+          "Rights",
+          "Memory",
+          "Probe",
+          "Scale rule"
+        ],
+        "items": [
+          {
+            "text": "ImagePullBackOff, although the name and the tag are right",
+            "answer": "Rights",
+            "why": "The cluster may not pull from the registry."
+          },
+          {
+            "text": "App Service calls port 80, and the app listens on 8000",
+            "answer": "Port",
+            "why": "Set WEBSITES_PORT."
+          },
+          {
+            "text": "A container ends with the reason OOMKilled",
+            "answer": "Memory",
+            "why": "It used more memory than its limit."
+          },
+          {
+            "text": "A slow app is restarted each time before it has finished loading",
+            "answer": "Probe",
+            "why": "Give it a startup probe, or a later liveness probe."
+          },
+          {
+            "text": "A queue grows, but the app stays at zero replicas",
+            "answer": "Scale rule",
+            "why": "Nothing measures the queue."
+          },
+          {
+            "text": "Users reach a pod that is still loading its model",
+            "answer": "Probe",
+            "why": "A readiness probe keeps traffic away until it is ready."
+          },
+          {
+            "text": "A Kubernetes Service sends calls to 80, and the container listens on 8080",
+            "answer": "Port",
+            "why": "targetPort must be the container's port."
+          },
+          {
+            "text": "Key Vault answers 403 when the app reads a secret",
+            "answer": "Rights",
+            "why": "The app's identity has no role for secrets."
+          }
+        ]
+      },
+      {
+        "id": "which-data-fix",
+        "title": "Which change helps?",
+        "about": "Something is slow, costly or wrong. Choose the change that removes the cause.",
+        "groups": [
+          "Partition key",
+          "Index",
+          "Expiry or deletion",
+          "Connection pool",
+          "Filter"
+        ],
+        "items": [
+          {
+            "text": "All of today's writes hit one partition in Cosmos DB",
+            "answer": "Partition key",
+            "why": "The key needs many values that are used at the same time."
+          },
+          {
+            "text": "PostgreSQL reads the whole table for each vector search",
+            "answer": "Index",
+            "why": "No index fits the query's distance."
+          },
+          {
+            "text": "Redis still shows the old price after an edit",
+            "answer": "Expiry or deletion",
+            "why": "Delete the key after the write, and set a TTL."
+          },
+          {
+            "text": "Hundreds of function runs each open their own database connection",
+            "answer": "Connection pool",
+            "why": "A pool such as PgBouncer shares connections."
+          },
+          {
+            "text": "A search returns texts of another customer",
+            "answer": "Filter",
+            "why": "Limit the search to the signed-in customer."
+          },
+          {
+            "text": "Cosmos DB writes are costly, because all 60 properties are indexed",
+            "answer": "Index",
+            "why": "Leave out the paths that nobody searches."
+          },
+          {
+            "text": "Redis is full, and it removes nothing",
+            "answer": "Expiry or deletion",
+            "why": "By default, only keys with a TTL can be removed."
+          },
+          {
+            "text": "The search finds good texts, but rules from 2019 no longer apply",
+            "answer": "Filter",
+            "why": "Limit the search by date."
+          }
+        ]
+      }
+    ]
+  },
+  "mock": {
+    "note": "The short mock uses some of the full mock's questions, so save the full one for your final week. The real pass mark is a scaled 700, which isn't the same as 70% correct. As a rule of thumb, aim for 80% or more here on questions you haven't seen.",
+    "exams": [
+      {
+        "name": "Short mock",
+        "questions": 25,
+        "minutes": 60
+      },
+      {
+        "name": "Full mock",
+        "questions": 50,
+        "minutes": 120
+      }
+    ],
+    "questions": [
+      {
+        "id": "implement-container-application-hosting-m1",
+        "lesson": "implement-container-application-hosting",
+        "question": "An image passed an audit. Nobody may overwrite or delete it, but it must still be pulled. What do you do?",
+        "answers": [
+          "Lock the image against writing and deleting",
+          "Lock the registry so that it can't be deleted",
+          "Give all developers the role for reading only",
+          "Copy the image to a second repository"
+        ],
+        "why": "The image's own lock stops changes and still allows pulls. A lock on the registry resource protects the registry, not the images in it."
+      },
+      {
+        "id": "implement-container-application-hosting-m2",
+        "lesson": "implement-container-application-hosting",
+        "question": "Images should be built each time somebody merges code into the main branch. The team wants to use only the registry. What fits?",
+        "answers": [
+          "A task with a source code trigger",
+          "A task with a schedule each night",
+          "A quick build from a laptop",
+          "A webhook that runs after each image push"
+        ],
+        "why": "The commit trigger builds on each change of the branch. A registry webhook reports that an image was pushed, so it comes too late."
+      },
+      {
+        "id": "implement-container-application-hosting-m3",
+        "lesson": "implement-container-application-hosting",
+        "question": "A web app pulls its image with the registry's admin user. An audit demands a better way. What is best?",
+        "answers": [
+          "The app's managed identity with a pull role",
+          "The admin user with a new password each week",
+          "A service principal with its secret in the image",
+          "A public registry that needs no sign-in"
+        ],
+        "why": "The identity has no password to keep, and a role that only pulls. The admin user has full rights, and everybody shares it."
+      },
+      {
+        "id": "implement-container-application-hosting-m4",
+        "lesson": "implement-container-application-hosting",
+        "question": "A custom Linux container in App Service saves user files in /home. After a restart they are gone. What is the cause?",
+        "answers": [
+          "Persistent storage is off by default",
+          "The folder /home can only be read",
+          "The image tag changed at the restart",
+          "The health check deletes files that are old"
+        ],
+        "why": "For custom Linux containers, WEBSITES_ENABLE_APP_SERVICE_STORAGE must be set to true. Then /home is kept and shared."
+      },
+      {
+        "id": "implement-container-application-hosting-m5",
+        "lesson": "implement-container-application-hosting",
+        "question": "The same image must run in test and production with different addresses for the model. How do you set this up?",
+        "answers": [
+          "An app setting in each web app",
+          "An image for each environment",
+          "A variable in the Dockerfile",
+          "A tag on the image for each environment"
+        ],
+        "why": "App settings reach the container as environment variables. So the image that was tested is the one that runs in production."
+      },
+      {
+        "id": "implement-container-orchestrated-solutions-m1",
+        "lesson": "implement-container-orchestrated-solutions",
+        "question": "In Container Apps, a secret's value was typed in by hand and has now been changed. The running revision still uses the old one. What is needed?",
+        "answers": [
+          "Restart the revision or deploy a new one",
+          "Wait half an hour for the new value",
+          "Change the traffic split of the revision to 100",
+          "Turn ingress off and on again"
+        ],
+        "why": "Secrets belong to the whole app, and a running revision doesn't notice the change. The 30 minutes apply to Key Vault references without a version."
+      },
+      {
+        "id": "implement-container-orchestrated-solutions-m2",
+        "lesson": "implement-container-orchestrated-solutions",
+        "question": "A web app in Container Apps scales only on CPU, with a minimum of 0 replicas. Nobody uses it at night, but one replica always stays. What lets it go to zero?",
+        "answers": [
+          "An HTTP rule next to the CPU rule",
+          "A memory rule next to the CPU rule",
+          "A CPU rule with a much lower limit",
+          "A lower maximum number of replicas"
+        ],
+        "why": "CPU and memory can't be measured with no replica, so these rules alone never go to zero. An HTTP rule can go to zero and start the app again."
+      },
+      {
+        "id": "implement-container-orchestrated-solutions-m3",
+        "lesson": "implement-container-orchestrated-solutions",
+        "question": "A manifest was changed in Git. Which command brings the cluster to the state that the file describes?",
+        "answers": [
+          "kubectl apply -f api.yaml",
+          "kubectl get -f api.yaml",
+          "kubectl describe -f api.yaml",
+          "az aks get-credentials"
+        ],
+        "why": "apply creates what is missing and changes what is different. get only shows objects, and get-credentials only sets up access."
+      },
+      {
+        "id": "implement-container-orchestrated-solutions-m4",
+        "lesson": "implement-container-orchestrated-solutions",
+        "question": "Pods in AKS must read a storage account without any stored secret. What should they use?",
+        "answers": [
+          "Workload ID with a service account",
+          "A Kubernetes secret with the storage key",
+          "The kubelet identity of the nodes",
+          "A connection string in the manifest"
+        ],
+        "why": "The service account is linked to a managed identity, so only these pods get the right. With the kubelet identity, all pods on the nodes would have it."
+      },
+      {
+        "id": "implement-container-orchestrated-solutions-m5",
+        "lesson": "implement-container-orchestrated-solutions",
+        "question": "A new pod in AKS shows ImagePullBackOff. The image name and the tag are right. What do you check next?",
+        "answers": [
+          "The cluster's right to pull from the registry",
+          "The memory limit and requests of the container",
+          "The readiness probe of the container",
+          "The selector of the Service"
+        ],
+        "why": "The image can't be fetched, so the name, the tag or the rights are wrong. Limits and probes matter only after the container has started."
+      },
+      {
+        "id": "implement-container-orchestrated-solutions-m6",
+        "lesson": "implement-container-orchestrated-solutions",
+        "question": "A container in AKS listens on 8080. The Service has port 80 and targetPort 80. Pods are ready, but calls fail. What do you change?",
+        "answers": [
+          "targetPort to 8080",
+          "port to 8080",
+          "The Service type to ClusterIP",
+          "The number of replicas to 2"
+        ],
+        "why": "targetPort is the port in the container. Callers still use port 80 of the Service."
+      },
+      {
+        "id": "implement-container-orchestrated-solutions-m7",
+        "lesson": "implement-container-orchestrated-solutions",
+        "question": "A container app returns error 500 for some requests. You need the error text that the Python code printed. Where is it?",
+        "answers": [
+          "In the console logs",
+          "In the system logs",
+          "In the revision's labels",
+          "In the scale settings"
+        ],
+        "why": "Whatever the code writes to standard output or error goes to the console logs. System logs hold messages of the platform."
+      },
+      {
+        "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-m1",
+        "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+        "question": "The partition key of a container is country, and 80% of the customers live in one. Requests are refused, although half of the RUs are free. What is the lasting solution?",
+        "answers": [
+          "A new container with a better partition key",
+          "More RUs for the container, twice as many as now",
+          "A composite index on country and customer",
+          "A lower consistency level for all reads"
+        ],
+        "why": "One partition is at its limit while others rest. The key can't simply be changed, so the data moves to a container with a better one. More RUs are also split among the partitions."
+      },
+      {
+        "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-m2",
+        "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+        "question": "A user saves a note and sees the old text right after. Reads and writes go through different copies of the app. The account uses session consistency. What is the cause?",
+        "answers": [
+          "The copies don't share the session token",
+          "Session consistency never shows own writes",
+          "The note isn't in the index yet",
+          "The partition key of the note changed"
+        ],
+        "why": "The promise to see your own writes holds within one session. If another client reads, it needs the token from the write."
+      },
+      {
+        "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-m3",
+        "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+        "question": "Vectors were added to an existing design, and each insert now costs far more RUs. The vector path has its own vector index. What was forgotten?",
+        "answers": [
+          "Leaving the vector path out of the normal index",
+          "Giving the vector path a composite index as well",
+          "Setting the number of dimensions to 505",
+          "Turning on the change feed for vectors"
+        ],
+        "why": "Otherwise each number of the vector goes into the normal index as well. Microsoft advises excluding the path."
+      },
+      {
+        "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-m4",
+        "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+        "question": "Users search for part numbers and also describe faults in their own words. Both searches should be combined in one Cosmos DB query. What fits?",
+        "answers": [
+          "Hybrid search with RRF",
+          "Two containers, one for each search",
+          "VectorDistance with a larger TOP",
+          "A filter on the part number only"
+        ],
+        "why": "RRF merges the order of a full-text search and a vector search. A vector alone is weak for exact numbers."
+      },
+      {
+        "id": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql-m5",
+        "lesson": "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+        "question": "A change feed handler sends an email for each new order. After a crash, some customers get two emails. What should the team change?",
+        "answers": [
+          "Record each order sent, and skip known ones",
+          "Read the change feed from the start each time",
+          "Use one lease container for each customer",
+          "Switch to strong consistency for orders"
+        ],
+        "why": "The feed is delivered at least once, so a repeat is normal. The handler must notice that the work is already done."
+      },
+      {
+        "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-m1",
+        "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+        "question": "A Python app builds its SQL by joining strings with what users type. What is the right change?",
+        "answers": [
+          "Use placeholders and pass the values",
+          "Remove quotes from what users type",
+          "Use a database user who can only read",
+          "Encrypt the connection with TLS"
+        ],
+        "why": "With placeholders, input stays data and can't become a command. The other steps are useful, but the hole stays open."
+      },
+      {
+        "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-m2",
+        "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+        "question": "A team fills an empty table with two million vectors, and wants an IVFFlat index. When should they create it?",
+        "answers": [
+          "After the data is loaded",
+          "Before the data is loaded",
+          "After each thousand rows",
+          "Before the extension is created"
+        ],
+        "why": "IVFFlat forms its groups from the rows that exist. On an empty table, the groups would be useless."
+      },
+      {
+        "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-m3",
+        "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+        "question": "Most searches are for one of four regions. With an HNSW index on the whole table, a region with few rows often returns too few results. What helps?",
+        "answers": [
+          "A partial HNSW index for each region",
+          "A higher LIMIT in each of the queries",
+          "A B-tree index on the vector column",
+          "A cosine index next to the Euclidean one"
+        ],
+        "why": "With an approximate index, the filter comes after the search, so rows of a small region are lost. An index for each region holds only its own rows."
+      },
+      {
+        "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-m4",
+        "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+        "question": "Building an HNSW index takes many hours. A notice says that the graph no longer fits into maintenance_work_mem. What do you do?",
+        "answers": [
+          "Raise it, as far as the memory allows",
+          "Lower it, so that the build uses the disk",
+          "Raise ef_search for the time of the build",
+          "Lower the number of rows in each query"
+        ],
+        "why": "The build is much faster while the graph fits in this memory. ef_search only matters for searches."
+      },
+      {
+        "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-m5",
+        "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+        "question": "An assistant should answer from PostgreSQL and say so when the data holds no answer. What goes into the prompt?",
+        "answers": [
+          "The question, the closest texts and the rule to use only them",
+          "The question, and a list of all tables in the database",
+          "The question, and the vectors of the closest texts as numbers",
+          "The question, and the rule to answer from general knowledge"
+        ],
+        "why": "This is RAG: search first, then answer from what was found. A chat model can't use the raw numbers of an embedding."
+      },
+      {
+        "id": "develop-ai-solutions-by-using-azure-database-for-postgresql-m6",
+        "lesson": "develop-ai-solutions-by-using-azure-database-for-postgresql",
+        "question": "A server runs on Burstable. The team wants to use the built-in PgBouncer. What has to change?",
+        "answers": [
+          "The server must move to another tier",
+          "The server needs the extension vector",
+          "The app must use port 5432 for the pool",
+          "The app must use one user for each pool"
+        ],
+        "why": "The built-in PgBouncer is available on General Purpose and Memory Optimized. It listens on port 6432."
+      },
+      {
+        "id": "integrate-azure-managed-redis-in-ai-solutions-m1",
+        "lesson": "integrate-azure-managed-redis-in-ai-solutions",
+        "question": "A support bot uses one semantic cache for all customers. A customer reads the delivery date of somebody else. What is the right change?",
+        "answers": [
+          "Keep entries apart, by customer",
+          "Make the threshold a little stricter",
+          "Shorten the TTL to ten minutes",
+          "Use an embedding with more dimensions"
+        ],
+        "why": "The same question from two customers is equally close, however strict the limit is. Only a border between customers helps."
+      },
+      {
+        "id": "integrate-azure-managed-redis-in-ai-solutions-m2",
+        "lesson": "integrate-azure-managed-redis-in-ai-solutions",
+        "question": "A popular report takes 20 seconds to compute and may be an hour old. How should the app use Redis?",
+        "answers": [
+          "Store it with a TTL of an hour, and compute it on a miss",
+          "Store it with no TTL, and compute it on every request",
+          "Store only its title, and compute the rest on a miss",
+          "Store it for a minute, so that it's always fresh"
+        ],
+        "why": "The TTL is the age that the users accept. A shorter one makes people wait for nothing."
+      },
+      {
+        "id": "integrate-azure-managed-redis-in-ai-solutions-m3",
+        "lesson": "integrate-azure-managed-redis-in-ai-solutions",
+        "question": "A Redis index was filled with one embedding model. The app now uses another model for questions, with the same number of dimensions. What happens?",
+        "answers": [
+          "Results are wrong, until stored texts are embedded again",
+          "Results stay right, as the number of dimensions is equal",
+          "The index refuses each search with a clear error",
+          "The index turns the old vectors into new ones"
+        ],
+        "why": "Each model has its own way to place meaning. Equal size means no error, and that makes this mistake hard to notice."
+      },
+      {
+        "id": "develop-event-and-message-based-ai-solutions-m1",
+        "lesson": "develop-event-and-message-based-ai-solutions",
+        "question": "A subscription should get only orders above 1,000 euros. The amount is a property of the message. What do you use?",
+        "answers": [
+          "A SQL filter on the subscription",
+          "A session for each large order",
+          "A second queue for the small orders",
+          "A check in the code of the sender"
+        ],
+        "why": "The filter looks at the message's properties, and the subscription gets only what fits. The sender needn't know who listens."
+      },
+      {
+        "id": "develop-event-and-message-based-ai-solutions-m2",
+        "lesson": "develop-event-and-message-based-ai-solutions",
+        "question": "The cause of 200 dead-lettered messages has been fixed. What is the right way to go on?",
+        "answers": [
+          "Read them, send them again, then complete them there",
+          "Wait, since they return to the queue on their own",
+          "Raise the delivery limit, so that they move back",
+          "Delete the queue, and create a new one that holds them"
+        ],
+        "why": "The dead-letter queue never empties itself. First send the new message, then complete the old one, so that none is lost."
+      },
+      {
+        "id": "develop-event-and-message-based-ai-solutions-m3",
+        "lesson": "develop-event-and-message-based-ai-solutions",
+        "question": "A reminder should be processed tomorrow at 8:00. The sender has the message now. What is the simplest way?",
+        "answers": [
+          "Schedule the message for that time",
+          "Defer the message after receiving it",
+          "Give the message a lock until then",
+          "Abandon the message until it's time"
+        ],
+        "why": "A scheduled message appears in the queue only at its time. A lock lasts five minutes at most."
+      },
+      {
+        "id": "develop-event-and-message-based-ai-solutions-m4",
+        "lesson": "develop-event-and-message-based-ai-solutions",
+        "question": "A handler charges a card and then completes the message. It crashes between the two steps. How do you avoid a second charge?",
+        "answers": [
+          "Check first whether this order was charged",
+          "Complete the message before the charge",
+          "Use a shorter lock on each message",
+          "Use a topic in place of the queue"
+        ],
+        "why": "The message will come again, so the handler must notice that the work is done. Completing first could lose the charge altogether."
+      },
+      {
+        "id": "develop-event-and-message-based-ai-solutions-m5",
+        "lesson": "develop-event-and-message-based-ai-solutions",
+        "question": "Event Grid calls a webhook that answers 400 Bad Request because of a mistake in the code. What happens to the event?",
+        "answers": [
+          "It isn't tried again. It is dead-lettered or dropped",
+          "It is tried again for 24 hours, with growing delays",
+          "It waits at the webhook until the code is corrected",
+          "It is sent to the next subscription on the same topic"
+        ],
+        "why": "Event Grid sees 400 as an error that trying again can't solve. Without a dead-letter location, the event is gone."
+      },
+      {
+        "id": "develop-event-and-message-based-ai-solutions-m6",
+        "lesson": "develop-event-and-message-based-ai-solutions",
+        "question": "A factory sends 200,000 temperature readings a second, and several teams read the stream at their own speed. Which service fits?",
+        "answers": [
+          "Event Hubs",
+          "Event Grid",
+          "Service Bus queue",
+          "Service Bus topic"
+        ],
+        "why": "Event Hubs is made for large streams in order of time. Event Grid is for single notices, and Service Bus for work that must be done."
+      },
+      {
+        "id": "develop-event-and-message-based-ai-solutions-m7",
+        "lesson": "develop-event-and-message-based-ai-solutions",
+        "question": "Event handlers sometimes see \"deleted\" before \"created\" for the same file. What is the right way to deal with it?",
+        "answers": [
+          "Write handlers that don't depend on the order",
+          "Ask Event Grid to deliver in the right order",
+          "Raise the number of retries for both events",
+          "Use one topic for each type of event that is sent"
+        ],
+        "why": "Event Grid doesn't promise any order. A handler can look at the time in the event, or check the file itself."
+      },
+      {
+        "id": "develop-and-implement-azure-functions-m1",
+        "lesson": "develop-and-implement-azure-functions",
+        "question": "A function saves its result with an output binding to Cosmos DB. The team must catch a failed write and act on it in code. What is the better way?",
+        "answers": [
+          "Write with the Cosmos DB SDK in the function",
+          "Put a try block around the output binding",
+          "Add a second output binding as a backup",
+          "Use an input binding to read the error"
+        ],
+        "why": "The binding writes after the function's code has run, so the code can't handle that error. With the SDK, the call is in your hands."
+      },
+      {
+        "id": "develop-and-implement-azure-functions-m2",
+        "lesson": "develop-and-implement-azure-functions",
+        "question": "A queue function calls a model, which answers 429 from time to time. What keeps the work safe?",
+        "answers": [
+          "Let the error through, and make the work repeatable",
+          "Catch the error, and end the function normally",
+          "Turn off retries, so that the model can rest",
+          "Delete the message before the model is called"
+        ],
+        "why": "After an error, the message is delivered again. If the function ends normally, the message counts as done and the work is lost."
+      },
+      {
+        "id": "develop-and-implement-azure-functions-m3",
+        "lesson": "develop-and-implement-azure-functions",
+        "question": "An API function should be called only by one partner's server, with little effort. Which setup is a fair start?",
+        "answers": [
+          "Level function, with a key for the partner",
+          "Level anonymous, with a long address",
+          "Level admin, with the master key of the app",
+          "Level function, with no key at all"
+        ],
+        "why": "A key of its own can be replaced if it leaks. The master key also opens the management of the app and is never given away."
+      },
+      {
+        "id": "develop-and-implement-azure-functions-m4",
+        "lesson": "develop-and-implement-azure-functions",
+        "question": "A Python app is deployed from a Windows laptop. One package fails in Azure, since it was built for Windows. What solves this?",
+        "answers": [
+          "A remote build during the deployment",
+          "A larger size for the app's instances",
+          "An always ready instance for the app",
+          "A copy of the package in host.json"
+        ],
+        "why": "The remote build installs the packages in Azure, on Linux. So they fit the place where the app runs."
+      },
+      {
+        "id": "develop-and-implement-azure-functions-m5",
+        "lesson": "develop-and-implement-azure-functions",
+        "question": "A team runs Python functions on the Linux Consumption plan. What should they plan before 30 September 2028?",
+        "answers": [
+          "The move to Flex Consumption",
+          "The move to the Windows version",
+          "The change from Python to C#",
+          "The change to deployment slots"
+        ],
+        "why": "The Linux version of the old Consumption plan retires on that date. Flex Consumption is the serverless plan for new apps."
+      },
+      {
+        "id": "implement-secure-azure-solutions-m1",
+        "lesson": "implement-secure-azure-solutions",
+        "question": "A developer deleted a secret by mistake yesterday, and an app fails. What is the fastest way back?",
+        "answers": [
+          "Recover the deleted secret",
+          "Restore the whole vault from a backup",
+          "Create a new vault with the same name",
+          "Purge the secret and type it in again"
+        ],
+        "why": "Soft delete keeps secrets for 7 to 90 days. Purging removes it for good, and then only the old value's owner can help."
+      },
+      {
+        "id": "implement-secure-azure-solutions-m2",
+        "lesson": "implement-secure-azure-solutions",
+        "question": "Nobody, not even an administrator, may remove secrets for good before the waiting time is over. What do you turn on?",
+        "answers": [
+          "Purge protection",
+          "Soft delete alone",
+          "A private endpoint",
+          "A lock on the web app"
+        ],
+        "why": "With soft delete alone, somebody with the right to purge can still remove a secret for good."
+      },
+      {
+        "id": "implement-secure-azure-solutions-m3",
+        "lesson": "implement-secure-azure-solutions",
+        "question": "A secret must be replaced before it ends, with no person involved. Which chain fits?",
+        "answers": [
+          "A Key Vault event starts a function that makes a new version",
+          "A daily email tells the team to type in a new version",
+          "A feature flag makes the app ask for a new version",
+          "A label in App Configuration marks the old version, and the app waits"
+        ],
+        "why": "Key Vault sends an event 30 days before the end. Event Grid passes it to the function, which renews the secret and saves it."
+      },
+      {
+        "id": "implement-secure-azure-solutions-m4",
+        "lesson": "implement-secure-azure-solutions",
+        "question": "An app reads its settings from App Configuration, and a database password belongs to them. How should the password be stored?",
+        "answers": [
+          "In Key Vault, with a reference in App Configuration",
+          "In App Configuration, with the label secret",
+          "In both, so that one can replace the other",
+          "In App Configuration, inside a feature flag"
+        ],
+        "why": "App Configuration keeps only the address of the secret. The app's identity needs the right to read both services."
+      },
+      {
+        "id": "implement-secure-azure-solutions-m5",
+        "lesson": "implement-secure-azure-solutions",
+        "question": "A new search should be on for 5% of the users, then for more, and off at once if it goes wrong. No deployment is allowed in between. What fits?",
+        "answers": [
+          "A feature flag with a percentage",
+          "A label for 5% of the settings",
+          "A snapshot for each group of users",
+          "A secret that turns the search on"
+        ],
+        "why": "The flag is read while the app runs, so its value can change at any time. Labels and snapshots choose sets of settings, not users."
+      },
+      {
+        "id": "implement-secure-azure-solutions-m6",
+        "lesson": "implement-secure-azure-solutions",
+        "question": "A release must use exactly the settings that were tested, even if somebody changes values in the store later. What fits?",
+        "answers": [
+          "A snapshot of the settings",
+          "A sentinel key for the settings",
+          "A label with today's date",
+          "A shorter refresh time"
+        ],
+        "why": "A snapshot can't be changed after it is made. Values with a label can still be edited."
+      },
+      {
+        "id": "monitor-and-troubleshoot-azure-solutions-m1",
+        "lesson": "monitor-and-troubleshoot-azure-solutions",
+        "question": "One slow request passed through four services. You want to see which step took the time. What do you open?",
+        "answers": [
+          "The trace with all its spans",
+          "The average time of each service",
+          "The list of today's exceptions",
+          "The CPU chart of each service"
+        ],
+        "why": "The trace shows each step with its start and length. Averages mix this request with all the others."
+      },
+      {
+        "id": "monitor-and-troubleshoot-azure-solutions-m2",
+        "lesson": "monitor-and-troubleshoot-azure-solutions",
+        "question": "Your own background job makes a span, but it doesn't appear in the requests table. Where is it, and what moves it?",
+        "answers": [
+          "In dependencies. Set the span's kind to SERVER",
+          "In exceptions. Set the span's status to OK",
+          "In traces. Set the span's name to requests",
+          "Nowhere. Add a log line to the span"
+        ],
+        "why": "By default, a span of your own counts as a dependency. Microsoft suggests the kind SERVER for a background job."
+      },
+      {
+        "id": "monitor-and-troubleshoot-azure-solutions-m3",
+        "lesson": "monitor-and-troubleshoot-azure-solutions",
+        "question": "Sampling keeps 10% of the traces. Which signal is safest for an alert on the number of errors?",
+        "answers": [
+          "A metric",
+          "A count of the kept traces",
+          "A count of the spans with errors",
+          "A list of the kept requests"
+        ],
+        "why": "Metrics aren't sampled, so the number is complete. Counting what was kept misses most of it."
+      },
+      {
+        "id": "monitor-and-troubleshoot-azure-solutions-m4",
+        "lesson": "monitor-and-troubleshoot-azure-solutions",
+        "question": "You need the number of failed requests for each operation in the last day. Which query fits?",
+        "answers": [
+          "requests | where timestamp > ago(1d) | where success == false | summarize count() by name",
+          "requests | where timestamp > ago(1d) | summarize count() by success",
+          "requests | where success == false | project name, timestamp",
+          "requests | where timestamp > ago(1d) | where success == false | take 10"
+        ],
+        "why": "It filters by time and by failure, and then counts for each name. The second counts all operations together, and the last shows only ten rows."
+      },
+      {
+        "id": "monitor-and-troubleshoot-azure-solutions-m5",
+        "lesson": "monitor-and-troubleshoot-azure-solutions",
+        "question": "For each failed request, you want to see the calls that it made to other services. How do you bring the two tables together?",
+        "answers": [
+          "Join them on operation_Id",
+          "Join them on duration",
+          "Put a union on timestamp",
+          "Summarize both of them by name"
+        ],
+        "why": "All parts of one trace have the same operation ID. Times and lengths are equal only by chance."
+      },
+      {
+        "id": "monitor-and-troubleshoot-azure-solutions-m6",
+        "lesson": "monitor-and-troubleshoot-azure-solutions",
+        "question": "A filter looks for the whole word timeout in millions of log lines. Which operator does Microsoft recommend for speed?",
+        "answers": [
+          "has",
+          "contains",
+          "matches regex",
+          "endswith"
+        ],
+        "why": "has uses the index of whole words. contains also looks inside words, so it has to read much more."
+      }
+    ]
+  },
+  "about": {
+    "title": "The exam, as Microsoft describes it",
+    "facts": [
+      [
+        "120 min",
+        "to answer the questions"
+      ],
+      [
+        "700",
+        "or more to pass"
+      ],
+      [
+        "4",
+        "skill areas, with 9 groups of skills"
+      ]
+    ],
+    "notes": [
+      "Microsoft gives no number of questions for this exam. Most of its exams have 40 to 60, so the full mock here has 50.",
+      "Microsoft doesn't say which kinds of question the exam uses. Here, one of four answers is always right.",
+      "The study guide says that the exam is mostly about finished features. It may also ask about preview features that many people use.",
+      "If you don't pass, you can try again after 24 hours. After that, the wait is 14 days each time, with at most five attempts in twelve months."
+    ],
+    "smallPrint": "Independent study aid, not from Microsoft. The skill areas and weights match Microsoft's study guide for AI-200, checked 1 January 2027. All questions here are original practice, not real exam items."
+  }
+}

@@ -324,6 +324,16 @@ const PUBLISHED = {
     d4: ["apply-language-model-text-analysis", "implement-speech-solutions"],
     d5: ["build-retrieval-and-grounding-pipelines", "extract-content-from-documents"],
   },
+  "ai-200": {
+    d1: ["implement-container-application-hosting", "implement-container-orchestrated-solutions"],
+    d2: [
+      "develop-ai-solutions-by-using-azure-cosmos-db-for-nosql",
+      "develop-ai-solutions-by-using-azure-database-for-postgresql",
+      "integrate-azure-managed-redis-in-ai-solutions",
+    ],
+    d3: ["develop-event-and-message-based-ai-solutions", "develop-and-implement-azure-functions"],
+    d4: ["implement-secure-azure-solutions", "monitor-and-troubleshoot-azure-solutions"],
+  },
 };
 for (const [slug, ids] of Object.entries(PUBLISHED))
   test(`${slug} goes from lessons only to a course with practice, and keeps all that was done in it`, async () => {
