@@ -18,7 +18,7 @@
 ## Limits
 
 - **Offline** means a page that is already open. Opening the site needs a connection. Finished lessons, practice, ratings and sessions wait in the browser. Objectives and changes to the library need a connection.
-- **Weak topics** come from practice answers, which only CCAO-F, CCDV-F and AI-901 have, and from choosing "Need more work". Other courses show none until you rate them.
+- **Weak topics** come from practice answers, which only CCAO-F, CCDV-F, AI-901 and AI-103 have, and from choosing "Need more work". Other courses show none until you rate them.
 - **Study sessions** run from the first to the last thing you did. Reading for more than half an hour without marking or writing anything splits a session.
 - **Notes and bookmarks** have no screens any more. The ones saved before stay in the account and in backups.
 - **First import after the update:** courses imported earlier have no record of their original text, so the preview can say a lesson differs, but not that you edited it. It says so next to those lessons.

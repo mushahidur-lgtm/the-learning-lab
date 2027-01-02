@@ -84,6 +84,14 @@ No course, module, lesson or question id changed. Courses that were already impo
 - **Lessons:** 14. Foundry is named as it is today.
 - **Open:** worked examples, practice. Preview features, such as tool guardrails and agentic mode, can change soon.
 
+**Later the same day.** All 14 lessons were rewritten, each with a worked example. Three have Python and one has a pipeline file, all after Microsoft's samples. None of it was run, because that needs a paid Azure account. The numbers in the worked examples are invented.
+
+- **Corrected:** Azure AI Search is called Foundry IQ. Foundry's visual workflows were retired on 1 December 2026. Image Analysis shuts down on 25 September 2028. Azure Language loses sentiment, key phrases and summaries on 31 March 2029. Checks for attacks in documents are off by default. An empty `allowed_tools` list allows every tool.
+- **Practice:** 89 questions, 6 to 9 for each lesson, and 50 others for the mock. The mock has 14, 17, 7, 6 and 6 questions for the five areas, from the middle of Microsoft's ranges. The questions were compared with the outline point by point. Every point has at least one question. Two details inside a point are only in the lessons: safety events in monitoring, and video from a reference picture.
+- **Second read:** 136 questions and the 32 drill cards were answered again from mixed lists without the key, and every answer agreed. A few wrong answers were then reworded. Three questions were added later and read with their answers: audio, several pictures, and scans. The same author wrote and read them, so this finds slips and second right answers, not gaps in knowledge.
+- **Preview features:** agent memory, video with Sora 2 and pro mode are in Microsoft's outline, so the course asks about the idea behind them and says that they are in preview. One drill card uses the evaluator for task adherence, which is in preview too.
+- **Open:** an independent reader, and running the code. The outline asks you to apply watermarks. Microsoft's page names the image models that support origin signals, but describes how to switch on watermarks only for text.
+
 ## AI-200
 
 - **Exam:** no date on the skill list. 700 to pass, 120 minutes.

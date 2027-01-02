@@ -302,7 +302,7 @@ Every course, module and lesson in this repository, with the source of each outl
 
 ### AI-103
 
-**Developing AI Apps and Agents on Azure.** Building generative, agentic, vision, text and extraction solutions.
+**Developing AI Apps and Agents on Azure.** Building generative, agentic, vision, text and extraction solutions. It has its own practice page.
 
 **Plan and manage an Azure AI solution**, 25 to 30% of the exam
 

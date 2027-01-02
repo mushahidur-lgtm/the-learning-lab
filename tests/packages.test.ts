@@ -289,9 +289,9 @@ test("an update keeps progress, notes, practice, the guide written here and the 
   assert.equal(pg.files.size, 0);
 });
 
-test("AI-901 goes from lessons only to a course with practice, and keeps all that was done in it", async () => {
-  // The ids it was published with. Progress hangs on them, so this list must not change
-  const ids = {
+// The ids that each course was published with. Progress hangs on them, so these lists must not change
+const PUBLISHED = {
+  "ai-901": {
     d1: [
       "describe-principles-of-responsible-ai",
       "identify-ai-model-components-and-configurations",
@@ -303,69 +303,92 @@ test("AI-901 goes from lessons only to a course with practice, and keeps all tha
       "implement-ai-solutions-with-computer-vision-and-image-generation-capabilities-by-using-foundry",
       "implement-ai-solutions-for-information-extraction-by-using-foundry",
     ],
-  };
-  const all = Object.values(ids).flat(),
-    dir = new URL("../courses/certifications/microsoft-cert/ai-901/", import.meta.url),
-    library = {
-      path: "x/library.json",
-      blob: new Blob(['[{"title":"C","children":[{"title":"M","courses":["ai-901"]}]}]']),
-    },
-    take = async (files: { path: string; blob: Blob }[]) => {
-      const { found, problems } = await findPackages([...files, library]);
-      assert.deepEqual(problems, []);
-      await importPackages(found, undefined, quiet);
-    };
-  const before = {
-    format: 1,
-    id: "ai-901",
-    code: "AI-901",
-    title: "Azure AI Fundamentals",
-    type: "standard",
-    modules: Object.entries(ids).map(([id, ls]) => ({
-      id,
-      title: id,
-      lessons: ls.map(l => ({ id: l, title: l, file: `lessons/${l}.md` })),
-    })),
-  };
-  await take([
-    { path: "x/ai-901/course.json", blob: new Blob([JSON.stringify(before)]) },
-    ...all.map(l => ({ path: `x/ai-901/lessons/${l}.md`, blob: new Blob(["old text"]) })),
-  ]);
-  const [c] = await rows("courses");
-  assert.equal(c.type, "standard");
-  await pg.as(me, async q => {
-    for (const l of all) {
-      await q("insert into public.lesson_progress (course_id, lesson_id) values ($1, $2)", [c.id, l]);
-      await q("insert into public.notes (course_id, lesson_id, body) values ($1, $2, 'my words')", [c.id, l]);
-      await q(
-        "insert into public.reviews (course_id, lesson_id, due_on, step, rating) values ($1, $2, '2027-02-01', 1, 'knew')",
-        [c.id, l],
-      );
-    }
-    await q("insert into public.course_state (course_id, at_lesson) values ($1, $2)", [c.id, all[3]]);
-  });
-  const kept = async () => [
-      await rows("lesson_progress"),
-      await rows("notes"),
-      await rows("reviews"),
-      await rows("course_state"),
+  },
+  "ai-103": {
+    d1: [
+      "choose-the-appropriate-foundry-services-for-generative-ai-and-agents",
+      "set-up-ai-solutions-in-foundry",
+      "manage-monitor-and-secure-ai-systems",
+      "implement-responsible-ai-across-generative-ai-and-agentic-systems",
     ],
-    was = await kept();
-  await take(
-    (readdirSync(dir, { recursive: true }) as string[])
-      .map(p => p.replaceAll("\\", "/"))
-      .filter(p => /\.\w+$/.test(p))
-      .map(p => ({ path: "x/ai-901/" + p, blob: new Blob([new Uint8Array(readFileSync(new URL(p, dir)))]) })),
-  );
-  const [now] = await rows("courses");
-  assert.deepEqual([now.id, now.type, now.manifest.entry], [c.id, "interactive", "index.html"]);
-  assert.deepEqual(
-    now.manifest.modules.map((m: any) => [m.id, m.lessons.map((l: any) => l.id)]),
-    Object.entries(ids),
-  );
-  assert.deepEqual(await kept(), was);
-  assert.match(await text("ai-901", `lessons/${all[0]}.md`), /## Worked example/);
-});
+    d2: [
+      "build-generative-applications-by-using-foundry",
+      "build-agents-by-using-foundry",
+      "optimize-and-operationalize-generative-ai-systems",
+    ],
+    d3: [
+      "design-and-implement-image-and-video-generation-solutions",
+      "design-and-implement-multimodal-understanding-workflows",
+      "implement-responsible-ai-for-multimodal-content",
+    ],
+    d4: ["apply-language-model-text-analysis", "implement-speech-solutions"],
+    d5: ["build-retrieval-and-grounding-pipelines", "extract-content-from-documents"],
+  },
+};
+for (const [slug, ids] of Object.entries(PUBLISHED))
+  test(`${slug} goes from lessons only to a course with practice, and keeps all that was done in it`, async () => {
+    const all = Object.values(ids).flat(),
+      dir = new URL(`../courses/certifications/microsoft-cert/${slug}/`, import.meta.url),
+      library = {
+        path: "x/library.json",
+        blob: new Blob([`[{"title":"C","children":[{"title":"M","courses":["${slug}"]}]}]`]),
+      },
+      take = async (files: { path: string; blob: Blob }[]) => {
+        const { found, problems } = await findPackages([...files, library]);
+        assert.deepEqual(problems, []);
+        await importPackages(found, undefined, quiet);
+      };
+    const before = {
+      format: 1,
+      id: slug,
+      code: slug.toUpperCase(),
+      title: slug,
+      type: "standard",
+      modules: Object.entries(ids).map(([id, ls]) => ({
+        id,
+        title: id,
+        lessons: ls.map(l => ({ id: l, title: l, file: `lessons/${l}.md` })),
+      })),
+    };
+    await take([
+      { path: `x/${slug}/course.json`, blob: new Blob([JSON.stringify(before)]) },
+      ...all.map(l => ({ path: `x/${slug}/lessons/${l}.md`, blob: new Blob(["old text"]) })),
+    ]);
+    const [c] = await rows("courses");
+    assert.equal(c.type, "standard");
+    await pg.as(me, async q => {
+      for (const l of all) {
+        await q("insert into public.lesson_progress (course_id, lesson_id) values ($1, $2)", [c.id, l]);
+        await q("insert into public.notes (course_id, lesson_id, body) values ($1, $2, 'my words')", [c.id, l]);
+        await q(
+          "insert into public.reviews (course_id, lesson_id, due_on, step, rating) values ($1, $2, '2027-02-01', 1, 'knew')",
+          [c.id, l],
+        );
+      }
+      await q("insert into public.course_state (course_id, at_lesson) values ($1, $2)", [c.id, all[3]]);
+    });
+    const kept = async () => [
+        await rows("lesson_progress"),
+        await rows("notes"),
+        await rows("reviews"),
+        await rows("course_state"),
+      ],
+      was = await kept();
+    await take(
+      (readdirSync(dir, { recursive: true }) as string[])
+        .map(p => p.replaceAll("\\", "/"))
+        .filter(p => /\.\w+$/.test(p))
+        .map(p => ({ path: `x/${slug}/${p}`, blob: new Blob([new Uint8Array(readFileSync(new URL(p, dir)))]) })),
+    );
+    const [now] = await rows("courses");
+    assert.deepEqual([now.id, now.type, now.manifest.entry], [c.id, "interactive", "index.html"]);
+    assert.deepEqual(
+      now.manifest.modules.map((m: any) => [m.id, m.lessons.map((l: any) => l.id)]),
+      Object.entries(ids),
+    );
+    assert.deepEqual(await kept(), was);
+    assert.match(await text(slug, `lessons/${all[0]}.md`), /## Worked example/);
+  });
 
 test("a failed upload leaves every course as it was, with no files left over", async () => {
   await importPackages([...(await pack(V1)), ...(await pack(V1, { slug: "two" }))], undefined, quiet);

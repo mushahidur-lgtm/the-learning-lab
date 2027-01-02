@@ -4,7 +4,32 @@
   "code": "AI-103",
   "title": "Developing AI Apps and Agents on Azure",
   "description": "Building generative, agentic, vision, text and extraction solutions.",
-  "type": "standard",
+  "entry": "index.html",
+  "entryLabel": "Practice",
+  "mock": [
+    {
+      "name": "Short mock",
+      "minutes": 50
+    },
+    {
+      "name": "Full mock",
+      "minutes": 100
+    }
+  ],
+  "objectives": [
+    "Choose models, search and agent services in Microsoft Foundry for a need",
+    "Set up, monitor and secure an AI solution on Azure",
+    "Build a generative app and an agent in Python, with safe tools",
+    "Test answers and agent steps, and improve them one change at a time",
+    "Work with images, video, speech and text in an app",
+    "Build a search pipeline, and extract trusted data from documents"
+  ],
+  "prerequisites": [
+    "Writing simple Python programs",
+    "Basic knowledge of Azure, such as resources and roles",
+    "The ideas from AI-901, such as tokens, prompts and deployments"
+  ],
+  "type": "interactive",
   "source": {
     "label": "Microsoft study guide for AI-103",
     "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",

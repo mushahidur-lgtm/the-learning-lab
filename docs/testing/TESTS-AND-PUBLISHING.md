@@ -45,7 +45,7 @@ Checked that they can fail: the frame attack, sign-out, file names, notes and me
 
 If a browser test fails, its recordings are kept for 7 days under the run's Artifacts.
 
-**Last release, 1 January 2027:** [run 53182302709](https://github.com/mushahidur-lgtm/the-learning-lab/actions/runs/53182302709) passed 140 unit tests and 58 browser tests, Firefox included and none skipped, and then published. The Monday run hasn't come round yet.
+**Last release, 1 January 2027:** [run 53192558663](https://github.com/mushahidur-lgtm/the-learning-lab/actions/runs/53192558663) passed 142 unit tests and 59 browser tests, Firefox included and none skipped, and then published. The Monday run hasn't come round yet.
 
 ## What the course check finds
 

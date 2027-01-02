@@ -47,3 +47,21 @@ Planned on 1 January 2027, after phase 1 was published. Branch `practice-ai-901`
 - **Done when:** `course:check` passes without the exception for older courses. A test updates the old version to the new one and finds progress, notes and reviews unchanged. The mock follows the exam weights. Every skill in the study guide has a question. Every question has been read a second time.
 - **Found on the way:** the daily five ignored how long ago a question was answered once all were right. Fixed in the template, so CCAO-F and CCDV-F change too.
 - **Next:** the other seven courses, in the same way.
+
+## Phase 2, second course: AI-103
+
+Planned on 1 January 2027, after AI-901 was published. Branch `practice-ai-103`.
+
+- **What changes:** the 14 lessons get worked examples and current facts. The course gets 89 practice questions, 6 to 9 for each lesson, four sorting drills, and a mock exam with 50 questions of its own, short and full. Lesson and module ids stay.
+- **Out of date in the course today:**
+  - Azure AI Search is now called Foundry IQ.
+  - The visual workflows in Foundry were retired on 1 December 2026. Microsoft points to Agent Framework.
+  - Groundedness detection in Content Safety retires on 30 April 2027. Microsoft suggests its evaluators or a check of your own. An evaluator scores answers and doesn't block them.
+  - Image Analysis in Azure Vision shuts down on 25 September 2028.
+  - Detection of attacks in documents is off until someone turns it on.
+  - Azure Language loses sentiment, key phrases and summaries on 31 March 2029.
+  - Translator can now use a language model of your choice.
+- **Files:** everything in `courses/certifications/microsoft-cert/ai-103/`, `older` in `courses/library.json`, tests, and the documents that say which courses have practice.
+- **Database:** nothing. **Template:** nothing.
+- **Risks:** the exam's outline is from April 2026 and some products changed since. Where the two differ, a lesson says both. A question touches a preview feature only where Microsoft's outline names it. It then asks for the idea, and the explanation says that it's a preview.
+- **Done when:** the same conditions as AI-901. Wrong answers are believable, which AI-901 needed a second round for.
