@@ -12,7 +12,7 @@ Different failures look alike on a dashboard. Tell them apart before you choose 
 | `model_context_window_exceeded` | The window is full | Treat as incomplete, shorten the input |
 | `refusal` | The model declined | Use the refusal path, not a retry |
 
-- **The last three arrive with status 200.** Code that only catches errors will miss them. So can an error inside a stream, after it has started.
+- **The last three arrive with status 200.** Code that only catches errors will miss them. Count refusals separately. The same model usually refuses again, so send the user to a person, or try another model that you have tested for this. So can an error inside a stream, after it has started.
 - **Count retries once.** The official SDKs already retry twice. A retry in your code and one in your queue multiply.
 - **Circuit breaker:** after repeated failures it stops the calls, waits, then lets a few through to test.
 - **Degrade on purpose.** A shorter answer, a cached one or "we'll email you" is better than a spinning wheel.

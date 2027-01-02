@@ -79,8 +79,8 @@ No course, module, lesson or question id changed. Courses that were already impo
 - **Beta features** are named as such where a lesson depends on them, and questions don't ask for names of parameters or prices.
 - **Practice:** 163 questions, 5 to 9 for each lesson, and 60 others for the mock. The mock has 10, 12, 7, 6, 7, 5, 7 and 6 questions for the eight domains. Each question names its source and the points of the outline that it covers, and a script shows that every point has at least one practice question.
 - **Different from the exam:** some real questions ask for more than one answer. Here, one answer is always right, and the page says so.
-- **Sample questions:** the guide holds 3. Ours were compared with them, and with the questions of CCDV-F and CCAR-F. Three that came too close to one of these were replaced.
-- **Second read:** all 223 questions were read again in mixed order, without the key. 25 weak wrong answers were replaced. The same author wrote and read them, so this finds slips, not blind spots.
+- **Sample questions:** the guide holds 3. Ours were compared with them, and with the questions of CCDV-F and CCAR-F. Six that came too close to one of these were replaced.
+- **Second read:** all 223 questions were read again in mixed order. Answers weren't written down and compared with the key this time, as they were for CCAR-F. About 70 wrong answers that were too easy to rule out were replaced after this read and a later review, and one question whose deadline was too short for a batch. The same author wrote and read them, so this finds slips, not blind spots.
 - **Open:** an independent reader.
 
 ## CCAR-P

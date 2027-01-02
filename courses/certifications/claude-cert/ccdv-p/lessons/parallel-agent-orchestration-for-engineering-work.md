@@ -7,7 +7,7 @@ Many coding agents can work at once if their tasks don't touch each other. Split
 - **Split by ownership,** not by step. "You own `billing/`" works. "You write the code, you write the tests" makes both wait and guess.
 - **Agree on the shared parts first.** Merge the common interface, then start the others.
 - **Merge often and in a planned order.** Run all tests after each merge, because two correct changes can break each other.
-- **Choose the tool by size.** Subagents for a few tasks, agent teams if they must talk to each other, and a scripted workflow for dozens of equal tasks.
+- **Choose the tool by size.** Subagents for a few tasks, and a scripted workflow for dozens of equal ones. Agent teams can talk to each other. They are experimental, and their members don't get worktrees of their own, so give each its own files.
 - **Read the data of the fleet:** share of changes merged, repairs for each change, tokens for each merged change. Repeated failures of the same kind point to the instructions.
 
 ## Worked example

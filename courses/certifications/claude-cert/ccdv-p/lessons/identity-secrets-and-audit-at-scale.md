@@ -12,11 +12,11 @@ With many agents, you must be able to say who did what, with whose permission, a
 
 ## Worked example
 
-A company moves its pipelines to federation. The setup works at once. A month later, security revokes the old static key, and half of the pipelines stop.
+A company moves its pipelines to federation. The setup works at once. A month later, security turns off the old static key, and half of the pipelines stop.
 
 They had never used federation. An old environment variable, `ANTHROPIC_API_KEY`, was still set on these machines. It comes first, silently, so the new way was never tried.
 
-The team repairs it in this order:
+The team switches the key back on for now, and repairs it in this order:
 
 1. Remove the variable from one pipeline, and run it.
 2. Check in the logs which identity was used.

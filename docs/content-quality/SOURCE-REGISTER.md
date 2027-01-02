@@ -82,7 +82,7 @@ Every source was opened on **1 January 2027**. Nothing here comes from a search 
 | CCDV-P | Calling tools from code | [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) | no date | Added |  |
 | CCDV-P | Searching step by step | [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) | no date | Added |  |
 | CCDV-P | A spend limit and a sudden rise also give a 429. Cached reads mostly don't count | [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) | no date | Corrected |  |
-| CCDV-P | `max_tokens` and `pause_turn` | [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) | no date | Corrected |  |
+| CCDV-P | `max_tokens` | [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) | no date | Corrected |  |
 | CCDV-P | Refusals come with status 200 | [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) | no date | Added |  |
 | CCDV-P | Circuit breaker | [Circuit Breaker pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker) | no date | Added |  |
 | CCDV-P | Retries add load. Pauses with a random part, and degrading on purpose | [Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/) | no date | Added |  |

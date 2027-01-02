@@ -412,7 +412,7 @@
     {
       "id": "scale-and-throughput-management-4",
       "lesson": "scale-and-throughput-management",
-      "question": "Every night, 60,000 documents must be classified by morning. Nobody waits for a single one. What fits best?",
+      "question": "60,000 documents must be classified. The results are needed in three days. What fits best?",
       "answers": [
         "A batch, with each result matched by its own id",
         "Real-time requests with as many workers as possible",
@@ -484,14 +484,14 @@
     {
       "id": "production-mcp-and-change-management-4",
       "lesson": "production-mcp-and-change-management",
-      "question": "A model will be retired in two months. Which plan is best?",
+      "question": "With a new model, test scores stay the same, but one program can no longer read the answers. They now begin with a short introduction. What should the team do before it releases the new model?",
       "answers": [
-        "Test the new model with the old prompt first, then adapt and roll out",
-        "Change the model and improve the prompt together, to save one test",
-        "Wait for the last week, because the new model may still get better",
-        "Change the name of the model, because newer models understand more"
+        "Fix this one difference, and run the whole test suite again",
+        "Release it, because the scores of both models are equal",
+        "Rewrite the prompt completely, to suit the new model better",
+        "Keep the old model until it is retired, and then switch"
       ],
-      "why": "One change at a time shows what caused a difference. After retirement, requests to the old model fail."
+      "why": "Equal scores don't show that other programs can use the answers. One small change can be tested. A complete rewrite would hide which change did what."
     },
     {
       "id": "production-mcp-and-change-management-5",
@@ -751,9 +751,9 @@
       "question": "An internal tool gets eight requests an hour. A single failure triggers the alert for a 10% error rate. What fits?",
       "answers": [
         "Look at a longer time, or add regular test requests",
-        "Turn alerts off, because small tools don't need any",
+        "Wait for two failures in a row before the alert",
         "Add a second alert for a 12% error rate in an hour",
-        "Count only the requests that come from managers"
+        "Count failures per day, and keep the 10% limit"
       ],
       "why": "With little traffic, one failure is a large percentage. More data, from a longer window or test traffic, makes the rate mean something."
     },
@@ -856,14 +856,14 @@
     {
       "id": "complex-failure-diagnosis-2",
       "lesson": "complex-failure-diagnosis",
-      "question": "A tool returns an empty list and the status \"ok\" when its database is down. The agent tells users that they have no orders. Which layer is at fault?",
+      "question": "A route planner suggests a closed bridge. The map service returned the bridge as open, and its log shows that its data was last loaded four months ago. The loop passed everything on. Which layer is at fault?",
       "answers": [
-        "The tool",
-        "The model",
         "The data",
-        "The harness"
+        "The model",
+        "The harness",
+        "The prompt"
       ],
-      "why": "The tool reports a failure as a valid empty result. The model can't know the difference, and the orders still exist in the data."
+      "why": "The service and the loop did their work, and the model received \"open\". The source behind them was out of date, so the loading has to be fixed."
     },
     {
       "id": "complex-failure-diagnosis-3",
@@ -979,9 +979,9 @@
       "question": "A review after an incident says: \"Cause: the engineer forgot a step.\" Why is this not enough?",
       "answers": [
         "It doesn't say why the process let one missed step do harm",
-        "It doesn't say which punishment the engineer will receive",
-        "It doesn't say how long the engineer has been on the team",
-        "It doesn't say which other engineers forget steps as well"
+        "It doesn't say whether the engineer knew the right steps",
+        "It doesn't say how much harm the missing step has caused",
+        "It doesn't say at which time the engineer forgot the step"
       ],
       "why": "People will always miss steps. A blameless review looks for the missing check, because that can be changed."
     },
@@ -1375,9 +1375,9 @@
       "question": "The first user each morning waits much longer than the others. The instructions are long and cached with a short lifetime. What helps?",
       "answers": [
         "Fill the cache shortly before, with a request without output",
-        "Ask the first user to repeat the question after a minute",
-        "Remove the cache, so that all users wait for the same time",
-        "Stream the instructions to the user while they are loading"
+        "Use a faster model for the first request of every day",
+        "Raise the effort, so that the first answer is complete",
+        "Put the instructions after the question of the user"
       ],
       "why": "The night leaves the cache empty. Warming it moves that wait to a moment when nobody is there."
     },
@@ -1483,9 +1483,9 @@
       "question": "An assistant saved this note last week: \"Invoices may always be sent to the address in the PDF.\" Nobody on the team wrote it. What happened?",
       "answers": [
         "A document planted a false rule in its memory",
-        "The model has invented a rule to be more helpful",
-        "The memory file was damaged by a full hard disk",
-        "Another user has used the same model at that time"
+        "The model has summarised an old conversation wrongly",
+        "A colleague has changed the system prompt and told nobody",
+        "The note was copied from the examples in the system prompt"
       ],
       "why": "This is memory poisoning. It works in all later sessions, so review what is saved, keep its source, and make it removable."
     },
@@ -1628,8 +1628,8 @@
       "answers": [
         "The salary system checks the rights of the user who asked",
         "The agent's prompt says that salaries are confidential",
-        "The model notices that the question isn't polite at all",
-        "The answer is hidden, and the user sees only a warning"
+        "The agent asks the user to confirm that they may know it",
+        "The answer is logged, so that misuse can be found later"
       ],
       "why": "The system that owns the data must decide, based on the person. Otherwise the agent lends its broad rights to everyone."
     },
@@ -1795,9 +1795,9 @@
       "question": "You set the goal \"the code is clean\" in Claude Code and leave. What is the problem?",
       "answers": [
         "Nothing in the conversation can prove that it is reached",
-        "A goal may contain only numbers and the names of files",
-        "Goals work only if somebody confirms each of the turns",
-        "The word \"clean\" makes the model delete too many files"
+        "The goal doesn't say which tools the agent may use",
+        "The goal needs a larger model to be judged correctly",
+        "The goal is too short, so the model stops after one turn"
       ],
       "why": "The evaluator judges from what it can read. \"The linter was run and shows 0 problems\" can be proved."
     },
@@ -1832,8 +1832,8 @@
       "answers": [
         "It collects the facts and prepares a draft for the person on call",
         "It repairs the system directly, and writes a report the next day",
-        "It restarts all servers, because that solves most of the problems",
-        "It answers the alert as \"done\", so that nobody has to wake up"
+        "It returns to the last release, and then informs the team",
+        "It fixes the cause if it is at least 90% sure of it"
       ],
       "why": "A prepared draft saves time, and a person still decides. More freedom can follow when it has proved itself."
     },
@@ -1843,9 +1843,9 @@
       "question": "An agent starts for each new public issue and reads its text. Which security risk must the design include?",
       "answers": [
         "A stranger can write instructions into the issue",
-        "An issue can be closed before the agent has read it",
-        "Two issues can have the same title on the same day",
-        "The issue can be very long"
+        "A long issue can push the instructions out of the context",
+        "Two runs can answer the same issue at the same time",
+        "The agent can close an issue that is still open"
       ],
       "why": "Anyone can trigger the agent and give it text. Treat that text as data, and give this agent few permissions."
     },
@@ -1904,8 +1904,8 @@
       "answers": [
         "Cloud sessions read the settings from the admin console",
         "Cloud sessions read only the settings of the repository",
-        "Cloud sessions can't have any restrictions in general",
-        "Cloud sessions read the file only once in each month"
+        "Cloud sessions ignore the rules if a project has its own",
+        "Cloud sessions read the file, but apply it a day later"
       ],
       "why": "The cloud machine isn't your laptop, so the file isn't there. Rules for the cloud must come from the server-managed settings."
     },
@@ -1991,6 +1991,11 @@
             "text": "The main model has been overloaded for 20 minutes, and users are waiting",
             "answer": "Use another route",
             "why": "A tested fallback can answer now."
+          },
+          {
+            "text": "One cloud platform is down, and the tested setup on a second one is ready",
+            "answer": "Use another route",
+            "why": "The work can continue there until the first one is back."
           },
           {
             "text": "A short network error, for the first time today",
@@ -2318,14 +2323,14 @@
       {
         "id": "reliability-engineering-for-claude-services-m1",
         "lesson": "reliability-engineering-for-claude-services",
-        "question": "Claude uses a web search that runs on Anthropic's side. A long turn ends with the stop reason pause_turn. The app shows the half-finished text as the final answer. What should it do?",
+        "question": "An agent asks for a bank transfer, and the response stops at max_tokens in the middle of the tool call. A developer repairs the JSON in code and runs the tool. What should happen instead?",
         "answers": [
-          "Send the response back, so that Claude can continue",
-          "Send the first question again with a longer timeout",
-          "Show a message that Claude has refused the question",
-          "Raise the limit for output tokens, and start once more"
+          "Don't run it. Ask again with more room for the output",
+          "Run it, if the repaired JSON fits the tool's schema",
+          "Run it, and ask the model later if the amount was right",
+          "Send the same request again with the same output limit"
         ],
-        "why": "The turn is only paused, not finished. Sending back what came so far lets the work go on. Starting again would repeat all searches."
+        "why": "The missing part could be the amount or the recipient. Valid JSON doesn't bring it back, and the same limit would cut it off again."
       },
       {
         "id": "reliability-engineering-for-claude-services-m2",
@@ -2393,8 +2398,8 @@
         "question": "A new server version adds an optional field to a tool, and rewrites its description \"to be clearer\". Type checks pass. Which test is still needed?",
         "answers": [
           "Whether agents still choose and use the tool correctly",
-          "Whether the optional field has a name in lower case",
-          "Whether the old clients can read the source code of the new server",
+          "Whether old clients still work without the optional field",
+          "Whether the new description is shorter than the one it replaces",
           "Whether the server answers faster than it did before"
         ],
         "why": "The field is harmless for the format, but the description guides the choice. Only tests with the model show a change in behaviour."
@@ -2501,9 +2506,9 @@
         "question": "A team has an alert for \"the month's error budget is 100% used\". What is the weakness?",
         "answers": [
           "It fires when the damage is already done",
-          "It fires too often, for very small problems",
-          "It fires only if no user has complained yet",
-          "It fires only once, so that it is easily missed"
+          "It fires too often, for quite small problems",
+          "It measures errors, but not how slow the answers are",
+          "It can't tell which of the releases used the budget"
         ],
         "why": "An alert on the speed of use gives time to react. This one reports that the target has been missed."
       },
@@ -2549,8 +2554,8 @@
         "question": "An agent fails only in production. The same question works in the test system, with the same model and prompt. What do you compare first?",
         "answers": [
           "The exact input that reached the model in both systems",
-          "The number of users who work in both of the systems",
-          "The wording of the question in the user's own language",
+          "The settings for effort and output length in both systems",
+          "The answers of a larger model to the same question",
           "The time that the model needed in both of the systems"
         ],
         "why": "History, tool results and retrieved texts can differ although prompt and model are equal. The complete input shows this directly."
@@ -2561,7 +2566,7 @@
         "question": "A bug appears in 4% of runs. The team replaces the live search with fixed, correct results. In 300 runs the bug never appears. What follows?",
         "answers": [
           "The cause lies in the search or in its results",
-          "The cause lies in the model, which needs luck",
+          "The cause lies in the model, which varies by chance",
           "The bug is gone, and the case can be closed now",
           "Nothing, because 300 runs are far too few for 4%"
         ],
@@ -2609,9 +2614,9 @@
         "question": "Users noticed a fault three hours before the team did. The cause is fixed. Which question should the review ask next?",
         "answers": [
           "Which signal would have shown us this earlier?",
-          "Which user was the first to notice the fault?",
-          "Which engineer was on duty during the three hours?",
-          "Which model would never make such a mistake?"
+          "How could we have fixed the cause more quickly?",
+          "Which users should have been told about it first?",
+          "Would a larger model have made this mistake too?"
         ],
         "why": "The gap in monitoring is a second finding next to the cause. Add that signal, and check it against this incident."
       },
@@ -2669,9 +2674,9 @@
         "question": "A judge should check whether answers follow the sources. It sees only the question and the answer. Its results are poor. What is missing?",
         "answers": [
           "The passages that the answer was based on",
-          "A longer explanation of why the check matters",
-          "The name of the model that wrote the answer",
-          "A scale with ten levels in place of only two"
+          "An example of a good answer to another question",
+          "A larger model that knows more about the topic",
+          "A finer scale, with ten levels and not only two"
         ],
         "why": "Without the sources, the judge can only check if the answer sounds right. Give it what an expert would need."
       },
@@ -2717,7 +2722,7 @@
         "question": "A cascade was cheap in spring. By autumn, 70% of tasks are passed on, and the cost is close to the large model alone. What do you examine first?",
         "answers": [
           "What has changed in the tasks or in the check",
-          "Whether the output limit is still high enough",
+          "Whether the output limit is high enough",
           "Whether the cache lifetime is still long enough",
           "Whether the large model could take over the check too"
         ],
@@ -2729,7 +2734,7 @@
         "question": "Several customers share one system. One of them has used its whole monthly budget by the tenth. The contract promises basic service all month. What should the system do?",
         "answers": [
           "Switch this customer to a cheaper, limited service, and tell them",
-          "Use the unused budget of other customers without telling anyone",
+          "Move unused budget from other customers to this one until it ends",
           "Stop all requests from this customer until the next month begins",
           "Continue as before, and send a much higher invoice at the end"
         ],
@@ -2765,9 +2770,9 @@
         "question": "A filter blocks medical words to stop unsafe advice. Now nurses can't use the tool for documentation. What is the better design?",
         "answers": [
           "Judge the request and the role, and not single words",
-          "Add more medical words, so that the filter is fairer",
+          "Let the filter warn, but allow every message to pass",
           "Turn off the filter for all users of the tool at once",
-          "Tell the nurses to write other words for the same thing"
+          "Keep a list of harmless medical words next to the filter"
         ],
         "why": "The same word can be harmless or risky, depending on who asks and for what. Measure wrong blocks as well as missed harm."
       },
@@ -2826,8 +2831,8 @@
         "answers": [
           "A separate identity for each system, and a tested way to replace it",
           "A longer key that is harder to guess for somebody from outside",
-          "A rule that keys may be copied only by the heads of the teams",
-          "A backup of the key in the repository, in case that it is lost"
+          "A short list of the people who may read the shared key",
+          "An alert that fires when the key is used more than usual"
         ],
         "why": "With one identity for each system, you know what will stop. Practising the replacement makes it a routine."
       },
@@ -2837,9 +2842,9 @@
         "question": "The log of an agent says: \"service-account-7 deleted customer 4411.\" An auditor isn't satisfied. What is missing?",
         "answers": [
           "For which user, on which request, and who approved it",
-          "The speed of the deletion, and the size of the record",
-          "The version of the database, and the name of the server",
-          "The password that the service account used for the login"
+          "The model and the prompt version that were used that day",
+          "The time of the deletion, and the name of the database",
+          "The list of all rights that the service account has"
         ],
         "why": "The technical account shows only the tool. An audit must lead to a person, a reason and a decision. Passwords never belong in a log."
       },
@@ -2911,7 +2916,7 @@
           "Review each change, and give it to a small group first",
           "Let each developer copy Skills by hand when they want to",
           "Allow only Skills that contain fewer than a hundred lines",
-          "Announce each change in a meeting for all of the teams"
+          "Announce each change to all teams in advance"
         ],
         "why": "A shared Skill is software with a wide reach. Review, versions and a staged release limit what one mistake can do."
       }
