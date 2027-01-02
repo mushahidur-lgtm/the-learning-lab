@@ -11,7 +11,7 @@ The site is for one owner. It has no public sign-up, so you need an account in t
 - **Course library:** courses sit in categories and subcategories that you can add, rename, sort and remove in the app.
 - **Lessons:** Markdown text that you can read and edit, with a done mark for each one.
 - **Course map:** each course shows its lessons as stops on a path: done, next, and due for revision.
-- **Practice:** a course can bring its own interactive page. It runs in a sandbox that can't load or send anything over the web, away from the rest of the app and your sign-in. CCAO-F, CCDV-F, AI-901, AI-103, AI-200, AI-300 and AB-100 have questions, a daily set of five, drills and a mock exam with questions of its own.
+- **Practice:** a course can bring its own interactive page. It runs in a sandbox that can't load or send anything over the web, away from the rest of the app and your sign-in. CCAO-F, CCDV-F, CCAR-F, AI-901, AI-103, AI-200, AI-300 and AB-100 have questions, a daily set of five, drills and a mock exam with questions of its own.
 - **Revision:** finished lessons come back at growing gaps. The same page lists topics that need more work and your past study sessions.
 - **Study plan:** choose days and times, see each session, then download one calendar file for Google Calendar, Outlook or Apple Calendar. The site has no access to your calendar.
 - **Tutor:** copies instructions that make Claude quiz you on a course until you know it. The site itself has no AI in it.
@@ -23,7 +23,7 @@ The site is for one owner. It has no public sign-up, so you need an account in t
 
 ## Courses in this repo
 
-Ten certification courses with 193 lessons, and one package of Udemy courses. CCAO-F, CCDV-F, AI-901, AI-103, AI-200, AI-300 and AB-100 have their own practice page.
+Ten certification courses with 193 lessons, and one package of Udemy courses. CCAO-F, CCDV-F, CCAR-F, AI-901, AI-103, AI-200, AI-300 and AB-100 have their own practice page.
 
 | Folder | Courses |
 |---|---|

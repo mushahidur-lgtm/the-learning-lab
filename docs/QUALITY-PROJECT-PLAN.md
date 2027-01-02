@@ -134,3 +134,24 @@ Planned on 1 January 2027, while AI-300 was being published. Branch `practice-ab
 - **Database:** nothing. **Template:** nothing.
 - **Risks:** names change fast, many features are previews, and Dynamics 365 differs by region and licence. So questions ask for decisions, and numbers go in the explanations. Microsoft doesn't publish the length of this exam, so the time of the mock is our own choice and the page says so.
 - **Done when:** the same conditions as AI-300.
+
+## Phase 2, sixth course: CCAR-F
+
+Planned on 1 January 2027, while AB-100 was being published. Branch `practice-ccar-f`.
+
+- **What changes:** the thirty lessons get worked examples and current facts. The course gets practice questions for each lesson, four sorting drills, and a mock exam with 60 questions of its own, short and full. Lesson and module ids stay.
+- **Wrong, out of date or missing in the course today:**
+  - Forcing a tool with `tool_choice` (`any`, or one named tool) fails with an error on some of the newest Claude models. The guide teaches it as a guarantee. The lessons keep the guide's rule, and name the alternatives: strict tools and structured outputs.
+  - A fork of a conversation is now also a kind of subagent, and it does inherit the conversation. Every other subagent starts fresh, as the guide says.
+  - `--bare` runs skip `CLAUDE.md`. A pipeline that depends on that file must not use it.
+  - If Edit finds its text twice, a longer piece of text or `replace_all` is the first fix today. The guide's answer is Read and then Write.
+  - On macOS and Linux, Claude Code now leaves out Grep and Glob by default and searches through Bash. The question of content or file name stays the same.
+  - MCP tools are found by search when needed, by default. The guide says that all tools are available at once.
+  - `PostToolUse` can replace a result before Claude reads it. The course says "tidy", without saying how.
+  - Worked examples, and cases like the guide's six scenarios, are missing.
+- **Where the guide and the documentation disagree:** the name of the tool that starts subagents (`Task` or `Agent`), what `allowed-tools` does in a skill, `/memory` or `/context all`, two to four examples or three to five, and a few tools or up to 30 to 50. Lessons give both. Questions ask for the idea that both share. Where only the guide's wording fits, the question says "in the exam guide". More such points: the guide puts the tool for subagents into `allowedTools`, while the documentation says that this list only approves tools in advance. The guide prefers several narrow tools, and the documentation also advises joining related ones. The guide's fields for errors (`errorCategory`, `isRetryable`) are a team's own, and only `isError` belongs to MCP. The guide rejects confidence as a filter, and uses it to sort work for people: the lessons explain both.
+- **Not copied:** the guide has 12 sample questions. Ours must use other cases, numbers and wording, and not only other nouns. Whole questions are compared, not just words. Cases that the older lessons had taken from these samples were replaced.
+- **Files:** everything in `courses/certifications/claude-cert/ccar-f/`, `older` in `courses/library.json`, tests, and the documents that say which courses have practice.
+- **Database:** nothing. **Template:** nothing.
+- **Risks:** Claude Code changes every week, so numbers and version details stay out of the questions. Thirty lessons is the largest course so far. The last area has six lessons but only nine mock questions, so each of its lessons gets at least one, not two.
+- **Done when:** the same conditions as AB-100.

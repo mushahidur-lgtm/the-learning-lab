@@ -53,6 +53,17 @@ No course, module, lesson or question id changed. Courses that were already impo
 - **Lessons:** 30, clear and short. Where the guide and today's documentation differ (`Task`, `allowed-tools`, `/memory`), the lessons give both.
 - **Open:** worked examples, practice, and cases built on scenarios like those in the exam.
 
+**Later the same day.** All 30 lessons were rewritten, each with a worked example. The companies and figures in the examples are invented.
+
+- **Corrected:** some of the newest models answer a forced `tool_choice` with an error. The lessons keep the guide's rule and name strict tools and structured outputs as the way for those models.
+- **Added:** a fork carries the conversation along, and other subagents don't. `--bare` skips `CLAUDE.md`. Longer text and `replace_all` are the first help when Edit finds its text twice. Claude Code leaves out Grep and Glob by default on macOS and Linux. Limits for rounds and cost in a pipeline.
+- **Where the guide and the documentation differ,** the lessons give both, and questions ask for what both share. Where only the guide's wording fits, the question says so.
+- **Confidence:** the guide rejects it as a filter, and uses it to sort work for people. Four lessons now say the same thing: never use the raw score as proof, and compare it with labelled results before you use it to decide who looks first.
+- **Practice:** 171 questions, 5 to 9 for each lesson, and 60 others for the mock. The mock has 16, 11, 12, 12 and 9 questions for the five areas. Each question names its source and the points of the outline that it covers, and a script shows that every point has at least one practice question. About half rest on the exam guide alone, because it states design rules that the documentation doesn't.
+- **Sample questions:** the guide holds 12. Cases in the older lessons that came from them were replaced. A search for their words and numbers found nothing in the new questions. A comparison of whole questions did: 16 kept the situation of a sample, or most of its answers, in other words. They were replaced with new cases. The principles are the same, because the outline asks for them.
+- **Second read:** all 231 questions and the 34 drill cards were answered again from a mixed list, and every answer agreed. This read was not fully blind: the same author had written them shortly before, and had seen many of the right answers in a list about their length. The 16 replaced questions came after it, and were only checked while writing.
+- **Open:** an independent reader. The code and settings in the lessons were not run.
+
 ## CCDV-P
 
 - **Exam:** guide 1.0, effective November 2026. 70 items (60 scored), 120 minutes, 720, $175, 12 months. Multiple choice and multiple response.
