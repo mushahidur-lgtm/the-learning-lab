@@ -68,9 +68,9 @@ A lesson is listed under **Needs more work** when either is true:
 - You gave at least 4 practice answers on it, and fewer than 70% were right.
 - Your last rating was **Need more work**.
 
-Practice answers exist only in CCAO-F, CCDV-F, CCAR-F, AI-901, AI-103, AI-200, AI-300 and AB-100. In other courses, only your own ratings count.
+Practice answers exist only in CCAO-F, CCDV-F, CCAR-F, CCDV-P, AI-901, AI-103, AI-200, AI-300 and AB-100. In other courses, only your own ratings count.
 
-## 4. Practice in CCAO-F, CCDV-F, CCAR-F, AI-901, AI-103, AI-200, AI-300 and AB-100
+## 4. Practice in CCAO-F, CCDV-F, CCAR-F, CCDV-P, AI-901, AI-103, AI-200, AI-300 and AB-100
 
 | Part | Rule |
 |---|---|

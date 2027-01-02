@@ -1,6 +1,21 @@
 # Changelog
 
-## Not published yet: practice for CCAR-F
+## Not published yet: practice for CCDV-P
+
+### Added
+- **CCDV-P has a practice page:** 163 questions, a daily five, 4 sorting drills, and a mock exam with 60 questions of its own. The mock keeps the pace of the real exam: 60 questions in 103 minutes.
+- Its 25 lessons are longer, each with a worked example.
+
+### Changed
+- CCDV-P shows more trade-offs, with numbers: when a cascade saves money, what a filter's false alarms mean, and how many good runs prove a fix.
+
+### Fixed
+- Corrected in CCDV-P: waiting doesn't solve every 429, because a spend limit needs a person. An answer that stops at `max_tokens` needs its own handling.
+
+### After publishing
+- Import the courses again to get it. Progress, notes and review dates stay.
+
+## 2 January 2027: practice for CCAR-F
 
 ### Added
 - **CCAR-F has a practice page:** 171 questions, a daily five, 4 sorting drills, and a mock exam with 60 questions of its own in 120 minutes.

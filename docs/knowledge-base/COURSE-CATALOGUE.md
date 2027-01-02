@@ -166,7 +166,7 @@ Every course, module and lesson in this repository, with the source of each outl
 
 ### CCDV-P
 
-**Claude Certified Developer, Professional.** Running Claude applications, agents and workflows in production at scale.
+**Claude Certified Developer, Professional.** Running Claude applications, agents and workflows in production at scale. It has its own practice page.
 
 **Advanced Agent Architecture and Orchestration**, 17% of the exam
 

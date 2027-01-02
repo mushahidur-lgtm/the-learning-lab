@@ -64,6 +64,86 @@ Every source was opened on **1 January 2027**. Nothing here comes from a search 
 | CCAR-F | Each request needs the history | [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) | no date | Added |  |
 | CCAR-F | `/compact` | [How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works) | no date | Added |  |
 | CCDV-P | Token bucket, separate batch limits, 429 and 529 | [Rate limits](https://platform.claude.com/docs/en/api/rate-limits)<br>[Claude API errors](https://platform.claude.com/docs/en/api/errors) | no date<br>no date | Confirmed |  |
+| CCDV-P | When several agents help, and what to tell each one | [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) | no date | Added |  |
+| CCDV-P | Agents of a session share sandbox, files and credentials | [Multiagent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) | no date | Added |  |
+| CCDV-P | A program that runs many agents | [Orchestrate subagents at scale with dynamic workflows](https://code.claude.com/docs/en/workflows) | no date | Added |  |
+| CCDV-P | Approval before an action | [Permission policies](https://platform.claude.com/docs/en/managed-agents/permission-policies) | no date | Added |  |
+| CCDV-P | Transcripts and files are on the container's disk | [Hosting the Agent SDK](https://code.claude.com/docs/en/agent-sdk/hosting) | no date | Added |  |
+| CCDV-P | A session store copies transcripts, not files | [Persist sessions to external storage](https://code.claude.com/docs/en/agent-sdk/session-storage) | no date | Added |  |
+| CCDV-P | State outside the conversation for long work | [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps) | no date | Added |  |
+| CCDV-P | Testing a new model | [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide) | no date | Added |  |
+| CCDV-P | Workflow or agent, and routing by difficulty | [Building effective agents](https://www.anthropic.com/research/building-effective-agents) | no date | Added |  |
+| CCDV-P | What breaks the cache | [Tool use with prompt caching](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching) | no date | Added |  |
+| CCDV-P | A later system message keeps the cache. Newer models only | [Mid-conversation system messages and tool changes](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) | no date | Added |  |
+| CCDV-P | Tool search and caching solve different problems | [Manage tool context](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context) | no date | Added |  |
+| CCDV-P | Clearing old tool results, and what it does to the cache | [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) | no date | Added |  |
+| CCDV-P | Compaction | [Compaction overview](https://platform.claude.com/docs/en/build-with-claude/compaction) | no date | Added |  |
+| CCDV-P | Memory files, and poisoned memory | [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) | no date | Added |  |
+| CCDV-P | Calling tools from code | [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) | no date | Added |  |
+| CCDV-P | Searching step by step | [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) | no date | Added |  |
+| CCDV-P | A spend limit and a sudden rise also give a 429. Cached reads mostly don't count | [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) | no date | Corrected |  |
+| CCDV-P | `max_tokens` and `pause_turn` | [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) | no date | Corrected |  |
+| CCDV-P | Refusals come with status 200 | [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) | no date | Added |  |
+| CCDV-P | Circuit breaker | [Circuit Breaker pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker) | no date | Added |  |
+| CCDV-P | Retries add load. Pauses with a random part, and degrading on purpose | [Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/) | no date | Added |  |
+| CCDV-P | Features differ between platforms | [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview) | no date | Added |  |
+| CCDV-P | No passing on of tokens, and local servers | [Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) | no date | Added |  |
+| CCDV-P | Versions in MCP | [Versioning](https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning) | no date | Added |  |
+| CCDV-P | Descriptions guide the choice of a tool | [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) | no date | Added |  |
+| CCDV-P | Notice before a model retires | [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) | no date | Added |  |
+| CCDV-P | Releases in stages, compared with the old version | [Canarying releases](https://sre.google/workbook/canarying-releases/) | no date | Added |  |
+| CCDV-P | Small collections in the prompt, both kinds of search, reranking. Figures are from 2024 | [Introducing Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) | no date | Added |  |
+| CCDV-P | Permission to say "I don't know", and claims with a source | [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) | no date | Added |  |
+| CCDV-P | Citations | [Citations](https://platform.claude.com/docs/en/build-with-claude/citations) | no date | Added |  |
+| CCDV-P | Traces, and exports that fail silently | [Observability with OpenTelemetry](https://code.claude.com/docs/en/agent-sdk/observability) | no date | Added |  |
+| CCDV-P | Cost is an estimate, and `usage` leaves out subagents | [Track cost and usage](https://code.claude.com/docs/en/agent-sdk/cost-tracking) | no date | Added |  |
+| CCDV-P | Finding what broke the cache. Beta | [Cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics) | no date | Added |  |
+| CCDV-P | What zero data retention leaves out | [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) | no date | Added |  |
+| CCDV-P | The same for Claude Code | [Zero data retention](https://code.claude.com/docs/en/zero-data-retention) | no date | Added |  |
+| CCDV-P | Watching agents for unusual use | [Review and monitor agent sessions](https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring) | no date | Added |  |
+| CCDV-P | Indicator, objective and agreement | [Service level objectives](https://sre.google/sre-book/service-level-objectives/) | no date | Added |  |
+| CCDV-P | Alerts on the burn rate, with two windows | [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/) | no date | Added |  |
+| CCDV-P | Sampling at the start or at the end | [Sampling](https://opentelemetry.io/docs/concepts/sampling/) | no date | Added |  |
+| CCDV-P | Quality incidents without errors | [A postmortem of three recent issues](https://www.anthropic.com/research/a-postmortem-of-three-recent-issues) | no date | Added |  |
+| CCDV-P | Honest error messages from tools | [Writing effective tools for agents — with agents](https://www.anthropic.com/research/writing-tools-for-agents) | no date | Added |  |
+| CCDV-P | Roles in an incident | [Managing incidents](https://sre.google/sre-book/managing-incidents/) | no date | Added |  |
+| CCDV-P | Reviews without blame | [Postmortem culture](https://sre.google/sre-book/postmortem-culture/) | no date | Added |  |
+| CCDV-P | Test suites, graders, repeated runs, and unstable or broken tasks | [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) | no date | Added |  |
+| CCDV-P | Agreement beyond chance | [cohen_kappa_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html) | no date | Added |  |
+| CCDV-P | Why an A/B test must not be stopped early | [How not to run an A/B test](https://www.evanmiller.org/how-not-to-run-an-ab-test.html) | no date | Added |  |
+| CCDV-P | Prices, for the relation between small and large models | [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) | no date | Added |  |
+| CCDV-P | What makes an agent's cost grow | [Manage costs effectively](https://code.claude.com/docs/en/costs) | no date | Added |  |
+| CCDV-P | Budgets in a gateway | [Run Claude Code through a gateway](https://code.claude.com/docs/en/gateways) | no date | Added |  |
+| CCDV-P | Time to first token, streaming, shorter answers | [Reducing latency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency) | no date | Added |  |
+| CCDV-P | Parallel tools | [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) | no date | Added |  |
+| CCDV-P | Effort | [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) | no date | Added |  |
+| CCDV-P | Fast mode speeds up writing, not the first token | [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) | no date | Added |  |
+| CCDV-P | Screening, and untrusted text in tool results | [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) | no date | Added |  |
+| CCDV-P | A sandbox needs limits for files and network | [Beyond permission prompts: making Claude Code more secure and autonomous](https://www.anthropic.com/research/claude-code-sandboxing) | no date | Added |  |
+| CCDV-P | Claude Code's Bash sandboxing isn't a security boundary | [Bash sandboxing overview](https://code.claude.com/docs/en/sandboxing) | no date | Added |  |
+| CCDV-P | A hook can refuse a call | [Hooks reference](https://code.claude.com/docs/en/hooks) | no date | Added |  |
+| CCDV-P | Too many functions, rights or freedoms | [Excessive Agency (2025 edition)](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) | no date | Added |  |
+| CCDV-P | Names of the risks in the 2026 edition | [Top 10 for LLM applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/) | no date | Added |  |
+| CCDV-P | The list for agents | [Top 10 for agentic applications 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/) | no date | Added |  |
+| CCDV-P | Private data, untrusted content and a way out | [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) | no date | Added |  |
+| CCDV-P | Govern, map, measure, manage | [AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) | no date | Added |  |
+| CCDV-P | The profile for generative AI | [Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) | no date | Added |  |
+| CCDV-P | A new version is in draft | [AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) | no date | Added |  |
+| CCDV-P | Short-lived tokens, and the old key that wins silently | [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation) | no date | Added |  |
+| CCDV-P | A proxy outside the sandbox adds the credentials | [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment) | no date | Added |  |
+| CCDV-P | Activity log | [Query the Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) | no date | Added |  |
+| CCDV-P | Worktrees separate files only | [Run parallel sessions with worktrees](https://code.claude.com/docs/en/worktrees) | no date | Added |  |
+| CCDV-P | Ways to run agents in parallel | [Run agents in parallel](https://code.claude.com/docs/en/agents) | no date | Added |  |
+| CCDV-P | Evidence, and review in a fresh context | [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) | no date | Added |  |
+| CCDV-P | Observe mode | [Claude Approvals](https://code.claude.com/docs/en/approvals) | no date | Added |  |
+| CCDV-P | Measuring a reviewer on past changes | [Test and tune code review with /eval-builder](https://code.claude.com/docs/en/eval-builder) | no date | Added |  |
+| CCDV-P | Findings don't block by themselves | [Code Review](https://code.claude.com/docs/en/code-review) | no date | Added |  |
+| CCDV-P | The check for a goal reads only the conversation | [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) | no date | Added |  |
+| CCDV-P | Where a schedule runs | [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks) | no date | Added |  |
+| CCDV-P | Cloud tasks, and connectors that are included by default | [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) | no date | Added |  |
+| CCDV-P | How managed settings are delivered, and what cloud sessions read | [Deploy managed settings](https://code.claude.com/docs/en/managed-settings) | no date | Added |  |
+| CCDV-P | What a gateway does, and what it doesn't | [Other LLM gateways](https://code.claude.com/docs/en/llm-gateway) | no date | Added |  |
+| CCDV-P | Checking Skills before sharing them | [Skills for enterprise](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise) | no date | Added |  |
 | CCAR-P, CCDV-P | Cache: four breakpoints, tools then system then messages, warming the cache | [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | no date | Confirmed |  |
 | CCAR-P | Managed Agents keeps transcripts and isn't generally eligible for zero data retention. Files and batches have their own rules | [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview)<br>[API and data retention](https://platform.claude.com/docs/en/build-with-claude/api-and-data-retention) | no date<br>no date | Confirmed | Self-hosted Managed Agents are an exception. The lesson says "generally" |
 | CCAR-P | `dontAsk` and `bypassPermissions` | [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) | no date | Confirmed |  |

@@ -155,3 +155,24 @@ Planned on 1 January 2027, while AB-100 was being published. Branch `practice-cc
 - **Database:** nothing. **Template:** nothing.
 - **Risks:** Claude Code changes every week, so numbers and version details stay out of the questions. Thirty lessons is the largest course so far. The last area has six lessons but only nine mock questions, so each of its lessons gets at least one, not two.
 - **Done when:** the same conditions as AB-100.
+
+## Phase 2, seventh course: CCDV-P
+
+Planned on 2 January 2027, after CCAR-F was published. Branch `practice-ccdv-p`.
+
+- **What changes:** the 25 lessons get worked examples and current facts. The course gets practice questions for each lesson, four sorting drills, and a mock exam with 60 questions of its own, short and full. Lesson and module ids stay.
+- **Too simple, out of date or missing in the course today:**
+  - Not every 429 is solved by waiting. A spend cap of the usage tier gives a 429 without `retry-after`, and a sudden rise can give one below the normal limits.
+  - A response that stops at `max_tokens` has no branch in the reliability lesson. An error can also arrive inside a stream, after the status 200.
+  - Instructions can change during a conversation without losing the cache, through a later system message, on newer models only. Clearing old tool results does lose it.
+  - Cached reads cost a tenth of the input price on many models, but less on the newest.
+  - The SDK's cost figure is an estimate, and its `usage` field leaves out subagents.
+  - A forgotten `ANTHROPIC_API_KEY` silently wins over workload identity federation.
+  - OWASP published a new Top 10 for LLM applications in 2026, with other numbers. Lessons use names, not numbers. NIST has a draft 2.0 of its framework open for comment, while the exam guide names the current one and its Generative AI Profile.
+  - Worked examples and the trade-offs between two right-looking answers are missing.
+- **Not copied:** the guide has 3 sample questions (mixed stop conditions in one retry path, a judge with position bias, and a support agent that emails customer data). Ours use other situations. They are also compared with the questions of CCDV-F and CCAR-F, which cover nearby topics.
+- **Different from the real exam:** the real one has 70 questions, of which 60 count, and some ask for more than one answer. Here one answer is always right. The mock keeps the real pace: 60 questions in 103 minutes, as in CCDV-F.
+- **Files:** everything in `courses/certifications/claude-cert/ccdv-p/`, `older` in `courses/library.json`, tests, and the documents that say which courses have practice.
+- **Database:** nothing. **Template:** nothing.
+- **Risks:** several features are in beta or differ between models and platforms, so lessons say so and questions don't ask for names or prices. General operations topics (alerts, incidents, sampling, A/B tests) are not in Anthropic's documentation, so their sources are Google's reliability books, OpenTelemetry, OWASP, NIST and a few known articles.
+- **Done when:** the same conditions as CCAR-F.
