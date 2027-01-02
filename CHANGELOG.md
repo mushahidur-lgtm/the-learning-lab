@@ -1,6 +1,21 @@
 # Changelog
 
-## Not published yet: practice for AB-100
+## Not published yet: practice for CCAR-F
+
+### Added
+- **CCAR-F has a practice page:** 171 questions, a daily five, 4 sorting drills, and a mock exam with 60 questions of its own in 120 minutes.
+- Its 30 lessons are longer, each with a worked example.
+
+### Changed
+- CCAR-F names the points where the exam guide and today's documentation differ, and gives both.
+
+### Fixed
+- Corrected in CCAR-F: some of the newest Claude models refuse a forced tool call, so the lessons name other ways. A forked conversation carries its history along, and other subagents start fresh.
+
+### After publishing
+- Import the courses again to get it. Progress, notes and review dates stay.
+
+## 1 January 2027: practice for AB-100
 
 ### Added
 - **AB-100 has a practice page:** 102 questions, a daily five, 4 sorting drills, and a mock exam with 50 questions of its own. Microsoft doesn't publish the length of this exam, so the time of the mock is our own choice.

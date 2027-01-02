@@ -26,7 +26,7 @@ flowchart LR
   C --> T
 ```
 
-In words: you sign in and land on the dashboard. From there you open the library or your revision. A course has an overview, a study guide and lessons, and CCAO-F, CCDV-F, AI-901, AI-103, AI-200, AI-300 and AB-100 also have practice. Finished lessons come back on the Revision page. Learning Paths, Tutor, Settings and Help are always in the menu. **Plan study time** puts your sessions in your calendar.
+In words: you sign in and land on the dashboard. From there you open the library or your revision. A course has an overview, a study guide and lessons, and CCAO-F, CCDV-F, CCAR-F, AI-901, AI-103, AI-200, AI-300 and AB-100 also have practice. Finished lessons come back on the Revision page. Learning Paths, Tutor, Settings and Help are always in the menu. **Plan study time** puts your sessions in your calendar.
 
 ## Step by step
 
@@ -47,7 +47,7 @@ The dashboard has a **Get started** card with four steps: add a course, finish a
 2. Try to remember the lesson before you open it.
 3. Choose **Knew it** or **Need more work**. This decides when it comes back.
 
-### Practise for CCAO-F, CCDV-F, AI-901, AI-103, AI-200, AI-300 or AB-100
+### Practise for CCAO-F, CCDV-F, CCAR-F, AI-901, AI-103, AI-200, AI-300 or AB-100
 
 1. Open the course and choose **Practice**.
 2. Short of time? Choose **Daily five**. Otherwise choose **10 questions, weakest first**, or one domain.
@@ -111,7 +111,7 @@ Pip is the owl who keeps you company. Pip says what is next, how many lessons ar
 | Part | What it shows |
 |---|---|
 | **Get started** | Four first steps, until you hide the card |
-| **The top** | Your next lesson, **Resume lesson**, and Pip on the book it is in. The book's bands are the parts of the exam. They fill with gold as you finish lessons. **Practice** is there for CCAO-F, CCDV-F, AI-901, AI-103, AI-200, AI-300 and AB-100, and **Plan study time** |
+| **The top** | Your next lesson, **Resume lesson**, and Pip on the book it is in. The book's bands are the parts of the exam. They fill with gold as you finish lessons. **Practice** is there for CCAO-F, CCDV-F, CCAR-F, AI-901, AI-103, AI-200, AI-300 and AB-100, and **Plan study time** |
 | **Today** | Your own list for the day. Type what you want to get done and choose **Add**. What you don't tick stays on the list |
 | **Also in progress** | Up to four other courses you have started |
 | **Next in your paths** | The first unfinished course of each path that you haven't started |
@@ -174,14 +174,14 @@ Further down are your own things:
 
 | Part | What it does |
 |---|---|
-| **Practise this lesson** | Only in CCAO-F, CCDV-F, AI-901, AI-103, AI-200, AI-300 and AB-100. Opens the questions of that lesson |
+| **Practise this lesson** | Only in CCAO-F, CCDV-F, CCAR-F, AI-901, AI-103, AI-200, AI-300 and AB-100. Opens the questions of that lesson |
 | **On Udemy** | Links a Udemy course or lecture to the lesson |
 | **Mark as not done** | Takes the done mark away |
 | **Knew it**, **Need more work** | Shown when the lesson is due |
 
 ### Practice
 
-CCAO-F, CCDV-F, AI-901, AI-103, AI-200, AI-300 and AB-100 have this. It runs in a closed frame that can't load or send anything over the web.
+CCAO-F, CCDV-F, CCAR-F, AI-901, AI-103, AI-200, AI-300 and AB-100 have this. It runs in a closed frame that can't load or send anything over the web.
 
 ![The first page of Practice](screenshots/19-practice-today.jpg)
 

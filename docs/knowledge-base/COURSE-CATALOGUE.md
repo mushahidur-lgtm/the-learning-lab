@@ -117,7 +117,7 @@ Every course, module and lesson in this repository, with the source of each outl
 
 ### CCAR-F
 
-**Claude Certified Architect, Foundations.** Designing agents, tools, Claude Code setups and reliable context handling.
+**Claude Certified Architect, Foundations.** Designing agents, tools, Claude Code setups and reliable context handling. It has its own practice page.
 
 **Agentic Architecture & Orchestration**, 27% of the exam
 

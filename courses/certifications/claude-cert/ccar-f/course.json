@@ -4,13 +4,40 @@
   "code": "CCAR-F",
   "title": "Claude Certified Architect, Foundations",
   "description": "Designing agents, tools, Claude Code setups and reliable context handling.",
-  "type": "standard",
+  "type": "interactive",
+  "entry": "index.html",
+  "entryLabel": "Practice",
   "source": {
     "label": "CCAR-F exam guide 1.2",
     "url": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf",
     "official": true,
     "checked": "2027-01-01"
   },
+  "mock": [
+    {
+      "name": "Short mock",
+      "minutes": 60
+    },
+    {
+      "name": "Full mock",
+      "minutes": 120
+    }
+  ],
+  "objectives": [
+    "Build an agent loop that stops for the right reason",
+    "Split work between a coordinator and subagents, and pass on what each one needs",
+    "Choose between a prompt, a permission rule and a hook",
+    "Design tools, error messages and MCP servers that Claude uses well",
+    "Set up Claude Code for a team, and run it in a pipeline",
+    "Write prompts and schemas that give reliable, structured results",
+    "Decide between normal requests, batches and several passes of review",
+    "Keep facts, sources and doubts intact in long work, and know when a person must decide"
+  ],
+  "prerequisites": [
+    "Basic knowledge of the Claude API, for example from CCAO-F or CCDV-F",
+    "Some experience with Claude Code",
+    "Basic programming, and an idea of what JSON looks like"
+  ],
   "modules": [
     {
       "id": "d1",

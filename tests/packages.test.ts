@@ -378,11 +378,56 @@ const PUBLISHED = {
       "design-responsible-ai-security-governance-risk-management-and-compliance",
     ],
   },
+  "ccar-f": {
+    d1: [
+      "agentic-loops-for-autonomous-tasks",
+      "coordinator-and-subagent-patterns",
+      "subagent-invocation-context-passing-and-spawning",
+      "multi-step-workflows-with-enforcement-and-handoff",
+      "agent-sdk-hooks-for-interception-and-normalization",
+      "task-decomposition-for-complex-workflows",
+      "session-state-resumption-and-forking",
+    ],
+    d2: [
+      "tool-descriptions-and-boundaries",
+      "structured-error-responses-for-mcp-tools",
+      "tool-distribution-and-tool-choice",
+      "mcp-servers-in-claude-code-and-agents",
+      "built-in-tools",
+    ],
+    d3: [
+      "claude-md-hierarchy-scoping-and-modules",
+      "custom-slash-commands-and-skills",
+      "path-specific-rules",
+      "plan-mode-or-direct-execution",
+      "iterative-refinement",
+      "claude-code-in-ci-cd-pipelines",
+    ],
+    d4: [
+      "explicit-criteria-for-precision",
+      "few-shot-prompting",
+      "structured-output-with-tool-use-and-json-schemas",
+      "validation-retry-and-feedback-loops",
+      "batch-processing",
+      "multi-instance-and-multi-pass-review",
+    ],
+    d5: [
+      "preserving-information-in-long-conversations",
+      "escalation-and-ambiguity-resolution",
+      "error-propagation-across-agents",
+      "context-in-large-codebases",
+      "human-review-and-confidence-calibration",
+      "provenance-and-uncertainty",
+    ],
+  },
 };
 for (const [slug, ids] of Object.entries(PUBLISHED))
   test(`${slug} goes from lessons only to a course with practice, and keeps all that was done in it`, async () => {
     const all = Object.values(ids).flat(),
-      dir = new URL(`../courses/certifications/microsoft-cert/${slug}/`, import.meta.url),
+      dir = new URL(
+        `../courses/certifications/${slug.startsWith("cc") ? "claude-cert" : "microsoft-cert"}/${slug}/`,
+        import.meta.url,
+      ),
       library = {
         path: "x/library.json",
         blob: new Blob([`[{"title":"C","children":[{"title":"M","courses":["${slug}"]}]}]`]),

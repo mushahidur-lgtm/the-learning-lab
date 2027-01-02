@@ -1,0 +1,3047 @@
+{
+  "intro": "This exam describes a system that misbehaves, or one that you have to design, and asks for the best next step. Read a lesson, answer its questions, then watch its part of the exam fill in.",
+  "questions": [
+    {
+      "id": "agentic-loops-for-autonomous-tasks-1",
+      "lesson": "agentic-loops-for-autonomous-tasks",
+      "question": "Your loop sends a request, and the response has stop_reason \"tool_use\". What should your code do next?",
+      "answers": [
+        "Run the tool, add its result to the messages, and send them again",
+        "Show the text of the response to the user and close the conversation",
+        "Send the same request again, because the answer isn't complete yet",
+        "Run the tool and give its result to the user without another request"
+      ],
+      "why": "\"tool_use\" means that Claude waits for a result. It needs that result in the conversation before it can go on."
+    },
+    {
+      "id": "agentic-loops-for-autonomous-tasks-2",
+      "lesson": "agentic-loops-for-autonomous-tasks",
+      "question": "A support agent often stops after \"Let me check that for you\" and never looks up the order. The code ends the loop when a response contains text. What is the best fix?",
+      "answers": [
+        "End the loop only when stop_reason is \"end_turn\"",
+        "Tell Claude in the prompt not to write text before a tool call",
+        "End the loop only when the text contains the word \"done\"",
+        "Raise the limit on the number of rounds from 10 to 30"
+      ],
+      "why": "One response can hold text and a tool call together. Only stop_reason says whether Claude has finished."
+    },
+    {
+      "id": "agentic-loops-for-autonomous-tasks-3",
+      "lesson": "agentic-loops-for-autonomous-tasks",
+      "question": "An agent calls get_weather, and then calls it again with the same input in each round. The logs show that every call works. What is the most likely cause?",
+      "answers": [
+        "The tool results are not added to the conversation",
+        "The limit on the number of rounds is set too high",
+        "The description of the tool is too long to read",
+        "The model answers with \"end_turn\" too early"
+      ],
+      "why": "If Claude never sees the result, it still lacks the information and asks again."
+    },
+    {
+      "id": "agentic-loops-for-autonomous-tasks-4",
+      "lesson": "agentic-loops-for-autonomous-tasks",
+      "question": "A developer wants the agent to stop after exactly five rounds, because \"five is usually enough\". What is the best advice?",
+      "answers": [
+        "Let stop_reason end the loop, and keep a higher limit only as a safety net",
+        "Keep five as the rule, and ask Claude to work faster in the system prompt",
+        "Remove every limit, because a limit always damages the quality of the answer",
+        "Let Claude write \"finished\" in its text, and look for that word after round five"
+      ],
+      "why": "A fixed number cuts off long tasks. A limit protects against a loop that never ends, but shouldn't be the normal end."
+    },
+    {
+      "id": "agentic-loops-for-autonomous-tasks-5",
+      "lesson": "agentic-loops-for-autonomous-tasks",
+      "question": "Which task is a good reason for a loop in which Claude chooses the next tool?",
+      "answers": [
+        "Finding out why a customer's payment failed, when each answer opens a new question",
+        "Turning each uploaded photo into a small image and then saving it in a folder",
+        "Sending the same three reminder emails in the same order to every new customer",
+        "Copying yesterday's orders into the accounting system at six every morning"
+      ],
+      "why": "The path depends on what is found. The other tasks have steps that are known in advance, so plain code can run them."
+    },
+    {
+      "id": "coordinator-and-subagent-patterns-1",
+      "lesson": "coordinator-and-subagent-patterns",
+      "question": "In a research system, the search agent sends its findings straight to the writing agent. Some errors now vanish without a trace. What should change?",
+      "answers": [
+        "All messages between subagents should go through the coordinator",
+        "The search agent should send each finding twice, to be safe",
+        "The writing agent should search again for everything that it receives",
+        "Both agents should share one long conversation with the user"
+      ],
+      "why": "With the coordinator in the middle, every message is visible and errors are handled in one place."
+    },
+    {
+      "id": "coordinator-and-subagent-patterns-2",
+      "lesson": "coordinator-and-subagent-patterns",
+      "question": "A coordinator discusses a user's budget of 5,000 euros, then starts a subagent with the prompt \"Find suitable laptops.\" The results are far too expensive. Why?",
+      "answers": [
+        "The subagent never saw the budget, because it has its own context",
+        "The subagent saw the budget, but decided that quality matters more",
+        "The coordinator should have started two subagents instead of one",
+        "The budget was mentioned too early, so the subagent forgot about it"
+      ],
+      "why": "A subagent doesn't inherit the conversation. What it needs must be in its prompt."
+    },
+    {
+      "id": "coordinator-and-subagent-patterns-3",
+      "lesson": "coordinator-and-subagent-patterns",
+      "question": "A research system sends every question through all five subagents. Even \"Which year was the company founded?\" takes two minutes. What is the best improvement?",
+      "answers": [
+        "Let the coordinator judge each question and start only the subagents it needs",
+        "Give all five subagents a shorter time limit, so that each one has to answer faster",
+        "Remove the coordinator, and let the user choose the subagents from a menu",
+        "Merge the five subagents into one agent that has all the tools of the others"
+      ],
+      "why": "Choosing by the difficulty of the question is part of the coordinator's job. Simple ones need one subagent or none."
+    },
+    {
+      "id": "coordinator-and-subagent-patterns-4",
+      "lesson": "coordinator-and-subagent-patterns",
+      "question": "A report on \"renewable energy in Europe\" covers only wind and solar power. Each subagent did its task well. Where do you look first?",
+      "answers": [
+        "At how the coordinator split the topic into subtasks",
+        "At how the search agent words its search queries",
+        "At how the writing agent orders the chapters",
+        "At how many sources each of the subagents is allowed to read"
+      ],
+      "why": "Water, biomass and others were probably never given to anyone. Subagents can't see a gap in the plan."
+    },
+    {
+      "id": "coordinator-and-subagent-patterns-5",
+      "lesson": "coordinator-and-subagent-patterns",
+      "question": "Two search subagents keep returning the same ten articles. Which change to their tasks helps most?",
+      "answers": [
+        "Give one of them news from this year, and the other one scientific papers",
+        "Give both of them more time, so that they can also find other articles",
+        "Ask both of them in the prompt to avoid what other agents might find",
+        "Ask the writing agent to delete the articles that appear more than once"
+      ],
+      "why": "Separate parts, such as different kinds of sources, prevent double work. A subagent can't avoid what it can't see."
+    },
+    {
+      "id": "coordinator-and-subagent-patterns-6",
+      "lesson": "coordinator-and-subagent-patterns",
+      "question": "The combined draft of a report says nothing about costs. What should the coordinator do?",
+      "answers": [
+        "Send out a targeted task about costs, then combine the results again",
+        "Start the whole research again with a longer and more detailed prompt",
+        "Publish the draft, and mention that the subagents found no information",
+        "Ask the writing subagent to add a paragraph about costs from memory"
+      ],
+      "why": "Checking for gaps and sending out precise follow-up tasks is a loop that goes on until the coverage is good enough."
+    },
+    {
+      "id": "subagent-invocation-context-passing-and-spawning-1",
+      "lesson": "subagent-invocation-context-passing-and-spawning",
+      "question": "In the terms of the exam guide, a coordinator never starts its subagents, although they are well defined. Which setting do you check first?",
+      "answers": [
+        "Whether allowedTools contains the Task tool",
+        "Whether each subagent has the same tools",
+        "Whether the subagents have a round limit",
+        "Whether the coordinator can use Bash"
+      ],
+      "why": "The guide says that allowedTools must include \"Task\". Current documentation calls the same tool Agent."
+    },
+    {
+      "id": "subagent-invocation-context-passing-and-spawning-2",
+      "lesson": "subagent-invocation-context-passing-and-spawning",
+      "question": "A writing subagent gets the prompt \"Write the report from our research.\" The report contains facts that nobody found. What is the best fix?",
+      "answers": [
+        "Put the complete findings into the writing subagent's prompt",
+        "Tell the writing subagent to remember the research more carefully",
+        "Put the findings into the coordinator's own system prompt",
+        "Let the writing subagent run a second time and compare the two"
+      ],
+      "why": "The subagent never saw the research. Only its own prompt and definition reach it."
+    },
+    {
+      "id": "subagent-invocation-context-passing-and-spawning-3",
+      "lesson": "subagent-invocation-context-passing-and-spawning",
+      "question": "Which three things does an AgentDefinition describe for a kind of subagent?",
+      "answers": [
+        "When to use it, its instructions, and the tools it may use",
+        "Its price, its time limit, and the language that it answers in",
+        "Its last results, its memory, and the user it belongs to",
+        "Its place in the queue, its parent, and its next subagent"
+      ],
+      "why": "The description tells the coordinator when to choose it. The system prompt and the tools shape how it works."
+    },
+    {
+      "id": "subagent-invocation-context-passing-and-spawning-4",
+      "lesson": "subagent-invocation-context-passing-and-spawning",
+      "question": "After the findings were combined, nobody can say which figure came from which document. How should the subagents have returned them?",
+      "answers": [
+        "As entries with separate fields for claim, document, page and date",
+        "As one well-written text with all the figures in a logical order",
+        "As a list of figures, followed by a list of all documents used",
+        "As short bullet points that leave out everything but the figures"
+      ],
+      "why": "If content and source travel together in separate fields, the link survives each step."
+    },
+    {
+      "id": "subagent-invocation-context-passing-and-spawning-5",
+      "lesson": "subagent-invocation-context-passing-and-spawning",
+      "question": "A coordinator starts four independent research tasks, one in each turn. It takes four times as long as one task. What should change?",
+      "answers": [
+        "It should make all four calls in a single response",
+        "It should give each subagent only a quarter of the time",
+        "It should put all four tasks into one subagent",
+        "It should start the next one when half is finished"
+      ],
+      "why": "Several calls in one response run in parallel. One call per turn makes them wait for each other."
+    },
+    {
+      "id": "subagent-invocation-context-passing-and-spawning-6",
+      "lesson": "subagent-invocation-context-passing-and-spawning",
+      "question": "Which prompt for a research subagent lets it adapt best to what it finds?",
+      "answers": [
+        "\"Find out if heat pumps save money in old houses. Use at least three independent sources from the last two years.\"",
+        "\"Search for heat pumps, open the first five results, copy the second paragraph of each, and then sort them by date.\"",
+        "\"Research heat pumps and tell me everything that could be interesting for somebody who might want to buy one.\"",
+        "\"Do the same as the last subagent did, but this time for heat pumps, and make sure that the result is better.\""
+      ],
+      "why": "It states a goal and a standard of quality, and leaves the steps open. The last one refers to something the subagent can't see."
+    },
+    {
+      "id": "subagent-invocation-context-passing-and-spawning-7",
+      "lesson": "subagent-invocation-context-passing-and-spawning",
+      "question": "An agent has analysed a codebase for an hour. Now you want to explore two very different designs, both based on that analysis. What fits?",
+      "answers": [
+        "Fork the session twice, and explore one design in each",
+        "Explore both designs one after the other in the same session",
+        "Start two new sessions, and analyse the codebase again in each",
+        "Start two subagents, and tell them only the names of the designs"
+      ],
+      "why": "A fork starts with a copy of the history, and then goes its own way. The designs don't influence each other."
+    },
+    {
+      "id": "multi-step-workflows-with-enforcement-and-handoff-1",
+      "lesson": "multi-step-workflows-with-enforcement-and-handoff",
+      "question": "A bank's agent must confirm a caller's identity before it changes an address. The prompt says so, but the step is skipped in 1 of 200 cases. What solves the problem?",
+      "answers": [
+        "Code that refuses the address change until the identity check has succeeded",
+        "A prompt that repeats the rule at the beginning and at the end, in capital letters",
+        "Three examples in the prompt that show the identity check as the first step",
+        "A weekly report that counts the cases and sends them to the support team"
+      ],
+      "why": "Prompts lower the rate, but never to zero. A gate in code makes the wrong order impossible."
+    },
+    {
+      "id": "multi-step-workflows-with-enforcement-and-handoff-2",
+      "lesson": "multi-step-workflows-with-enforcement-and-handoff",
+      "question": "For which rule is an instruction in the prompt enough?",
+      "answers": [
+        "Answers should be friendly and not longer than five sentences",
+        "A payment may only go out after a second person has approved it",
+        "Medical data may only be opened after the patient has agreed",
+        "An account may only be closed after the identity is confirmed"
+      ],
+      "why": "A long answer is a small problem. The other three rules touch money, health data and identity, so they need code."
+    },
+    {
+      "id": "multi-step-workflows-with-enforcement-and-handoff-3",
+      "lesson": "multi-step-workflows-with-enforcement-and-handoff",
+      "question": "A customer writes: \"My last invoice is wrong, my password doesn't work, and can I get a second card?\" What should the agent do?",
+      "answers": [
+        "Split it into three cases, look into each with the same customer data, and answer once",
+        "Answer the first question, and ask the customer to write again for the two others",
+        "Start three separate conversations, and ask for the customer number in each of them",
+        "Choose the most urgent question, and pass the two others to a person without comment"
+      ],
+      "why": "Separate items can be worked on in parallel with shared facts. The customer gets one joined-up answer."
+    },
+    {
+      "id": "multi-step-workflows-with-enforcement-and-handoff-4",
+      "lesson": "multi-step-workflows-with-enforcement-and-handoff",
+      "question": "The support agent hands a case to a person who can't see the chat. Which message is best?",
+      "answers": [
+        "\"Customer 8812, charged twice on 4 May because of a system error. Refund of 60 euros recommended.\"",
+        "\"The customer has been waiting for a long time and is quite angry, so please be quick and polite.\"",
+        "\"Please look at the last chat of today. Everything that you need is in there, including the amount.\"",
+        "\"I was not able to solve this case with my tools, so I am now passing it on to you as agreed.\""
+      ],
+      "why": "It names the customer, the cause, the amount and the recommended action. The next person can act at once."
+    },
+    {
+      "id": "multi-step-workflows-with-enforcement-and-handoff-5",
+      "lesson": "multi-step-workflows-with-enforcement-and-handoff",
+      "question": "A gate blocks ship_order because the address isn't checked yet. What should Claude receive?",
+      "answers": [
+        "A refusal that says to check the address first",
+        "An empty result, so that it doesn't get confused",
+        "A success message, while your code waits in silence",
+        "Nothing at all, because the gate has done its job"
+      ],
+      "why": "The reason tells Claude what is missing. It can then do that step and try again."
+    },
+    {
+      "id": "agent-sdk-hooks-for-interception-and-normalization-1",
+      "lesson": "agent-sdk-hooks-for-interception-and-normalization",
+      "question": "Three tools return dates in three formats, and Claude sometimes compares them wrongly. What is the most reliable fix?",
+      "answers": [
+        "A PostToolUse hook that changes all dates to one format",
+        "A rule in the prompt that explains all three date formats",
+        "A PreToolUse hook that blocks the tools with other formats",
+        "A second agent that checks Claude's answers for wrong dates"
+      ],
+      "why": "The hook changes each result before Claude reads it, in the same way every time."
+    },
+    {
+      "id": "agent-sdk-hooks-for-interception-and-normalization-2",
+      "lesson": "agent-sdk-hooks-for-interception-and-normalization",
+      "question": "Discounts above 30% are never allowed without a manager. Where does this rule belong?",
+      "answers": [
+        "In a PreToolUse hook that reads the discount and denies the call",
+        "In a PostToolUse hook that reads the discount and sends a warning",
+        "In the system prompt, as the first and most important sentence",
+        "In the description of the discount tool, together with an example"
+      ],
+      "why": "The rule must hold every time, and before the discount is given. Only the hook before the call does both."
+    },
+    {
+      "id": "agent-sdk-hooks-for-interception-and-normalization-3",
+      "lesson": "agent-sdk-hooks-for-interception-and-normalization",
+      "question": "A hook denies a payment above the limit. Claude then tells the customer, \"I can't help you.\" What is missing?",
+      "answers": [
+        "A reason in the refusal that points to the way through a manager",
+        "A second hook that allows the payment when Claude asks again",
+        "A higher limit, so that fewer customers run into this problem",
+        "A rule that tells Claude to hide the refusal from the customer each time"
+      ],
+      "why": "The reason is the place to name another way, such as passing the case to a person."
+    },
+    {
+      "id": "agent-sdk-hooks-for-interception-and-normalization-4",
+      "lesson": "agent-sdk-hooks-for-interception-and-normalization",
+      "question": "What is the real difference between a rule in a hook and the same rule in the prompt?",
+      "answers": [
+        "The hook runs every time, while the prompt only makes it likely",
+        "The hook costs more tokens, while the prompt costs almost none",
+        "The hook works for one tool only, while the prompt works for all",
+        "The hook can be read by Claude, while the prompt stays hidden"
+      ],
+      "why": "A hook is code outside the model. An instruction is followed most of the time, not always."
+    },
+    {
+      "id": "agent-sdk-hooks-for-interception-and-normalization-5",
+      "lesson": "agent-sdk-hooks-for-interception-and-normalization",
+      "question": "An engineer uses a PostToolUse hook to stop emails to the wrong address. Wrong emails still go out. Why?",
+      "answers": [
+        "The hook runs when the email has already been sent",
+        "The hook runs only if Claude mentions the address",
+        "The hook can't read the input of an email tool",
+        "The hook needs a stronger sentence in the prompt"
+      ],
+      "why": "PostToolUse comes after the action. To stop an action, check it in PreToolUse."
+    },
+    {
+      "id": "task-decomposition-for-complex-workflows-1",
+      "lesson": "task-decomposition-for-complex-workflows",
+      "question": "Every job application gets the same three checks, in the same order, and then a summary. Which design fits?",
+      "answers": [
+        "A fixed chain of prompts, in which each step feeds the next",
+        "An agent that plans its own steps again for each application",
+        "One long prompt that does the checks and the summary together",
+        "A group of agents that discuss each application until they agree"
+      ],
+      "why": "The steps are known before the start. A chain is easy to test, and you can check between the steps."
+    },
+    {
+      "id": "task-decomposition-for-complex-workflows-2",
+      "lesson": "task-decomposition-for-complex-workflows",
+      "question": "\"Customers in one region can't log in, and we don't know why.\" Which way of working fits?",
+      "answers": [
+        "Look at something, learn from it, and then decide on the next step",
+        "Write down all ten steps at the start, and run them in that order",
+        "Run one prompt that lists the possible reasons, and choose the first",
+        "Give each of ten agents one possible reason, and wait for all of them"
+      ],
+      "why": "Each finding changes what makes sense next. That is the case for an adaptive plan."
+    },
+    {
+      "id": "task-decomposition-for-complex-workflows-3",
+      "lesson": "task-decomposition-for-complex-workflows",
+      "question": "One prompt reviews a change with 22 files. Some files get detailed comments and others almost none. What should you change?",
+      "answers": [
+        "Review each file by itself, then run one pass about how the files work together",
+        "Review all files again in one prompt, and ask for the same detail for each file",
+        "Review only the ten largest files, because most of the problems are found there",
+        "Review all files in one prompt with a model that can read much more text at once"
+      ],
+      "why": "Attention spreads thin over many files. More room doesn't change that. Smaller passes do."
+    },
+    {
+      "id": "task-decomposition-for-complex-workflows-4",
+      "lesson": "task-decomposition-for-complex-workflows",
+      "question": "You ask an agent to \"bring order into the documentation of our old system\". What should it do first?",
+      "answers": [
+        "Look at what exists, and find out which parts people need most",
+        "Rewrite the first page, and then go on with the others in order",
+        "Ask for a list of all pages that have to be rewritten, with dates",
+        "Write the new table of contents, and fill it in from memory"
+      ],
+      "why": "An open task starts with a map and with priorities. The plan then changes with what the agent discovers."
+    },
+    {
+      "id": "task-decomposition-for-complex-workflows-5",
+      "lesson": "task-decomposition-for-complex-workflows",
+      "question": "While an agent adds tests to an old system, it discovers that the most important module depends on another one without tests. What is the best reaction?",
+      "answers": [
+        "Change the plan, and test the other module first",
+        "Keep the plan, and note the discovery for later",
+        "Stop the work, and report that the plan was wrong",
+        "Start from zero, with a new list of all modules"
+      ],
+      "why": "A good plan for an open task changes when dependencies appear. It doesn't have to start again."
+    },
+    {
+      "id": "session-state-resumption-and-forking-1",
+      "lesson": "session-state-resumption-and-forking",
+      "question": "Yesterday you examined a bug in a session called \"login-bug\". No file has changed since. How do you continue?",
+      "answers": [
+        "Run claude --resume login-bug",
+        "Run claude \"continue login-bug\"",
+        "Copy yesterday's chat into a new prompt",
+        "Ask Claude to remember the login bug"
+      ],
+      "why": "Resuming by name brings back that conversation, with all its results, which are still true."
+    },
+    {
+      "id": "session-state-resumption-and-forking-2",
+      "lesson": "session-state-resumption-and-forking",
+      "question": "You resume a session from last week. Since then, two of the thirty files it had read were changed. What should you do?",
+      "answers": [
+        "Name the two files, and ask Claude to read them again",
+        "Ask Claude to read all thirty files again, to be safe",
+        "Say nothing, because Claude will notice it by itself",
+        "Start a new session, because the old one is worthless now"
+      ],
+      "why": "Most of the analysis is still right. Claude only has to know which part is out of date."
+    },
+    {
+      "id": "session-state-resumption-and-forking-3",
+      "lesson": "session-state-resumption-and-forking",
+      "question": "A session holds the analysis of a module that has been rewritten since then. What is the most reliable way to go on?",
+      "answers": [
+        "A new session that starts with a short summary of what still holds",
+        "The old session, with the request to ignore everything that is old",
+        "A fork of the old session, so that the original doesn't get damaged",
+        "The old session, after a question whether its results are still right"
+      ],
+      "why": "Old results stay in the history and mislead Claude, in a resumed session and in a fork. A summary carries only what is true."
+    },
+    {
+      "id": "session-state-resumption-and-forking-4",
+      "lesson": "session-state-resumption-and-forking",
+      "question": "You want to compare two ways to split a large class, both based on the same analysis. What does a fork give you?",
+      "answers": [
+        "Two separate conversations that start from the same history",
+        "Two separate copies of the project folder on your computer",
+        "One conversation in which Claude switches between both ideas",
+        "One summary of the analysis that both ideas have to share"
+      ],
+      "why": "A fork copies the conversation so far. It doesn't copy files, so two forks that edit need separate working copies."
+    },
+    {
+      "id": "session-state-resumption-and-forking-5",
+      "lesson": "session-state-resumption-and-forking",
+      "question": "Two forks of one session change files in the same folder, and each one breaks the other's work. What was overlooked?",
+      "answers": [
+        "A fork copies the conversation, but not the files",
+        "A fork can only read files, and can never change them",
+        "A fork ends the first session when it is started",
+        "A fork needs the same name as the first session"
+      ],
+      "why": "Both forks work on the same real files. Give each one its own copy of the project."
+    },
+    {
+      "id": "tool-descriptions-and-boundaries-1",
+      "lesson": "tool-descriptions-and-boundaries",
+      "question": "Claude often calls search_invoices when it should call search_contracts. Each has the description \"Searches documents\". What do you do first?",
+      "answers": [
+        "Write for each tool what it finds, what it needs, and when to use the other one",
+        "Write a router that looks for the words \"invoice\" and \"contract\" in each message",
+        "Add ten examples to the system prompt that show the right choice of the tool",
+        "Join both tools in one tool, and let it search in all the documents every time"
+      ],
+      "why": "Claude chooses by the descriptions. They are the cause here, and changing them is the smallest step."
+    },
+    {
+      "id": "tool-descriptions-and-boundaries-2",
+      "lesson": "tool-descriptions-and-boundaries",
+      "question": "Which description helps Claude most?",
+      "answers": [
+        "\"Returns the delivery date of one order. Needs an order number such as A-1029. For several orders, use list_orders.\"",
+        "\"This powerful and reliable tool is the best way to handle everything that is connected with deliveries and orders.\"",
+        "\"Delivery tool, version 2. Replaces the old delivery tool, which was slow. Please contact the logistics team.\"",
+        "\"Returns deliveries. Use this tool carefully, and only if you are really sure that it is the right one.\""
+      ],
+      "why": "It names the result, the input with an example, and the limit next to another tool."
+    },
+    {
+      "id": "tool-descriptions-and-boundaries-3",
+      "lesson": "tool-descriptions-and-boundaries",
+      "question": "Two tools are called analyze_text and analyze_page. The second one reads results from the web. What is the best change?",
+      "answers": [
+        "Rename the second one, for example to extract_web_results, and describe it that way",
+        "Number them, so that Claude always tries the first one and then the second one",
+        "Keep the names, and tell Claude in the prompt that the tools aren't the same",
+        "Remove the descriptions, so that Claude has to look at the names more closely"
+      ],
+      "why": "A name and a description about web results remove the overlap itself."
+    },
+    {
+      "id": "tool-descriptions-and-boundaries-4",
+      "lesson": "tool-descriptions-and-boundaries",
+      "question": "The tool process_file can summarise, extract numbers or check a claim, depending on a free text. Claude uses it in unpredictable ways. What helps most?",
+      "answers": [
+        "Three tools, each with a clear purpose and a defined result",
+        "A longer free text, in which Claude explains its intention",
+        "A second tool, process_file_2, for all the difficult files",
+        "A rule that Claude may use the tool only one time for each file"
+      ],
+      "why": "Each new tool has one job, a clear input and a clear output. Claude can choose between them by their descriptions."
+    },
+    {
+      "id": "tool-descriptions-and-boundaries-5",
+      "lesson": "tool-descriptions-and-boundaries",
+      "question": "The descriptions are excellent, but questions about deliveries still go to get_customer. The system prompt says: \"For any question about an order, think of the customer first.\" What is likely?",
+      "answers": [
+        "This sentence connects orders with the customer tool, so it should be changed",
+        "The sentence is ignored, because descriptions are stronger than the prompt",
+        "The sentence helps, but it should stand at the end of the system prompt",
+        "The sentence is too short, so Claude needs the same rule for each tool"
+      ],
+      "why": "Words in the system prompt can pull Claude towards a tool and override a good description."
+    },
+    {
+      "id": "structured-error-responses-for-mcp-tools-1",
+      "lesson": "structured-error-responses-for-mcp-tools",
+      "question": "An MCP tool couldn't reach its database. How does the agent learn about it in the right way?",
+      "answers": [
+        "The result has isError set to true, and a text that explains what happened",
+        "The result is an empty list, so that the agent can continue without a break",
+        "The server ends the connection, so that the agent sees that it doesn't work",
+        "The result is normal, and the error is written only to the log of the server"
+      ],
+      "why": "isError marks the failure in the result itself, where Claude can read it and react."
+    },
+    {
+      "id": "structured-error-responses-for-mcp-tools-2",
+      "lesson": "structured-error-responses-for-mcp-tools",
+      "question": "A tool answers \"Error 1\" to a timeout, a wrong number and a missing permission. What happens in practice?",
+      "answers": [
+        "The agent can't tell if it should wait, correct its input or stop",
+        "The agent reads the number in the server's log and then decides",
+        "The agent treats each error as a timeout, which is always the safest way",
+        "The agent asks the user for the meaning of the number each time"
+      ],
+      "why": "Each of the three needs a different next step. One uniform message hides which one is right."
+    },
+    {
+      "id": "structured-error-responses-for-mcp-tools-3",
+      "lesson": "structured-error-responses-for-mcp-tools",
+      "question": "A customer wants to return shoes after 60 days. The policy allows 30. Which answer should the tool give?",
+      "answers": [
+        "A business error that can't be retried, with a sentence for the customer",
+        "A transient error, so that the agent tries again after a short pause",
+        "A validation error, so that the agent asks the customer for a different number",
+        "An empty result, because there is no return that could be created here"
+      ],
+      "why": "The system works, and the rule says no. Trying again is useless, but the agent can explain it well."
+    },
+    {
+      "id": "structured-error-responses-for-mcp-tools-4",
+      "lesson": "structured-error-responses-for-mcp-tools",
+      "question": "Which fields help an agent most to react to an error in the right way?",
+      "answers": [
+        "The kind of error, whether another try can help, and a clear explanation",
+        "The time of the error, the name of the server, and the version of the tool",
+        "The full list of calls inside the server, from the first one to the last one",
+        "The number of errors today, and the average time until they were solved"
+      ],
+      "why": "These three answer the agent's only question: what should I do next?"
+    },
+    {
+      "id": "structured-error-responses-for-mcp-tools-5",
+      "lesson": "structured-error-responses-for-mcp-tools",
+      "question": "A subagent's search times out once. What is the best behaviour?",
+      "answers": [
+        "It tries again itself, and reports to the coordinator only if that fails",
+        "It reports the timeout at once, and waits for the coordinator to decide",
+        "It returns an empty result, so that the coordinator isn't disturbed by it",
+        "It ends its work, and lets the coordinator start a new subagent instead"
+      ],
+      "why": "Short failures are solved where they happen. What can't be solved goes up, with the attempts and the partial results."
+    },
+    {
+      "id": "structured-error-responses-for-mcp-tools-6",
+      "lesson": "structured-error-responses-for-mcp-tools",
+      "question": "A search for \"Novak\" works and finds nobody. What should the tool return?",
+      "answers": [
+        "A successful result with an empty list",
+        "An error that can be tried again later",
+        "An error that says the name is wrong",
+        "A successful result with similar names"
+      ],
+      "why": "The search did its job. \"Nobody found\" is an answer, while an error would lead to useless new tries."
+    },
+    {
+      "id": "tool-distribution-and-tool-choice-1",
+      "lesson": "tool-distribution-and-tool-choice",
+      "question": "One agent has 22 tools for sales, support, billing and shipping, and often picks the wrong one. Which change helps most?",
+      "answers": [
+        "Several agents, each with the few tools that its own role needs",
+        "One agent with the same tools, sorted by name from A to Z",
+        "One agent with the same tools, and a larger context window",
+        "Several agents, each with all 22 tools and a different name"
+      ],
+      "why": "With a few tools that fit the role, each choice is easier."
+    },
+    {
+      "id": "tool-distribution-and-tool-choice-2",
+      "lesson": "tool-distribution-and-tool-choice",
+      "question": "The task of a subagent is to write summaries. In its work, it keeps searching the web and forgets to write. What is the best fix?",
+      "answers": [
+        "Take the web search away from it",
+        "Ask it to search a little less often",
+        "Give it more rounds for both tasks",
+        "Tell it that the sources are good"
+      ],
+      "why": "Agents tend to misuse tools outside their role. Without the tool, the distraction is gone."
+    },
+    {
+      "id": "tool-distribution-and-tool-choice-3",
+      "lesson": "tool-distribution-and-tool-choice",
+      "question": "A translation agent needs to look up single terms about thirty times a day. Now each question goes through the coordinator. What is the best design?",
+      "answers": [
+        "A small tool for single terms, while harder questions still go through the coordinator",
+        "All the research tools, so that the agent never has to ask the coordinator anything",
+        "No tool, but a rule that it collects all thirty questions until the end of the day",
+        "A second coordinator, which has nothing to do but answer questions about terms"
+      ],
+      "why": "A narrow tool covers the frequent need. The agent doesn't get tools that change its role."
+    },
+    {
+      "id": "tool-distribution-and-tool-choice-4",
+      "lesson": "tool-distribution-and-tool-choice",
+      "question": "An agent may open only files of the company's document store. Now it has fetch_url, which opens any address. What is better?",
+      "answers": [
+        "A tool load_document that accepts only addresses of the document store",
+        "A sentence in the prompt that forbids all the other addresses by name",
+        "A second tool that deletes the pages that should not have been opened",
+        "A tool fetch_url_safe that opens any address, but reports it to you afterwards"
+      ],
+      "why": "The narrow tool makes the wrong action impossible, and it is easier to choose."
+    },
+    {
+      "id": "tool-distribution-and-tool-choice-5",
+      "lesson": "tool-distribution-and-tool-choice",
+      "question": "You have three extraction tools, and you must always get a tool call and never a text. You don't know which tool will fit. On a model that supports it, which tool_choice is right?",
+      "answers": [
+        "\"any\"",
+        "\"auto\"",
+        "\"none\"",
+        "The name of the first tool"
+      ],
+      "why": "\"any\" demands a call and leaves the choice to Claude. \"auto\" allows a text, and a name would force one of the three."
+    },
+    {
+      "id": "tool-distribution-and-tool-choice-6",
+      "lesson": "tool-distribution-and-tool-choice",
+      "question": "The tool extract_metadata must run before all other tools. What do you set?",
+      "answers": [
+        "Force extract_metadata in the first request, then let Claude choose in the later ones",
+        "Force extract_metadata in each request, and call the other tools from your own code",
+        "Set tool_choice to \"any\" in each request, and list extract_metadata as the first tool",
+        "Set tool_choice to \"auto\", and call extract_metadata again if it wasn't the first one"
+      ],
+      "why": "A forced tool guarantees the first step. If you keep forcing it, the agent can never do anything else."
+    },
+    {
+      "id": "mcp-servers-in-claude-code-and-agents-1",
+      "lesson": "mcp-servers-in-claude-code-and-agents",
+      "question": "Everyone in the team should have the same MCP server after cloning the project. Where do you set it up?",
+      "answers": [
+        "In .mcp.json in the project, under version control",
+        "In ~/.claude.json on the computer of each developer",
+        "In CLAUDE.md, with a description of the installation",
+        "In the README of the server, as a note for the team"
+      ],
+      "why": "The project file travels with the repository. Each person approves the server once."
+    },
+    {
+      "id": "mcp-servers-in-claude-code-and-agents-2",
+      "lesson": "mcp-servers-in-claude-code-and-agents",
+      "question": "You want to try an MCP server for yourself, without changing anything for the team. Where does it go?",
+      "answers": [
+        "In your own ~/.claude.json",
+        "In .mcp.json, with a comment",
+        "In .mcp.json, on a new branch",
+        "In the project's CLAUDE.md"
+      ],
+      "why": "Your user file belongs only to you. A server there can be used together with those of the project."
+    },
+    {
+      "id": "mcp-servers-in-claude-code-and-agents-3",
+      "lesson": "mcp-servers-in-claude-code-and-agents",
+      "question": "The team's .mcp.json needs a token for the issue tracker. What do you write in the file?",
+      "answers": [
+        "${TRACKER_TOKEN}, and each person sets the variable on their own computer",
+        "The token itself, because only the people in the team can read the project",
+        "The token in a comment, so that it doesn't count as part of the settings",
+        "Nothing, and Claude asks each person for the token in every new session"
+      ],
+      "why": "The file contains only the name of the variable. A token in the repository stays in its history."
+    },
+    {
+      "id": "mcp-servers-in-claude-code-and-agents-4",
+      "lesson": "mcp-servers-in-claude-code-and-agents",
+      "question": "An agent makes 15 calls only to find out which tables a database has. What can the MCP server offer to avoid this?",
+      "answers": [
+        "A resource that lists all tables and their columns",
+        "A tool that returns one table name for each call",
+        "A prompt that says how important the database is",
+        "A longer limit for the number of calls in a session"
+      ],
+      "why": "A resource shows what exists. The agent sees the catalogue at once and doesn't have to explore."
+    },
+    {
+      "id": "mcp-servers-in-claude-code-and-agents-5",
+      "lesson": "mcp-servers-in-claude-code-and-agents",
+      "question": "Your MCP tool finds code by meaning, but Claude keeps using Grep. The tool's description is \"Code search\". What should you do?",
+      "answers": [
+        "Describe what it finds, what it returns, and why it is better than a text search",
+        "Forbid Grep in the settings, so that Claude has to use the new tool each time",
+        "Rename the tool to Grep2, because Claude already knows how to work with Grep",
+        "Put the tool on a server of its own, so that Claude notices it more easily"
+      ],
+      "why": "Claude picks the tool it understands. A detailed description shows when the better one is worth it."
+    },
+    {
+      "id": "mcp-servers-in-claude-code-and-agents-6",
+      "lesson": "mcp-servers-in-claude-code-and-agents",
+      "question": "Your team wants Claude to read and change Jira issues. What is the sensible first step?",
+      "answers": [
+        "Look for a well-kept MCP server for Jira that already exists",
+        "Build an MCP server that offers every function that Jira has",
+        "Write a skill that explains how the pages of Jira look",
+        "Export all issues into the project's folder every night"
+      ],
+      "why": "A standard service usually has a server already. Save your own work for what is special to your team."
+    },
+    {
+      "id": "built-in-tools-1",
+      "lesson": "built-in-tools",
+      "question": "You want to know where the error message \"Payment window closed\" comes from. Which tool do you use first?",
+      "answers": [
+        "Grep for the text of the message",
+        "Glob for files with \"payment\" in the name",
+        "Read for the largest file of the project",
+        "Edit for the first file that looks right"
+      ],
+      "why": "You search for text inside files. Glob sees only names and paths."
+    },
+    {
+      "id": "built-in-tools-2",
+      "lesson": "built-in-tools",
+      "question": "Which task is made for Glob with the pattern **/*.test.tsx?",
+      "answers": [
+        "Finding all test files, in whatever folder they are",
+        "Finding all tests that mention the word \"invoice\"",
+        "Running all the tests and showing which ones fail",
+        "Changing the first line of every test in the project"
+      ],
+      "why": "Glob matches file names and paths. It doesn't look inside and doesn't run anything."
+    },
+    {
+      "id": "built-in-tools-3",
+      "lesson": "built-in-tools",
+      "question": "Edit can't change \"return false;\", because the text appears six times in the file. Which step fits best, if only one of them should change?",
+      "answers": [
+        "Give Edit more of the lines around the right place",
+        "Let Edit replace all six places at the same time",
+        "Use Grep, so that it changes the first of the six",
+        "Delete the file, and create a new one from memory"
+      ],
+      "why": "With more text around it, the place becomes unique. If that is impossible, Read and then Write is the fallback."
+    },
+    {
+      "id": "built-in-tools-4",
+      "lesson": "built-in-tools",
+      "question": "Every line that you could use as an anchor for Edit appears several times in a small settings file. In the exam guide, what is the reliable way out?",
+      "answers": [
+        "Read the whole file, then Write it again with the change",
+        "Use Glob to find a second file that is free of these repetitions",
+        "Use Grep with a pattern, and let it write the new line",
+        "Try Edit again until it happens to take the right place"
+      ],
+      "why": "Read shows the full content, and Write replaces the whole file. No unique text is needed."
+    },
+    {
+      "id": "built-in-tools-5",
+      "lesson": "built-in-tools",
+      "question": "A new colleague lets Claude read all 300 files before the first question. What is the better way?",
+      "answers": [
+        "Find the entry point with a search, then read along the imports",
+        "Read the 300 files in several sessions, to save some context",
+        "Read only the files that were changed during the last few days",
+        "Ask Claude to guess the structure from the names of the folders"
+      ],
+      "why": "Small steps bring in only what matters. Reading everything fills the context with things you don't need."
+    },
+    {
+      "id": "built-in-tools-6",
+      "lesson": "built-in-tools",
+      "question": "You search for all users of formatDate and find only one file, which exports it as niceDate. What do you do now?",
+      "answers": [
+        "Search for niceDate too",
+        "Report that there is one user",
+        "Read all files of the project",
+        "Rename niceDate to formatDate"
+      ],
+      "why": "First collect all names under which a function is exported, then search for each of them."
+    },
+    {
+      "id": "claude-md-hierarchy-scoping-and-modules-1",
+      "lesson": "claude-md-hierarchy-scoping-and-modules",
+      "question": "A new colleague's Claude ignores a rule that works for everybody else. The project is the same. Where is the rule, most likely?",
+      "answers": [
+        "In the personal CLAUDE.md of the others",
+        "In the project's CLAUDE.md, near the end",
+        "In a CLAUDE.md inside the src folder",
+        "In a rule file without a paths list"
+      ],
+      "why": "~/.claude/CLAUDE.md belongs to one person and isn't shared. The three other places come with the project."
+    },
+    {
+      "id": "claude-md-hierarchy-scoping-and-modules-2",
+      "lesson": "claude-md-hierarchy-scoping-and-modules",
+      "question": "Claude behaves differently in two sessions of the same project. What do you check first, before you change any text?",
+      "answers": [
+        "Which instruction files are loaded in each session",
+        "Which of the two sessions has the longer history",
+        "Whether the newest rule stands at the top of the file",
+        "Whether both sessions were started at the same time"
+      ],
+      "why": "The list of loaded files often shows the cause at once. The guide names /memory for it, and current documentation /context all."
+    },
+    {
+      "id": "claude-md-hierarchy-scoping-and-modules-3",
+      "lesson": "claude-md-hierarchy-scoping-and-modules",
+      "question": "The CLAUDE.md of a project has grown to 700 lines about tests, interfaces and releases. What is the best structure?",
+      "answers": [
+        "A short CLAUDE.md, and one file for each topic in .claude/rules/",
+        "A CLAUDE.md with the same 700 lines, sorted from A to Z by topic",
+        "Three projects, so that each one can have a CLAUDE.md of its own",
+        "One file of 700 lines in ~/.claude/, so that the project stays small"
+      ],
+      "why": "Files by topic are easier to find and to maintain, and they stay shared with the team."
+    },
+    {
+      "id": "claude-md-hierarchy-scoping-and-modules-4",
+      "lesson": "claude-md-hierarchy-scoping-and-modules",
+      "question": "A repository has eight packages. Only two of them need the standards for payments, which are in docs/payments.md. What is a good solution?",
+      "answers": [
+        "Import that file with @ in the CLAUDE.md of these two packages",
+        "Copy the text of that file into the CLAUDE.md of all eight packages",
+        "Import that file with @ in the personal CLAUDE.md of every developer",
+        "Move that file into the project's main CLAUDE.md, under its own heading"
+      ],
+      "why": "The import brings the standards exactly where they matter, and the text exists only once."
+    },
+    {
+      "id": "claude-md-hierarchy-scoping-and-modules-5",
+      "lesson": "claude-md-hierarchy-scoping-and-modules",
+      "question": "\"Claude must never run the command that deletes the database.\" Where does this belong?",
+      "answers": [
+        "In a deny rule in the settings",
+        "In the first line of CLAUDE.md",
+        "In a skill about the database",
+        "In a rule file with a paths list"
+      ],
+      "why": "Something forbidden needs enforcement. The other three are guidance that Claude usually follows, but not always."
+    },
+    {
+      "id": "claude-md-hierarchy-scoping-and-modules-6",
+      "lesson": "claude-md-hierarchy-scoping-and-modules",
+      "question": "Which of these requirements needs a hook?",
+      "answers": [
+        "The formatter runs after every single change to a file",
+        "Names of variables should be short but easy to understand",
+        "Explanations in the chat should be in simple English",
+        "New functions should follow the style of the old ones"
+      ],
+      "why": "An action that must happen each time belongs in code. The other three are preferences for CLAUDE.md."
+    },
+    {
+      "id": "custom-slash-commands-and-skills-1",
+      "lesson": "custom-slash-commands-and-skills",
+      "question": "A team wants a command /release-check that everyone has after the next pull. Where does it go?",
+      "answers": [
+        "In the folder .claude in the project",
+        "In the folder ~/.claude on each computer",
+        "In the project's CLAUDE.md, as a new heading",
+        "In the description of the next pull request"
+      ],
+      "why": "The project's .claude/commands/ or .claude/skills/ is under version control. The home folder belongs to one person."
+    },
+    {
+      "id": "custom-slash-commands-and-skills-2",
+      "lesson": "custom-slash-commands-and-skills",
+      "question": "A skill reads 80 files and prints long lists. Afterwards, Claude gives worse answers in the main conversation. Which setting helps?",
+      "answers": [
+        "context: fork",
+        "argument-hint: files",
+        "A longer description",
+        "A shorter name"
+      ],
+      "why": "The skill then runs in a separate subagent. Only its result comes back to the conversation."
+    },
+    {
+      "id": "custom-slash-commands-and-skills-3",
+      "lesson": "custom-slash-commands-and-skills",
+      "question": "People start /fix-issue and forget to give the number of the issue. What makes the command easier to use?",
+      "answers": [
+        "An argument-hint such as [issue-number]",
+        "A rule in CLAUDE.md about issue numbers",
+        "A second command that asks for the number",
+        "A context: fork in the command's settings"
+      ],
+      "why": "The hint shows, while you type, what belongs after the name."
+    },
+    {
+      "id": "custom-slash-commands-and-skills-4",
+      "lesson": "custom-slash-commands-and-skills",
+      "question": "You would like the team's skill \"summarise-pr\" to answer in Spanish, but only for yourself. What do you do?",
+      "answers": [
+        "Make a copy with another name in your own ~/.claude/skills/",
+        "Change the skill in the project, and change it back after each use",
+        "Ask the team to move the skill out of the project for a while",
+        "Add \"answer in Spanish\" to the project's CLAUDE.md, with your name"
+      ],
+      "why": "Your own variant with its own name changes nothing for your colleagues."
+    },
+    {
+      "id": "custom-slash-commands-and-skills-5",
+      "lesson": "custom-slash-commands-and-skills",
+      "question": "Which text belongs in a skill, and not in CLAUDE.md?",
+      "answers": [
+        "The ten steps for publishing a new version",
+        "The command that builds the whole project",
+        "The rule that all comments are in English",
+        "The fact that the project uses TypeScript"
+      ],
+      "why": "The steps matter only for one kind of task. The three others matter in nearly every session."
+    },
+    {
+      "id": "custom-slash-commands-and-skills-6",
+      "lesson": "custom-slash-commands-and-skills",
+      "question": "In the exam guide, a skill should only write files, and nothing worse. Which setting does the guide name for this?",
+      "answers": [
+        "allowed-tools",
+        "argument-hint",
+        "description",
+        "paths"
+      ],
+      "why": "The guide describes it as a limit. Current documentation uses allowed-tools to approve tools in advance, and disallowed-tools to block them."
+    },
+    {
+      "id": "path-specific-rules-1",
+      "lesson": "path-specific-rules",
+      "question": "Test files lie next to the code in 50 folders. All of them should follow the same conventions. What is the easiest to maintain?",
+      "answers": [
+        "One rule file with the pattern **/*.test.ts",
+        "A CLAUDE.md in each one of the 50 folders",
+        "A skill that developers start before each test",
+        "A long section about tests in the main CLAUDE.md"
+      ],
+      "why": "The pattern reaches the files by their type, in every folder. The rule exists only once, and loads by itself."
+    },
+    {
+      "id": "path-specific-rules-2",
+      "lesson": "path-specific-rules",
+      "question": "What do you write at the top of a rule file, so that it loads only for the files of the folder terraform?",
+      "answers": [
+        "paths: [\"terraform/**/*\"]",
+        "folder: terraform, only",
+        "argument-hint: [terraform]",
+        "context: terraform"
+      ],
+      "why": "The list paths contains patterns. Without it, the rule loads in every session."
+    },
+    {
+      "id": "path-specific-rules-3",
+      "lesson": "path-specific-rules",
+      "question": "Why does a rule with paths save tokens?",
+      "answers": [
+        "It stays out of the context until Claude works with a matching file",
+        "It is made shorter by Claude Code before each session starts",
+        "It is read by a smaller model, which then passes on only the main points",
+        "It is loaded once, and then it is the same for all later sessions"
+      ],
+      "why": "In a session about something else, the rule never appears."
+    },
+    {
+      "id": "path-specific-rules-4",
+      "lesson": "path-specific-rules",
+      "question": "All the files for invoices are in the folder billing, and nowhere else. They need special conventions. Which solution is simple and right?",
+      "answers": [
+        "A CLAUDE.md in the folder billing",
+        "A CLAUDE.md in every folder but billing",
+        "A personal CLAUDE.md for the billing team",
+        "A hook that prints the conventions each hour"
+      ],
+      "why": "A convention for exactly one folder can live there. A rule with paths is needed when files are spread out."
+    },
+    {
+      "id": "path-specific-rules-5",
+      "lesson": "path-specific-rules",
+      "question": "A rule file for style sheets has no paths list. What is the effect?",
+      "answers": [
+        "It is loaded in every session, also in those without style sheets",
+        "It is never loaded, because Claude Code can't tell what it is for",
+        "It is loaded only when somebody types the name of the file",
+        "It is loaded for style sheets, because its name says what it is for"
+      ],
+      "why": "Without paths, a rule works like the project's CLAUDE.md. The name of the file has no influence."
+    },
+    {
+      "id": "plan-mode-or-direct-execution-1",
+      "lesson": "plan-mode-or-direct-execution",
+      "question": "For which task should you start in plan mode?",
+      "answers": [
+        "Moving the whole application from one database to another",
+        "Correcting a spelling mistake in the title of a page",
+        "Adding one missing check to a function that you know",
+        "Changing the colour of a button in a single style sheet"
+      ],
+      "why": "It touches many files and has several possible ways. The other tasks have one clear solution."
+    },
+    {
+      "id": "plan-mode-or-direct-execution-2",
+      "lesson": "plan-mode-or-direct-execution",
+      "question": "An error message names the file, the line and the cause. What is the best way to fix it?",
+      "answers": [
+        "Let Claude make the change directly",
+        "Let Claude write a plan with several options",
+        "Let three subagents look for other causes",
+        "Let Claude read the whole project first"
+      ],
+      "why": "The scope is small and clear. A plan would only take time."
+    },
+    {
+      "id": "plan-mode-or-direct-execution-3",
+      "lesson": "plan-mode-or-direct-execution",
+      "question": "What is the main advantage of plan mode for a large change?",
+      "answers": [
+        "You can correct the direction before any file is changed",
+        "Claude can work through more files in the same time",
+        "Claude can go on without asking you for an approval",
+        "You don't have to check the result of the work at the end"
+      ],
+      "why": "A mistake in a plan costs a sentence. The same mistake in 50 files costs a day."
+    },
+    {
+      "id": "plan-mode-or-direct-execution-4",
+      "lesson": "plan-mode-or-direct-execution",
+      "question": "In a long task, each search fills the conversation with hundreds of lines. Later answers get worse. What helps?",
+      "answers": [
+        "Let the Explore subagent search, and get back only a summary",
+        "Let Claude repeat each search, so that it remembers the lines",
+        "Turn on plan mode, because its searches don't need any context",
+        "Ask for shorter answers, so that there is more space for the lines"
+      ],
+      "why": "Explore works in its own context. The conversation keeps the result without the noise."
+    },
+    {
+      "id": "plan-mode-or-direct-execution-5",
+      "lesson": "plan-mode-or-direct-execution",
+      "question": "A team wants to replace a library in 60 files. Which order of work is best?",
+      "answers": [
+        "Plan the change, approve the plan, then let Claude carry it out",
+        "Change all 60 files, then write a plan that describes the result",
+        "Change 30 files directly, and plan the rest if there are problems",
+        "Plan the change, and then let each developer do it in their own way"
+      ],
+      "why": "Planning finds the patterns and special cases first. Carrying out an approved plan is then a direct task."
+    },
+    {
+      "id": "iterative-refinement-1",
+      "lesson": "iterative-refinement",
+      "question": "You have described a format three times, and Claude reads it differently each time. What is the best next step?",
+      "answers": [
+        "Show two or three examples of input and output",
+        "Write the description again, but in more detail",
+        "Ask Claude to read the description more slowly",
+        "Divide the description into several short messages"
+      ],
+      "why": "Examples show exactly what a description leaves open."
+    },
+    {
+      "id": "iterative-refinement-2",
+      "lesson": "iterative-refinement",
+      "question": "You need a function for tax rules with many edge cases. Which way gives Claude the most precise feedback?",
+      "answers": [
+        "Write the tests first, and then share each failure",
+        "Read the code yourself, and say if it looks right",
+        "Ask Claude at the end if all the cases have been covered",
+        "Let Claude write the tests after the code is done"
+      ],
+      "why": "A failing test says exactly what is wrong. Tests that are written after the code often confirm what it does."
+    },
+    {
+      "id": "iterative-refinement-3",
+      "lesson": "iterative-refinement",
+      "question": "You should build a cache for the first time, and you don't know what can go wrong. What should you ask Claude to do?",
+      "answers": [
+        "Ask you questions about your needs before it builds anything",
+        "Build the simplest version now, and explain the risks later",
+        "Write a long article about the history and theory of caches",
+        "Build three versions, so that you can keep the shortest one"
+      ],
+      "why": "In an interview, Claude raises points that you would miss, such as old data or a service that is down."
+    },
+    {
+      "id": "iterative-refinement-4",
+      "lesson": "iterative-refinement",
+      "question": "A script for moving data stops at customers without a phone number. Which message is most useful?",
+      "answers": [
+        "\"phone is null. Expected: an empty text. Now: the script stops.\"",
+        "\"The script has a problem with some customers, so please repair it.\"",
+        "\"Please make the script more robust against all kinds of strange data.\"",
+        "\"The phone numbers are important to us. Please be careful with them.\""
+      ],
+      "why": "It gives the input, the expected output and what happens now. Claude can turn it straight into a test."
+    },
+    {
+      "id": "iterative-refinement-5",
+      "lesson": "iterative-refinement",
+      "question": "You found three problems. Two of them affect each other, and the third is a typing mistake on another page. What is best?",
+      "answers": [
+        "The two together in one message, and the typing mistake separately",
+        "One message for each problem, in the order in which you found them",
+        "All of them in one message, and the typing mistake at the beginning",
+        "Only the typing mistake now, because the other two are too difficult"
+      ],
+      "why": "If fixes influence each other, Claude must see both problems. An independent one is easier to check alone."
+    },
+    {
+      "id": "claude-code-in-ci-cd-pipelines-1",
+      "lesson": "claude-code-in-ci-cd-pipelines",
+      "question": "A job in the pipeline starts Claude Code and then waits forever. What is missing in the command?",
+      "answers": [
+        "The flag -p",
+        "The flag --resume",
+        "A longer prompt",
+        "A larger budget"
+      ],
+      "why": "-p, or --print, runs Claude Code without interaction. Without it, it waits for somebody to type."
+    },
+    {
+      "id": "claude-code-in-ci-cd-pipelines-2",
+      "lesson": "claude-code-in-ci-cd-pipelines",
+      "question": "A script should write each finding of a review next to the right line. What should the command return?",
+      "answers": [
+        "JSON in the form of a schema with file, line and message",
+        "A friendly text that describes the findings in their order",
+        "A table in Markdown that the script cuts at each line break",
+        "A number that says how many findings there are in each file"
+      ],
+      "why": "--output-format json with --json-schema gives the script fixed fields to read."
+    },
+    {
+      "id": "claude-code-in-ci-cd-pipelines-3",
+      "lesson": "claude-code-in-ci-cd-pipelines",
+      "question": "After every push, the review writes the same comments again. What is the best fix?",
+      "answers": [
+        "Give it the earlier findings, and ask only for new or open problems",
+        "Let it run only once, when the pull request is opened by the developer",
+        "Let a script delete all the older comments before each new review starts",
+        "Ask it to write shorter comments, so that the repetition is less annoying"
+      ],
+      "why": "Each run starts without memory. With the earlier findings, it can tell what is new."
+    },
+    {
+      "id": "claude-code-in-ci-cd-pipelines-4",
+      "lesson": "claude-code-in-ci-cd-pipelines",
+      "question": "Claude writes tests in the pipeline, but many already exist in a similar form. What does it need?",
+      "answers": [
+        "The existing test files as part of its context",
+        "A higher limit for the number of its turns",
+        "A rule that it may write only one test a day",
+        "The list of all pull requests of the last year"
+      ],
+      "why": "Claude can only avoid cases that it knows. CLAUDE.md can also say which tests are worth writing."
+    },
+    {
+      "id": "claude-code-in-ci-cd-pipelines-5",
+      "lesson": "claude-code-in-ci-cd-pipelines",
+      "question": "One run worked for two hours on a small change and cost 40 dollars. How do you prevent this?",
+      "answers": [
+        "Set --max-turns and --max-budget-usd",
+        "Set a schema with fewer fields for the result",
+        "Ask in the prompt for a quick and cheap answer",
+        "Start the same run at night, when nobody waits"
+      ],
+      "why": "With these limits, Claude Code itself ends the run. A request in the prompt guarantees nothing."
+    },
+    {
+      "id": "claude-code-in-ci-cd-pipelines-6",
+      "lesson": "claude-code-in-ci-cd-pipelines",
+      "question": "The same session writes the code and then reviews it. It finds almost nothing. Why is a new session better?",
+      "answers": [
+        "It doesn't know the reasons behind the code, so it questions more",
+        "It has more rounds left, because the first one used nearly all of them",
+        "It uses a different model, which was trained on reviews of code only",
+        "It can read the files, while the first session could only write them"
+      ],
+      "why": "The first session still holds its own reasoning and tends to agree with it."
+    },
+    {
+      "id": "claude-code-in-ci-cd-pipelines-7",
+      "lesson": "claude-code-in-ci-cd-pipelines",
+      "question": "You want to keep Claude Code's normal behaviour in the pipeline, and add one rule about the language of comments. Which flag fits?",
+      "answers": [
+        "--append-system-prompt",
+        "--system-prompt",
+        "--output-format",
+        "--json-schema"
+      ],
+      "why": "It adds your text to the default prompt. --system-prompt would replace all of it."
+    },
+    {
+      "id": "claude-code-in-ci-cd-pipelines-8",
+      "lesson": "claude-code-in-ci-cd-pipelines",
+      "question": "The automatic review complains about generated files. You don't want to change how Claude works in normal sessions. Where do you write \"skip generated files\"?",
+      "answers": [
+        "In REVIEW.md",
+        "In CLAUDE.md",
+        "In the README",
+        "In .mcp.json"
+      ],
+      "why": "REVIEW.md holds instructions for reviews only. CLAUDE.md is read in every session."
+    },
+    {
+      "id": "claude-code-in-ci-cd-pipelines-9",
+      "lesson": "claude-code-in-ci-cd-pipelines",
+      "question": "Claude writes tests in the pipeline that don't use your fixtures and only check simple getters. Where do you explain your standards?",
+      "answers": [
+        "In the project's CLAUDE.md",
+        "In the personal CLAUDE.md of a developer",
+        "In a comment in each generated test",
+        "In the name of the pipeline's job"
+      ],
+      "why": "CLAUDE.md carries the project's context into the pipeline too: standards, fixtures, and what makes a test valuable."
+    },
+    {
+      "id": "explicit-criteria-for-precision-1",
+      "lesson": "explicit-criteria-for-precision",
+      "question": "Which instruction leads to the most consistent reviews?",
+      "answers": [
+        "\"Flag a function only if it ignores an error that it receives.\"",
+        "\"Flag functions in which the handling of errors could be better.\"",
+        "\"Flag functions if you are really sure that something is wrong.\"",
+        "\"Flag as few functions as possible, and be careful with errors.\""
+      ],
+      "why": "It describes a case that two people would recognise in the same way. The others leave the line open."
+    },
+    {
+      "id": "explicit-criteria-for-precision-2",
+      "lesson": "explicit-criteria-for-precision",
+      "question": "A tool reports 200 problems with names and 15 with security each week. The ones with names are mostly wrong. Developers now ignore everything. What do you do first?",
+      "answers": [
+        "Turn off the reports about names, and improve that rule",
+        "Ask the developers to read each report until the end",
+        "Turn off the reports about security, as there are so few",
+        "Put a level of confidence next to each of the reports"
+      ],
+      "why": "The noisy category destroys the trust in the good one. Without it, the security reports are read again."
+    },
+    {
+      "id": "explicit-criteria-for-precision-3",
+      "lesson": "explicit-criteria-for-precision",
+      "question": "The same kind of bug is \"high\" on Monday and \"low\" on Tuesday. What helps most?",
+      "answers": [
+        "Write what each level means, with a short code example",
+        "Use more levels, so that each bug finds its own place",
+        "Ask Claude to think again about each level that it gives",
+        "Use only one level, and leave the rest to the developers"
+      ],
+      "why": "Defined levels with examples are a fixed measure. More levels without a definition make it worse."
+    },
+    {
+      "id": "explicit-criteria-for-precision-4",
+      "lesson": "explicit-criteria-for-precision",
+      "question": "A team adds \"Be conservative, and report only important things\" to its review prompt. The false alarms stay. Why?",
+      "answers": [
+        "The sentence doesn't say which things are important",
+        "The sentence is too polite for a system prompt",
+        "The sentence should be at the end of the prompt",
+        "The sentence is ignored, because it is too short"
+      ],
+      "why": "General caution has no clear line. Name the kinds of problem to report and to skip."
+    },
+    {
+      "id": "explicit-criteria-for-precision-5",
+      "lesson": "explicit-criteria-for-precision",
+      "question": "When should a category that you turned off come back?",
+      "answers": [
+        "When its new rule gives mostly useful reports on old examples",
+        "When the developers have forgotten how many false alarms it gave",
+        "When the other categories no longer find any problems in the code",
+        "When a newer model is available, without any changes to the rule"
+      ],
+      "why": "Turning it off gives you time to improve the prompt. A test on known cases shows if it worked."
+    },
+    {
+      "id": "few-shot-prompting-1",
+      "lesson": "few-shot-prompting",
+      "question": "Your instructions are clear, but Claude's reports still come in different forms. What is the best next step?",
+      "answers": [
+        "Add a few examples of a finished report",
+        "Repeat the instructions in each message",
+        "Make the instructions twice as detailed",
+        "Ask for a report in only one sentence"
+      ],
+      "why": "Examples show the form directly. This is where they help more than further instructions."
+    },
+    {
+      "id": "few-shot-prompting-2",
+      "lesson": "few-shot-prompting",
+      "question": "Which examples should you choose for a prompt that sorts requests?",
+      "answers": [
+        "A few unclear requests, each with the reason for the choice",
+        "Many easy requests, so that Claude learns the normal case well",
+        "One long request that contains all the categories together",
+        "A few unclear requests, without the reasons, to save tokens"
+      ],
+      "why": "The easy cases already work. The reason is what Claude can apply to new cases."
+    },
+    {
+      "id": "few-shot-prompting-3",
+      "lesson": "few-shot-prompting",
+      "question": "A review tool often flags a pattern that is allowed in your project. Which examples help?",
+      "answers": [
+        "One with the allowed pattern, and one with a real problem that looks similar",
+        "One with the allowed pattern, and the order never to flag anything like it",
+        "Two with real problems, so that Claude sees what is important for the team",
+        "Two with code from another project, so that Claude doesn't copy the result"
+      ],
+      "why": "The contrast shows where the line is, so the false alarms go down and real problems are still found."
+    },
+    {
+      "id": "few-shot-prompting-4",
+      "lesson": "few-shot-prompting",
+      "question": "None of your examples mentions a message about a stolen card, but Claude handles it correctly. What explains this best?",
+      "answers": [
+        "The examples showed the reasons, and Claude applied them to a new case",
+        "The examples were so many that one of them was nearly the same as this one",
+        "The examples were ignored, and Claude decided only from the tool names",
+        "The examples were too short, so Claude had to fill the gaps with luck"
+      ],
+      "why": "Good examples teach a way of judging, not a list of cases."
+    },
+    {
+      "id": "few-shot-prompting-5",
+      "lesson": "few-shot-prompting",
+      "question": "Claude extracts authors from articles. Articles with footnotes work. In articles with names in the running text, the field stays empty. What do you add?",
+      "answers": [
+        "An example of an article with the names in its text",
+        "A second example of an article that has footnotes",
+        "A rule that the field for the author can't be empty",
+        "A rule that Claude should read each article twice"
+      ],
+      "why": "Examples of different layouts show where the information can be. Forbidding an empty field invites invented names."
+    },
+    {
+      "id": "structured-output-with-tool-use-and-json-schemas-1",
+      "lesson": "structured-output-with-tool-use-and-json-schemas",
+      "question": "You use a tool with a JSON schema to read invoices. Which error can still happen?",
+      "answers": [
+        "The amount of tax stands in the field for the discount",
+        "The result has a bracket that is opened but never closed",
+        "The result begins with a friendly sentence before the data",
+        "The result has a comma after the last entry of a list"
+      ],
+      "why": "A schema takes care of the form. It can't tell if a value is in the right place."
+    },
+    {
+      "id": "structured-output-with-tool-use-and-json-schemas-2",
+      "lesson": "structured-output-with-tool-use-and-json-schemas",
+      "question": "Many of your forms have no phone number, but the data always shows one. The field is a required text. What do you change?",
+      "answers": [
+        "Allow null for the field",
+        "Write \"don't invent numbers\"",
+        "Make the text field longer",
+        "Ask for the number twice"
+      ],
+      "why": "The schema demanded a value, so Claude made one up. With null, \"not there\" becomes a correct answer."
+    },
+    {
+      "id": "structured-output-with-tool-use-and-json-schemas-3",
+      "lesson": "structured-output-with-tool-use-and-json-schemas",
+      "question": "Your list of product types is complete today, but new types appear each month. How should the field look?",
+      "answers": [
+        "The known types, and \"other\" with a field for details",
+        "The known types, and the order to choose the closest",
+        "A free text, in which Claude describes each product",
+        "A new schema each month, with all the older results read again"
+      ],
+      "why": "\"other\" with details keeps the data clean and shows which new types you need."
+    },
+    {
+      "id": "structured-output-with-tool-use-and-json-schemas-4",
+      "lesson": "structured-output-with-tool-use-and-json-schemas",
+      "question": "Claude can't decide if a letter is a complaint or a question. Which value should the schema offer?",
+      "answers": [
+        "\"unclear\"",
+        "\"complaint or question\"",
+        "\"high confidence\"",
+        "\"error\""
+      ],
+      "why": "With a value for doubt, Claude doesn't have to guess. You can then look at these letters."
+    },
+    {
+      "id": "structured-output-with-tool-use-and-json-schemas-5",
+      "lesson": "structured-output-with-tool-use-and-json-schemas",
+      "question": "The dates in the results are right, but appear as \"3.5.26\", \"May 3\" and \"03-05-2026\". The schema says only that the field is a text. What is the simplest fix?",
+      "answers": [
+        "Write the date format that you want in the prompt",
+        "Make the field for the date optional in the schema",
+        "Use a model with more room for long documents",
+        "Set tool_choice to the name of the extraction tool"
+      ],
+      "why": "Rules for the format belong next to the schema. The schema alone doesn't say how to convert a date."
+    },
+    {
+      "id": "structured-output-with-tool-use-and-json-schemas-6",
+      "lesson": "structured-output-with-tool-use-and-json-schemas",
+      "question": "With tool use for extraction, where do you find the extracted data?",
+      "answers": [
+        "In the input of the tool call that Claude sends",
+        "In the text that Claude writes after the tool call",
+        "In the description of the tool that you have defined",
+        "In the result that Claude's servers add to the call"
+      ],
+      "why": "The tool's input schema is your form. Claude fills it in with its call, and you read it there."
+    },
+    {
+      "id": "structured-output-with-tool-use-and-json-schemas-7",
+      "lesson": "structured-output-with-tool-use-and-json-schemas",
+      "question": "For each document, extract_metadata must run before the other tools. Your model supports all values of tool_choice. What do you send first?",
+      "answers": [
+        "{\"type\": \"tool\", \"name\": \"extract_metadata\"}",
+        "{\"type\": \"any\"}, with extract_metadata at the top",
+        "{\"type\": \"auto\"}, with a request in the prompt",
+        "{\"type\": \"none\"}, with the metadata in the prompt"
+      ],
+      "why": "Only a named tool guarantees this one call. \"any\" guarantees some call, and \"auto\" not even that."
+    },
+    {
+      "id": "validation-retry-and-feedback-loops-1",
+      "lesson": "validation-retry-and-feedback-loops",
+      "question": "An extraction failed a check. What should the next request contain?",
+      "answers": [
+        "The document, the failed result and the exact error",
+        "The same request as before, without any change at all",
+        "The exact error, without the document and the old result",
+        "The document, and the order to work more carefully now"
+      ],
+      "why": "With all three, Claude can see what was wrong and where to look for the right value."
+    },
+    {
+      "id": "validation-retry-and-feedback-loops-2",
+      "lesson": "validation-retry-and-feedback-loops",
+      "question": "In which case will another try not help?",
+      "answers": [
+        "The price list is mentioned in the letter, but wasn't sent",
+        "The date was returned as a text and not in the right format",
+        "A line at the bottom of the second page was overlooked",
+        "The name of the street stands in the field for the town"
+      ],
+      "why": "What isn't in the source can't be found. The other errors can be corrected from the document."
+    },
+    {
+      "id": "validation-retry-and-feedback-loops-3",
+      "lesson": "validation-retry-and-feedback-loops",
+      "question": "Why would you extract both stated_total and calculated_total?",
+      "answers": [
+        "A difference between them shows that something is wrong",
+        "The schema needs at least two numbers for each invoice",
+        "The higher of the two is usually the one that is right",
+        "Claude calculates better if it writes each number twice"
+      ],
+      "why": "This is a check of the meaning, built into the data. Code can compare both values in each document."
+    },
+    {
+      "id": "validation-retry-and-feedback-loops-4",
+      "lesson": "validation-retry-and-feedback-loops",
+      "question": "Developers reject many findings of a review tool, and you want to know which kind. What do you add to each finding?",
+      "answers": [
+        "A field that names the pattern that led to it",
+        "A field with the name of the developer on duty",
+        "A longer text that explains why it is important",
+        "A field that says how long the review has taken"
+      ],
+      "why": "With detected_pattern, you can count which patterns are rejected most, and improve those rules."
+    },
+    {
+      "id": "validation-retry-and-feedback-loops-5",
+      "lesson": "validation-retry-and-feedback-loops",
+      "question": "Your extraction uses a tool with a schema, and the JSON is always valid. Which check do you still need?",
+      "answers": [
+        "Whether the end date comes after the start date",
+        "Whether each bracket has been closed correctly",
+        "Whether the field names are written correctly",
+        "Whether numbers are given as numbers, not texts"
+      ],
+      "why": "This is about meaning, which no schema sees. The other three are about form."
+    },
+    {
+      "id": "validation-retry-and-feedback-loops-6",
+      "lesson": "validation-retry-and-feedback-loops",
+      "question": "One contract gives two different notice periods, on page 2 and on page 9. What should the extraction return?",
+      "answers": [
+        "Both values, with a mark that the source contradicts itself",
+        "The value on page 2, because the first one is usually right",
+        "The average of the two values, rounded to complete months",
+        "An error, so that the same request is sent a few more times"
+      ],
+      "why": "A field such as conflict_detected shows the problem to a person. Trying again can't repair the contract."
+    },
+    {
+      "id": "batch-processing-1",
+      "lesson": "batch-processing",
+      "question": "Which work is right for the Message Batches API?",
+      "answers": [
+        "Sorting last year's 90,000 emails by topic for a report next week",
+        "Checking a code change while the developer waits for the merge",
+        "Answering customers in the chat of a shop during the sales week",
+        "Finding an address while the customer is talking on the phone"
+      ],
+      "why": "Nobody waits for it, and there is a lot of it. The batch costs half, but may take up to 24 hours."
+    },
+    {
+      "id": "batch-processing-2",
+      "lesson": "batch-processing",
+      "question": "A batch returns its results in a different order from your requests. How do you match them?",
+      "answers": [
+        "By the custom_id of each request",
+        "By the time at which each one ended",
+        "By the length of each of the answers",
+        "By sending the batch a second time"
+      ],
+      "why": "You choose a custom_id for each request, and the result carries the same one."
+    },
+    {
+      "id": "batch-processing-3",
+      "lesson": "batch-processing",
+      "question": "You promise results within 40 hours after a document arrives. Documents arrive all the time. A batch may take 24 hours. What is the longest possible time between two batches?",
+      "answers": [
+        "16 hours",
+        "8 hours",
+        "24 hours",
+        "40 hours"
+      ],
+      "why": "40 − 24 = 16. In practice, choose less, so that there is time for problems. Every 8 hours would work too, but isn't the longest."
+    },
+    {
+      "id": "batch-processing-4",
+      "lesson": "batch-processing",
+      "question": "In a batch of 5,000 documents, 35 failed because they were too long. What do you do?",
+      "answers": [
+        "Split these 35, and send only them again",
+        "Send all 5,000 again, in a smaller batch",
+        "Send these 35 again without any change",
+        "Leave them out, as it is less than 1%"
+      ],
+      "why": "The custom_id shows which ones failed. They need a change, or they will fail again for the same reason."
+    },
+    {
+      "id": "batch-processing-5",
+      "lesson": "batch-processing",
+      "question": "An agent must look up stock with your own tool, read the answer, and then decide. Why is a request in a batch wrong for this?",
+      "answers": [
+        "It can't stop in the middle to get a result from your tool",
+        "It can't contain the description of a tool in any form",
+        "It costs twice as much as soon as a tool is described",
+        "It works only with documents and never with questions"
+      ],
+      "why": "Each request in a batch is one call. Your tool would have to run between two calls."
+    },
+    {
+      "id": "batch-processing-6",
+      "lesson": "batch-processing",
+      "question": "Before you send 30,000 documents in a batch, what saves the most money?",
+      "answers": [
+        "Testing and improving the prompt on a small sample",
+        "Sending all of them at night, when it is cheaper",
+        "Dividing them into 30,000 batches of one document",
+        "Leaving out the custom_id to shorten the requests"
+      ],
+      "why": "A mistake in the prompt would be repeated 30,000 times. On a sample, you find it for a few cents."
+    },
+    {
+      "id": "multi-instance-and-multi-pass-review-1",
+      "lesson": "multi-instance-and-multi-pass-review",
+      "question": "Claude has written a module, and you want a critical review. What works best?",
+      "answers": [
+        "A new instance with the code and the requirements",
+        "The same session with \"now check it very carefully\"",
+        "The same session with more time and room for thinking",
+        "A new instance with the whole history of the first one"
+      ],
+      "why": "Without the reasons of the author, the reviewer questions the decisions. The full history would bring the bias back."
+    },
+    {
+      "id": "multi-instance-and-multi-pass-review-2",
+      "lesson": "multi-instance-and-multi-pass-review",
+      "question": "Every file of a change looks right by itself. Together they fail, because one sends metres and another expects feet. Which pass finds this?",
+      "answers": [
+        "A pass that looks at how data moves between the files",
+        "A second pass over each file with the same instructions",
+        "A pass that gives each file a mark for its readability",
+        "A pass over the longest file with a stronger model"
+      ],
+      "why": "The mistake lies between the files. Only a pass across them can see it."
+    },
+    {
+      "id": "multi-instance-and-multi-pass-review-3",
+      "lesson": "multi-instance-and-multi-pass-review",
+      "question": "A tool finds 120 possible problems a week, and two people can check 40. How can a level of confidence help?",
+      "answers": [
+        "It sorts the findings, after you have compared the levels with real results",
+        "It deletes all findings under 90%, so that nobody ever has to look at them again",
+        "It replaces the two people, because the model knows best how sure it can be",
+        "It tells the developers which findings are true, and which are false alarms"
+      ],
+      "why": "Confidence is useful for deciding who looks first. It isn't proof, so check how often each level is right."
+    },
+    {
+      "id": "multi-instance-and-multi-pass-review-4",
+      "lesson": "multi-instance-and-multi-pass-review",
+      "question": "Three complete reviews run over the same large change, and only what two of them find is reported. What is the risk?",
+      "answers": [
+        "Real bugs that only one review notices are lost",
+        "The reviews influence each other and always agree",
+        "The reviews take longer than one review by a person",
+        "The report is too long, because each finding is doubled"
+      ],
+      "why": "Hard bugs are often found only once. Smaller passes find more, and nothing is voted away."
+    },
+    {
+      "id": "multi-instance-and-multi-pass-review-5",
+      "lesson": "multi-instance-and-multi-pass-review",
+      "question": "Why doesn't \"think longer about it\" replace a second reviewer?",
+      "answers": [
+        "The session still starts from the decisions it has already made",
+        "The session can't think longer about code than about plain text",
+        "The session forgets its own code as soon as it begins to think",
+        "The session has to ask for an approval before each new thought"
+      ],
+      "why": "More thinking builds on the same reasoning. A separate instance starts without it."
+    },
+    {
+      "id": "preserving-information-in-long-conversations-1",
+      "lesson": "preserving-information-in-long-conversations",
+      "question": "After a long chat, the summary says \"a refund was discussed\". The customer was promised 84.90 euros by 12 June. What would have prevented the loss?",
+      "answers": [
+        "A block with the exact facts, sent along with each request",
+        "A summary that is made earlier, when the chat is shorter",
+        "A longer summary, which Claude writes in complete sentences",
+        "A friendly question to the customer about the exact amount"
+      ],
+      "why": "Summaries turn numbers and dates into vague words. Facts outside the summary stay exact."
+    },
+    {
+      "id": "preserving-information-in-long-conversations-2",
+      "lesson": "preserving-information-in-long-conversations",
+      "question": "An order lookup returns 45 fields. For returns, the agent needs six. What should you do?",
+      "answers": [
+        "Keep only the six fields before the result joins the conversation",
+        "Keep all the fields, and delete them when the context is nearly full",
+        "Ask Claude in the prompt to pay no attention to the other 39 fields",
+        "Call the tool six times, and use one field from each of the results"
+      ],
+      "why": "Everything in the history is sent again with each request. Trim it before it gets there."
+    },
+    {
+      "id": "preserving-information-in-long-conversations-3",
+      "lesson": "preserving-information-in-long-conversations",
+      "question": "Claude reads a collection of 20 reports. It uses the first and the last ones well, but misses a key point in the tenth. What helps most?",
+      "answers": [
+        "Put a summary of the key points first, and use clear headings",
+        "Put the tenth report twice into the same place in the middle",
+        "Put all the reports into one long text without any headings",
+        "Put the most important report exactly in the middle of them"
+      ],
+      "why": "The beginning and the end of a long input get more attention. Headings help to find the parts in between."
+    },
+    {
+      "id": "preserving-information-in-long-conversations-4",
+      "lesson": "preserving-information-in-long-conversations",
+      "question": "Your app sends only the newest message with each request. Claude asks again for things the customer has already said. Why?",
+      "answers": [
+        "The API doesn't keep earlier messages, so you must send them",
+        "The API keeps earlier messages, but only for about an hour",
+        "The model has to be told in the prompt to remember things",
+        "The model remembers only messages that contain a question"
+      ],
+      "why": "Each request stands alone. What Claude should know must be part of it."
+    },
+    {
+      "id": "preserving-information-in-long-conversations-5",
+      "lesson": "preserving-information-in-long-conversations",
+      "question": "A customer has three open complaints in one conversation, and the agent mixes up the amounts. What is the best structure?",
+      "answers": [
+        "A small record for each complaint, with number, amount and status",
+        "A summary that describes all three complaints in one paragraph",
+        "A rule that the customer may have only one complaint at a time",
+        "A separate system prompt that lists the complaints of all users"
+      ],
+      "why": "Structured records keep the facts of each problem apart, and they survive every summary."
+    },
+    {
+      "id": "preserving-information-in-long-conversations-6",
+      "lesson": "preserving-information-in-long-conversations",
+      "question": "The last agent of a chain has little room. The agents before it send ten pages with all their reasoning. What do you change?",
+      "answers": [
+        "The earlier agents send key facts, sources and a score for relevance",
+        "The last agent reads only the first page of each text that it receives",
+        "The earlier agents send the same ten pages, but in a smaller format",
+        "The last agent gets the texts one after the other, and forgets each one"
+      ],
+      "why": "Change what is sent, not only what is read. Facts with sources and dates are what the last agent needs."
+    },
+    {
+      "id": "preserving-information-in-long-conversations-7",
+      "lesson": "preserving-information-in-long-conversations",
+      "question": "To save space, a chat keeps only the last ten messages. What is the main risk?",
+      "answers": [
+        "A promise from the first message gets lost",
+        "The answers get longer with each message",
+        "The descriptions of the tools disappear too",
+        "The newest message gets too little attention"
+      ],
+      "why": "A sliding window drops the oldest content first. Important facts need a fixed place. Descriptions of tools are sent separately, and use space in every request."
+    },
+    {
+      "id": "escalation-and-ambiguity-resolution-1",
+      "lesson": "escalation-and-ambiguity-resolution",
+      "question": "A customer writes, \"I'd like to talk to a real person, please.\" The agent could solve the problem in a minute. What should it do?",
+      "answers": [
+        "Hand over to a person right away",
+        "Solve the problem first, then offer a person",
+        "Ask for the reason, and then decide about it",
+        "Explain that it can do the same as a person"
+      ],
+      "why": "A clear request for a person is followed at once, without an investigation first."
+    },
+    {
+      "id": "escalation-and-ambiguity-resolution-2",
+      "lesson": "escalation-and-ambiguity-resolution",
+      "question": "A customer writes in capital letters about a wrong invoice. The correction is simple and allowed. What is best?",
+      "answers": [
+        "Show understanding, and offer to correct the invoice now",
+        "Hand over to a person, because the customer is very angry",
+        "Correct the invoice later, when the customer is calm again",
+        "Ask the customer to write the message again more politely"
+      ],
+      "why": "Anger says nothing about difficulty. If the customer then asks for a person, hand over."
+    },
+    {
+      "id": "escalation-and-ambiguity-resolution-3",
+      "lesson": "escalation-and-ambiguity-resolution",
+      "question": "The policy allows free returns of clothes. A customer wants to return clothes with a name sewn on by your shop. The policy doesn't mention this. What should the agent do?",
+      "answers": [
+        "Pass the case to a person, as the policy has a gap",
+        "Accept the return, because these are clothes too",
+        "Refuse the return, because a name was added to them",
+        "Decide by how long the person has been a customer"
+      ],
+      "why": "With a gap in the policy, any answer of the agent would create a new rule. That is a decision for a person."
+    },
+    {
+      "id": "escalation-and-ambiguity-resolution-4",
+      "lesson": "escalation-and-ambiguity-resolution",
+      "question": "A search for \"Peter Meier\" finds four customers. What should the agent do next?",
+      "answers": [
+        "Ask for one more detail, such as the postcode",
+        "Take the customer with the most recent order",
+        "Open all four, and compare them with the chat",
+        "Hand the case over, because the name is not clear"
+      ],
+      "why": "Any choice by itself could show somebody else's data. One question settles it."
+    },
+    {
+      "id": "escalation-and-ambiguity-resolution-5",
+      "lesson": "escalation-and-ambiguity-resolution",
+      "question": "An agent hands over easy cases and tries difficult exceptions itself. What is the best first step?",
+      "answers": [
+        "Clear rules for a handover in the prompt, with examples of both kinds",
+        "A score from 1 to 10 for its own certainty, with a limit at 7",
+        "A second model that is trained on old cases before anything else",
+        "A tool that measures how angry the words of the customer are"
+      ],
+      "why": "The line between the two kinds isn't clear to the agent. Rules with examples draw it, and that is quick to try."
+    },
+    {
+      "id": "error-propagation-across-agents-1",
+      "lesson": "error-propagation-across-agents",
+      "question": "Which report from a subagent helps the coordinator most?",
+      "answers": [
+        "\"Timeout after three tries for 'rents in Porto'. Found: 2022 and 2023. Other way: city archive.\"",
+        "\"The search is not available at the moment. Please try again later, or contact the support.\"",
+        "\"I searched for the rents in Porto, and there are no results for the years that you asked for.\"",
+        "\"An unexpected error has happened. All the work that was done until now has been stopped.\""
+      ],
+      "why": "It names the failure, the attempt, the partial results and another way. The coordinator can choose what to do."
+    },
+    {
+      "id": "error-propagation-across-agents-2",
+      "lesson": "error-propagation-across-agents",
+      "question": "A subagent couldn't reach its source and returned an empty list marked as a success. What is the worst effect?",
+      "answers": [
+        "The report says that there is no data, and nobody notices the failure",
+        "The coordinator stops the whole work, and the other results are lost",
+        "The coordinator tries the same source again until the budget is empty",
+        "The report takes longer, because the empty list has to be checked first"
+      ],
+      "why": "A hidden failure looks like a fact. Nobody can react to something that they can't see."
+    },
+    {
+      "id": "error-propagation-across-agents-3",
+      "lesson": "error-propagation-across-agents",
+      "question": "One of five sources is down for the whole day. What should the research system do with the other four?",
+      "answers": [
+        "Finish the report, and say which part is missing and why",
+        "Stop the work, because a report with a gap is worthless",
+        "Finish the report, and don't mention that one was missing",
+        "Wait until the next day, and then begin with all five again"
+      ],
+      "why": "One failure shouldn't destroy the rest. A note about the gap lets the reader judge the result."
+    },
+    {
+      "id": "error-propagation-across-agents-4",
+      "lesson": "error-propagation-across-agents",
+      "question": "Which failure should a subagent pass on to the coordinator?",
+      "answers": [
+        "A source that refuses access even after the right sign-in",
+        "A connection that failed once, and worked at the second try",
+        "A search that worked, but didn't find anything for its words",
+        "A page that took five seconds longer to load than the others"
+      ],
+      "why": "The subagent can't solve this one itself. The second is solved, the third is a result, and the fourth is no failure."
+    },
+    {
+      "id": "error-propagation-across-agents-5",
+      "lesson": "error-propagation-across-agents",
+      "question": "\"Search unavailable\" is the only thing that a coordinator hears from its subagent. What can't it decide?",
+      "answers": [
+        "Whether to try again, take another way, or use what was found",
+        "Whether the subagent was started in the same or another response",
+        "Whether the user wants a long or a short report about the topic",
+        "Whether the other subagents have finished their own searches yet"
+      ],
+      "why": "The message hides the cause, the attempt and the partial results. These are what a decision needs."
+    },
+    {
+      "id": "context-in-large-codebases-1",
+      "lesson": "context-in-large-codebases",
+      "question": "After three hours, Claude describes \"the usual structure of such systems\" and no longer the classes that it found. What is happening?",
+      "answers": [
+        "Its early findings have faded in the long context",
+        "It has understood the system, and now sees the pattern",
+        "It has reached the limit of files for one session",
+        "It needs a plan before it may name the classes again"
+      ],
+      "why": "General statements in place of real names are a typical sign. Notes outside the conversation help."
+    },
+    {
+      "id": "context-in-large-codebases-2",
+      "lesson": "context-in-large-codebases",
+      "question": "What is the purpose of a scratchpad file in a long exploration?",
+      "answers": [
+        "It keeps the main findings, so that Claude can read them again",
+        "It stores the whole conversation, so that nothing can get lost",
+        "It tells Claude Code which files it may open in this project",
+        "It gives each subagent a place where it can test its own code"
+      ],
+      "why": "The file is outside the context. It stays exact, while the conversation gets longer or is made shorter."
+    },
+    {
+      "id": "context-in-large-codebases-3",
+      "lesson": "context-in-large-codebases",
+      "question": "The main agent needs to know which classes a refund passes through. Finding out means reading about 70 files. What is best?",
+      "answers": [
+        "A subagent with exactly this question, which returns the list",
+        "The main agent itself, because it must know all of the details",
+        "A subagent with the task to learn everything about the system",
+        "The main agent, after it has deleted its findings up to now"
+      ],
+      "why": "The noisy part stays in the subagent's context. An exact question brings back a short answer."
+    },
+    {
+      "id": "context-in-large-codebases-4",
+      "lesson": "context-in-large-codebases",
+      "question": "The first phase, mapping the system, is done. Next, three subagents should look for risks. What do you give them?",
+      "answers": [
+        "A summary of the main findings from the first phase",
+        "The full conversation with all the files that were read",
+        "Nothing, so that they look at the system without a bias",
+        "The names of the other two, so that they can ask them"
+      ],
+      "why": "A summary at the start gives them what they need, without the noise of the first phase."
+    },
+    {
+      "id": "context-in-large-codebases-5",
+      "lesson": "context-in-large-codebases",
+      "question": "A job with ten subagents crashed after seven of them had finished. How can it continue without doing everything again?",
+      "answers": [
+        "Each agent had saved its state, and a manifest shows what is done",
+        "The coordinator remembers the results when it is started again",
+        "The coordinator asks the seven subagents to repeat their answers",
+        "Each agent had written its results into its own long conversation"
+      ],
+      "why": "State in files survives a crash. The coordinator loads the manifest and starts only the three that are missing."
+    },
+    {
+      "id": "context-in-large-codebases-6",
+      "lesson": "context-in-large-codebases",
+      "question": "A conversation is full of search results, but you want to go on with the same work. The findings are in a notes file. What fits?",
+      "answers": [
+        "Run /compact to shorten the conversation",
+        "Run the same searches again with fewer words",
+        "Start a new project, and copy all files into it",
+        "Turn off the tools, so that no result can appear"
+      ],
+      "why": "/compact replaces the long history with a summary. The exact details are still in the notes."
+    },
+    {
+      "id": "human-review-and-confidence-calibration-1",
+      "lesson": "human-review-and-confidence-calibration",
+      "question": "A system reads documents with 98% accuracy. What do you check before people stop looking at the results?",
+      "answers": [
+        "The accuracy for each type of document and each field",
+        "The accuracy in a second test with the same documents",
+        "The speed of the system during the busiest hour of a day",
+        "The accuracy that other companies reach with documents"
+      ],
+      "why": "A good average can hide a small group that is often wrong."
+    },
+    {
+      "id": "human-review-and-confidence-calibration-2",
+      "lesson": "human-review-and-confidence-calibration",
+      "question": "Claude gives each field a score for its certainty. How do you choose the limit above which nobody checks?",
+      "answers": [
+        "Compare the scores with examples that people have labelled",
+        "Take 0.9, because it means that 90% of the fields are right",
+        "Take the average score of all fields from the past month",
+        "Ask Claude which limit it would recommend for its own work"
+      ],
+      "why": "Only the comparison shows how often a certain score is really right."
+    },
+    {
+      "id": "human-review-and-confidence-calibration-3",
+      "lesson": "human-review-and-confidence-calibration",
+      "question": "All results with high confidence pass without a check. Why should you still take samples from them?",
+      "answers": [
+        "To measure their real errors, and to find new kinds of error",
+        "To give the people in the review team enough work each week",
+        "To raise the scores that Claude will give to the next results",
+        "To show that high confidence is never right in any document"
+      ],
+      "why": "A confident error is invisible without samples. New forms and changes show up there first."
+    },
+    {
+      "id": "human-review-and-confidence-calibration-4",
+      "lesson": "human-review-and-confidence-calibration",
+      "question": "1% of your documents are in a rare format. Why is a simple random sample of 50 documents a problem?",
+      "answers": [
+        "It may contain no document in the rare format at all",
+        "It contains too many documents in the rare format",
+        "It can't be used if there is more than one format",
+        "It shows errors only in documents that are too long"
+      ],
+      "why": "A stratified sample takes some cases from each group, so small groups are always measured."
+    },
+    {
+      "id": "human-review-and-confidence-calibration-5",
+      "lesson": "human-review-and-confidence-calibration",
+      "question": "Your people can check 100 of 2,000 results a day. Which ones should they get first?",
+      "answers": [
+        "Those with low confidence or with sources that contradict each other",
+        "Those that arrived first, so that no document has to wait too long",
+        "Those with high confidence, because errors in them would be embarrassing",
+        "Those with the highest number of pages, because they are more work"
+      ],
+      "why": "Time is limited, so it goes where errors are most likely. A small sample of the others is still checked."
+    },
+    {
+      "id": "provenance-and-uncertainty-1",
+      "lesson": "provenance-and-uncertainty",
+      "question": "In the final report, nobody can say where a number comes from. The subagents had sent short summaries. What should they send?",
+      "answers": [
+        "Each claim with its source, the exact passage and the date",
+        "Longer summaries, with the most important numbers in bold",
+        "Each claim with a score that says how important it may be",
+        "The list of all the sources at the end of their summaries"
+      ],
+      "why": "If claim and source travel together, the link survives when findings are combined."
+    },
+    {
+      "id": "provenance-and-uncertainty-2",
+      "lesson": "provenance-and-uncertainty",
+      "question": "Two respected institutes give different numbers for the same question. What belongs in the report?",
+      "answers": [
+        "Both numbers, each with its source, and a note about the difference",
+        "The average of both numbers, because both of the institutes are respected",
+        "The number of the larger institute, without a mention of the other",
+        "No number at all, because the question obviously has no answer yet"
+      ],
+      "why": "The reader should see the conflict and its possible reason. An average is a number that nobody has measured."
+    },
+    {
+      "id": "provenance-and-uncertainty-3",
+      "lesson": "provenance-and-uncertainty",
+      "question": "One subagent reports 4 million users, another 7 million. Which piece of information would most likely explain it?",
+      "answers": [
+        "The dates on which the two numbers were collected",
+        "The order in which the two subagents were started",
+        "The number of pages that each subagent has read",
+        "The language in which the two sources are written"
+      ],
+      "why": "A number can change over the years. Without dates, growth looks like a contradiction."
+    },
+    {
+      "id": "provenance-and-uncertainty-4",
+      "lesson": "provenance-and-uncertainty",
+      "question": "An agent reads a document in which the text and a table disagree. What should it send to the coordinator?",
+      "answers": [
+        "Both values, with a clear note that they disagree",
+        "The value from the table, as tables are more exact",
+        "The value from the text, as it was written later on",
+        "Neither value, as the document has become useless"
+      ],
+      "why": "The agent that reads marks the conflict. The coordinator decides before the report is written."
+    },
+    {
+      "id": "provenance-and-uncertainty-5",
+      "lesson": "provenance-and-uncertainty",
+      "question": "A report mixes confirmed facts with claims that experts argue about. How should it be arranged?",
+      "answers": [
+        "One part for what is well supported, and one for what is disputed",
+        "One part for each source, in the order in which they were found",
+        "One part with the facts, while the disputed claims are left out",
+        "One part for both, in which each of the sentences sounds equally certain"
+      ],
+      "why": "The reader needs to see how sure each part is. Leaving out the dispute would hide it."
+    },
+    {
+      "id": "provenance-and-uncertainty-6",
+      "lesson": "provenance-and-uncertainty",
+      "question": "A report contains financial figures, a description of recent events and a set of technical findings. Which form is best?",
+      "answers": [
+        "A table for the figures, text for the events, a list for the findings",
+        "The same form for all three, so that the report looks consistent",
+        "A list for everything, because lists are the quickest to read",
+        "A table for everything, so that each fact stands in its own cell"
+      ],
+      "why": "Each kind of content is easiest to understand in its own form."
+    }
+  ],
+  "drills": {
+    "intro": "Four choices come back all over this exam. Sort the cases until you don't have to think about it.",
+    "sets": [
+      {
+        "id": "which-enforcement",
+        "title": "Where does this rule belong?",
+        "about": "Take the lightest place that is strong enough. A fixed tool, command or path that is always forbidden is a deny rule. A check of a value, or something that must run each time, is a hook.",
+        "groups": [
+          "CLAUDE.md",
+          "Rule with paths",
+          "Skill",
+          "Deny rule",
+          "Hook"
+        ],
+        "items": [
+          {
+            "text": "The whole team prefers short functions, in every file",
+            "answer": "CLAUDE.md",
+            "why": "A preference for everything is guidance that is always loaded."
+          },
+          {
+            "text": "Test files follow their own conventions, and they lie in many folders",
+            "answer": "Rule with paths",
+            "why": "A pattern such as **/*.test.ts reaches them all."
+          },
+          {
+            "text": "Writing release notes takes eight steps, once a month",
+            "answer": "Skill",
+            "why": "A workflow for one kind of task loads only when it is needed."
+          },
+          {
+            "text": "Claude must never read the folder secrets",
+            "answer": "Deny rule",
+            "why": "A fixed path that is always forbidden."
+          },
+          {
+            "text": "After each edit, the formatter must run",
+            "answer": "Hook",
+            "why": "It must happen each time, so code does it."
+          },
+          {
+            "text": "Refunds above 500 euros must be stopped",
+            "answer": "Hook",
+            "why": "The decision depends on a value in the call."
+          },
+          {
+            "text": "Terraform files need a certain order of blocks",
+            "answer": "Rule with paths",
+            "why": "It matters only while Claude works on these files."
+          },
+          {
+            "text": "Nobody may use git push from Claude Code",
+            "answer": "Deny rule",
+            "why": "A fixed command that is always forbidden."
+          },
+          {
+            "text": "The project uses pnpm, not npm",
+            "answer": "CLAUDE.md",
+            "why": "A fact that matters in every session."
+          },
+          {
+            "text": "A security review with long output, started by hand",
+            "answer": "Skill",
+            "why": "A skill with context: fork keeps the output out of the conversation."
+          }
+        ]
+      },
+      {
+        "id": "which-session",
+        "title": "How do you go on?",
+        "about": "Ask what is still true, and whether you need one path or two.",
+        "groups": [
+          "Resume the session",
+          "Fork the session",
+          "New session with a summary",
+          "Subagent"
+        ],
+        "items": [
+          {
+            "text": "You stopped last night. Nothing has changed since",
+            "answer": "Resume the session",
+            "why": "The whole history is still true."
+          },
+          {
+            "text": "Compare two designs, both based on this morning's analysis",
+            "answer": "Fork the session",
+            "why": "The same start, then two separate paths."
+          },
+          {
+            "text": "Most files that the session read were rewritten",
+            "answer": "New session with a summary",
+            "why": "The old contents would mislead Claude."
+          },
+          {
+            "text": "Find all callers of one function. You only need the list",
+            "answer": "Subagent",
+            "why": "The noisy search stays outside your conversation."
+          },
+          {
+            "text": "One of forty files changed, and you can name it",
+            "answer": "Resume the session",
+            "why": "Say which file changed, and Claude reads it again."
+          },
+          {
+            "text": "Try a risky idea, and keep the original conversation as it is",
+            "answer": "Fork the session",
+            "why": "The original session stays unchanged."
+          },
+          {
+            "text": "The chat is full of old results from a bug that is now solved",
+            "answer": "New session with a summary",
+            "why": "Only the decisions are still useful."
+          },
+          {
+            "text": "Read 200 pages of logs, and report the three main errors",
+            "answer": "Subagent",
+            "why": "You need the conclusion, not the pages."
+          }
+        ]
+      },
+      {
+        "id": "which-error",
+        "title": "What kind of error is it?",
+        "about": "Ask what the agent should do next: wait, correct, explain or ask for access.",
+        "groups": [
+          "Transient",
+          "Validation",
+          "Business rule",
+          "Permission",
+          "No error"
+        ],
+        "items": [
+          {
+            "text": "The database didn't answer within ten seconds",
+            "answer": "Transient",
+            "why": "The same call may work in a moment."
+          },
+          {
+            "text": "The date is written as 31/02/2026",
+            "answer": "Validation",
+            "why": "The input must change before another try."
+          },
+          {
+            "text": "Returns are possible for 30 days, and this is day 45",
+            "answer": "Business rule",
+            "why": "The system works. The policy says no."
+          },
+          {
+            "text": "The agent's account may not open salary data",
+            "answer": "Permission",
+            "why": "Trying again changes nothing. Someone must give access."
+          },
+          {
+            "text": "The search ran, and found no orders for this customer",
+            "answer": "No error",
+            "why": "An empty result is an answer."
+          },
+          {
+            "text": "The service says: too many requests, try later",
+            "answer": "Transient",
+            "why": "Waiting helps."
+          },
+          {
+            "text": "The order number has seven digits and needs eight",
+            "answer": "Validation",
+            "why": "The agent can ask for the right number."
+          },
+          {
+            "text": "A voucher can't be combined with the sale price",
+            "answer": "Business rule",
+            "why": "Explain the rule, and don't try again."
+          }
+        ]
+      },
+      {
+        "id": "which-api",
+        "title": "How should this work run?",
+        "about": "First ask who waits for the result. Then ask if one pass is enough.",
+        "groups": [
+          "Normal request",
+          "Batch",
+          "Separate passes",
+          "Person decides"
+        ],
+        "items": [
+          {
+            "text": "A merge waits for this check",
+            "answer": "Normal request",
+            "why": "A batch may take up to 24 hours."
+          },
+          {
+            "text": "Sort 40,000 old reviews by topic until next week",
+            "answer": "Batch",
+            "why": "Nobody waits, and a batch costs half."
+          },
+          {
+            "text": "Review a change with 30 files",
+            "answer": "Separate passes",
+            "why": "One pass for each file, and one across them."
+          },
+          {
+            "text": "The policy says nothing about this customer's request",
+            "answer": "Person decides",
+            "why": "A gap in the policy is a reason to escalate."
+          },
+          {
+            "text": "A customer asks a question in the chat",
+            "answer": "Normal request",
+            "why": "Someone waits for the answer."
+          },
+          {
+            "text": "Create tests for the whole project each night",
+            "answer": "Batch",
+            "why": "The result is needed in the morning."
+          },
+          {
+            "text": "Check text that Claude has just written, without its bias",
+            "answer": "Separate passes",
+            "why": "A second, independent instance reads it fresh."
+          },
+          {
+            "text": "Two sources contradict each other about the amount to pay",
+            "answer": "Person decides",
+            "why": "The model can't decide which source is right."
+          }
+        ]
+      }
+    ]
+  },
+  "mock": {
+    "note": "The short mock uses some of the full mock's questions, so save the full one for your final week. The real pass mark is a scaled 720, which isn't the same as 72% correct. As a rule of thumb, aim for 80% or more here on questions you haven't seen.",
+    "exams": [
+      {
+        "name": "Short mock",
+        "questions": 30,
+        "minutes": 60
+      },
+      {
+        "name": "Full mock",
+        "questions": 60,
+        "minutes": 120
+      }
+    ],
+    "questions": [
+      {
+        "id": "agentic-loops-for-autonomous-tasks-m1",
+        "lesson": "agentic-loops-for-autonomous-tasks",
+        "question": "You write the loop for a support agent. Claude returns a short text together with a call to get_customer. What does a correct loop look at to decide what happens next?",
+        "answers": [
+          "The field stop_reason of the response",
+          "The length of the text in the response",
+          "The mood of the text in the response",
+          "The number of rounds that have passed"
+        ],
+        "why": "stop_reason says \"tool_use\" here, so the loop goes on. Text in the response says nothing about the end."
+      },
+      {
+        "id": "agentic-loops-for-autonomous-tasks-m2",
+        "lesson": "agentic-loops-for-autonomous-tasks",
+        "question": "In one response, a research agent asks for three tools. Your code runs all three, but only returns the last result. What happens most likely?",
+        "answers": [
+          "The next request fails or lacks facts, because each call needs its result",
+          "The next request works well, because Claude only needs the newest result",
+          "The next request is cheaper, and Claude fills the two gaps from memory",
+          "The next request starts a new conversation, in which Claude asks again"
+        ],
+        "why": "Each tool call needs its own result in the conversation, and all of them go back together."
+      },
+      {
+        "id": "agentic-loops-for-autonomous-tasks-m3",
+        "lesson": "agentic-loops-for-autonomous-tasks",
+        "question": "A colleague replaces an agent loop with a fixed order of calls: get_customer, lookup_order, process_refund. Which kind of request will now go wrong?",
+        "answers": [
+          "A question whose answer needs a different order of steps or other tools",
+          "A refund for a broken product that the customer ordered a week ago",
+          "A refund for which the customer gives the order number at the start",
+          "A question that comes from a customer who has never called before"
+        ],
+        "why": "A fixed sequence has already decided. In a loop, Claude chooses the next step from what it has learned."
+      },
+      {
+        "id": "coordinator-and-subagent-patterns-m1",
+        "lesson": "coordinator-and-subagent-patterns",
+        "question": "You ask a research system for \"the effects of tourism on islands\". The log shows three subtasks: hotels, hotel prices and hotel jobs. The report is well written. What will be wrong with it?",
+        "answers": [
+          "It will miss areas such as nature, traffic and water",
+          "It will repeat the same sentences in several chapters",
+          "It will contain no sources, because hotels have none",
+          "It will be too long, because there are three subtasks"
+        ],
+        "why": "The split is too narrow. Each subagent does its task well, and nobody is asked about the rest."
+      },
+      {
+        "id": "coordinator-and-subagent-patterns-m2",
+        "lesson": "coordinator-and-subagent-patterns",
+        "question": "A team wants its search, analysis and writing agents to call each other directly, to save time. What is the strongest reason against it?",
+        "answers": [
+          "Nobody can follow the messages, and each pair handles errors differently",
+          "The agents use more tokens when they receive messages from other agents",
+          "The agents must then use the same model and the same system prompt",
+          "Nobody can add a fourth agent later without writing the system again"
+        ],
+        "why": "One coordinator gives you visible messages, the same handling of errors, and control over who learns what."
+      },
+      {
+        "id": "subagent-invocation-context-passing-and-spawning-m1",
+        "lesson": "subagent-invocation-context-passing-and-spawning",
+        "question": "A coordinator passes web results and document notes to a subagent that writes the report. The report must name the source of each claim. What should the coordinator pass on?",
+        "answers": [
+          "Each finding in full, with its address, document name and page in fields of their own",
+          "A short summary of all findings, because the subagent can look up the sources later",
+          "The names of the two other subagents, so that the writer can ask each of them for the sources",
+          "Each finding in full, with a request to add the sources that seem most likely to fit"
+        ],
+        "why": "The writer sees only its prompt. Full findings with separate fields for the source make the references possible."
+      },
+      {
+        "id": "subagent-invocation-context-passing-and-spawning-m2",
+        "lesson": "subagent-invocation-context-passing-and-spawning",
+        "question": "A coordinator needs reviews of five separate contracts. Which behaviour gives the fastest result?",
+        "answers": [
+          "One response with five calls that start five subagents",
+          "Five responses, each with one call, one after the other",
+          "One call to one subagent that reads all five contracts",
+          "Five calls to the same subagent, which learns each time"
+        ],
+        "why": "Calls in the same response run in parallel, so the whole takes about as long as the slowest one."
+      },
+      {
+        "id": "multi-step-workflows-with-enforcement-and-handoff-m1",
+        "lesson": "multi-step-workflows-with-enforcement-and-handoff",
+        "question": "An insurance agent sometimes calls pay_claim before check_policy. Each wrong payment costs hundreds of euros. A colleague suggests a clearer prompt. What do you answer?",
+        "answers": [
+          "A clearer prompt helps, but only a block in code makes the order certain",
+          "A clearer prompt is enough if it also explains the reason for the right order",
+          "A clearer prompt is enough if we test it with at least a hundred cases",
+          "A clearer prompt helps, but only a larger model makes the order certain"
+        ],
+        "why": "Every instruction has some rate of failure. With money at stake, the order belongs in code."
+      },
+      {
+        "id": "multi-step-workflows-with-enforcement-and-handoff-m2",
+        "lesson": "multi-step-workflows-with-enforcement-and-handoff",
+        "question": "People who take over cases from a support agent ask customers for everything again. They can't see the chat. What should the agent send with each handover?",
+        "answers": [
+          "A fixed summary with the customer number, the cause, the amount and a proposal",
+          "A link to the customer's page, where the team can start an investigation of its own",
+          "A short note about the mood of the customer and about how long the chat took",
+          "A complete list of the tools that the agent used, in the order of their use"
+        ],
+        "why": "The person must be able to act without the chat. These four facts make that possible."
+      },
+      {
+        "id": "agent-sdk-hooks-for-interception-and-normalization-m1",
+        "lesson": "agent-sdk-hooks-for-interception-and-normalization",
+        "question": "A developer tool deletes old branches. The company rule says: never delete the branch \"release\". The prompt contains the rule, and the branch was still deleted once. What do you add?",
+        "answers": [
+          "A hook before the delete call that denies it for this branch",
+          "A hook after the delete call that reports it to the whole team",
+          "A second prompt that asks Claude whether it followed the rule",
+          "A tool that restores the branch each time it has been deleted"
+        ],
+        "why": "The rule must hold every time and before the action. That is a check in PreToolUse."
+      },
+      {
+        "id": "agent-sdk-hooks-for-interception-and-normalization-m2",
+        "lesson": "agent-sdk-hooks-for-interception-and-normalization",
+        "question": "An order tool returns status codes such as 2, 5 and 9. Claude guesses what they mean. You can't change the tool. What is the most reliable way?",
+        "answers": [
+          "Replace the codes with words in a hook, before Claude reads the result",
+          "Explain the codes at the end of the prompt, and repeat them in each round",
+          "Ask Claude to call the tool twice, and compare the codes of both results",
+          "Ask the customer which status the order has, and then ignore the code"
+        ],
+        "why": "A PostToolUse hook can replace the result. It works the same way in each round and costs no extra thinking."
+      },
+      {
+        "id": "task-decomposition-for-complex-workflows-m1",
+        "lesson": "task-decomposition-for-complex-workflows",
+        "question": "Your pipeline reviews each pull request for security, then for speed, then for documentation, and then writes a summary. What is the best design?",
+        "answers": [
+          "A chain of four prompts, with a check of the result between the steps",
+          "An agent that decides anew for each pull request what it wants to check",
+          "One prompt with all three topics, to keep the number of requests low",
+          "Four agents that work on the same prompt, and a vote about the best result"
+        ],
+        "why": "These steps are the same each time. A chain keeps each one focused and easy to test."
+      },
+      {
+        "id": "task-decomposition-for-complex-workflows-m2",
+        "lesson": "task-decomposition-for-complex-workflows",
+        "question": "An agent should \"find out how data gets lost in our import\". It writes a plan with twelve fixed steps before it has opened a file. What is the main weakness?",
+        "answers": [
+          "The later steps depend on what the first ones will find",
+          "The plan has too many steps for one context window",
+          "The plan should have been written by a second agent",
+          "The steps can't run in parallel, so it will be slow"
+        ],
+        "why": "In an investigation, each finding changes what makes sense next. The plan has to grow with it."
+      },
+      {
+        "id": "task-decomposition-for-complex-workflows-m3",
+        "lesson": "task-decomposition-for-complex-workflows",
+        "question": "A review agent reads a change with 30 files in one pass. It praises a pattern in one file, and criticises the same pattern in another. Which design prevents this best?",
+        "answers": [
+          "One pass for each file, and a last pass that compares across files",
+          "One pass over all files, with a much longer list of rules in the prompt",
+          "Three passes over all files, and a report of what all three found",
+          "One pass over all files, with the files sorted by their size"
+        ],
+        "why": "Small passes give each file the same attention. The last pass finds contradictions and problems between files."
+      },
+      {
+        "id": "session-state-resumption-and-forking-m1",
+        "lesson": "session-state-resumption-and-forking",
+        "question": "A developer resumes a session from before a large clean-up. Claude gives confident answers about functions that no longer exist. What is the cause?",
+        "answers": [
+          "The old file contents are still in the history of the session",
+          "The session was resumed by its name and not by its number",
+          "The clean-up removed the instructions from the session",
+          "The session was resumed without a limit on the rounds"
+        ],
+        "why": "Claude trusts what its history shows. After a big change, a new session with a summary is more reliable."
+      },
+      {
+        "id": "session-state-resumption-and-forking-m2",
+        "lesson": "session-state-resumption-and-forking",
+        "question": "Your team has analysed a large codebase in one session. Two people now want to try two different test strategies from there. What do you recommend?",
+        "answers": [
+          "Each one forks the session and works in a separate copy of the project",
+          "Both resume the session, and take turns with their questions to Claude",
+          "Each one starts a new session, and lets Claude read the whole code again",
+          "Both fork the session, and work in the same folder at the same time"
+        ],
+        "why": "A fork keeps the shared analysis and separates the conversations. The files need their own copies too."
+      },
+      {
+        "id": "tool-descriptions-and-boundaries-m1",
+        "lesson": "tool-descriptions-and-boundaries",
+        "question": "A support agent has the tools get_account (\"Gets account data\") and get_usage (\"Gets usage data\"). When people ask about their data volume, it often takes the wrong one. Which step has the best effect for the least work?",
+        "answers": [
+          "Say in each description which questions it answers, and when the other tool is right",
+          "Train a small model that reads the question first and then switches off one of the tools",
+          "Call both tools for every question, and let the agent ignore the result it doesn't need",
+          "Ask the customer before each call which of the two tools the agent should now use"
+        ],
+        "why": "Unclear descriptions are the cause. Better ones cost a few sentences and nothing to run."
+      },
+      {
+        "id": "tool-descriptions-and-boundaries-m2",
+        "lesson": "tool-descriptions-and-boundaries",
+        "question": "A research agent has one tool, handle_source, which \"does everything that is needed with a source\". Its results have a different form each time. What is the best redesign?",
+        "answers": [
+          "Separate tools for extracting data, summarising, and checking a claim",
+          "The same tool, with a request in the prompt for a constant form",
+          "The same tool, and a second agent that brings its results into form",
+          "Separate tools for short sources, long sources, and very long ones"
+        ],
+        "why": "Each tool gets one purpose and a fixed form of result. The length of a source doesn't say what should be done with it."
+      },
+      {
+        "id": "structured-error-responses-for-mcp-tools-m1",
+        "lesson": "structured-error-responses-for-mcp-tools",
+        "question": "Customers hear \"You have no orders\", although they have some. The logs show that the order system was down for five minutes. What was wrong with the tool?",
+        "answers": [
+          "It returned an empty list for a failure, and not an error that can be retried",
+          "It returned an error that can be retried, and the agent tried too many times",
+          "It returned a list that was too long, so the agent left out some of the orders",
+          "It returned an error about permissions, and the agent hid it from the customers"
+        ],
+        "why": "\"I couldn't search\" and \"I found nothing\" must look different. Only then can the agent try again."
+      },
+      {
+        "id": "structured-error-responses-for-mcp-tools-m2",
+        "lesson": "structured-error-responses-for-mcp-tools",
+        "question": "An agent calls apply_discount eight times in a row. Each time, the answer is \"Request failed\". The real reason is that the customer already used the discount. What should the answer have been?",
+        "answers": [
+          "A business error with \"can't be retried\" and the reason in plain words",
+          "A transient error with the number of seconds until the next try is allowed",
+          "A success message, so that the agent stops and goes on with something else",
+          "A permission error, so that the agent asks for more rights for its account"
+        ],
+        "why": "The rule won't change, so trying again is a waste. The reason lets the agent explain it to the customer."
+      },
+      {
+        "id": "tool-distribution-and-tool-choice-m1",
+        "lesson": "tool-distribution-and-tool-choice",
+        "question": "An agent that writes offers needs an exchange rate in nearly every one. It asks the coordinator, which asks the finance agent. Rarely, a question about tax comes up too. What is the best change?",
+        "answers": [
+          "Give it one small tool for rates, and keep the coordinator for the rest",
+          "Give it every tool of the finance agent, so that it never has to ask again",
+          "Let it skip the rate, and let a person read all of the offers more carefully",
+          "Let it guess the rate at first, and correct the offers after they are sent out"
+        ],
+        "why": "A narrow tool removes most of the round trips, and the agent still stays in its role."
+      },
+      {
+        "id": "tool-distribution-and-tool-choice-m2",
+        "lesson": "tool-distribution-and-tool-choice",
+        "question": "A system reads forms of four unknown types. For each type, there is an extraction tool. Sometimes Claude answers \"This looks like a tax form\" and calls nothing. On a model that allows it, what do you set?",
+        "answers": [
+          "tool_choice \"any\", so that Claude has to call one of the four tools",
+          "tool_choice \"auto\", and a polite request not to answer with a text",
+          "tool_choice with the name of the tax tool, because it is used the most",
+          "tool_choice \"none\", and the four forms as examples in the prompt"
+        ],
+        "why": "The type is unknown, so Claude must choose. \"any\" makes sure that it does so with a call."
+      },
+      {
+        "id": "tool-distribution-and-tool-choice-m3",
+        "lesson": "tool-distribution-and-tool-choice",
+        "question": "A developer gives a test-writing agent 25 tools, \"in case it needs them\". It now deploys code from time to time. What is the principle behind the fix?",
+        "answers": [
+          "An agent gets the tools of its role, and nothing else",
+          "An agent gets more tools when its model gets better",
+          "An agent gets all tools, but each with a warning",
+          "An agent gets its tools in the order of their risk"
+        ],
+        "why": "Tools outside the role are misused, and many tools make each choice harder."
+      },
+      {
+        "id": "mcp-servers-in-claude-code-and-agents-m1",
+        "lesson": "mcp-servers-in-claude-code-and-agents",
+        "question": "A new colleague clones the project, but doesn't have the MCP server that everyone else uses. What is the most likely reason?",
+        "answers": [
+          "The others have it in their personal ~/.claude.json",
+          "The others have it in the .mcp.json of the project",
+          "The others started Claude Code before the colleague",
+          "The others use a newer version of the same server"
+        ],
+        "why": "A personal file isn't shared. A server for the team belongs in .mcp.json."
+      },
+      {
+        "id": "mcp-servers-in-claude-code-and-agents-m2",
+        "lesson": "mcp-servers-in-claude-code-and-agents",
+        "question": "A developer finds the token of the company's tracker in .mcp.json on the main branch. What is the right form for this setting in the future?",
+        "answers": [
+          "A reference such as ${TRACKER_TOKEN}, with the value outside the project",
+          "The same token, but in a second file that .mcp.json points to",
+          "The same token, written backwards so that nobody can read it at once",
+          "A reference to the page on which the team has written down its tokens"
+        ],
+        "why": "The environment holds the value, and the file holds only the name. The old token should be replaced, because the history keeps it."
+      },
+      {
+        "id": "built-in-tools-m1",
+        "lesson": "built-in-tools",
+        "question": "An agent should find each place that imports the old date library, in a project it doesn't know. Which step is the best start?",
+        "answers": [
+          "Grep for the import of the library",
+          "Glob for files with \"date\" in the name",
+          "Read each file in the main folder",
+          "Bash to run the tests of the project"
+        ],
+        "why": "An import is text inside a file, and that is what Grep searches. File names say nothing about imports."
+      },
+      {
+        "id": "built-in-tools-m2",
+        "lesson": "built-in-tools",
+        "question": "An agent should explain how a refund runs through an unknown system. It starts to read all the files in the order of their names. What do you advise?",
+        "answers": [
+          "Search for the entry point of the refund, then follow the calls from file to file",
+          "Read on, because only an agent that knows every file can explain the way of a refund",
+          "Read only the first 50 lines of each file, so that all files fit into the context",
+          "Search for the word \"refund\", and then explain the system from the list of the hits"
+        ],
+        "why": "Search first, then read along the path. That gives the real flow with little context. A list of hits doesn't show it."
+      },
+      {
+        "id": "claude-md-hierarchy-scoping-and-modules-m1",
+        "lesson": "claude-md-hierarchy-scoping-and-modules",
+        "question": "A team lead writes the rules for error messages in ~/.claude/CLAUDE.md and is surprised that the team's code doesn't follow them. What is the right correction?",
+        "answers": [
+          "Move the rules to the CLAUDE.md of the project",
+          "Ask each person to start Claude Code again",
+          "Write the rules in capital letters in the same file",
+          "Import the file with @ from each person's settings"
+        ],
+        "why": "The home folder belongs to one person. The project's file reaches everyone through version control."
+      },
+      {
+        "id": "claude-md-hierarchy-scoping-and-modules-m2",
+        "lesson": "claude-md-hierarchy-scoping-and-modules",
+        "question": "Three sentences are in CLAUDE.md: \"We like short names.\" \"Never push to main.\" \"Run the linter after each edit.\" Claude sometimes misses the last two. What is the best division?",
+        "answers": [
+          "Keep the first, and make the others a deny rule and a hook",
+          "Keep all three, and move the last two to the top of the file",
+          "Keep the last two, and make the first one a rule with paths",
+          "Keep none of them, and make all three of them skills instead"
+        ],
+        "why": "A preference stays guidance. Something forbidden becomes a deny rule, and something that must run each time a hook."
+      },
+      {
+        "id": "custom-slash-commands-and-skills-m1",
+        "lesson": "custom-slash-commands-and-skills",
+        "question": "A skill called \"explore-ideas\" tries out many designs, and afterwards Claude mixes its rejected ideas into the real work. What is the best change?",
+        "answers": [
+          "Add context: fork, so that only the result returns",
+          "Add argument-hint, so that fewer ideas are tried out",
+          "Move the skill to CLAUDE.md, so that it is always loaded",
+          "Move the skill to the home folder of one single person"
+        ],
+        "why": "In a separate subagent, the experiments stay out of the main conversation."
+      },
+      {
+        "id": "custom-slash-commands-and-skills-m2",
+        "lesson": "custom-slash-commands-and-skills",
+        "question": "The steps for a yearly audit take up 200 lines in the project's CLAUDE.md. What do you recommend?",
+        "answers": [
+          "Make them a skill in the project, which loads only for the audit",
+          "Keep them, because an audit is too important to leave it to a skill",
+          "Move them to the personal file of the person who does the audit now",
+          "Make them a hook, so that the audit runs after every change of a file"
+        ],
+        "why": "They matter for one task a year, but are loaded in each session. A project skill stays shared, and loads when needed."
+      },
+      {
+        "id": "path-specific-rules-m1",
+        "lesson": "path-specific-rules",
+        "question": "Your project has SQL files in 25 folders, and all of them need the same conventions. Python files need others. Claude should apply them without being asked. What do you set up?",
+        "answers": [
+          "Two rule files, with the patterns **/*.sql and **/*.py",
+          "Two skills, which the developers start before each change",
+          "One CLAUDE.md in each folder, with the rules for its files",
+          "One CLAUDE.md for all, with a heading for each language"
+        ],
+        "why": "The patterns load the right rules by the type of the file, in any folder, and only when they matter."
+      },
+      {
+        "id": "path-specific-rules-m2",
+        "lesson": "path-specific-rules",
+        "question": "A developer notices that the rules for the mobile app fill the context in each session, even when the work is about the server. What is the likely cause?",
+        "answers": [
+          "The rule file has no paths list at the top",
+          "The rule file has a pattern that is too narrow",
+          "The rule file is in the folder .claude/rules/",
+          "The rule file was written by another person"
+        ],
+        "why": "Without paths, a rule is loaded each time. With a pattern for the app's files, it waits until it is needed."
+      },
+      {
+        "id": "plan-mode-or-direct-execution-m1",
+        "lesson": "plan-mode-or-direct-execution",
+        "question": "\"Split our large order service into smaller ones.\" Nobody has decided yet where to cut. How do you begin?",
+        "answers": [
+          "In plan mode, and look at the dependencies before you decide",
+          "Directly, with the smallest part, and see where the cuts appear",
+          "Directly, with a long prompt that lists all the new services",
+          "In plan mode, but approve the first plan without reading it"
+        ],
+        "why": "Many files and several possible cuts call for a look at the code and a decision before the first change."
+      },
+      {
+        "id": "plan-mode-or-direct-execution-m2",
+        "lesson": "plan-mode-or-direct-execution",
+        "question": "Claude has an approved plan for an update in 40 files. A developer wants to plan each of the 40 files again. What do you say?",
+        "answers": [
+          "The decisions are made, so Claude can now carry out the plan directly",
+          "Each file needs its own plan, because plan mode is the safest mode",
+          "The plan was useless, because the work is done by files and not by plans",
+          "Each file needs its own session, because a plan is valid for one file"
+        ],
+        "why": "Plan mode is for finding the way. Once it is clear, carrying it out is direct work."
+      },
+      {
+        "id": "iterative-refinement-m1",
+        "lesson": "iterative-refinement",
+        "question": "Claude should turn free notes into entries for a diary. With the same instruction, some entries have a date and others don't. What is the most effective addition?",
+        "answers": [
+          "Two or three notes, each with the entry that you want",
+          "The sentence \"Please always use exactly the same format\"",
+          "A longer explanation of what a diary entry normally is",
+          "A second request in which Claude checks its own entries"
+        ],
+        "why": "Pairs of input and output show the format without room for interpretation."
+      },
+      {
+        "id": "iterative-refinement-m2",
+        "lesson": "iterative-refinement",
+        "question": "A function returns wrong totals, and the cause also makes it slow. Fixing one thing breaks the other. How do you ask for help?",
+        "answers": [
+          "Describe both problems and how they are linked in one message",
+          "Describe the wrong totals now, and the speed after the first fix",
+          "Describe only the speed, because faster code often has fewer errors",
+          "Describe each problem in a separate session, and compare the results"
+        ],
+        "why": "The fixes influence each other. Claude can only balance them if it sees both."
+      },
+      {
+        "id": "claude-code-in-ci-cd-pipelines-m1",
+        "lesson": "claude-code-in-ci-cd-pipelines",
+        "question": "A nightly job runs Claude Code with -p and searches its text output for the word \"error\". It often misses problems. What is the better design?",
+        "answers": [
+          "A JSON result with a schema, in which each problem has its own fields",
+          "A longer list of words, such as \"error\", \"wrong\", \"problem\" and \"bug\"",
+          "A second job that reads the text and counts the words that sound negative",
+          "A request in the prompt to write the word \"error\" in capital letters"
+        ],
+        "why": "With a fixed structure, the script reads fields and doesn't have to guess from the words."
+      },
+      {
+        "id": "claude-code-in-ci-cd-pipelines-m2",
+        "lesson": "claude-code-in-ci-cd-pipelines",
+        "question": "A pipeline lets Claude write code, and then asks in the same session, \"Is this code correct?\" The answer is nearly always yes. What do you change?",
+        "answers": [
+          "A new instance reviews the code, without the history of the first",
+          "The same session gets the question twice, with stronger words",
+          "The same session gets more turns, so that it can think for longer",
+          "The same session first explains its code, and then answers again"
+        ],
+        "why": "A session that wrote the code carries its own reasoning along. A fresh reader questions the decisions."
+      },
+      {
+        "id": "explicit-criteria-for-precision-m1",
+        "lesson": "explicit-criteria-for-precision",
+        "question": "The review step of a pipeline has the instruction \"Point out anything that looks strange.\" Developers complain about useless comments. Which new instruction is best?",
+        "answers": [
+          "\"Report wrong results, lost data and open doors for attackers. Skip style.\"",
+          "\"Point out only things that look very strange, and leave out the others.\"",
+          "\"Point out anything strange, and say how sure you are, from one to ten.\"",
+          "\"Report at most five things, and begin with the one that looks strangest.\""
+        ],
+        "why": "It names the kinds of problem to report and to skip. The others keep the vague word."
+      },
+      {
+        "id": "explicit-criteria-for-precision-m2",
+        "lesson": "explicit-criteria-for-precision",
+        "question": "A review tool is right about security, but wrong in 8 of 10 warnings about speed. The team wants to switch off the whole tool. What do you propose?",
+        "answers": [
+          "Switch off the warnings about speed until their rule is better",
+          "Switch off the whole tool until all of its rules are better",
+          "Keep everything, and explain to the team what a warning means",
+          "Keep everything, and show the warnings about speed at the end"
+        ],
+        "why": "The noisy category damages the trust in the good one. Without it, the tool is useful today."
+      },
+      {
+        "id": "few-shot-prompting-m1",
+        "lesson": "few-shot-prompting",
+        "question": "Claude reads measurements from old reports. \"About two hand widths\" becomes \"20 cm\" in one report, and is missing in another. What is the best help?",
+        "answers": [
+          "Examples with such phrases, and the exact result that you want",
+          "A rule that every measurement must be a number in centimetres",
+          "More reports of the same kind, without showing the right result",
+          "A lower limit for the length of the result for each report"
+        ],
+        "why": "Examples show how to treat informal values. A rule that demands a number makes Claude invent one."
+      },
+      {
+        "id": "few-shot-prompting-m2",
+        "lesson": "few-shot-prompting",
+        "question": "An agent has to choose between \"refund\" and \"replace\". With clear cases it is always right, with mixed ones it varies. You have room for three examples. Which ones do you take?",
+        "answers": [
+          "Three mixed cases, each with the reason why one choice was better",
+          "Three clear cases, so that at least the most frequent situation is certain",
+          "Two clear cases and a mixed one, all without any explanation",
+          "Three mixed cases, each with both choices marked as acceptable"
+        ],
+        "why": "Use the space for the cases that go wrong. The reasons let Claude judge new mixtures too."
+      },
+      {
+        "id": "structured-output-with-tool-use-and-json-schemas-m1",
+        "lesson": "structured-output-with-tool-use-and-json-schemas",
+        "question": "A system reads rental contracts. The field \"pets_allowed\" can be true or false, and is required. Half of the contracts say nothing about pets. What will happen, and what helps?",
+        "answers": [
+          "Claude will guess, so allow a value for \"not mentioned\"",
+          "Claude will stop, so allow more tokens for each contract",
+          "Claude will leave it out, so make the field required twice",
+          "Claude will ask the user, so add an example of an answer"
+        ],
+        "why": "If the schema has no way to say \"not there\", Claude must choose something. Null or a special value solves it."
+      },
+      {
+        "id": "structured-output-with-tool-use-and-json-schemas-m2",
+        "lesson": "structured-output-with-tool-use-and-json-schemas",
+        "question": "After a team moved to tool use with a strict schema, a manager says: \"Now we can trust the numbers.\" What is the right answer?",
+        "answers": [
+          "The form is now safe, but the numbers still need a check",
+          "The numbers are now safe, but the form still needs a check",
+          "Both are safe, as long as each field is marked as required",
+          "Neither is safe, because a schema is only a recommendation"
+        ],
+        "why": "A schema guarantees structure. A total that doesn't fit its items is still valid JSON."
+      },
+      {
+        "id": "validation-retry-and-feedback-loops-m1",
+        "lesson": "validation-retry-and-feedback-loops",
+        "question": "A date fails the check, because the document says \"30 February\". The system has already tried six times. What should it do?",
+        "answers": [
+          "Stop, and give the document to a person with the reason",
+          "Try again, with the same document and the same message",
+          "Take 28 February, since that is the closest real date",
+          "Remove the check, because it is too strict for this case"
+        ],
+        "why": "The source itself is wrong. No new try can find a right date in it."
+      },
+      {
+        "id": "validation-retry-and-feedback-loops-m2",
+        "lesson": "validation-retry-and-feedback-loops",
+        "question": "A check finds that the items of an invoice add up to 80, and the total says 95. Which new request has the best chance?",
+        "answers": [
+          "One with the invoice, the first result and the sentence \"items 80, total 95\"",
+          "One with the invoice, and the remark that the first result was not accepted",
+          "One with the first result and the order to change the items until they fit",
+          "One with the invoice, a higher limit for tokens, and no mention of an error"
+        ],
+        "why": "The exact difference tells Claude what to look for. Making the items fit without the source would hide the mistake."
+      },
+      {
+        "id": "batch-processing-m1",
+        "lesson": "batch-processing",
+        "question": "A team has two jobs: descriptions of 12,000 products for a catalogue that appears in two weeks, and warnings for an operator who watches a machine. Which one goes into a batch?",
+        "answers": [
+          "Only the descriptions",
+          "Only the warnings",
+          "Both of them",
+          "Neither of them"
+        ],
+        "why": "The catalogue can wait, and a batch costs half. The operator needs each warning at once."
+      },
+      {
+        "id": "batch-processing-m2",
+        "lesson": "batch-processing",
+        "question": "You sent 800 letters in a batch. 780 results are fine, and 20 letters ended with an error. Which information do you need to repeat only these?",
+        "answers": [
+          "The custom_id of each request with an error",
+          "The position of each request in the results",
+          "The time at which the batch was finished",
+          "The price that each of the requests has cost"
+        ],
+        "why": "The order of the results isn't guaranteed, so only the custom_id tells you which letter it was."
+      },
+      {
+        "id": "multi-instance-and-multi-pass-review-m1",
+        "lesson": "multi-instance-and-multi-pass-review",
+        "question": "A change with 25 files is reviewed in one request. The comments on the first files are good, and those in the middle are short. The team suggests a model that can read more text. What is the better idea?",
+        "answers": [
+          "A review of each file, and then one of how they work together",
+          "A model that can read more, with the same single request as before",
+          "A review of the first ten files, because they get the best comments",
+          "A request that asks for comments of the same length for each file"
+        ],
+        "why": "The problem isn't the space, but the attention. Small passes give each file the same care."
+      },
+      {
+        "id": "multi-instance-and-multi-pass-review-m2",
+        "lesson": "multi-instance-and-multi-pass-review",
+        "question": "A pipeline generates tests with Claude. A second step should find tests that prove nothing. How do you set up this step?",
+        "answers": [
+          "As a new instance that gets the tests and the requirements",
+          "As the next message in the session that generated the tests",
+          "As a new instance that gets the whole session of the first one",
+          "As a rule in the first step to write no tests of this kind"
+        ],
+        "why": "The reviewer shouldn't carry the author's reasoning along. It needs the result and the measure, not the history."
+      },
+      {
+        "id": "preserving-information-in-long-conversations-m1",
+        "lesson": "preserving-information-in-long-conversations",
+        "question": "A support conversation is summarised every 20 messages. The customer said at the start, \"I need it by Friday, for a wedding.\" Later, the agent offers delivery in two weeks. What is the best change?",
+        "answers": [
+          "Keep dates, amounts and promises in a list that no summary touches",
+          "Summarise only every 40 messages, so that details live a bit longer",
+          "Ask for the delivery date again after each summary, to be certain",
+          "Use friendlier words in the summary, so that wishes are kept in it"
+        ],
+        "why": "Later summaries would lose it too. Facts that matter need a fixed place outside the summary."
+      },
+      {
+        "id": "preserving-information-in-long-conversations-m2",
+        "lesson": "preserving-information-in-long-conversations",
+        "question": "An agent looks up 30 parcels for a customer. Each result has 60 fields, and the answers get slower and worse. What is the cause, and what helps?",
+        "answers": [
+          "The results fill the context, so keep only the fields that matter",
+          "The customer has too many parcels, so handle only the newest one",
+          "The tool is described too well, so make its description shorter",
+          "The results are too short, so ask for more fields with each call"
+        ],
+        "why": "1,800 values are carried along in every request, and nearly all of them don't matter."
+      },
+      {
+        "id": "escalation-and-ambiguity-resolution-m1",
+        "lesson": "escalation-and-ambiguity-resolution",
+        "question": "A bank's agent hands over each case in which the customer sounds upset. People now get many simple questions, while quiet customers with serious problems wait. What should replace this rule?",
+        "answers": [
+          "Rules about the request for a person, gaps in the policy, and no progress",
+          "A finer scale for the mood, with ten levels in place of only two of them",
+          "A rule that hands over each case in which the agent isn't at least 80% sure",
+          "A rule that hands over each case after the customer has written five messages"
+        ],
+        "why": "Mood and self-rated certainty don't measure how difficult a case is. These three reasons do."
+      },
+      {
+        "id": "escalation-and-ambiguity-resolution-m2",
+        "lesson": "escalation-and-ambiguity-resolution",
+        "question": "A hotel's rules cover dogs and cats. A guest asks politely if a parrot is allowed. The agent is \"95% sure\" that it is fine. What is right?",
+        "answers": [
+          "It passes the question on, because the rules say nothing about it",
+          "It says yes, because its certainty is clearly above the usual limit",
+          "It says no, because the rules don't mention any kind of parrot",
+          "It says yes, because the guest asked in such a friendly manner"
+        ],
+        "why": "The agent's feeling can't fill a gap in the rules. A person decides."
+      },
+      {
+        "id": "error-propagation-across-agents-m1",
+        "lesson": "error-propagation-across-agents",
+        "question": "A subagent should read five documents. Two can't be opened. It returns the three results and says nothing else. What is missing?",
+        "answers": [
+          "Which two failed, why, and what it has already tried",
+          "A friendly sentence that thanks the coordinator for the task",
+          "An error that ends the work of all the other subagents too",
+          "Two invented results, so that the number of five is complete"
+        ],
+        "why": "The coordinator thinks that the work is complete. With the facts, it can try another way, or mark the gap."
+      },
+      {
+        "id": "context-in-large-codebases-m1",
+        "lesson": "context-in-large-codebases",
+        "question": "An agent explores a system for a whole day. By the evening, it contradicts what it said in the morning. Which habit would have helped most?",
+        "answers": [
+          "Writing key findings to a file, and reading it before new questions",
+          "Asking each question twice, and taking the answer that is longer",
+          "Reading the largest files again every hour in the same conversation",
+          "Keeping every search result in the conversation until the very end"
+        ],
+        "why": "The file keeps the findings exact. More text in the conversation makes the early ones fade faster."
+      },
+      {
+        "id": "human-review-and-confidence-calibration-m1",
+        "lesson": "human-review-and-confidence-calibration",
+        "question": "A company reads invoices from 40 suppliers, with 96% of the fields right. One supplier's invoices are nearly always wrong, and nobody noticed for months. Which report would have shown it?",
+        "answers": [
+          "The accuracy for each supplier and each field",
+          "The accuracy for all invoices on each day",
+          "The average of all the scores for certainty",
+          "The number of invoices that were read a day"
+        ],
+        "why": "The average hides a small group. Dividing by segment makes it visible."
+      },
+      {
+        "id": "human-review-and-confidence-calibration-m2",
+        "lesson": "human-review-and-confidence-calibration",
+        "question": "Claude marks a result with \"confidence 0.97\". On labelled examples, results with this score are right in 82%. What follows?",
+        "answers": [
+          "The limit must come from the measured values, not from the score itself",
+          "The score is right, so the people must have labelled the examples wrongly",
+          "The score is useless, so the field for it should be removed from the data",
+          "The limit can stay at 0.97, because it is the highest score that appears"
+        ],
+        "why": "A score is useful after calibration. It then tells you which results people should check."
+      },
+      {
+        "id": "provenance-and-uncertainty-m1",
+        "lesson": "provenance-and-uncertainty",
+        "question": "A synthesis agent receives two figures for the number of electric buses: 300 from 2022, and 850 from 2025. It writes: \"Sources contradict each other.\" What should it have done?",
+        "answers": [
+          "Shown both figures with their years, as a possible growth",
+          "Used only the first figure, because it is the older one",
+          "Calculated the middle of both figures for the year 2023",
+          "Left out both, because contradictions confuse a reader"
+        ],
+        "why": "The dates show that the figures describe different years. That is a change over time, not a conflict."
+      }
+    ]
+  },
+  "about": {
+    "title": "The exam, as Anthropic describes it",
+    "facts": [
+      [
+        "60",
+        "questions"
+      ],
+      [
+        "120 min",
+        "to answer them"
+      ],
+      [
+        "720",
+        "or more to pass, on a scale of 100 to 1,000"
+      ]
+    ],
+    "notes": [
+      "The real exam draws 4 scenarios from a bank of 6, and groups its questions under them. The mock here mixes the same kinds of cases, so each question tells you its own situation.",
+      "The six scenarios are customer support, code generation with Claude Code, multi-agent research, developer productivity, continuous integration and structured data extraction.",
+      "Where the exam guide and today's documentation use different names, the lessons give both. The exam may use the guide's names.",
+      "If you don't pass, you can try again after 14 days, then 30, then 90, with at most four attempts in twelve months."
+    ],
+    "smallPrint": "Independent study aid, not from Anthropic. The areas and weights match Anthropic's exam guide 1.2 for CCAR-F, checked 1 January 2027. All questions here are original practice, not real exam items."
+  }
+}

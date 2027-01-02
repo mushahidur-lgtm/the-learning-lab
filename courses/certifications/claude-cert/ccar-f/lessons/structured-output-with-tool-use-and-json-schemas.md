@@ -1,12 +1,38 @@
-A tool with a JSON schema makes Claude return data in a fixed shape. It removes syntax errors, not wrong facts.
+A tool with a JSON schema makes Claude return data in a fixed shape. It removes errors of form, not wrong facts.
 
 ## What to know
 
-- `tool_choice: any` guarantees a tool call when there are several schemas and the document type is unknown.
-- Forcing one tool makes sure that extraction happens first.
-- Make a field nullable if the source may not contain it. A required field invites an invented value.
-- Add `unclear` for ambiguous cases, and `other` with a detail field for new categories.
-- The API now also has structured outputs and strict tool use, which follow a schema directly.
+- You define a tool such as `save_invoice`, and its input schema is the form that you want. You never have to run it. You read the data from Claude's `tool_use` block.
+- **`tool_choice`:** with `auto`, Claude may answer in text. With `any`, it must call one of the tools, which suits documents of an unknown type. A named tool must be called, which suits a first step such as `extract_metadata`.
+- **If the source may lack a value, allow `null`.** A field that must have text invites an invented one.
+- **Categories:** add `unclear` for doubtful cases, and `other` with a field for details.
+- **Write rules for the format** in the prompt too: "Dates as YYYY-MM-DD, amounts without the currency sign." A schema says that a field is text. It doesn't say how to change "3rd of May".
+
+The exam guide calls this the most reliable way to get structured data. The API now also has **strict tools** (`strict: true`) and **structured outputs**, which follow a schema directly. Several of the newest models reject a forced `tool_choice`, so use one of these there.
+
+## Worked example
+
+A company receives receipts. The first schema has `date`, `total` and `tax_number`, all required, as text and numbers. A third of the receipts has no tax number, but the data always shows one.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "date": { "type": ["string", "null"] },
+    "total": { "type": ["number", "null"] },
+    "tax_number": { "type": ["string", "null"] },
+    "category": { "enum": ["travel", "meal", "office",
+                           "other", "unclear"] },
+    "category_detail": { "type": ["string", "null"] }
+  },
+  "required": ["date", "total", "tax_number", "category",
+               "category_detail"]
+}
+```
+
+Every field must be there, but it may be `null`. Claude can now say "not on the receipt". A parking ticket becomes `other`, with the detail "parking".
+
+One receipt still has a mistake: the items add up to 41.50, and the total says 45.10. The JSON is perfect and the content is wrong. A schema can't see that. A check in code can.
 
 ## How to decide
 
@@ -14,8 +40,8 @@ A tool with a JSON schema makes Claude return data in a fixed shape. It removes 
 
 ## Common trap
 
-Trusting valid JSON. Line items may still not add up to the total.
+Trusting valid JSON. Values can be in the wrong field, and sums can be wrong.
 
 ## Try it
 
-Design a schema for an invoice in which any field could be missing.
+Design a schema for an invoice in which any value could be missing.

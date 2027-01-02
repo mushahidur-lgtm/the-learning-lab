@@ -40,6 +40,29 @@ Every source was opened on **1 January 2027**. Nothing here comes from a search 
 | CCAR-F, CCAR-P | Hooks before and after a tool, and deny before ask before allow | [Hooks reference](https://code.claude.com/docs/en/hooks)<br>[Configure permissions](https://code.claude.com/docs/en/permissions) | no date<br>no date | Confirmed |  |
 | CCAR-F | `-p`, `--json-schema`, `--resume`, `--fork-session` | [CLI reference](https://code.claude.com/docs/en/cli-reference)<br>[Work with sessions](https://code.claude.com/docs/en/agent-sdk/sessions) | no date<br>no date | Confirmed |  |
 | CCAR-F, CCDV-P, CCAR-P | Batches: half price, most within an hour, 24 hours at most, any order | [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) | no date | Confirmed |  |
+| CCAR-F | All results of a round go back together | [Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) | no date | Added |  |
+| CCAR-F | Limits for rounds and cost as a safety net | [How the agent loop works](https://code.claude.com/docs/en/agent-sdk/agent-loop) | no date | Added |  |
+| CCAR-F | Fixed chain of steps, or an agent that chooses | [Building effective agents](https://www.anthropic.com/research/building-effective-agents) | no date | Added |  |
+| CCAR-F | Exact tasks for subagents, and starting several at once | [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) | no date | Added |  |
+| CCAR-F | What a subagent gets, and what its definition holds | [Subagents in the SDK](https://code.claude.com/docs/en/agent-sdk/subagents) | no date | Added |  |
+| CCAR-F | A hook before a call can refuse it, and one after can change the result | [Intercept and control agent behavior with hooks](https://code.claude.com/docs/en/agent-sdk/hooks) | no date | Added |  |
+| CCAR-F | A hook always runs, and a prompt only makes it likely | [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) | no date | Added |  |
+| CCAR-F | A fork copies the conversation, not the files | [Work with sessions](https://code.claude.com/docs/en/agent-sdk/sessions) | no date | Added |  |
+| CCAR-F | Continue a session by its name | [Manage sessions](https://code.claude.com/docs/en/sessions) | no date | Added |  |
+| CCAR-F | Descriptions and `tool_choice`. Some new models refuse a forced call | [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) | no date | Corrected |  |
+| CCAR-F | Many tools, and searching for them | [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) | no date | Added |  |
+| CCAR-F | `isError`, and two kinds of error in MCP | [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) | no date | Added |  |
+| CCAR-F | Resources show what exists | [Resources](https://modelcontextprotocol.io/specification/2026-07-28/server/resources) | no date | Added |  |
+| CCAR-F | Read, Write, Edit, Bash, Grep and Glob. Two are left out by default on macOS and Linux | [Tools reference](https://code.claude.com/docs/en/tools-reference) | no date | Added |  |
+| CCAR-F | Plan mode | [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) | no date | Added |  |
+| CCAR-F | Explore, plan, then write. Tests first | [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) | no date | Added |  |
+| CCAR-F | `-p`, JSON results, and what `--bare` skips | [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) | no date | Added |  |
+| CCAR-F | `REVIEW.md` | [Customize Code Review](https://code.claude.com/docs/en/code-review-customize) | no date | Added |  |
+| CCAR-F | A strict tool keeps the form, not the facts | [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) | no date | Added |  |
+| CCAR-F | `null` for a value that isn't there | [Structured outputs schema rules](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules) | no date | Added |  |
+| CCAR-F | 3 to 5 examples. The guide says 2 to 4 | [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) | no date | Added |  |
+| CCAR-F | Each request needs the history | [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) | no date | Added |  |
+| CCAR-F | `/compact` | [How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works) | no date | Added |  |
 | CCDV-P | Token bucket, separate batch limits, 429 and 529 | [Rate limits](https://platform.claude.com/docs/en/api/rate-limits)<br>[Claude API errors](https://platform.claude.com/docs/en/api/errors) | no date<br>no date | Confirmed |  |
 | CCAR-P, CCDV-P | Cache: four breakpoints, tools then system then messages, warming the cache | [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | no date | Confirmed |  |
 | CCAR-P | Managed Agents keeps transcripts and isn't generally eligible for zero data retention. Files and batches have their own rules | [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview)<br>[API and data retention](https://platform.claude.com/docs/en/build-with-claude/api-and-data-retention) | no date<br>no date | Confirmed | Self-hosted Managed Agents are an exception. The lesson says "generally" |

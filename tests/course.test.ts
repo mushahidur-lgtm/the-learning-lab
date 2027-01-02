@@ -59,7 +59,7 @@ test("CCAO-F's mock exam has 60 questions of its own, spread like the exam", () 
   );
 });
 
-for (const { slug, each, split, mocks } of [
+for (const { slug, each, split, mocks, folder = "microsoft-cert", eachMock = 2 } of [
   {
     slug: "ai-901",
     each: 8,
@@ -105,9 +105,20 @@ for (const { slug, each, split, mocks } of [
       [50, 120, "Full mock", null],
     ],
   },
+  {
+    slug: "ccar-f",
+    folder: "claude-cert",
+    each: 5,
+    eachMock: 1,
+    split: [16, 11, 12, 12, 9],
+    mocks: [
+      [30, 60, "Short mock", [8, 5, 6, 6, 5]],
+      [60, 120, "Full mock", null],
+    ],
+  },
 ])
   test(`${slug}: the mock exams follow the exam weights with their own questions, and every lesson has enough practice`, () => {
-    const dir = fileURLToPath(new URL(`../courses/certifications/microsoft-cert/${slug}`, import.meta.url)),
+    const dir = fileURLToPath(new URL(`../courses/certifications/${folder}/${slug}`, import.meta.url)),
       page = buildPage(dir),
       { QB, MQ, SK, DOM, MOCK } = data(page),
       count = (qs: any[], lesson: string) => qs.filter(q => q[0] === lesson).length;
@@ -120,7 +131,7 @@ for (const { slug, each, split, mocks } of [
       MOCK.map((m: any) => m.slice(0, 4)),
       mocks,
     );
-    assert.ok(SK.every((k: any) => count(QB, k[0]) >= each && count(MQ, k[0]) >= 2));
+    assert.ok(SK.every((k: any) => count(QB, k[0]) >= each && count(MQ, k[0]) >= eachMock));
     const said = new Set(QB.flatMap((q: any) => [q[1], q[4]]));
     assert.ok(MQ.every((q: any) => !said.has(q[1]) && !said.has(q[4])));
   });
