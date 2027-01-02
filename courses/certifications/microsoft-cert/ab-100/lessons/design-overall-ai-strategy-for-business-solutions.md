@@ -20,7 +20,7 @@ A strategy says which problems come first, which platform fits each one, and who
 
 **Knowledge.** In Copilot Studio, use generated answers from knowledge sources for wide questions. Use a fixed topic when the words must be exact.
 
-**Several agents.** Start with one. Split when different teams own the parts, when security borders differ, or when the agent chooses badly between its tools. Microsoft names 30 to 40 choices as a rough limit. Each split adds delay and testing. Agents work **in sequence**, **at the same time**, or by **handoff** to the right specialist. **A2A** is the open standard between agents of different makers.
+**Several agents.** Start with one. Split when different teams own the parts, when security borders differ, or when the agent chooses badly between its tools. Microsoft names 30 to 40 choices as a rough limit. Each split adds delay and testing. A **child agent** belongs to one parent. A **connected agent** keeps its own team, settings and releases. Agents work **in sequence**, **at the same time**, or by **handoff** to the right specialist. **A2A** is the open standard between agents of different makers.
 
 **Models.** Try a better prompt first, then better search. Create a **custom model** only when tests show a gap and you have good examples. A tuned **small language model** fits a narrow task with very many calls, where speed and price count.
 

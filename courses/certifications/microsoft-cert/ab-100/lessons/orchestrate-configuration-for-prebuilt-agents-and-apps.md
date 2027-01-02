@@ -31,7 +31,7 @@ Microsoft delivers many agents ready to use. The architect decides which ones to
 
 | Goal | How |
 |---|---|
-| Ask about live data | Add **virtual entities** from Dataverse as knowledge |
+| Let an agent answer about live data | Add **virtual entities** from Dataverse as knowledge |
 | Add your own guides to the in-app help | Upload files to the agent *Copilot for finance and operations apps* in Copilot Studio |
 | Use SharePoint in the in-app help | Add your own topic to that agent |
 

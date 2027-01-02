@@ -13,7 +13,7 @@ This is the widest lesson. Most questions ask which kind of agent, conversation 
 **Copilot Studio**
 
 - **Generative orchestration** reads the **descriptions** of topics, tools and knowledge, and combines them. **Classic** orchestration picks one topic by its **trigger phrases**. **CLU** (conversational language understanding) is your own Azure model for intents and entities, for special language.
-- A **topic** holds a designed conversation. The **Fallback** topic runs when nothing fits: ask again, then hand over to a person. The handoff passes on the conversation.
+- A **topic** holds a designed conversation. It can return its result as an **output**, so that the agent builds one answer. The **Fallback** topic runs when nothing fits: ask again, then hand over to a person. The handoff passes on the conversation.
 - An **agent flow** runs the same way each time. Use it for payments and approvals. A **prompt action** is a saved prompt with inputs and a fixed output, such as JSON.
 - New agents run on one of three **harnesses**:
 

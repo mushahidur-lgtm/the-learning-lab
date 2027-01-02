@@ -352,12 +352,12 @@
     {
       "id": "design-ai-and-agents-for-business-solutions-2",
       "lesson": "design-ai-and-agents-for-business-solutions",
-      "question": "Sellers say \"client\", but the column in Dynamics 365 Sales is called \"Account\". Copilot doesn't find the right data. What is the smallest fix?",
+      "question": "Sellers say \"deal size\", but the column in Dynamics 365 Sales is called \"Estimated revenue\". Copilot doesn't find the right data. What is the smallest fix?",
       "answers": [
-        "Add \"client\" as a synonym for the column",
-        "Rename the column in the database to \"Client\"",
-        "Train the sellers to write \"Account\" in each question",
-        "Write a glossary text that explains what a customer is worth"
+        "Add \"deal size\" as a synonym for the column",
+        "Rename the column in the database to \"Deal size\"",
+        "Train the sellers to write \"Estimated revenue\" each time",
+        "Write a new topic that asks the sellers which column they mean"
       ],
       "why": "Synonyms are other names for a column. Renaming a column can break other parts, and people go on using their own words."
     },
@@ -467,7 +467,7 @@
         "A generative page for each record that the agent makes",
         "A second agent that corrects the first one"
       ],
-      "why": "The agent feed shows the tasks of agents inside the app. People can check them there, and step in."
+      "why": "The agent feed shows the tasks of agents inside the app. People can check them there, and step in. In model-driven apps it is still a preview, so check which agents it supports."
     },
     {
       "id": "design-ai-and-agents-for-business-solutions-12",
@@ -808,7 +808,7 @@
     {
       "id": "orchestrate-configuration-for-prebuilt-agents-and-apps-8",
       "lesson": "orchestrate-configuration-for-prebuilt-agents-and-apps",
-      "question": "Users want to ask the chat in finance and operations apps: \"How much of item M0001 is in stock?\" The answer must be live. What do you add to the agent?",
+      "question": "Your own agent in Copilot Studio should answer warehouse staff: \"How much of item M0001 is in stock?\" The number is in Dynamics 365 Supply Chain Management and must be live. Which knowledge do you add?",
       "answers": [
         "A virtual entity for the stock, as a knowledge source",
         "A PDF with the stock list of each month, as an uploaded file",
@@ -1790,7 +1790,7 @@
         "question": "The sellers of a company call a large customer a \"lighthouse\". Copilot in Dynamics 365 Sales should understand: an account with more than €1 million in orders this year. What do you add?",
         "answers": [
           "A glossary entry with the word and the rule behind it",
-          "A synonym for the name of the column \"Account\"",
+          "A synonym for the name of the column \"Account name\"",
           "A new column with the word \"lighthouse\" in each row",
           "A topic that explains what a real lighthouse is"
         ],
