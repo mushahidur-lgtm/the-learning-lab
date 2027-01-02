@@ -335,7 +335,7 @@ Every course, module and lesson in this repository, with the source of each outl
 
 ### AI-200
 
-**Developing AI Cloud Solutions on Azure.** Containers, data services, messaging and secure operations for AI workloads.
+**Developing AI Cloud Solutions on Azure.** Containers, data services, messaging and secure operations for AI workloads. It has its own practice page.
 
 **Develop containerized solutions on Azure**, 20 to 25% of the exam
 

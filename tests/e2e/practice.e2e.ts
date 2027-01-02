@@ -304,6 +304,35 @@ test("in a narrow window the domains are still sized by exam weight", async () =
   wide.forEach((x: number, i: number) => assert.ok(Math.abs(x / wide[1] - weights[i] / 20) < 0.02, `domain ${i + 1}`));
 });
 
+test("on a narrow phone no lesson text on the practice page is cut off or split inside a word", async () => {
+  const p = await s.device({ viewport: { width: 360, height: 780 } });
+  for (const c of ["claude-cert/ccdv-f", "microsoft-cert/ai-200"]) {
+    await p.setContent(readFileSync(`courses/certifications/${c}/index.html`, "utf8"));
+    const cut = await p.evaluate(() => {
+      (window as any).learn();
+      for (const v of document.querySelectorAll<HTMLElement>("[id^=v-]")) v.hidden = v.id !== "v-learn";
+      document.querySelectorAll("details").forEach(d => (d.open = true));
+      // Code blocks and tables scroll sideways by themselves.
+      const wide = [...document.querySelectorAll(".les :not(pre, pre *, .scroll *)")]
+        .filter(e => e.getBoundingClientRect().right > e.closest(".les")!.getBoundingClientRect().right)
+        .map(e => e.textContent!.slice(0, 50));
+      const text = document.createRange(),
+        split: string[] = [];
+      for (const cell of document.querySelectorAll(".les td, .les th"))
+        for (const n of cell.childNodes)
+          if (n instanceof Text)
+            for (const m of n.data.matchAll(/[\p{L}\p{N}]+/gu)) {
+              text.setStart(n, m.index);
+              text.setEnd(n, m.index + m[0].length);
+              if (text.getClientRects().length > 1) split.push(m[0]);
+            }
+      return [...wide, ...split];
+    });
+    assert.ok(await p.locator(".les table").count(), c);
+    assert.deepEqual(cut, [], c);
+  }
+});
+
 test("a reset clears the course, and Undo brings every result back", async () => {
   const id = s.uuids["ccao-f"];
   await s.d.as(s.me, async q => {

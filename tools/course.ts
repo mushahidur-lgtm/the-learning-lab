@@ -84,7 +84,15 @@ function parts(md: string) {
     })),
   ].filter(p => p.title || p.text);
 }
-const render = (md: string) => renderToStaticMarkup(createElement(Markdown, { remarkPlugins: [remarkGfm] }, md)).trim();
+// A wide table scrolls in its own box, as in the app.
+const table = ({ children }: any) =>
+  createElement(
+    "div",
+    { className: "scroll", tabIndex: 0, role: "region", "aria-label": "Table" },
+    createElement("table", null, children),
+  );
+const render = (md: string) =>
+  renderToStaticMarkup(createElement(Markdown, { remarkPlugins: [remarkGfm], components: { table } }, md)).trim();
 /** One paragraph stands beside its title. Anything longer gets a block of its own. */
 function part({ title, text }: { title: string; text: string }, kind = "") {
   const rule = /^How to decide/i.test(title),

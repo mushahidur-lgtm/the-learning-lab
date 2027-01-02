@@ -4,7 +4,33 @@
   "code": "AI-200",
   "title": "Developing AI Cloud Solutions on Azure",
   "description": "Containers, data services, messaging and secure operations for AI workloads.",
-  "type": "standard",
+  "entry": "index.html",
+  "entryLabel": "Practice",
+  "mock": [
+    {
+      "name": "Short mock",
+      "minutes": 60
+    },
+    {
+      "name": "Full mock",
+      "minutes": 120
+    }
+  ],
+  "objectives": [
+    "Build, store and run container images on Azure",
+    "Scale apps on events, and find out why a container fails",
+    "Store embeddings and search them in Cosmos DB, PostgreSQL and Redis",
+    "Choose between a queue, a topic and an event, and handle failures",
+    "Build serverless APIs in Python with Azure Functions",
+    "Protect and rotate secrets, and change settings while an app runs",
+    "Follow a request through several services, and ask questions in KQL"
+  ],
+  "prerequisites": [
+    "Writing Python programs that call an API",
+    "Basic knowledge of Azure, containers and SQL",
+    "What an embedding is"
+  ],
+  "type": "interactive",
   "source": {
     "label": "Microsoft study guide for AI-200",
     "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200",

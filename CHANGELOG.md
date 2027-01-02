@@ -1,6 +1,22 @@
 # Changelog
 
-## Not published yet: practice for AI-103
+## Not published yet: practice for AI-200
+
+### Added
+- **AI-200 has a practice page:** 86 questions, a daily five, 4 sorting drills, and a mock exam with 50 questions of its own.
+- Its 9 lessons are longer, each with a worked example in code.
+
+### Changed
+- AI-200 follows Microsoft's current documentation: the newer permission mode of the container registry, Flex Consumption for Functions, and the Microsoft OpenTelemetry Distro.
+
+### Fixed
+- On a narrow phone, long names in a practice page's lessons are no longer cut off, and wide tables scroll sideways. CCDV-F had this too.
+- Corrected in AI-200: how a changed secret reaches an app, how long a function may run, when Event Grid stops trying, and which languages have the change feed library.
+
+### After publishing
+- Import the courses again to get it. Progress, notes and review dates stay.
+
+## 1 January 2027: practice for AI-103
 
 ### Added
 - **AI-103 has a practice page:** 89 questions, a daily five, 4 sorting drills, and a mock exam with 50 questions of its own.

@@ -98,6 +98,14 @@ No course, module, lesson or question id changed. Courses that were already impo
 - **Lessons:** 9 that hold many exact facts, so this course goes out of date fastest. Most of these facts were compared with the documentation.
 - **Open:** worked examples, practice. A few general facts, such as AKS commands and Durable Functions, weren't compared with a source.
 
+**Later the same day.** All 9 lessons were rewritten, each with a worked example. All nine show code: shell, Python, SQL, KQL or Bicep. It follows the documentation, but none of it was run, because that needs a paid Azure account. The numbers in the worked examples are invented. AKS commands and Durable Functions now have a source.
+
+- **Corrected:** AcrPull has no effect in a registry with repository permissions. An HTTP function must answer within 230 seconds, but other functions can run much longer on Flex Consumption. Flex Consumption has no slots. The change feed processor library is for .NET and Java only. A changed secret arrives differently in App Service and in Container Apps. Event Grid stops after 30 attempts or 24 hours. Vector search in Redis doesn't work with the OSS cluster policy. New apps use the Microsoft OpenTelemetry Distro. A CPU rule alone always keeps one replica.
+- **Practice:** 86 questions, 7 to 14 for each lesson, and 50 others for the mock. The mock has 12, 14, 12 and 12 questions for the four areas, from the middle of Microsoft's ranges. Every question was tied to a page of the documentation and a point of the outline while it was written. A script then showed that every point has at least one practice question. The pages are in the source register. The questions themselves don't show their page.
+- **Second read:** all 136 questions and the 32 drill cards were answered again from mixed lists, and the final answers all agreed. For 46 questions, slips in the answer list showed the key too early, so they were mixed and answered once more. One question rested on a wrong idea about CPU scaling and was replaced before that. The same author wrote and read them, so this finds slips and second right answers, not gaps in knowledge.
+- **No question depends on** points where Microsoft's pages disagree: whether an expired lock in Service Bus counts as a delivery, whether App Configuration can watch all keys in Python, whether a vector policy in Cosmos DB can be replaced, and how fast a DiskANN index builds.
+- **Open:** an independent reader, and running the code.
+
 ## AI-300
 
 - **Exam:** no date on the skill list. 700 to pass, 120 minutes.
