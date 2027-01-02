@@ -1,25 +1,68 @@
-This is the widest group. Most questions ask which type of agent, orchestration or tool suits a need.
+This is the widest lesson. Most questions ask which kind of agent, conversation or tool fits a need.
 
 ## What to know
 
-- Prompt-and-response agents answer questions. Task agents finish a job when asked. Autonomous agents act on events, so they need limits, logs and approval.
-- Topics hold a designed conversation. The fallback topic handles what isn't understood: ask again, then hand over to a person.
-- Classic orchestration matches trigger phrases. Generative orchestration picks topics, tools and knowledge from their descriptions. Language understanding models suit fixed intents and entities at scale.
-- Prompt actions add a reusable prompt with inputs and a set output format.
-- In Dynamics 365 customer service and sales, teach Copilot your business terms, choose which tables and fields it uses, and add connectors for outside data.
-- Contact Center agents need channels, authentication and a handoff that carries the context.
-- Foundry Tools cover speech, vision, language and documents. Canvas apps can call AI Builder or an agent.
-- Generative pages build app screens from a description, and an agent feed lets people supervise agent work.
-- Use the Power Platform Well-Architected pillars: reliability, security, operational excellence, performance efficiency and experience optimisation.
+**Kinds of agent**
+
+| Kind | Starts when | Design first |
+|---|---|---|
+| Prompt and response | Someone asks | Good knowledge |
+| Task agent | Someone gives it a job | Its tools, and a confirmation before changes |
+| Autonomous | Something happens, such as a new email | Limits, a log, approval for risky steps |
+
+**Copilot Studio**
+
+- **Generative orchestration** reads the **descriptions** of topics, tools and knowledge, and combines them. **Classic** orchestration picks one topic by its **trigger phrases**. **CLU** (conversational language understanding) is your own Azure model for intents and entities, for special language.
+- A **topic** holds a designed conversation. The **Fallback** topic runs when nothing fits: ask again, then hand over to a person. The handoff passes on the conversation.
+- An **agent flow** runs the same way each time. Use it for payments and approvals. A **prompt action** is a saved prompt with inputs and a fixed output, such as JSON.
+- New agents run on one of three **harnesses**:
+
+| Harness | For |
+|---|---|
+| Standard | Short, bounded work with close control |
+| Customer Conversation | Customers by voice and chat, where each sub-agent has its own way to a person |
+| Microsoft Copilot | Long work with many files, where the path isn't known |
+
+**Apps**
+
+- In a canvas app, a formula calls a prompt with `.Predict()`. Show the result, and let a person correct it before it is saved.
+- **Generative pages** turn a description into React code in a model-driven app. In the **agent feed**, people check what agents did.
+
+**Dynamics 365**
+
+- **Glossary** terms explain your words, such as "overdue task". **Synonyms** give a column other names.
+- Choose the fields for summaries. Add knowledge, filters and tools for Copilot.
+- For the Sales agent, a **custom connector** and an action in Copilot Studio bring in data from your own app.
+- In Contact Center, one agent can serve all channels. Design context variables and the handoff.
+
+**Foundry Tools:** Speech, Translator, Language, Vision, Document Intelligence for forms, Content Understanding for mixed media, Content Safety.
+
+**Data:** clean it, remove old versions, keep the rights, and plan how changes arrive.
+
+**Well-Architected:** check reliability, security, operational excellence, performance efficiency and experience optimization.
+
+## Worked example
+
+A supplier emails an invoice. The team designs:
+
+| Part | Choice | Why |
+|---|---|---|
+| Start | New email | Nobody has to ask |
+| Read | Document Intelligence | It is a form |
+| Unclear cases | Agent | It compares and explains |
+| Pay | Agent flow with approval | Must be the same each time |
+| Supervise | Agent feed | People see and correct |
+
+The agent never pays by itself. An instruction such as "ask before you pay" is not a guarantee. The flow is.
 
 ## How to decide
 
-> Exact wording or regulated steps: a topic. Varied requests: generative orchestration. Runs by itself: autonomous with guardrails.
+> Exact words or money: a topic or a flow. Free requests: generative orchestration. Nobody asks: autonomous, with limits.
 
 ## Common trap
 
-Vague descriptions for topics and tools. Generative orchestration chooses by reading them.
+Vague descriptions. "Helps with orders" on three tools makes the agent guess.
 
 ## Try it
 
-Design one agent on a page: type, trigger, knowledge, tools, fallback and handoff.
+Design one agent on a page: kind, start, knowledge, tools, fallback and handoff.

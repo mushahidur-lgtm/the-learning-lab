@@ -112,3 +112,25 @@ Planned on 1 January 2027, after AI-200 was published. Branch `practice-ai-300`.
 - **Database:** nothing. **Template:** nothing.
 - **Risks:** Azure Machine Learning and Foundry both have projects, endpoints and managed compute, so each question must say which service it is about. Previews and limits change often, so questions ask for decisions, and numbers go in the explanations.
 - **Done when:** the same conditions as AI-200.
+
+## Phase 2, fifth course: AB-100
+
+Planned on 1 January 2027, while AI-300 was being published. Branch `practice-ab-100`, which starts from the last commit of AI-300.
+
+- **What changes:** the ten lessons get worked examples and current facts. The course gets practice questions for each lesson, four sorting drills, and a mock exam with 50 questions of its own, short and full. Lesson and module ids stay.
+- **Wrong, out of date or missing in the course today:**
+  - Copilot Studio now has three harnesses (Microsoft Copilot, Customer Conversation and standard). The course doesn't mention them. Microsoft's outline doesn't use the word either, so the course gets one table and a few questions about them, not more.
+  - The lesson about releases says that the next deployment overwrites a change made in production. Normally it is the other way round: a change to a managed agent sits in an unmanaged layer on top, and hides what the deployment brings until someone removes that layer. An environment can also block such changes.
+  - The lesson about extensibility says that a change to the screen can break computer use. Microsoft says that computer use adapts to such changes, and that scripts (RPA) are the ones that break. The real limits are speed, cost, credentials and hidden instructions on the screen.
+  - Some settings don't travel in a solution: Application Insights, manual authentication, channels, sharing and connections.
+  - MCP needs generative orchestration, and a topic can't call an MCP server directly. Changes on the server arrive by themselves, which is also a risk.
+  - An event trigger of an agent on the standard harness runs with the credentials of the maker.
+  - Microsoft's page says that the old ERP MCP server with 13 fixed tools ends on 1 October 2026. The testing tool RSAT has no support after 15 May 2027.
+  - Agent evaluation in Copilot Studio, with its test methods, is missing. So are Agent 365, agent identities in Microsoft Entra, and the choice of who signs in to a tool.
+  - "AI hub" is a place in Power Apps and Power Automate for prompts and AI models. This was open in the audit. Microsoft's pages about prompts and AI Builder use the name.
+- **Where Microsoft's own pages disagree:** the product is called Microsoft 365 Copilot on some pages and Microsoft Copilot on others. Reasoning models are a preview in the standard harness on one page, and belong only to the Microsoft Copilot harness on another. Reviews of computer use go to a person that you choose on one page, and only to the maker on another. No question depends on these.
+- **Without a page of its own:** the outline asks to apply Power Platform Well-Architected to intelligent workloads. The address of Microsoft's guide about that now leads to general Copilot Studio guidance. So the course teaches the five pillars, applied to an agent.
+- **Files:** everything in `courses/certifications/microsoft-cert/ab-100/`, `older` in `courses/library.json`, tests, and the documents that say which courses have practice.
+- **Database:** nothing. **Template:** nothing.
+- **Risks:** names change fast, many features are previews, and Dynamics 365 differs by region and licence. So questions ask for decisions, and numbers go in the explanations. Microsoft doesn't publish the length of this exam, so the time of the mock is our own choice and the page says so.
+- **Done when:** the same conditions as AI-300.
