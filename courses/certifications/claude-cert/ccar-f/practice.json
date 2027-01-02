@@ -100,14 +100,14 @@
     {
       "id": "coordinator-and-subagent-patterns-4",
       "lesson": "coordinator-and-subagent-patterns",
-      "question": "A report on \"renewable energy in Europe\" covers only wind and solar power. Each subagent did its task well. Where do you look first?",
+      "question": "A coordinator should research \"healthy eating at school\". Which split into subtasks covers the topic best?",
       "answers": [
-        "At how the coordinator split the topic into subtasks",
-        "At how the search agent words its search queries",
-        "At how the writing agent orders the chapters",
-        "At how many sources each of the subagents is allowed to read"
+        "Meals, costs, lessons about food, and the role of parents",
+        "Lunch menus, lunch prices, lunch breaks, and lunch rooms",
+        "Fruit, vegetables, bread, and the vitamins in each of them",
+        "Menus from Monday, from Tuesday, and from the other days"
       ],
-      "why": "Water, biomass and others were probably never given to anyone. Subagents can't see a gap in the plan."
+      "why": "Each part opens another side of the topic. A narrow split leaves gaps that no subagent can close."
     },
     {
       "id": "coordinator-and-subagent-patterns-5",
@@ -220,14 +220,14 @@
     {
       "id": "multi-step-workflows-with-enforcement-and-handoff-1",
       "lesson": "multi-step-workflows-with-enforcement-and-handoff",
-      "question": "A bank's agent must confirm a caller's identity before it changes an address. The prompt says so, but the step is skipped in 1 of 200 cases. What solves the problem?",
+      "question": "A hospital's agent may send a report only after a doctor has signed it. Where should the check for the signature be?",
       "answers": [
-        "Code that refuses the address change until the identity check has succeeded",
-        "A prompt that repeats the rule at the beginning and at the end, in capital letters",
-        "Three examples in the prompt that show the identity check as the first step",
-        "A weekly report that counts the cases and sends them to the support team"
+        "In the code that sends the report, before anything goes out",
+        "In the agent's prompt, together with the reason for the rule",
+        "In the message to the patient, as a note about the signature",
+        "In a second prompt, which asks the agent if it was careful"
       ],
-      "why": "Prompts lower the rate, but never to zero. A gate in code makes the wrong order impossible."
+      "why": "Code refuses each time. A prompt only makes the right order likely."
     },
     {
       "id": "multi-step-workflows-with-enforcement-and-handoff-2",
@@ -364,14 +364,14 @@
     {
       "id": "task-decomposition-for-complex-workflows-3",
       "lesson": "task-decomposition-for-complex-workflows",
-      "question": "One prompt reviews a change with 22 files. Some files get detailed comments and others almost none. What should you change?",
+      "question": "One request checks a collection of 40 contracts. The first ones get careful notes, and the later ones hardly any. What explains this best?",
       "answers": [
-        "Review each file by itself, then run one pass about how the files work together",
-        "Review all files again in one prompt, and ask for the same detail for each file",
-        "Review only the ten largest files, because most of the problems are found there",
-        "Review all files in one prompt with a model that can read much more text at once"
+        "The attention is spread over too much text in one request",
+        "The later contracts are better, because they are the newer ones",
+        "The model has used up what it knows about contracts by then",
+        "The notes are made in a random order in each of the requests"
       ],
-      "why": "Attention spreads thin over many files. More room doesn't change that. Smaller passes do."
+      "why": "Check each contract by itself, and compare them in a last step. Then each one gets the same care."
     },
     {
       "id": "task-decomposition-for-complex-workflows-4",
@@ -460,14 +460,14 @@
     {
       "id": "tool-descriptions-and-boundaries-1",
       "lesson": "tool-descriptions-and-boundaries",
-      "question": "Claude often calls search_invoices when it should call search_contracts. Each has the description \"Searches documents\". What do you do first?",
+      "question": "You read the descriptions of an agent's tools. Which one most likely leads to wrong calls?",
       "answers": [
-        "Write for each tool what it finds, what it needs, and when to use the other one",
-        "Write a router that looks for the words \"invoice\" and \"contract\" in each message",
-        "Add ten examples to the system prompt that show the right choice of the tool",
-        "Join both tools in one tool, and let it search in all the documents every time"
+        "find_person: \"Finds the data of a person that somebody is looking for.\"",
+        "find_member: \"Finds a club member by number, such as M-204. For guests, use find_guest.\"",
+        "find_guest: \"Finds a guest by the date of the visit. Guests have no number.\"",
+        "list_courts: \"Lists the free tennis courts of one day. Needs a date.\""
       ],
-      "why": "Claude chooses by the descriptions. They are the cause here, and changing them is the smallest step."
+      "why": "It doesn't say which kind of person, what it needs, or when another tool is right. The others do."
     },
     {
       "id": "tool-descriptions-and-boundaries-2",
@@ -616,14 +616,14 @@
     {
       "id": "tool-distribution-and-tool-choice-3",
       "lesson": "tool-distribution-and-tool-choice",
-      "question": "A translation agent needs to look up single terms about thirty times a day. Now each question goes through the coordinator. What is the best design?",
+      "question": "An agent that writes product texts got all the tools of the warehouse, because it sometimes needs the weight of a product. What is better?",
       "answers": [
-        "A small tool for single terms, while harder questions still go through the coordinator",
-        "All the research tools, so that the agent never has to ask the coordinator anything",
-        "No tool, but a rule that it collects all thirty questions until the end of the day",
-        "A second coordinator, which has nothing to do but answer questions about terms"
+        "One tool that returns the weight, and nothing else from the warehouse",
+        "All the tools, and a sentence that explains which ones are forbidden",
+        "No tool, and a guess for the weight that a person can correct later",
+        "All the tools, but only for the first ten products of each working day"
       ],
-      "why": "A narrow tool covers the frequent need. The agent doesn't get tools that change its role."
+      "why": "The narrow tool covers the need, without extra rights and without a larger choice."
     },
     {
       "id": "tool-distribution-and-tool-choice-4",
@@ -652,7 +652,7 @@
     {
       "id": "tool-distribution-and-tool-choice-6",
       "lesson": "tool-distribution-and-tool-choice",
-      "question": "The tool extract_metadata must run before all other tools. What do you set?",
+      "question": "Your model supports every tool_choice. The tool extract_metadata must run before all other tools. What do you set?",
       "answers": [
         "Force extract_metadata in the first request, then let Claude choose in the later ones",
         "Force extract_metadata in each request, and call the other tools from your own code",
@@ -880,14 +880,14 @@
     {
       "id": "custom-slash-commands-and-skills-1",
       "lesson": "custom-slash-commands-and-skills",
-      "question": "A team wants a command /release-check that everyone has after the next pull. Where does it go?",
+      "question": "A command that you wrote for the team works on your computer, but nobody else has it. The file is in ~/.claude/commands/. What do you do?",
       "answers": [
-        "In the folder .claude in the project",
-        "In the folder ~/.claude on each computer",
-        "In the project's CLAUDE.md, as a new heading",
-        "In the description of the next pull request"
+        "Move it to the folder .claude in the project, and commit it",
+        "Describe it in the README, and keep the file where it is now",
+        "Ask each person to restart Claude Code inside the project",
+        "Write the names of the others at the top of the command"
       ],
-      "why": "The project's .claude/commands/ or .claude/skills/ is under version control. The home folder belongs to one person."
+      "why": "Your home folder belongs only to you. What lies in the project travels with it."
     },
     {
       "id": "custom-slash-commands-and-skills-2",
@@ -952,14 +952,14 @@
     {
       "id": "path-specific-rules-1",
       "lesson": "path-specific-rules",
-      "question": "Test files lie next to the code in 50 folders. All of them should follow the same conventions. What is the easiest to maintain?",
+      "question": "A rule file begins with paths: [\"**/*.test.ts\"]. For which of these files does it load?",
       "answers": [
-        "One rule file with the pattern **/*.test.ts",
-        "A CLAUDE.md in each one of the 50 folders",
-        "A skill that developers start before each test",
-        "A long section about tests in the main CLAUDE.md"
+        "shop/cart/total.test.ts",
+        "shop/cart/total.ts",
+        "shop/test/total.js",
+        "shop/test/README.md"
       ],
-      "why": "The pattern reaches the files by their type, in every folder. The rule exists only once, and loads by itself."
+      "why": "The pattern looks at the name of the file, in any folder. Only the first name ends in .test.ts."
     },
     {
       "id": "path-specific-rules-2",
@@ -1132,14 +1132,14 @@
     {
       "id": "claude-code-in-ci-cd-pipelines-1",
       "lesson": "claude-code-in-ci-cd-pipelines",
-      "question": "A job in the pipeline starts Claude Code and then waits forever. What is missing in the command?",
+      "question": "What does the flag -p change when a pipeline starts Claude Code?",
       "answers": [
-        "The flag -p",
-        "The flag --resume",
-        "A longer prompt",
-        "A larger budget"
+        "It works through the prompt, prints the result and ends",
+        "It shows a plan, and waits until somebody approves it",
+        "It publishes the result as a comment on the pull request",
+        "It keeps the prompt private, so that it appears in no log"
       ],
-      "why": "-p, or --print, runs Claude Code without interaction. Without it, it waits for somebody to type."
+      "why": "Without the flag, Claude Code opens a conversation and waits for input. In a pipeline, nobody gives any."
     },
     {
       "id": "claude-code-in-ci-cd-pipelines-2",
@@ -1780,26 +1780,26 @@
     {
       "id": "escalation-and-ambiguity-resolution-5",
       "lesson": "escalation-and-ambiguity-resolution",
-      "question": "An agent hands over easy cases and tries difficult exceptions itself. What is the best first step?",
+      "question": "A car rental writes a rule for when its agent hands over to a person. Which rule will the agent apply most reliably?",
       "answers": [
-        "Clear rules for a handover in the prompt, with examples of both kinds",
-        "A score from 1 to 10 for its own certainty, with a limit at 7",
-        "A second model that is trained on old cases before anything else",
-        "A tool that measures how angry the words of the customer are"
+        "\"Hand over if a customer disputes damage. Example: 'That scratch was there before.'\"",
+        "\"Hand over if the customer seems dissatisfied. Example: a lot of exclamation marks.\"",
+        "\"Hand over if you feel unsure about your answer. Example: less than seven out of ten.\"",
+        "\"Hand over if the case seems complicated. Example: the message takes long to read.\""
       ],
-      "why": "The line between the two kinds isn't clear to the agent. Rules with examples draw it, and that is quick to try."
+      "why": "It names a situation and shows it. Mood, the agent's own feeling and length don't tell which cases need a person."
     },
     {
       "id": "error-propagation-across-agents-1",
       "lesson": "error-propagation-across-agents",
-      "question": "Which report from a subagent helps the coordinator most?",
+      "question": "A subagent reads weather records from three stations. One station doesn't answer, even after another try. What should its message contain besides the two good records?",
       "answers": [
-        "\"Timeout after three tries for 'rents in Porto'. Found: 2022 and 2023. Other way: city archive.\"",
-        "\"The search is not available at the moment. Please try again later, or contact the support.\"",
-        "\"I searched for the rents in Porto, and there are no results for the years that you asked for.\"",
-        "\"An unexpected error has happened. All the work that was done until now has been stopped.\""
+        "Which station failed, how, what it tried, and where else the data may be",
+        "Nothing else, because the coordinator asked only for the weather records",
+        "The whole log of the connection, with every technical line since the start",
+        "An estimate for the third station, calculated from the two other records"
       ],
-      "why": "It names the failure, the attempt, the partial results and another way. The coordinator can choose what to do."
+      "why": "With these facts, the coordinator can choose another way or mark the gap. Silence and invented values mislead it, and a raw log hides the point."
     },
     {
       "id": "error-propagation-across-agents-2",
@@ -2457,14 +2457,14 @@
       {
         "id": "task-decomposition-for-complex-workflows-m3",
         "lesson": "task-decomposition-for-complex-workflows",
-        "question": "A review agent reads a change with 30 files in one pass. It praises a pattern in one file, and criticises the same pattern in another. Which design prevents this best?",
+        "question": "A translated manual has 30 chapters. Each chapter is checked by itself. Which problem needs one more step that looks across all the chapters?",
         "answers": [
-          "One pass for each file, and a last pass that compares across files",
-          "One pass over all files, with a much longer list of rules in the prompt",
-          "Three passes over all files, and a report of what all three found",
-          "One pass over all files, with the files sorted by their size"
+          "The same part of the machine has two names in two chapters",
+          "A sentence in chapter 12 ends in the middle, without a verb",
+          "A heading in chapter 20 is still in the original language",
+          "A table in chapter 7 has lost its last row in the translation"
         ],
-        "why": "Small passes give each file the same attention. The last pass finds contradictions and problems between files."
+        "why": "Each chapter is right by itself, and only the comparison shows the difference. The others are visible inside one chapter."
       },
       {
         "id": "session-state-resumption-and-forking-m1",
@@ -2541,14 +2541,14 @@
       {
         "id": "tool-distribution-and-tool-choice-m1",
         "lesson": "tool-distribution-and-tool-choice",
-        "question": "An agent that writes offers needs an exchange rate in nearly every one. It asks the coordinator, which asks the finance agent. Rarely, a question about tax comes up too. What is the best change?",
+        "question": "An agent that plans trips can call get_train_times itself. For a booking, it must ask the coordinator. What is the reason for this division?",
         "answers": [
-          "Give it one small tool for rates, and keep the coordinator for the rest",
-          "Give it every tool of the finance agent, so that it never has to ask again",
-          "Let it skip the rate, and let a person read all of the offers more carefully",
-          "Let it guess the rate at first, and correct the offers after they are sent out"
+          "Frequent work needs no detour, and rare, risky steps stay under control",
+          "Bookings contain names and numbers, which only a coordinator can read",
+          "Each agent has to wait for the coordinator at least once in every task",
+          "Train times would be forgotten if the agent also knew about the bookings"
         ],
-        "why": "A narrow tool removes most of the round trips, and the agent still stays in its role."
+        "why": "A role gets the few tools for its everyday work. Other steps go through the coordinator."
       },
       {
         "id": "tool-distribution-and-tool-choice-m2",
@@ -2673,14 +2673,14 @@
       {
         "id": "path-specific-rules-m1",
         "lesson": "path-specific-rules",
-        "question": "Your project has SQL files in 25 folders, and all of them need the same conventions. Python files need others. Claude should apply them without being asked. What do you set up?",
+        "question": "Conventions for database scripts stand in a CLAUDE.md in the folder db. Last month, scripts were also added in reports and tools. Claude ignores the conventions there. What do you change?",
         "answers": [
-          "Two rule files, with the patterns **/*.sql and **/*.py",
-          "Two skills, which the developers start before each change",
-          "One CLAUDE.md in each folder, with the rules for its files",
-          "One CLAUDE.md for all, with a heading for each language"
+          "Move them to a rule file that loads for **/*.sql",
+          "Add \"also valid for other folders\" to the file in db",
+          "Write the conventions in capital letters in the same file",
+          "Ask Claude to read the newest script before each change"
         ],
-        "why": "The patterns load the right rules by the type of the file, in any folder, and only when they matter."
+        "why": "A CLAUDE.md in a folder counts for that folder. A rule with a pattern follows the files to wherever they are."
       },
       {
         "id": "path-specific-rules-m2",
@@ -2697,14 +2697,14 @@
       {
         "id": "plan-mode-or-direct-execution-m1",
         "lesson": "plan-mode-or-direct-execution",
-        "question": "\"Split our large order service into smaller ones.\" Nobody has decided yet where to cut. How do you begin?",
+        "question": "Your app should support a second language. The texts are spread over many files, and there are several ways to do it. What should Claude do first?",
         "answers": [
-          "In plan mode, and look at the dependencies before you decide",
-          "Directly, with the smallest part, and see where the cuts appear",
-          "Directly, with a long prompt that lists all the new services",
-          "In plan mode, but approve the first plan without reading it"
+          "Examine the code in plan mode, and propose a way that you can approve",
+          "Translate the texts that it finds first, and look for the others later",
+          "Build it in each of the possible ways, and leave all of them in the code",
+          "Ask you for a list of every file and every line in which a text appears"
         ],
-        "why": "Many files and several possible cuts call for a look at the code and a decision before the first change."
+        "why": "Several ways and many files call for a decision before the first change."
       },
       {
         "id": "plan-mode-or-direct-execution-m2",
@@ -2865,14 +2865,14 @@
       {
         "id": "batch-processing-m1",
         "lesson": "batch-processing",
-        "question": "A team has two jobs: descriptions of 12,000 products for a catalogue that appears in two weeks, and warnings for an operator who watches a machine. Which one goes into a batch?",
+        "question": "A museum wants descriptions for 8,000 photos. The exhibition opens in three weeks. What is the best argument for a batch?",
         "answers": [
-          "Only the descriptions",
-          "Only the warnings",
-          "Both of them",
-          "Neither of them"
+          "Nobody waits for a single photo, and it costs half the price",
+          "The results come back in order, so the photos need no number",
+          "The quality is higher, as Claude has more time for each photo",
+          "The batch can ask the museum if something in a photo is unclear"
         ],
-        "why": "The catalogue can wait, and a batch costs half. The operator needs each warning at once."
+        "why": "There is time, and there is a lot to do. Order isn't guaranteed, and a batch can't ask questions."
       },
       {
         "id": "batch-processing-m2",
@@ -2889,14 +2889,14 @@
       {
         "id": "multi-instance-and-multi-pass-review-m1",
         "lesson": "multi-instance-and-multi-pass-review",
-        "question": "A change with 25 files is reviewed in one request. The comments on the first files are good, and those in the middle are short. The team suggests a model that can read more text. What is the better idea?",
+        "question": "After a review of each file, one more pass looks at the change as a whole. What should this pass receive?",
         "answers": [
-          "A review of each file, and then one of how they work together",
-          "A model that can read more, with the same single request as before",
-          "A review of the first ten files, because they get the best comments",
-          "A request that asks for comments of the same length for each file"
+          "The places where the files call each other, and the findings so far",
+          "Every file again, with the same instructions as in the first pass",
+          "Only the longest file, since most of the mistakes are probably there",
+          "Only the names of the files, so that it can judge without a bias"
         ],
-        "why": "The problem isn't the space, but the attention. Small passes give each file the same care."
+        "why": "Its task is what happens between the files. The inside of each file has already been checked."
       },
       {
         "id": "multi-instance-and-multi-pass-review-m2",

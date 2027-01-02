@@ -10,7 +10,7 @@
 - CCAR-F names the points where the exam guide and today's documentation differ, and gives both.
 
 ### Fixed
-- Corrected in CCAR-F: some of the newest Claude models refuse a forced tool call, so the lessons name other ways. A forked conversation carries its history along, and other subagents start fresh.
+- Corrected in CCAR-F: some of the newest Claude models refuse a forced tool call, so the lessons name other ways.
 
 ### After publishing
 - Import the courses again to get it. Progress, notes and review dates stay.
